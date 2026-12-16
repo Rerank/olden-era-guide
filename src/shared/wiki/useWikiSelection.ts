@@ -1,6 +1,7 @@
 import { useEffect, useEffectEvent, useState } from 'react'
 import { navigate, useQueryParam, useScreen } from '../../app/router'
 import type { Screen } from '../../app/routes'
+import { isTyping } from '../keyboard'
 import { NARROW, useMedia } from '../media'
 
 /**
@@ -23,10 +24,6 @@ type Options<T> = {
   /** объекты под фильтрами в порядке списка: по ним листают стрелки */
   visible: readonly T[]
 }
-
-/** Поле ввода в фокусе: стрелки и Esc — его, а не раздела. */
-const isTyping = (target: EventTarget | null) =>
-  target instanceof Element && target.closest('input, textarea, [contenteditable]') !== null
 
 /**
  * Выбранный объект раздела справочника: строка списка и карточка рядом.

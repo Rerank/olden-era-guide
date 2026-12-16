@@ -13,12 +13,14 @@ import { calculator } from './calculator.ts'
 import { common } from './common.ts'
 import { home } from './home.ts'
 import { rating } from './rating.ts'
+import { search } from './search.ts'
 import { spells } from './spells.ts'
 import { wiki } from './wiki.ts'
 
 export const ru = {
   ...common,
   home,
+  search,
   wiki,
   spells,
   calculator,

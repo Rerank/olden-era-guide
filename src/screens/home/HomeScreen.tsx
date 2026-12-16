@@ -1,5 +1,6 @@
 import { ROUTES, SCREENS, type ScreenGroup } from '../../app/routes'
 import { fill, t } from '../../i18n'
+import { SiteSearch } from '../../shared/search/SiteSearch'
 import { showToast } from '../../shared/ui/toastStore'
 import { HomeTile } from './HomeTile'
 import { BUILDINGS_ICON, TILES, type TileScreen } from './tiles'
@@ -12,9 +13,10 @@ const screensOf = (group: ScreenGroup) =>
   SCREENS.filter((screen): screen is TileScreen => ROUTES[screen].group === group)
 
 /**
- * Главная — точка входа: заголовок и плитки разделов двумя группами, как
- * в шапке, — «Справочник» и «Инструменты». В конце справочника — место под
- * «Постройки»: раздел будет, данных пока нет.
+ * Главная — точка входа: заголовок, крупный поиск по всему справочнику
+ * и плитки разделов двумя группами, как в шапке, — «Справочник»
+ * и «Инструменты». В конце справочника — место под «Постройки»: раздел
+ * будет, данных пока нет.
  */
 export function HomeScreen() {
   const buildings = t.home.tiles.buildings
@@ -25,6 +27,7 @@ export function HomeScreen() {
         <h1 className="home-hero__title" id="home-title">
           {t.home.title}
         </h1>
+        <SiteSearch variant="hero" />
       </section>
 
       {GROUPS.map((group) => (

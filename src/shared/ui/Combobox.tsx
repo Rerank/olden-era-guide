@@ -13,6 +13,7 @@ import { t } from '../../i18n'
 import { FINE_POINTER, matches, PHONE } from '../media'
 import { filterGroups, type ComboboxGroup } from './comboboxFilter'
 import './combobox.css'
+import { revealOption } from './revealOption'
 
 /**
  * Своя кнопка вместо поля-селекта — например, пустая ячейка армии «+».
@@ -91,26 +92,6 @@ function placeNear(
     end: popupWidth !== null && box.left + popupWidth > window.innerWidth - EDGE_MARGIN,
     fullscreen: matches(fullscreenQuery),
   }
-}
-
-/**
- * Прокручивает список к опции, не трогая прокрутку страницы. Нативный
- * scrollIntoView сдвинул бы заодно и страницу, если бы решил, что опция
- * должна оказаться посередине экрана.
- */
-function revealOption(list: HTMLElement, option: HTMLElement, center: boolean) {
-  const listBox = list.getBoundingClientRect()
-  const box = option.getBoundingClientRect()
-
-  if (center) {
-    list.scrollTop += box.top - listBox.top - (listBox.height - box.height) / 2
-    return
-  }
-
-  // верх списка закрыт прилипшим заголовком группы — его высота в scroll-padding-top
-  const covered = Number.parseFloat(getComputedStyle(list).scrollPaddingTop) || 0
-  if (box.top < listBox.top + covered) list.scrollTop -= listBox.top + covered - box.top
-  else if (box.bottom > listBox.bottom) list.scrollTop += box.bottom - listBox.bottom
 }
 
 /**

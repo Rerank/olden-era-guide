@@ -1,4 +1,5 @@
 import { t } from '../i18n'
+import { SiteSearch } from '../shared/search/SiteSearch'
 import { LangSwitch } from './LangSwitch'
 import { Link } from './Link'
 import { HOME_SCREEN, SCREEN_GROUPS, type Screen } from './routes'
@@ -10,8 +11,8 @@ type Props = {
 }
 
 /**
- * Шапка сайта, одна на все экраны: сверху название игры и переключатель
- * языка, под ними пункты экранов двумя группами — «Справочник»
+ * Шапка сайта, одна на все экраны: сверху название игры, поиск по справочнику
+ * и переключатель языка, под ними пункты экранов двумя группами — «Справочник»
  * и «Инструменты». Двойная линия под шапкой отделяет её от экрана.
  *
  * Название игры ведёт на главную; на самой главной это просто текст.
@@ -29,6 +30,8 @@ export function SiteHeader({ screen }: Props) {
         )}
 
         <div className="site-header__tools">
+          {/* на главной поиск не в шапке, а крупно под заголовком */}
+          {screen !== HOME_SCREEN && <SiteSearch variant="bar" />}
           <LangSwitch />
         </div>
       </div>

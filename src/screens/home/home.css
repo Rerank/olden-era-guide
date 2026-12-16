@@ -3,7 +3,7 @@
    в шапке. Плитка — та же «бумажная» панель, что и везде.
    ============================================================ */
 
-/* ─────────────  home-hero: заголовок  ───────────── */
+/* ─────────────  home-hero: заголовок и поиск  ───────────── */
 
 .home-hero {
   display: flex;
@@ -14,6 +14,7 @@
 }
 
 .home-hero__title {
+  margin-bottom: 20px;
   font-size: 40px;
   font-weight: 700;
   line-height: 1.1;
@@ -154,6 +155,7 @@
 
 @media (max-width: 600px) {
   .home-hero__title {
+    margin-bottom: 14px;
     font-size: 26px;
   }
 

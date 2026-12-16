@@ -2,6 +2,7 @@
 import { act, cleanup, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, test } from 'vitest'
+import { SPELLS } from '../data/spells'
 import { t } from '../i18n'
 import { armyName } from '../screens/army/armyFormat'
 import { App } from './App'
@@ -153,5 +154,40 @@ describe('оболочка', () => {
 
     // третья армия, добавленная до ухода с экрана, на месте
     expect(screen.queryByRole('heading', { name: armyName(2) })).not.toBeNull()
+  })
+
+  test('поиск в шапке находит заклинание и открывает его в разделе', async () => {
+    const user = userEvent.setup()
+    const spell = SPELLS[0]
+    render(<App />)
+    await shown(t.calculator.title)
+
+    await user.click(screen.getByRole('combobox', { name: t.search.label }))
+    await user.keyboard(spell.ru)
+    // записи поиска грузятся лениво — при первом открытии
+    const option = await screen.findByRole(
+      'option',
+      { name: new RegExp(spell.ru) },
+      { timeout: 5000 },
+    )
+    await user.click(option)
+
+    expect(
+      await screen.findByRole('heading', { level: 1, name: spell.ru }, { timeout: 5000 }),
+    ).toBeTruthy()
+    expect(location.pathname + location.search).toBe(`${BASE}spells/?id=${spell.id}`)
+  })
+
+  test('Ctrl K ставит фокус в поиск; на главной поле одно — крупное, под заголовком', async () => {
+    history.replaceState(null, '', BASE)
+    const user = userEvent.setup()
+    render(<App />)
+    await shown(t.home.title)
+
+    const fields = screen.getAllByRole('combobox', { name: t.search.label })
+    expect(fields).toHaveLength(1)
+
+    await user.keyboard('{Control>}k{/Control}')
+    expect(document.activeElement).toBe(fields[0])
   })
 })
