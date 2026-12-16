@@ -1,0 +1,29 @@
+# Проверки на каждый пуш и пул-реквест: линтер, форматирование, тесты и сборка —
+# те же, что запускает npm run predeploy перед публикацией. Публикация на GitHub
+# Pages сюда не входит: она по-прежнему ручная, командой npm run deploy.
+name: Проверки
+
+on: [push, pull_request]
+
+# Сценарию нужно только читать код
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # Node — как в разработке (см. «Быстрый старт» в DEVELOPMENT.md);
+      # зависимости кешируются по package-lock.json
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm test
+      - run: npm run build
