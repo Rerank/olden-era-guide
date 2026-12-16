@@ -46,7 +46,7 @@ export function ArmyScreen() {
     removeTroop(armyId, slot, matches(NARROW))
   }
 
-  const notes = t.armyNotes
+  const notes = t.army.notes
   const removable = armies.length > ARMY_RULES.minArmies
   const canAdd = armies.length < ARMY_RULES.maxArmies
 
@@ -65,7 +65,7 @@ export function ArmyScreen() {
 
   return (
     <>
-      <ScreenHeader title={t.armyTitle} lead={t.armyLead}>
+      <ScreenHeader title={t.army.title} lead={t.army.lead}>
         <p>
           <strong>{t.damageIndex}</strong>&nbsp;— {notes.damage}
           <br />
@@ -103,7 +103,7 @@ export function ArmyScreen() {
               className="army-compare__add"
               onClick={onAddArmy}
             >
-              {t.addArmy}
+              {t.army.addArmy}
             </Button>
           )}
         </div>

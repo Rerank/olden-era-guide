@@ -55,7 +55,7 @@ export function ArmyPanel({
 
           {removable && (
             <Button variant="small" quiet collapsible narrowIcon="×" onClick={onRemove}>
-              {t.removeArmy}
+              {t.army.removeArmy}
             </Button>
           )}
         </>

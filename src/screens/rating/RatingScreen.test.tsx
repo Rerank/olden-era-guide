@@ -30,7 +30,7 @@ describe('экран рейтинга', () => {
     expect(shown(first)).toBe(true)
     expect(shown(last)).toBe(true)
 
-    const tiers = screen.getByRole('group', { name: t.tier })
+    const tiers = screen.getByRole('group', { name: t.rating.tier })
     await user.click(within(tiers).getByRole('button', { name: ROMAN[0] }))
 
     expect(shown(first)).toBe(true)

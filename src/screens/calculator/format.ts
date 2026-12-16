@@ -13,7 +13,7 @@ const multiplierFormat = new Intl.NumberFormat(lang, {
 })
 
 const templateName = (id: string) =>
-  id === CUSTOM_TEMPLATE_ID ? t.customTemplate : (findTemplate(id)?.name[lang] ?? id)
+  id === CUSTOM_TEMPLATE_ID ? t.calculator.customTemplate : (findTemplate(id)?.name[lang] ?? id)
 
 /**
  * Строка под таблицей результата: из чего сложился этот урон.
@@ -27,15 +27,15 @@ export function formatBreakdown(strike: Strike, striker: Side, receiver: Side): 
   const multiplier = attackDefenseMultiplier(strike.attack, strike.defense)
   const parts = [
     `${range(strike.countMin, strike.countMax)} ${t.pcs}` +
-      ` × ${range(striker.damageMin, striker.damageMax)} ${t.damageGenitive}` +
+      ` × ${range(striker.damageMin, striker.damageMax)} ${t.calculator.damageGenitive}` +
       ` × ${multiplierFormat.format(multiplier)} (${strike.attack} − ${strike.defense})`,
   ]
 
   // нулевые проценты на урон не влияют — в строке от них только шум
-  if (striker.outgoing > 0) parts.push(`${t.outgoingShort} ${striker.outgoing}%`)
-  if (receiver.incoming > 0) parts.push(`${t.incomingShort} ${receiver.incoming}%`)
+  if (striker.outgoing > 0) parts.push(`${t.calculator.outgoingShort} ${striker.outgoing}%`)
+  if (receiver.incoming > 0) parts.push(`${t.calculator.incomingShort} ${receiver.incoming}%`)
 
-  if (strike.penalty > 0) parts.push(`${t.penaltyShort} −${strike.penalty}%`)
+  if (strike.penalty > 0) parts.push(`${t.calculator.penaltyShort} −${strike.penalty}%`)
 
   return parts.join(' · ')
 }
@@ -51,16 +51,16 @@ export function formatSnapshot(side: Side): string {
   const parts = [
     templateName(side.templateId),
     // «HP 4/10» у раненого стека, просто «HP 10» у целого
-    `${t.hpShort} ${side.topHp < side.hp ? `${side.topHp}/${side.hp}` : side.hp}`,
-    `${t.attackShort} ${side.attack + side.heroAttack}`,
-    `${t.defenseShort} ${side.defense + side.heroDefense}`,
-    `${t.damageShort} ${range(side.damageMin, side.damageMax)}`,
+    `${t.calculator.hpShort} ${side.topHp < side.hp ? `${side.topHp}/${side.hp}` : side.hp}`,
+    `${t.calculator.attackShort} ${side.attack + side.heroAttack}`,
+    `${t.calculator.defenseShort} ${side.defense + side.heroDefense}`,
+    `${t.calculator.damageShort} ${range(side.damageMin, side.damageMax)}`,
     `${side.count} ${t.pcs}`,
   ]
 
   // нулевые бонусы не показываем: слепок и так длинный
-  if (side.outgoing > 0) parts.push(`${t.outgoingSnapshot} +${side.outgoing}%`)
-  if (side.incoming > 0) parts.push(`${t.incomingSnapshot} −${side.incoming}%`)
+  if (side.outgoing > 0) parts.push(`${t.calculator.outgoingSnapshot} +${side.outgoing}%`)
+  if (side.incoming > 0) parts.push(`${t.calculator.incomingSnapshot} −${side.incoming}%`)
 
   return parts.join(' · ')
 }

@@ -21,7 +21,7 @@ type Props = {
 export function RangedFields({ ranged, rangePenalty, onRangedChange, onPenaltyChange }: Props) {
   return (
     <>
-      <ParamRow label={t.ranged} htmlFor="attack-ranged">
+      <ParamRow label={t.calculator.ranged} htmlFor="attack-ranged">
         <Toggle id="attack-ranged" checked={ranged} onChange={onRangedChange} />
       </ParamRow>
 
@@ -29,8 +29,8 @@ export function RangedFields({ ranged, rangePenalty, onRangedChange, onPenaltyCh
       {ranged && (
         <NumberField
           id="attack-penalty"
-          label={t.penalty}
-          title={t.penaltyHint}
+          label={t.calculator.penalty}
+          title={t.calculator.penaltyHint}
           value={rangePenalty}
           sign="−"
           unit="%"

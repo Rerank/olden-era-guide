@@ -26,14 +26,16 @@ export function ResultCard({ variant, strike, maxHp, breakdown, snapshot }: Prop
 
       <header className="result-card__header">
         <img className="result-card__icon" src={isCounter ? counterIcon : strikeIcon} alt="" />
-        <h3 className="result-card__title">{isCounter ? t.counterCard : t.strikeCard}</h3>
+        <h3 className="result-card__title">
+          {isCounter ? t.calculator.counterCard : t.calculator.strikeCard}
+        </h3>
       </header>
 
       <ResultTable strike={strike} maxHp={maxHp} />
 
       <Disclosure
         className="result-card__formula"
-        label={t.breakdown}
+        label={t.calculator.breakdown}
         bodyClassName="result-card__breakdown"
       >
         {breakdown}

@@ -41,11 +41,11 @@ const cellClass = (cell: SummaryCell | null) =>
  * закреплены по краям.
  */
 export function RatingSummary({ summary, metric, kind, weekly, example, someFactions }: Props) {
-  const category = t.ratingCategories[metric]
+  const category = t.rating.categories[metric]
   const aside = [
-    t.summaryAside,
+    t.rating.summaryAside,
     weekly ? category.summaryWeekly : category.summary,
-    ...(kind === 'all' ? [] : [t.summaryKinds[kind]]),
+    ...(kind === 'all' ? [] : [t.rating.summaryKinds[kind]]),
   ]
 
   return (
@@ -54,7 +54,7 @@ export function RatingSummary({ summary, metric, kind, weekly, example, someFact
       headerClassName="rating-summary__header"
       header={
         <>
-          <PanelTitle>{t.summaryTitle}</PanelTitle>
+          <PanelTitle>{t.rating.summaryTitle}</PanelTitle>
           <span className="rating-summary__aside">{aside.join(' · ')}</span>
         </>
       }
@@ -64,7 +64,7 @@ export function RatingSummary({ summary, metric, kind, weekly, example, someFact
           <thead>
             <tr>
               <th className="rating-summary__head rating-summary__head--label" scope="col">
-                {t.faction}
+                {t.rating.faction}
               </th>
               {summary.tiers.map((tier) => (
                 <th key={tier} className="rating-summary__head" scope="col">
@@ -72,7 +72,7 @@ export function RatingSummary({ summary, metric, kind, weekly, example, someFact
                 </th>
               ))}
               <th className="rating-summary__head rating-summary__head--average" scope="col">
-                {t.summaryAverage}
+                {t.rating.summaryAverage}
               </th>
             </tr>
           </thead>
@@ -98,7 +98,11 @@ export function RatingSummary({ summary, metric, kind, weekly, example, someFact
       </div>
 
       <p className="rating-summary__note">
-        {[t.summaryNote, example, someFactions ? t.summaryBestSelected : t.summaryBest]
+        {[
+          t.rating.summaryNote,
+          example,
+          someFactions ? t.rating.summaryBestSelected : t.rating.summaryBest,
+        ]
           .filter(Boolean)
           .join(' ')}
       </p>

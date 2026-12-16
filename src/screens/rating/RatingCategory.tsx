@@ -14,7 +14,7 @@ type Props = {
  * свой — по её метрике, — выбранная обведена им.
  */
 export function RatingCategory({ metric, active, onSelect }: Props) {
-  const { title, desc } = t.ratingCategories[metric]
+  const { title, desc } = t.rating.categories[metric]
   const cls = ['rating-category', `rating-category--${metric}`, active && 'rating-category--active']
     .filter(Boolean)
     .join(' ')

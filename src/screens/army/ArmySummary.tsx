@@ -110,7 +110,7 @@ export function ArmySummary({ troops, stats, comparison }: Props) {
           </tbody>
         </table>
 
-        <p className="army-summary__note">{troops ? t.troopNote : t.armyNote}</p>
+        <p className="army-summary__note">{troops ? t.army.troopNote : t.army.armyNote}</p>
       </div>
     </Panel>
   )
@@ -137,7 +137,7 @@ function Verdict({ verdict, troops }: { verdict: ArmyVerdict; troops: Troop[] | 
   if (verdict.kind === 'leader') {
     return (
       <p className="army-summary__verdict">
-        {troops ? t.strongestTroop : t.strongestArmy}{' '}
+        {troops ? t.army.strongestTroop : t.army.strongestArmy}{' '}
         <b className="army-summary__leader">
           {troops ? troopName(troops[verdict.army]) : armyName(verdict.army)}
         </b>
@@ -151,8 +151,8 @@ function Verdict({ verdict, troops }: { verdict: ArmyVerdict; troops: Troop[] | 
 
     return (
       <p className="army-summary__verdict">
-        {troops ? t.troopsPlural : t.armiesPlural}{' '}
-        <b className="army-summary__leader">{joinList(names)}</b> {t.roughlyEqual}
+        {troops ? t.army.troopsPlural : t.army.armiesPlural}{' '}
+        <b className="army-summary__leader">{joinList(names)}</b> {t.army.roughlyEqual}
       </p>
     )
   }

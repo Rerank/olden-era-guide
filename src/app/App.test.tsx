@@ -31,7 +31,7 @@ describe('оболочка', () => {
   test('корень сайта — калькулятор', async () => {
     render(<App />)
 
-    expect(await shown(t.calculatorTitle)).toBeTruthy()
+    expect(await shown(t.calculator.title)).toBeTruthy()
     expect(document.title).toBe(t.screens.calculator.documentTitle)
   })
 
@@ -39,20 +39,20 @@ describe('оболочка', () => {
     history.replaceState(null, '', `${BASE}rating/`)
     render(<App />)
 
-    expect(await shown(t.ratingTitle)).toBeTruthy()
-    expect(heading(t.calculatorTitle)).toBeNull()
+    expect(await shown(t.rating.title)).toBeTruthy()
+    expect(heading(t.calculator.title)).toBeNull()
   })
 
   test('ссылка в шапке переключает экран без перезагрузки и меняет адрес', async () => {
     const user = userEvent.setup()
     render(<App />)
-    await shown(t.calculatorTitle)
+    await shown(t.calculator.title)
 
     await user.click(navLink(t.screens.army.nav))
 
-    expect(await shown(t.armyTitle)).toBeTruthy()
+    expect(await shown(t.army.title)).toBeTruthy()
     // скрытый экран не размонтирован, но и не виден
-    expect(heading(t.calculatorTitle)).toBeNull()
+    expect(heading(t.calculator.title)).toBeNull()
     expect(location.pathname).toBe(`${BASE}army/`)
     expect(document.title).toBe(t.screens.army.documentTitle)
   })
@@ -60,7 +60,7 @@ describe('оболочка', () => {
   test('Ctrl-клик по ссылке не перехватывается: экран откроет браузер в новой вкладке', async () => {
     const user = userEvent.setup()
     render(<App />)
-    await shown(t.calculatorTitle)
+    await shown(t.calculator.title)
 
     // слушатель на document срабатывает после обработчика ссылки: видно, отменён ли
     // переход браузера. Сам переход отменяем уже здесь — в тесте вкладку открыть некуда
@@ -77,16 +77,16 @@ describe('оболочка', () => {
     document.removeEventListener('click', spy)
 
     expect(prevented).toBe(false)
-    expect(heading(t.calculatorTitle)).not.toBeNull()
-    expect(heading(t.armyTitle)).toBeNull()
+    expect(heading(t.calculator.title)).not.toBeNull()
+    expect(heading(t.army.title)).toBeNull()
   })
 
   test('«Назад» в браузере возвращает прежний экран', async () => {
     const user = userEvent.setup()
     render(<App />)
-    await shown(t.calculatorTitle)
+    await shown(t.calculator.title)
     await user.click(navLink(t.screens.army.nav))
-    await shown(t.armyTitle)
+    await shown(t.army.title)
 
     // браузер сам меняет адрес и шлёт popstate — экран догоняет адрес
     act(() => {
@@ -94,22 +94,22 @@ describe('оболочка', () => {
       dispatchEvent(new PopStateEvent('popstate'))
     })
 
-    expect(await shown(t.calculatorTitle)).toBeTruthy()
-    expect(heading(t.armyTitle)).toBeNull()
+    expect(await shown(t.calculator.title)).toBeTruthy()
+    expect(heading(t.army.title)).toBeNull()
   })
 
   test('состояние экрана переживает переключение', async () => {
     const user = userEvent.setup()
     render(<App />)
-    await shown(t.calculatorTitle)
+    await shown(t.calculator.title)
 
     await user.click(navLink(t.screens.army.nav))
-    await shown(t.armyTitle)
-    await user.click(screen.getByRole('button', { name: t.addArmy }))
+    await shown(t.army.title)
+    await user.click(screen.getByRole('button', { name: t.army.addArmy }))
     await user.click(navLink(t.screens.calculator.nav))
-    await shown(t.calculatorTitle)
+    await shown(t.calculator.title)
     await user.click(navLink(t.screens.army.nav))
-    await shown(t.armyTitle)
+    await shown(t.army.title)
 
     // третья армия, добавленная до ухода с экрана, на месте
     expect(screen.queryByRole('heading', { name: armyName(2) })).not.toBeNull()

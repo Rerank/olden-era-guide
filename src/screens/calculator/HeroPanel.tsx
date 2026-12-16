@@ -19,18 +19,18 @@ type Props = {
 export function HeroPanel({ idPrefix, attack, defense, onChange }: Props) {
   return (
     <div className="hero-panel">
-      <span className="hero-panel__label">{t.hero}</span>
+      <span className="hero-panel__label">{t.calculator.hero}</span>
       <div className="hero-panel__params">
         <NumberField
           id={`${idPrefix}-hero-attack`}
-          label={t.attack}
+          label={t.calculator.attack}
           value={attack}
           {...F.hero}
           onChange={(heroAttack) => onChange({ heroAttack })}
         />
         <NumberField
           id={`${idPrefix}-hero-defense`}
-          label={t.defense}
+          label={t.calculator.defense}
           value={defense}
           {...F.hero}
           onChange={(heroDefense) => onChange({ heroDefense })}

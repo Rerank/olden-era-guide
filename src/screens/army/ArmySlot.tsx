@@ -33,11 +33,15 @@ export function ArmySlot({ id, troop, focusCount, onAdd, onRemove, onCountChange
   if (!troop) {
     return (
       <li className="army-slot army-slot--empty">
-        <span className="army-slot__name">{t.emptySlot}</span>
+        <span className="army-slot__name">{t.army.emptySlot}</span>
         <Combobox
           id={id}
           value=""
-          trigger={{ className: 'army-slot__cell army-slot__add', content: '+', label: t.addTroop }}
+          trigger={{
+            className: 'army-slot__cell army-slot__add',
+            content: '+',
+            label: t.army.addTroop,
+          }}
           groups={TEMPLATE_GROUPS}
           searchPlaceholder={t.templateSearch}
           fullscreenQuery={NARROW}
@@ -64,7 +68,7 @@ export function ArmySlot({ id, troop, focusCount, onAdd, onRemove, onCountChange
         <button
           className="army-slot__remove"
           type="button"
-          aria-label={`${t.removeTroop}: ${name}`}
+          aria-label={`${t.army.removeTroop}: ${name}`}
           onClick={onRemove}
         >
           ×
@@ -77,7 +81,7 @@ export function ArmySlot({ id, troop, focusCount, onAdd, onRemove, onCountChange
         value={troop.count}
         {...F.count}
         label={name}
-        inputLabel={`${name}: ${t.quantity}`}
+        inputLabel={`${name}: ${t.army.quantity}`}
         onChange={onCountChange}
       />
     </li>

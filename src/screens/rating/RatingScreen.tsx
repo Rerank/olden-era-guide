@@ -13,11 +13,11 @@ import './rating.css'
 export function RatingScreen() {
   const rating = useRating()
   const { options } = rating
-  const notes = t.ratingNotes
+  const notes = t.rating.notes
 
   return (
     <>
-      <ScreenHeader title={t.ratingTitle} lead={t.ratingLead}>
+      <ScreenHeader title={t.rating.title} lead={t.rating.lead}>
         <p>
           <strong>{t.damageIndex}</strong>&nbsp;— {notes.damage}
           <br />

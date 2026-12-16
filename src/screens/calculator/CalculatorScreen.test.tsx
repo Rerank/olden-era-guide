@@ -26,11 +26,11 @@ describe('экран калькулятора', () => {
     render(<CalculatorScreen />)
     expect(resultHeading(t.resultTitle)).toBeNull()
 
-    await user.click(screen.getByRole('button', { name: t.strike }))
+    await user.click(screen.getByRole('button', { name: t.calculator.strike }))
     expect(resultHeading(t.resultTitle)).not.toBeNull()
 
-    await user.click(screen.getByRole('button', { name: t.pin }))
-    expect(resultHeading(t.pinnedTitle)).not.toBeNull()
+    await user.click(screen.getByRole('button', { name: t.calculator.pin }))
+    expect(resultHeading(t.calculator.pinnedTitle)).not.toBeNull()
     expect(resultHeading(t.resultTitle)).toBeNull()
   })
 
@@ -39,15 +39,17 @@ describe('экран калькулятора', () => {
     const swordsman = findTemplate('swordsman')!
     render(<CalculatorScreen />)
 
-    const attacker = sidePanel(t.attacker)
-    await user.click(within(attacker).getByRole('button', { name: new RegExp(t.template) }))
+    const attacker = sidePanel(t.calculator.attacker)
+    await user.click(
+      within(attacker).getByRole('button', { name: new RegExp(t.calculator.template) }),
+    )
     await user.type(screen.getByPlaceholderText(t.templateSearch), swordsman.name.ru)
     await user.click(screen.getByRole('option', { name: new RegExp(`^${swordsman.name.ru}`) }))
 
     const attack = document.getElementById('attacker-attack') as HTMLInputElement
     expect(attack.value).toBe(String(swordsman.attack))
     expect(
-      within(attacker).getByRole('button', { name: new RegExp(t.template) }).textContent,
+      within(attacker).getByRole('button', { name: new RegExp(t.calculator.template) }).textContent,
     ).toContain(swordsman.name.ru)
   })
 })

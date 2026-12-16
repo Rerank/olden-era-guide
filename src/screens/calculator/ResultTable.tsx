@@ -12,10 +12,10 @@ const COLUMNS = ['min', 'max', 'avg'] as const
 
 export function ResultTable({ strike, maxHp }: Props) {
   const rows: Array<{ label: string; value: (o: Outcome) => string | number }> = [
-    { label: t.rowDamage, value: (o) => o.damage },
-    { label: t.rowKilled, value: (o) => o.killed },
-    { label: t.rowSurvived, value: (o) => o.survived },
-    { label: t.rowHp, value: (o) => `${o.topHp}/${maxHp}` },
+    { label: t.calculator.rowDamage, value: (o) => o.damage },
+    { label: t.calculator.rowKilled, value: (o) => o.killed },
+    { label: t.calculator.rowSurvived, value: (o) => o.survived },
+    { label: t.calculator.rowHp, value: (o) => `${o.topHp}/${maxHp}` },
   ]
 
   return (
@@ -30,13 +30,13 @@ export function ResultTable({ strike, maxHp }: Props) {
         <tr>
           <td className="result-table__corner" />
           <th className="result-table__head" scope="col">
-            {t.colMin}
+            {t.calculator.colMin}
           </th>
           <th className="result-table__head" scope="col">
-            {t.colMax}
+            {t.calculator.colMax}
           </th>
           <th className="result-table__head result-table__head--avg" scope="col">
-            {t.colAvg}
+            {t.calculator.colAvg}
           </th>
         </tr>
       </thead>

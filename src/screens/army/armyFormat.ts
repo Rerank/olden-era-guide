@@ -23,7 +23,7 @@ export const NO_VALUE = '—'
  * «Армия III». Номер — место в списке: убрали армию из середины — номера
  * следующих сдвигаются, пропусков не бывает.
  */
-export const armyName = (index: number) => `${t.army} ${ROMAN[index]}`
+export const armyName = (index: number) => `${t.army.label} ${ROMAN[index]}`
 
 /** Имя существа на языке интерфейса. Неизвестный id — как есть: подпись не останется пустой. */
 export const creatureName = (id: string) => findTemplate(id)?.name[lang] ?? id

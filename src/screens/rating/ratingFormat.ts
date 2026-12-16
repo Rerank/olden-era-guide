@@ -76,7 +76,7 @@ export const factionName = (id: string) =>
   FACTIONS.find((faction) => faction.id === id)?.name[lang] ?? id
 
 /** «Ранг III» — строка над блоком ранга. */
-export const tierName = (tier: number) => `${t.tier} ${ROMAN[tier - 1]}`
+export const tierName = (tier: number) => `${t.rating.tier} ${ROMAN[tier - 1]}`
 
 /**
  * Против кого посчитан рейтинг — фраза примечания под таблицей. У выбранного
@@ -84,10 +84,10 @@ export const tierName = (tier: number) => `${t.tier} ${ROMAN[tier - 1]}`
  * ранга противник в каждом блоке другой, поэтому без чисел.
  */
 export function opponentNote(choice: OpponentChoice) {
-  if (choice === 'own') return t.ratingNoteOpponent.own
+  if (choice === 'own') return t.rating.noteOpponent.own
 
   const { attack, defense } = TIER_OPPONENTS[choice]
-  return fill(t.ratingNoteOpponent.tier, {
+  return fill(t.rating.noteOpponent.tier, {
     tier: ROMAN[choice - 1],
     attack: ONE_DIGIT.format(attack),
     defense: ONE_DIGIT.format(defense),
@@ -157,11 +157,11 @@ export function summaryExample(
   )
 
   return [
-    fill(leaders.length > 1 ? t.summaryExampleLeaders : t.summaryExampleLeader, {
+    fill(leaders.length > 1 ? t.rating.summaryExampleLeaders : t.rating.summaryExampleLeader, {
       tier: ROMAN[tier - 1],
       leaders: joinList(leaderNames),
     }),
-    fill(members.length > 1 ? t.summaryExample : t.summaryExampleSingle, {
+    fill(members.length > 1 ? t.rating.summaryExample : t.rating.summaryExampleSingle, {
       faction: factionName(row.faction),
       creatures: joinList(members),
       share: formatAverage(cell.share),
@@ -169,8 +169,8 @@ export function summaryExample(
     // в сводке не все ранги рейтинга — значит, выбраны не все, и «Среднее» по выбранным
     fill(
       summary.tiers.length < new Set(creatures.map((creature) => creature.tier)).size
-        ? t.summaryExampleAverageSelected
-        : t.summaryExampleAverage,
+        ? t.rating.summaryExampleAverageSelected
+        : t.rating.summaryExampleAverage,
       { average: formatAverage(row.average) },
     ),
   ].join(' ')
@@ -189,7 +189,7 @@ export function metaLine(
   weekly: boolean,
 ) {
   const stats = USED_STATS[metric].map(
-    (stat) => `${t.ratingStats[stat]} ${formatStat(creature, stat)}`,
+    (stat) => `${t.rating.stats[stat]} ${formatStat(creature, stat)}`,
   )
   return [faction, ...(weekly ? [formatGrowth(creature.growth)] : []), ...stats].join(' · ')
 }

@@ -1,6 +1,6 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig, type Plugin } from 'vite'
-import { ru } from './src/i18n/ru.ts'
+import { ru } from './src/i18n/ru/index.ts'
 import { ROUTES, SCREENS } from './src/app/routes.ts'
 
 /**

@@ -70,7 +70,7 @@ describe('справочник существ', () => {
   test('в каждом ранге у каждой фракции — базовое существо и два улучшения', () => {
     // На это опирается примечание под таблицей рейтинга: «среди всех 18
     // существ ранга», «среди 6 базовых», «среди 12 улучшенных». Состав
-    // поменялся — поправь ratingNotePool в ru.ts
+    // поменялся — поправь notePool в i18n/ru/rating.ts
     const groups = new Map<string, { base: number; upgraded: number }>()
     for (const c of CREATURE_TEMPLATES.filter((c) => c.growth !== undefined)) {
       const key = `${c.faction} ${c.tier}`

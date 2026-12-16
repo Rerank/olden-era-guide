@@ -56,7 +56,9 @@ export function UnitSide({ role, side, onChange, onTemplateChange, extra }: Prop
     <section className={`unit-side unit-side--${role}`}>
       <header className="unit-side__header">
         <img className="unit-side__icon" src={isAttacker ? attackIcon : defenseIcon} alt="" />
-        <h2 className="unit-side__title">{isAttacker ? t.attacker : t.defender}</h2>
+        <h2 className="unit-side__title">
+          {isAttacker ? t.calculator.attacker : t.calculator.defender}
+        </h2>
       </header>
 
       <HeroPanel
@@ -76,12 +78,12 @@ export function UnitSide({ role, side, onChange, onTemplateChange, extra }: Prop
         <div className="unit-panel__params">
           {/* здоровье верхнего, ещё не добитого существа, и максимальное */}
           <PairField
-            label={t.hp}
+            label={t.calculator.hp}
             separator="/"
             jumpKey="/"
             left={{
               id: `${role}-top-hp`,
-              label: t.hpCurrent,
+              label: t.calculator.hpCurrent,
               value: side.topHp,
               min: F.topHp.min,
               max: side.hp,
@@ -89,7 +91,7 @@ export function UnitSide({ role, side, onChange, onTemplateChange, extra }: Prop
             }}
             right={{
               id: `${role}-hp`,
-              label: t.hpMax,
+              label: t.calculator.hpMax,
               value: side.hp,
               min: F.hp.min,
               max: F.hp.max,
@@ -98,30 +100,30 @@ export function UnitSide({ role, side, onChange, onTemplateChange, extra }: Prop
           />
           <NumberField
             id={`${role}-count`}
-            label={t.count}
+            label={t.calculator.count}
             value={side.count}
             {...F.count}
             onChange={(count) => onChange({ count })}
           />
           <NumberField
             id={`${role}-attack`}
-            label={t.attack}
+            label={t.calculator.attack}
             {...withHero(side.attack, side.heroAttack, F.attack)}
             onChange={(total) => onChange({ attack: total - side.heroAttack })}
           />
           <NumberField
             id={`${role}-defense`}
-            label={t.defense}
+            label={t.calculator.defense}
             {...withHero(side.defense, side.heroDefense, F.defense)}
             onChange={(total) => onChange({ defense: total - side.heroDefense })}
           />
           <PairField
-            label={t.damage}
+            label={t.calculator.damage}
             separator="–"
             jumpKey="-"
             left={{
               id: `${role}-damage-min`,
-              label: t.damageMin,
+              label: t.calculator.damageMin,
               value: side.damageMin,
               min: F.damage.min,
               max: F.damage.max,
@@ -129,7 +131,7 @@ export function UnitSide({ role, side, onChange, onTemplateChange, extra }: Prop
             }}
             right={{
               id: `${role}-damage-max`,
-              label: t.damageMax,
+              label: t.calculator.damageMax,
               value: side.damageMax,
               min: F.damage.min,
               max: F.damage.max,
@@ -142,8 +144,8 @@ export function UnitSide({ role, side, onChange, onTemplateChange, extra }: Prop
               мёртвым. Данные лежат в side, поэтому слот extra не нужен. */}
           {!isAttacker && (
             <ParamRow
-              label={t.weakCounter}
-              title={t.weakCounterHint}
+              label={t.calculator.weakCounter}
+              title={t.calculator.weakCounterHint}
               htmlFor={`${role}-weak-counter`}
             >
               <Toggle
@@ -160,14 +162,14 @@ export function UnitSide({ role, side, onChange, onTemplateChange, extra }: Prop
         <hr className="unit-panel__divider" />
 
         <Disclosure
-          label={t.extra}
+          label={t.calculator.extra}
           marked={hasExtras}
-          markerLabel={t.extraMarker}
+          markerLabel={t.calculator.extraMarker}
           bodyClassName="unit-panel__params"
         >
           <NumberField
             id={`${role}-outgoing`}
-            label={t.outgoing}
+            label={t.calculator.outgoing}
             value={side.outgoing}
             sign="+"
             unit="%"
@@ -176,7 +178,7 @@ export function UnitSide({ role, side, onChange, onTemplateChange, extra }: Prop
           />
           <NumberField
             id={`${role}-incoming`}
-            label={t.incoming}
+            label={t.calculator.incoming}
             value={side.incoming}
             sign="−"
             unit="%"

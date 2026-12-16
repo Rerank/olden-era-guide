@@ -28,18 +28,18 @@ export function CalculatorScreen() {
     unpin,
   } = useCalculator()
 
-  const notes = t.formulaNotes
+  const notes = t.calculator.formulaNotes
 
   return (
     <>
-      <ScreenHeader title={t.calculatorTitle} lead={<Formula />}>
+      <ScreenHeader title={t.calculator.title} lead={<Formula />}>
         <p>
           <strong>K</strong>&nbsp;— {notes.multiplier}
         </p>
         <p>
-          <strong>{t.outgoing}</strong>&nbsp;— {notes.outgoing}
+          <strong>{t.calculator.outgoing}</strong>&nbsp;— {notes.outgoing}
           <br />
-          <strong>{t.incoming}</strong>&nbsp;— {notes.incoming}
+          <strong>{t.calculator.incoming}</strong>&nbsp;— {notes.incoming}
           <br />
           {notes.where}
         </p>
@@ -65,7 +65,7 @@ export function CalculatorScreen() {
         />
 
         <div className="battle__swap">
-          <IconButton icon={swapIcon} label={t.swapSides} onClick={swap} />
+          <IconButton icon={swapIcon} label={t.calculator.swapSides} onClick={swap} />
         </div>
 
         <UnitSide
@@ -78,7 +78,7 @@ export function CalculatorScreen() {
         <div className="battle__strike">
           <img className="battle__arrow" src={arrowIcon} alt="" />
           <Button variant="strike" onClick={strike}>
-            {t.strike}
+            {t.calculator.strike}
           </Button>
         </div>
       </main>
@@ -101,7 +101,7 @@ export function CalculatorScreen() {
  * вроде «K(ATK − DEF)» остаются целыми.
  */
 function Formula() {
-  const terms = t.headerFormula.split(' × ')
+  const terms = t.calculator.headerFormula.split(' × ')
 
   return terms.map((term, i) => (
     <Fragment key={i}>

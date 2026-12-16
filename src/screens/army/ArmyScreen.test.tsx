@@ -29,10 +29,10 @@ describe('экран армий', () => {
     const user = userEvent.setup()
     render(<ArmyScreen />)
 
-    await user.click(screen.getByRole('button', { name: t.addArmy }))
+    await user.click(screen.getByRole('button', { name: t.army.addArmy }))
     expect(armyHeading(2)).not.toBeNull()
 
-    const removeButtons = screen.getAllByRole('button', { name: t.removeArmy })
+    const removeButtons = screen.getAllByRole('button', { name: t.army.removeArmy })
     await user.click(removeButtons[removeButtons.length - 1])
     expect(armyHeading(2)).toBeNull()
   })

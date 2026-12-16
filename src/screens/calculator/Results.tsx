@@ -39,15 +39,15 @@ export function Results({ fresh, pinned, enteringIds, leavingIds, onPin, onUnpin
           pinned={isPinned}
           entering={enteringIds.includes(entry.id)}
           leaving={leavingIds.includes(entry.id)}
-          title={isPinned ? t.pinnedTitle : t.resultTitle}
+          title={isPinned ? t.calculator.pinnedTitle : t.resultTitle}
           action={
             isPinned ? (
               <Button variant="small" quiet onClick={() => onUnpin(entry.id)}>
-                {t.unpin}
+                {t.calculator.unpin}
               </Button>
             ) : (
               <Button variant="small" onClick={onPin}>
-                {t.pin}
+                {t.calculator.pin}
               </Button>
             )
           }

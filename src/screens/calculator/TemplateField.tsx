@@ -16,13 +16,13 @@ export function TemplateField({ id, value, onChange }: Props) {
   return (
     <div className="select-field">
       <span className="select-field__label" id={labelId}>
-        {t.template}
+        {t.calculator.template}
       </span>
       <Combobox
         id={id}
         labelId={labelId}
         value={value}
-        emptyLabel={t.customTemplate}
+        emptyLabel={t.calculator.customTemplate}
         groups={TEMPLATE_GROUPS}
         searchPlaceholder={t.templateSearch}
         onChange={onChange}

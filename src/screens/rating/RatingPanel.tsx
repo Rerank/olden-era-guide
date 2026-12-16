@@ -27,12 +27,12 @@ const TITLE_ID = 'rating-table-title'
  * Выглядит как результаты калькулятора и «Итог» армий.
  */
 export function RatingPanel({ metric, kind, opponent, weekly, groups, sort, onSort }: Props) {
-  const titles = t.ratingCategories[metric]
+  const titles = t.rating.categories[metric]
   const note = [
-    t.ratingNotePool[kind],
-    t.ratingNote,
+    t.rating.notePool[kind],
+    t.rating.note,
     opponentNote(opponent),
-    ...(weekly ? [t.ratingNoteWeekly] : []),
+    ...(weekly ? [t.rating.noteWeekly] : []),
   ]
 
   return (
@@ -60,7 +60,7 @@ export function RatingPanel({ metric, kind, opponent, weekly, groups, sort, onSo
         ) : (
           // Защита на случай новых данных: сейчас в каждом ранге есть
           // все фракции, и фильтры пустоты не дают
-          <p className="rating-panel__empty">{t.ratingEmpty}</p>
+          <p className="rating-panel__empty">{t.rating.empty}</p>
         )}
       </div>
 

@@ -34,13 +34,13 @@ const column = (key: SortKey, label: string, head: string): Column => ({ key, la
 
 /** Столбцы в порядке показа. С приростом их два лишних: «Прирост» и «Поштучно». */
 function columnsOf(weekly: boolean): Column[] {
-  const c = t.ratingColumns
+  const c = t.rating.columns
 
   return [
     column('place', c.place, 'place'),
     column('name', c.name, 'name'),
     column('faction', c.faction, 'faction'),
-    ...STATS.map((stat) => column(stat, t.ratingStats[stat], 'stat')),
+    ...STATS.map((stat) => column(stat, t.rating.stats[stat], 'stat')),
     ...(weekly ? [column('growth', c.growth, 'growth')] : []),
     column('value', weekly ? c.valueWeekly : c.value, 'index'),
     column('share', c.share, 'percent'),

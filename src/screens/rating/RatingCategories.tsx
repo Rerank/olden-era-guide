@@ -19,7 +19,7 @@ type Props = {
 export function RatingCategories({ metric, onChange }: Props) {
   return (
     <div className="rating-categories">
-      <div className="rating-categories__list" role="group" aria-label={t.ratingCategory}>
+      <div className="rating-categories__list" role="group" aria-label={t.rating.category}>
         {METRICS.map((key) => (
           <RatingCategory
             key={key}
@@ -29,7 +29,7 @@ export function RatingCategories({ metric, onChange }: Props) {
           />
         ))}
       </div>
-      <p className="rating-categories__hint">{t.ratingCategories[metric].desc}</p>
+      <p className="rating-categories__hint">{t.rating.categories[metric].desc}</p>
     </div>
   )
 }

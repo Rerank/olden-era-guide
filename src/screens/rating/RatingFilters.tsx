@@ -26,7 +26,7 @@ type Props = {
 
 const TIER_OPTIONS = RATING_TIERS.map((tier) => ({ value: tier, label: ROMAN[tier - 1] }))
 const OPPONENT_OPTIONS: Array<{ value: OpponentChoice; label: string }> = [
-  { value: 'own', label: t.opponentOwn },
+  { value: 'own', label: t.rating.opponentOwn },
   ...TIER_OPTIONS,
 ]
 const FACTION_OPTIONS = RATING_FACTIONS.map((faction) => ({
@@ -52,10 +52,10 @@ export function RatingFilters({
   onWeeklyChange,
 }: Props) {
   return (
-    <Panel className="rating-filters" aria-label={t.ratingFilters}>
+    <Panel className="rating-filters" aria-label={t.rating.filters}>
       <Choice
         id="rating-tier-label"
-        label={t.tier}
+        label={t.rating.tier}
         options={TIER_OPTIONS}
         selected={options.tiers}
         onToggle={onToggleTier}
@@ -63,7 +63,7 @@ export function RatingFilters({
       />
       <Choice
         id="rating-faction-label"
-        label={t.faction}
+        label={t.rating.faction}
         options={FACTION_OPTIONS}
         selected={options.factions}
         onToggle={onToggleFaction}
@@ -71,16 +71,16 @@ export function RatingFilters({
       />
 
       {/* выбор ровно один, как у категорий */}
-      <FilterRow id="rating-kind-label" label={t.kind}>
+      <FilterRow id="rating-kind-label" label={t.rating.kind}>
         {CREATURE_KINDS.map((kind) => (
           <Chip key={kind} pressed={options.kind === kind} onClick={() => onKindChange(kind)}>
-            {t.kinds[kind]}
+            {t.rating.kinds[kind]}
           </Chip>
         ))}
       </FilterRow>
 
       {/* тоже выбор ровно один: свой ранг или один из рангов */}
-      <FilterRow id="rating-opponent-label" label={t.opponent}>
+      <FilterRow id="rating-opponent-label" label={t.rating.opponent}>
         {OPPONENT_OPTIONS.map((option) => (
           <Chip
             key={option.value}
@@ -95,9 +95,9 @@ export function RatingFilters({
       <div className="rating-filters__toggle">
         <Toggle id="rating-weekly" checked={options.weekly} onChange={onWeeklyChange} />
         <label className="rating-filters__toggle-label" htmlFor="rating-weekly">
-          {t.weekly}
+          {t.rating.weekly}
         </label>
-        <span className="rating-filters__hint">{t.weeklyHint}</span>
+        <span className="rating-filters__hint">{t.rating.weeklyHint}</span>
       </div>
     </Panel>
   )
@@ -130,7 +130,7 @@ function Choice<T extends string | number>({
   return (
     <FilterRow id={id} label={label}>
       <Chip pressed={selected.length === 0} onClick={onAll}>
-        {t.all}
+        {t.rating.all}
       </Chip>
       {options.map((option) => (
         <Chip
