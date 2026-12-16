@@ -8,8 +8,11 @@ import { parseSpellText, POWER_ABBR, schoolOf, type TextPart } from './spells'
 
 type Props = {
   text: string
-  /** сила магии героя: формулы показываются посчитанными для неё */
-  power: number
+  /**
+   * Сила магии героя: формулы показываются посчитанными для неё. Нет её —
+   * вне раздела заклинаний, где поля силы магии нет, — формулы как есть
+   */
+  power?: number
 }
 
 /**
@@ -18,10 +21,10 @@ type Props = {
  * «СМ» — сокращением с расшифровкой. Разбор — в spellText.ts.
  */
 export function SpellText({ text, power }: Props) {
-  return <Parts parts={parseSpellText(text, power)} power={power} />
+  return <Parts parts={parseSpellText(text, power ?? 0)} power={power} />
 }
 
-function Parts({ parts, power }: { parts: TextPart[]; power: number }) {
+function Parts({ parts, power }: { parts: TextPart[]; power: number | undefined }) {
   return parts.map((part, index) => {
     switch (part.kind) {
       case 'text':
@@ -39,6 +42,8 @@ function Parts({ parts, power }: { parts: TextPart[]; power: number }) {
           </span>
         )
       case 'computed':
+        // считать не для кого — формула текстом, как в игре
+        if (power === undefined) return <Parts key={index} parts={part.formula} power={power} />
         return (
           <span key={index} className="formula">
             <span className="formula__value">{part.value}</span>{' '}
@@ -64,7 +69,7 @@ function Parts({ parts, power }: { parts: TextPart[]; power: number }) {
  */
 export function SpellMention({
   spell,
-  power = 0,
+  power,
   iconOnly,
   bare,
   children,
@@ -92,7 +97,7 @@ export function SpellMention({
 }
 
 /** Мини-карточка заклинания: иконка, школа и ранг, мана и начало описания. */
-function SpellPreview({ spell, power }: { spell: Spell; power: number }) {
+function SpellPreview({ spell, power }: { spell: Spell; power: number | undefined }) {
   return (
     <>
       <div className="wiki-preview__head">

@@ -1,4 +1,4 @@
-import { useContext, type ReactNode } from 'react'
+import { Fragment, useContext, type ReactNode } from 'react'
 import { Link } from '../../app/Link'
 import type { CreatureTemplate } from '../../data/creatures'
 import type { CreatureAbility } from '../../data/types'
@@ -287,8 +287,12 @@ function Abilities({ abilities }: { abilities: CreatureAbility[] }) {
           <li key={`${ability.id}-${i}`} className="creature-skills__item">
             <h3 className="creature-skills__name">{ability.ru}</h3>
             <p className="creature-skills__meta">
-              {abilityMeta(ability).map((item) => (
-                <span key={item}>{item}</span>
+              {/* пробел между метками — место переноса строки на узком экране */}
+              {abilityMeta(ability).map((item, i) => (
+                <Fragment key={item}>
+                  {i > 0 && ' '}
+                  <span>{item}</span>
+                </Fragment>
               ))}
             </p>
             {ability.except && <p className="wiki-restriction">{ability.except}</p>}
