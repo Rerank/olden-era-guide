@@ -22,17 +22,57 @@ const BASE = import.meta.env.BASE_URL
 // код экрана в тестах при первой загрузке собирается дольше секунды по умолчанию
 const shown = (name: string) => screen.findByRole('heading', { level: 1, name }, { timeout: 5000 })
 const heading = (name: string) => screen.queryByRole('heading', { level: 1, name })
-const navLink = (name: string) => screen.getByRole('link', { name })
+const navLink = (name: string | RegExp) => screen.getByRole('link', { name })
 
-beforeEach(() => history.replaceState(null, '', BASE))
+// большинство тестов начинают с калькулятора: у него свой адрес, корень — главная
+beforeEach(() => history.replaceState(null, '', `${BASE}calculator/`))
 afterEach(cleanup)
 
 describe('оболочка', () => {
-  test('корень сайта — калькулятор', async () => {
+  test('корень сайта — главная, название игры на ней не ссылка', async () => {
+    history.replaceState(null, '', BASE)
     render(<App />)
 
-    expect(await shown(t.calculator.title)).toBeTruthy()
-    expect(document.title).toBe(t.screens.calculator.documentTitle)
+    expect(await shown(t.home.title)).toBeTruthy()
+    expect(document.title).toBe(t.screens.home.documentTitle)
+    expect(screen.queryByRole('link', { name: t.gameTitle })).toBeNull()
+  })
+
+  test('название игры в шапке ведёт на главную', async () => {
+    history.replaceState(null, '', `${BASE}calculator/`)
+    const user = userEvent.setup()
+    render(<App />)
+    await shown(t.calculator.title)
+
+    await user.click(navLink(t.gameTitle))
+
+    expect(await shown(t.home.title)).toBeTruthy()
+    expect(location.pathname).toBe(BASE)
+  })
+
+  test('плитка на главной открывает инструмент', async () => {
+    history.replaceState(null, '', BASE)
+    const user = userEvent.setup()
+    render(<App />)
+    await shown(t.home.title)
+
+    await user.click(navLink(new RegExp(t.home.tiles.rating.name)))
+
+    expect(await shown(t.rating.title)).toBeTruthy()
+    expect(location.pathname).toBe(`${BASE}rating/`)
+  })
+
+  test('несделанное отвечает подсказкой: английский язык и «Постройки»', async () => {
+    history.replaceState(null, '', BASE)
+    const user = userEvent.setup()
+    render(<App />)
+    await shown(t.home.title)
+
+    await user.click(screen.getByRole('button', { name: 'EN' }))
+    expect(screen.getByRole('status').textContent).toBe(t.languageSoon)
+
+    await user.click(screen.getByRole('button', { name: new RegExp(t.home.tiles.buildings.name) }))
+    expect(screen.getByRole('status').textContent).toContain(t.home.tiles.buildings.name)
   })
 
   test('экран открывается по прямой ссылке', async () => {
@@ -90,7 +130,7 @@ describe('оболочка', () => {
 
     // браузер сам меняет адрес и шлёт popstate — экран догоняет адрес
     act(() => {
-      history.replaceState(null, '', BASE)
+      history.replaceState(null, '', `${BASE}calculator/`)
       dispatchEvent(new PopStateEvent('popstate'))
     })
 

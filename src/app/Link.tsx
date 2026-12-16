@@ -1,10 +1,14 @@
 import type { AnchorHTMLAttributes, MouseEvent } from 'react'
-import { hrefOf, navigate } from './router'
+import { hrefOf, navigate, type Query } from './router'
 import type { Screen } from './routes'
 
 type Props = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'href'> & {
   /** на какой экран ведёт */
   to: Screen
+  /** параметры адреса: объект раздела справочника, { id: 'fireball' } */
+  query?: Query
+  /** что положить в history.state при переходе — см. navigate */
+  state?: unknown
 }
 
 /**
@@ -12,7 +16,7 @@ type Props = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'href'> & {
  * и средняя кнопка открывают его в новой вкладке, как на любом сайте.
  * Обычный клик перехватывается: экран переключается без перезагрузки.
  */
-export function Link({ to, onClick, ...rest }: Props) {
+export function Link({ to, query, state, onClick, ...rest }: Props) {
   const onLinkClick = (event: MouseEvent<HTMLAnchorElement>) => {
     onClick?.(event)
     // клик с модификатором или не левой кнопкой — пусть браузер откроет вкладку сам
@@ -20,8 +24,8 @@ export function Link({ to, onClick, ...rest }: Props) {
     if (event.defaultPrevented || event.button !== 0 || modified) return
 
     event.preventDefault()
-    navigate(to)
+    navigate(to, { query, state })
   }
 
-  return <a href={hrefOf(to)} onClick={onLinkClick} {...rest} />
+  return <a href={hrefOf(to, query)} onClick={onLinkClick} {...rest} />
 }

@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { t } from '../../i18n'
 import { Button } from './Button'
 import './filter-row.css'
 
@@ -39,5 +40,47 @@ export function Chip({ pressed, onClick, children }: ChipProps) {
     <Button variant="small" quiet={!pressed} aria-pressed={pressed} onClick={onClick}>
       {children}
     </Button>
+  )
+}
+
+type MultiChoiceProps<T> = {
+  /** id подписи: по нему группа кнопок получает своё имя */
+  id: string
+  label: string
+  options: Array<{ value: T; label: string }>
+  /** выбранные значения; пусто — «Все» */
+  selected: T[]
+  onToggle: (value: T) => void
+  onAll: () => void
+}
+
+/**
+ * Множественный выбор кнопками: клик включает или выключает значение,
+ * «Все» сбрасывает выбор. Когда выбор снова становится «Все» (снято
+ * последнее значение), решают переходы состояния экрана.
+ */
+export function MultiChoice<T extends string | number>({
+  id,
+  label,
+  options,
+  selected,
+  onToggle,
+  onAll,
+}: MultiChoiceProps<T>) {
+  return (
+    <FilterRow id={id} label={label}>
+      <Chip pressed={selected.length === 0} onClick={onAll}>
+        {t.all}
+      </Chip>
+      {options.map((option) => (
+        <Chip
+          key={option.value}
+          pressed={selected.includes(option.value)}
+          onClick={() => onToggle(option.value)}
+        >
+          {option.label}
+        </Chip>
+      ))}
+    </FilterRow>
   )
 }

@@ -1,0 +1,93 @@
+import { describe, expect, test } from 'vitest'
+import { SPELLS } from '../../data/spells'
+import {
+  evaluate,
+  firstSentence,
+  parseSpellText,
+  spellByName,
+  usesPower,
+  type TextPart,
+} from './spells'
+
+/** Куски обратно в строку: посчитанное — «[значение](формула)». */
+const flat = (parts: TextPart[]): string =>
+  parts
+    .map((part) => {
+      switch (part.kind) {
+        case 'text':
+        case 'number':
+          return part.text
+        case 'power':
+          return 'СМ'
+        case 'computed':
+          return `[${part.value}](${flat(part.formula)})`
+        case 'mention':
+          return `<${part.spell.id}>`
+      }
+    })
+    .join('')
+
+describe('формулы силы магии', () => {
+  test('слагаемые с «× СМ» умножаются на силу магии, проценты и запятая сохраняются', () => {
+    expect(evaluate('50 + 10 × СМ', 10)).toBe('150')
+    expect(evaluate('15% + 0,5% × СМ', 11)).toBe('20,5%')
+    expect(evaluate('15 × СМ', 0)).toBe('0')
+  })
+
+  test('в тексте формула считается, а в скобках парная скобка не дублируется', () => {
+    expect(flat(parseSpellText('Лечит на 50 + 5 × СМ без воскрешения.', 4))).toBe(
+      'Лечит на [70](50 + 5 × СМ) без воскрешения.',
+    )
+    expect(flat(parseSpellText('Урон (30% + 3% × СМ).', 10))).toBe('Урон [60%](30% + 3% × СМ).')
+  })
+
+  test('срок «N раунд + 1 за каждые K СМ» считается в раундах с нужной формой слова', () => {
+    expect(flat(parseSpellText('На 1 раунд + 1 за каждые 4 СМ.', 9))).toBe(
+      'На [3 раунда](1 раунд + 1 за каждые 4 СМ).',
+    )
+    expect(flat(parseSpellText('На 2 раунда и ещё на 1 за каждые 5 СМ.', 0))).toBe(
+      'На [2 раунда](2 раунда и ещё на 1 за каждые 5 СМ).',
+    )
+  })
+
+  test('числа без СМ — просто числа, «СМ» вне формулы — сокращение', () => {
+    const parts = parseSpellText('За каждое очко СМ +6% на 3 раунда', 10)
+    expect(parts.filter((part) => part.kind === 'number').map((part) => part.text)).toEqual([
+      '+6%',
+      '3',
+    ])
+    expect(parts.some((part) => part.kind === 'power')).toBe(true)
+    expect(parts.some((part) => part.kind === 'computed')).toBe(false)
+  })
+
+  test('каждая формула во всех описаниях считается в число', () => {
+    for (const spell of SPELLS) {
+      for (const text of [...spell.levels, spell.masterful]) {
+        if (!text) continue
+        const computed = parseSpellText(text, 7).filter((part) => part.kind === 'computed')
+        for (const part of computed) {
+          expect(part.value, `${spell.id}: ${text}`).not.toMatch(/NaN/)
+        }
+      }
+    }
+  })
+})
+
+describe('упоминания и прочее', () => {
+  test('упоминание находится в любом падеже, неизвестное остаётся текстом', () => {
+    const someSpell = SPELLS[0]
+    expect(spellByName(someSpell.ru)).toBe(someSpell)
+
+    const parts = parseSpellText(`Как «${someSpell.ru}», но не «Неведомое»`, 0)
+    expect(flat(parts)).toBe(`Как <${someSpell.id}>, но не «Неведомое»`)
+  })
+
+  test('первая фраза — до первой точки с пробелом', () => {
+    expect(firstSentence('Лечит отряд. Не действует на нежить.')).toBe('Лечит отряд.')
+  })
+
+  test('от силы магии зависят не все заклинания', () => {
+    expect(SPELLS.some(usesPower)).toBe(true)
+    expect(SPELLS.some((spell) => !usesPower(spell))).toBe(true)
+  })
+})

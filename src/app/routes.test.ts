@@ -4,8 +4,9 @@ import { SCREENS, screenFromPath, screenPath } from './routes'
 const BASE = '/calcDmgOldenEra/'
 
 describe('адреса экранов', () => {
-  test('корень сайта — калькулятор, army/ — сравнение армий, rating/ — рейтинг существ', () => {
-    expect(screenFromPath('/calcDmgOldenEra/', BASE)).toBe('calculator')
+  test('корень сайта — главная, calculator/ — калькулятор, army/ — сравнение армий', () => {
+    expect(screenFromPath('/calcDmgOldenEra/', BASE)).toBe('home')
+    expect(screenFromPath('/calcDmgOldenEra/calculator/', BASE)).toBe('calculator')
     expect(screenFromPath('/calcDmgOldenEra/army/', BASE)).toBe('army')
     expect(screenFromPath('/calcDmgOldenEra/rating/', BASE)).toBe('rating')
   })
@@ -17,11 +18,11 @@ describe('адреса экранов', () => {
   })
 
   test('неизвестный и чужой адрес — главная', () => {
-    expect(screenFromPath('/calcDmgOldenEra/armies/', BASE)).toBe('calculator')
-    expect(screenFromPath('/calcDmgOldenEra/index.html', BASE)).toBe('calculator')
-    expect(screenFromPath('/army/', BASE)).toBe('calculator')
+    expect(screenFromPath('/calcDmgOldenEra/armies/', BASE)).toBe('home')
+    expect(screenFromPath('/calcDmgOldenEra/index.html', BASE)).toBe('home')
+    expect(screenFromPath('/army/', BASE)).toBe('home')
     // корень без слеша не начинается с base — это не наш адрес
-    expect(screenFromPath('/calcDmgOldenEra', BASE)).toBe('calculator')
+    expect(screenFromPath('/calcDmgOldenEra', BASE)).toBe('home')
   })
 
   test('адрес каждого экрана ведёт обратно к нему — и в подпапке, и в корне домена', () => {

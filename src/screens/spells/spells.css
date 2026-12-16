@@ -1,0 +1,174 @@
+/* ============================================================
+   Раздел «Заклинания»: столбцы ранга и маны в списке, мана
+   в углу карточки, поле силы магии, улучшения по уровням
+   и искусная версия. Общее для разделов — в shared/wiki.
+   ============================================================ */
+
+/* ─────────────  Список: столбцы ранга и маны  ───────────── */
+
+/* двойной класс — сильнее телефонного правила .wiki-row из wiki-list.css */
+.wiki-row.spell-row {
+  grid-template-columns: 40px minmax(0, 1fr) 36px 44px;
+}
+
+.wiki-list__columns--spells {
+  grid-template-columns: minmax(0, 1fr) 36px 44px;
+}
+
+.spell-columns__rank {
+  text-align: center;
+}
+
+.spell-columns__mana {
+  text-align: right;
+}
+
+/* ✦ — есть искусная версия */
+.spell-row__masterful {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--color-power);
+}
+
+.spell-row__rank {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  text-align: center;
+  color: var(--color-text-meta);
+}
+
+.spell-row__mana {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 700;
+  text-align: right;
+  color: var(--color-text);
+}
+
+/* ─────────────  Карточка: мана в углу  ───────────── */
+
+.spell-card__mana {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  min-width: 56px;
+}
+
+.spell-card__mana-value {
+  font-family: var(--font-mono);
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.spell-card__mana-label {
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-text-meta);
+}
+
+/* ─────────────  spell-power: сила магии героя  ───────────── */
+
+/* Полоса между шапкой и текстом: одно поле на все карточки, поэтому
+   стоит на постоянном месте и не прыгает при листании */
+.spell-power {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-top: 20px;
+  padding: 10px 0;
+  border-top: 1px dotted var(--color-divider-dot);
+  border-bottom: 1px dotted var(--color-divider-dot);
+  transition: opacity 0.12s ease;
+}
+
+.spell-power__label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-text-meta);
+}
+
+.spell-power__note {
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+/* У заклинания нет СМ: поле работает (значение общее), но притихает */
+.spell-power--idle .stepper,
+.spell-power--idle .spell-power__label {
+  opacity: 0.5;
+}
+
+/* ─────────────  Улучшения по уровням  ───────────── */
+
+/* Уровни 2–4, каждый — изменение к предыдущему. Подпись «2 ур.» —
+   обычным текстом в своём столбце, тексты выровнены по ней */
+.spell-levels {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.spell-levels__item {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 10px;
+  padding: 4px 0;
+}
+
+.spell-levels__num {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  white-space: nowrap;
+  color: var(--color-text-meta);
+}
+
+.spell-levels__text {
+  max-width: 62ch;
+  font-size: 16px;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+/* ─────────────  Искусная версия — отдельной вставкой  ───────────── */
+
+.spell-masterful {
+  max-width: 62ch;
+  padding: 12px 16px;
+  background-color: var(--color-field);
+  border: 1px solid var(--color-divider);
+  border-left: 3px solid var(--color-power);
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.spell-masterful .wiki-card__subtitle {
+  margin-bottom: 4px;
+  color: var(--color-power);
+}
+
+@media (max-width: 600px) {
+  .wiki-row.spell-row {
+    grid-template-columns: 36px minmax(0, 1fr) 28px 36px;
+  }
+
+  .wiki-list__columns--spells {
+    grid-template-columns: minmax(0, 1fr) 28px 36px;
+  }
+
+  .spell-card__mana-value {
+    font-size: 24px;
+  }
+
+  .spell-levels__text,
+  .spell-masterful {
+    font-size: 15px;
+  }
+}

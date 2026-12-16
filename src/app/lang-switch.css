@@ -1,0 +1,53 @@
+/* ============================================================
+   lang-switch — язык интерфейса: два пункта в одной рамке.
+   Текущий язык — на подложке кнопок ±, другой — тихий,
+   как неактивный пункт шапки.
+   ============================================================ */
+
+.lang-switch {
+  display: flex;
+  flex: none;
+  /* высотой с поле поиска рядом */
+  height: 36px;
+  border: 1px solid var(--color-border);
+}
+
+.lang-switch__option {
+  min-width: 40px;
+  padding: 0 10px;
+  background: none;
+  border: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--color-text-meta);
+  cursor: pointer;
+  transition: color 0.12s ease;
+}
+
+.lang-switch__option + .lang-switch__option {
+  border-left: 1px solid var(--color-border);
+}
+
+.lang-switch__option:hover {
+  color: var(--color-attacker);
+}
+
+.lang-switch__option--current,
+.lang-switch__option--current:hover {
+  background-color: var(--color-control);
+  color: var(--color-text);
+  cursor: default;
+}
+
+@media (max-width: 900px) {
+  .lang-switch {
+    height: 30px;
+  }
+
+  .lang-switch__option {
+    min-width: 34px;
+    padding: 0 7px;
+    font-size: 11px;
+  }
+}

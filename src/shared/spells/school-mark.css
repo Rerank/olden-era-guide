@@ -1,0 +1,33 @@
+/* ============================================================
+   school-mark — ромб школы магии: маленькая метка цветом
+   школы рядом с названием. Цвета — --school-* в variables.css.
+   ============================================================ */
+
+.school-mark {
+  display: inline-block;
+  flex: none;
+  width: 8px;
+  height: 8px;
+  transform: rotate(45deg);
+  background-color: var(--school-mark-color, var(--school-neutral));
+}
+
+.school-mark--daylight {
+  --school-mark-color: var(--school-daylight);
+}
+
+.school-mark--nightshade {
+  --school-mark-color: var(--school-nightshade);
+}
+
+.school-mark--arcane {
+  --school-mark-color: var(--school-arcane);
+}
+
+.school-mark--primal {
+  --school-mark-color: var(--school-primal);
+}
+
+.school-mark--neutral {
+  --school-mark-color: var(--school-neutral);
+}

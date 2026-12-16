@@ -12,26 +12,42 @@ export const common = {
    * повторён в index.html.
    */
   screens: {
+    home: {
+      nav: 'Главная',
+      documentTitle: 'Справочник по игре — HoMM: Olden Era',
+    },
+    spells: {
+      nav: 'Заклинания',
+      documentTitle: 'Заклинания — справочник HoMM: Olden Era',
+    },
     calculator: {
-      nav: 'Калькулятор урона',
+      nav: 'Калькулятор',
       documentTitle: 'Калькулятор входящего урона — HoMM: Olden Era',
     },
     army: {
-      nav: 'Сравнение армий',
+      nav: 'Армии',
       documentTitle: 'Сравнение армий — HoMM: Olden Era',
     },
     rating: {
-      nav: 'Рейтинг существ',
+      nav: 'Рейтинг',
       documentTitle: 'Рейтинг существ — HoMM: Olden Era',
     },
   },
-  nav: 'Экраны',
+  nav: 'Разделы',
+  /** title у названия игры в шапке: оно ведёт на главную */
+  toHome: 'На главную справочника',
+  /** переключатель языка интерфейса в шапке; английского пока нет */
+  language: 'Язык интерфейса',
+  languages: { ru: 'Русский', en: 'English' },
+  languageSoon: 'Английский язык появится позже',
   /** группы пунктов в шапке сайта — ключи ScreenGroup из app/routes.ts */
   screenGroups: {
     reference: 'Справочник',
     tools: 'Инструменты',
   },
   more: 'Подробнее',
+  /** кнопка фильтра, снимающая выбор */
+  all: 'Все',
   /** цифра в поиске ищет по рангу — подсказка об этом прямо в поле */
   templateSearch: 'Имя или ранг (1–8)',
   decrease: 'уменьшить',

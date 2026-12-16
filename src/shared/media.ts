@@ -1,3 +1,5 @@
+import { useCallback, useSyncExternalStore } from 'react'
+
 /**
  * Медиазапросы, которые нужны коду. Границы раскладки — те же числа, что
  * в медиазапросах CSS: у @media нет переменных, поэтому в CSS числа повторены
@@ -20,6 +22,13 @@ export const PHONE = '(max-width: 600px)'
  */
 export const FINE_POINTER = '(pointer: fine)'
 
+/**
+ * Указатель умеет наводить — мышь. Только тогда у упоминаний в справочнике
+ * всплывает мини-карточка: на сенсорном экране наведения нет, а касание —
+ * это уже переход.
+ */
+export const HOVER = '(hover: hover)'
+
 /** Пользователь попросил систему поменьше анимировать. */
 export const REDUCED_MOTION = '(prefers-reduced-motion: reduce)'
 
@@ -29,3 +38,22 @@ export const REDUCED_MOTION = '(prefers-reduced-motion: reduce)'
  * и перерисовывать экран при каждом повороте планшета незачем.
  */
 export const matches = (query: string) => matchMedia(query).matches
+
+/**
+ * То же, но с подпиской: компонент перерисуется, когда экран перейдёт
+ * границу. Нужно там, где от ширины зависит сама разметка, — справочнику:
+ * на узком экране карточка открывается поверх списка.
+ */
+export function useMedia(query: string) {
+  // подписка — та же функция, пока запрос тот же: иначе React переподписывался бы
+  // на каждой перерисовке
+  const subscribe = useCallback(
+    (listener: () => void) => {
+      const list = matchMedia(query)
+      list.addEventListener('change', listener)
+      return () => list.removeEventListener('change', listener)
+    },
+    [query],
+  )
+  return useSyncExternalStore(subscribe, () => matchMedia(query).matches)
+}

@@ -1,0 +1,107 @@
+import type { Spell } from '../../data/types'
+import { fill, t } from '../../i18n'
+import { ROMAN } from '../roman'
+import { WikiMention } from '../wiki/WikiMention'
+import { SchoolMark } from './SchoolMark'
+import { spellIcon } from './spellIcons'
+import { parseSpellText, POWER_ABBR, schoolOf, type TextPart } from './spells'
+
+type Props = {
+  text: string
+  /** сила магии героя: формулы показываются посчитанными для неё */
+  power: number
+}
+
+/**
+ * Описание заклинания: упоминания других заклинаний — ссылками с иконкой,
+ * формулы и сроки — посчитанными для силы магии, числа — моноширинным,
+ * «СМ» — сокращением с расшифровкой. Разбор — в spellText.ts.
+ */
+export function SpellText({ text, power }: Props) {
+  return <Parts parts={parseSpellText(text, power)} power={power} />
+}
+
+function Parts({ parts, power }: { parts: TextPart[]; power: number }) {
+  return parts.map((part, index) => {
+    switch (part.kind) {
+      case 'text':
+        return part.text
+      case 'power':
+        return (
+          <abbr key={index} title={t.spells.powerAbbr}>
+            {POWER_ABBR}
+          </abbr>
+        )
+      case 'number':
+        return (
+          <span key={index} className="num">
+            {part.text}
+          </span>
+        )
+      case 'computed':
+        return (
+          <span key={index} className="formula">
+            <span className="formula__value">{part.value}</span>{' '}
+            <span className="formula__expr">
+              <Parts parts={part.formula} power={power} />
+            </span>
+          </span>
+        )
+      case 'mention':
+        return (
+          <SpellMention key={index} spell={part.spell} power={power}>
+            {part.text}
+          </SpellMention>
+        )
+    }
+  })
+}
+
+/**
+ * Упоминание заклинания — ссылка с иконкой на него в разделе «Заклинания»
+ * и мини-карточкой при наведении. Текст ссылки — как в описании, в его
+ * падеже: «Паутину».
+ */
+export function SpellMention({
+  spell,
+  power = 0,
+  children,
+}: {
+  spell: Spell
+  power?: number
+  children?: string
+}) {
+  return (
+    <WikiMention
+      to="spells"
+      id={spell.id}
+      icon={spellIcon(spell.icon)}
+      preview={<SpellPreview spell={spell} power={power} />}
+    >
+      {children ?? spell.ru}
+    </WikiMention>
+  )
+}
+
+/** Мини-карточка заклинания: иконка, школа и ранг, мана и начало описания. */
+function SpellPreview({ spell, power }: { spell: Spell; power: number }) {
+  return (
+    <>
+      <div className="wiki-preview__head">
+        <img className="wiki-preview__icon" src={spellIcon(spell.icon)} alt="" />
+        <div>
+          <p className="wiki-preview__name">{spell.ru}</p>
+          <p className="wiki-preview__meta">
+            <SchoolMark school={spell.school} />
+            {schoolOf(spell.school).short} ·{' '}
+            {fill(t.spells.rankTag, { rank: ROMAN[spell.rank - 1] })}
+          </p>
+        </div>
+        <span className="wiki-preview__number">{spell.mana}</span>
+      </div>
+      <p className="wiki-preview__text">
+        <SpellText text={spell.levels[0]} power={power} />
+      </p>
+    </>
+  )
+}

@@ -5,12 +5,9 @@
  * (зачем — см. там). Компоненты экранов подключает App.tsx.
  */
 
-export type Screen = 'calculator' | 'army' | 'rating'
+export type Screen = 'home' | 'spells' | 'calculator' | 'army' | 'rating'
 
-/**
- * Группы в шапке: справочник по игре и инструменты-калькуляторы. Справочника
- * пока нет — его разделы встанут в первую группу.
- */
+/** Группы в шапке: разделы справочника по игре и инструменты-калькуляторы. */
 export type ScreenGroup = 'reference' | 'tools'
 
 type Route = {
@@ -20,12 +17,15 @@ type Route = {
    * слеша перенаправляет на адрес со слешем. Пустой — корень сайта.
    */
   path: string
-  group: ScreenGroup
+  /** группа в шапке; у главной группы нет — на неё ведёт название игры */
+  group?: ScreenGroup
 }
 
-/** Порядок объявления — порядок пунктов в шапке. */
+/** Порядок объявления — порядок пунктов в шапке и плиток на главной. */
 export const ROUTES: Record<Screen, Route> = {
-  calculator: { path: '', group: 'tools' },
+  home: { path: '' },
+  spells: { path: 'spells/', group: 'reference' },
+  calculator: { path: 'calculator/', group: 'tools' },
   army: { path: 'army/', group: 'tools' },
   rating: { path: 'rating/', group: 'tools' },
 }

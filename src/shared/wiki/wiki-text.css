@@ -1,0 +1,66 @@
+/* ============================================================
+   Текст справочника: числа, сокращения, посчитанные значения
+   и ограничение красной плашкой.
+   ============================================================ */
+
+/* Числа в тексте — моноширинным, как в калькуляторе */
+.num {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* «СМ» и другие сокращения: расшифровка — при наведении */
+abbr[title] {
+  text-decoration: underline dotted var(--color-text-meta);
+  text-underline-offset: 3px;
+  cursor: help;
+}
+
+/* ─────────────  formula: посчитанное значение и его формула  ───────────── */
+
+/* Значение — обычный текст строки, только жирный и своего цвета, без подложки
+   и рамки: с ними его принимали за поле ввода */
+.formula__value {
+  font-weight: 700;
+  color: var(--color-computed);
+  white-space: nowrap;
+}
+
+/* Формула — мелко и тише, в скобках: откуда взялось число */
+.formula__expr {
+  font-family: var(--font-mono);
+  font-size: 0.72em;
+  color: var(--color-text-meta);
+}
+
+.formula__expr::before {
+  content: '(';
+}
+
+.formula__expr::after {
+  content: ')';
+}
+
+/* в формуле сокращение «СМ» без своего подчёркивания — его и так видно */
+.formula__expr abbr[title] {
+  text-decoration: none;
+}
+
+/* ─────────────  wiki-restriction: ограничение красной плашкой  ─────────────
+   Как в игре: на кого не действует способность, с какого уровня героя
+   изучается заклинание. Стоит перед описанием — ограничение важнее.
+   Красный проекта, только светлой заливкой; по ширине текста */
+
+.wiki-restriction {
+  width: fit-content;
+  max-width: 62ch;
+  margin-bottom: 8px;
+  padding: 5px 10px;
+  background-color: rgba(140, 47, 39, 0.09); /* --color-attacker на 9% */
+  border-left: 3px solid var(--color-attacker);
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--color-attacker-dark);
+}

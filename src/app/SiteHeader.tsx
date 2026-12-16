@@ -1,4 +1,5 @@
 import { t } from '../i18n'
+import { LangSwitch } from './LangSwitch'
 import { Link } from './Link'
 import { HOME_SCREEN, SCREEN_GROUPS, type Screen } from './routes'
 import './site-header.css'
@@ -9,22 +10,34 @@ type Props = {
 }
 
 /**
- * Шапка сайта: название игры — ссылка на корень сайта — и пункты экранов
- * группами («Справочник», «Инструменты»). Одна на все экраны, поэтому стоит
- * над шапкой экрана, а не внутри неё.
+ * Шапка сайта, одна на все экраны: сверху название игры и переключатель
+ * языка, под ними пункты экранов двумя группами — «Справочник»
+ * и «Инструменты». Двойная линия под шапкой отделяет её от экрана.
+ *
+ * Название игры ведёт на главную; на самой главной это просто текст.
  */
 export function SiteHeader({ screen }: Props) {
   return (
-    <div className="site-header">
-      <Link to={HOME_SCREEN} className="site-header__game">
-        {t.gameTitle}
-      </Link>
+    <header className="site-header">
+      <div className="site-header__top">
+        {screen === HOME_SCREEN ? (
+          <p className="site-header__game">{t.gameTitle}</p>
+        ) : (
+          <Link to={HOME_SCREEN} className="site-header__game" title={t.toHome}>
+            {t.gameTitle}
+          </Link>
+        )}
+
+        <div className="site-header__tools">
+          <LangSwitch />
+        </div>
+      </div>
 
       <nav className="site-header__nav" aria-label={t.nav}>
         {SCREEN_GROUPS.map(({ group, screens }) => (
           <div
             key={group}
-            className="site-header__group"
+            className={`site-header__group site-header__group--${group}`}
             role="group"
             aria-label={t.screenGroups[group]}
           >
@@ -45,6 +58,6 @@ export function SiteHeader({ screen }: Props) {
           </div>
         ))}
       </nav>
-    </div>
+    </header>
   )
 }

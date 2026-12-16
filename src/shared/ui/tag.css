@@ -1,0 +1,15 @@
+/* ============================================================
+   tag — метка в рамке мелкими прописными: «скоро», «поход».
+   ============================================================ */
+
+.tag {
+  padding: 0 5px;
+  border: 1px solid var(--color-border);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-meta);
+  white-space: nowrap;
+}

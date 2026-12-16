@@ -1,0 +1,184 @@
+/* ============================================================
+   Главная: заголовок и плитки разделов двумя группами, как
+   в шапке. Плитка — та же «бумажная» панель, что и везде.
+   ============================================================ */
+
+/* ─────────────  home-hero: заголовок  ───────────── */
+
+.home-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 0 12px;
+  text-align: center;
+}
+
+.home-hero__title {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+/* ─────────────  home-group: «Справочник» и «Инструменты»  ───────────── */
+
+.home-group {
+  margin-top: 32px;
+}
+
+.home-group__title {
+  margin-bottom: 16px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--color-border-strong);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--color-text);
+}
+
+/* ─────────────  home-tile: плитка раздела  ───────────── */
+
+/* Сколько поместится в строку, не уже 340px: на ПК — по три, на планшете
+   по две. В четыре колонки название и число объектов уже переносились */
+.home-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 16px;
+}
+
+/* иконка слева, справа название, число объектов и что внутри */
+.home-tile {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  padding: 16px 18px;
+  background-color: var(--color-panel);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--color-shadow);
+  color: var(--color-text);
+  text-align: left;
+  text-decoration: none;
+  transition: border-color 0.12s ease, transform 0.06s ease, box-shadow 0.06s ease;
+}
+
+.home-tile:hover {
+  border-color: var(--color-border-strong);
+  color: var(--color-text);
+}
+
+.home-tile:hover .home-tile__name {
+  color: var(--color-attacker);
+}
+
+/* нажатие «вдавливает» плитку в её тень — как кнопки проекта */
+.home-tile:active {
+  transform: translate(2px, 2px);
+  box-shadow: calc(var(--shadow-offset) - 2px) calc(var(--shadow-offset) - 2px) 0
+    var(--color-shadow);
+}
+
+.home-tile__icon {
+  width: 64px;
+  height: 64px;
+}
+
+.home-tile__body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.home-tile__name {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+  transition: color 0.12s ease;
+}
+
+.home-tile__count {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--color-text-meta);
+}
+
+.home-tile__text {
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--color-text-muted);
+}
+
+/* Раздел, которого ещё нет: без подложки и тени, пунктиром, иконка бледная */
+.home-tile--soon {
+  background-color: transparent;
+  border-style: dashed;
+  box-shadow: none;
+  cursor: default;
+}
+
+.home-tile--soon:hover {
+  border-color: var(--color-border);
+}
+
+.home-tile--soon:hover .home-tile__name,
+.home-tile--soon .home-tile__name {
+  color: var(--color-text-muted);
+}
+
+.home-tile--soon:active {
+  transform: none;
+  box-shadow: none;
+}
+
+.home-tile--soon .home-tile__icon {
+  filter: grayscale(1);
+  opacity: 0.5;
+}
+
+@media (max-width: 900px) {
+  .home-hero {
+    padding: 12px 0 4px;
+  }
+
+  .home-hero__title {
+    font-size: 30px;
+  }
+}
+
+@media (max-width: 600px) {
+  .home-hero__title {
+    font-size: 26px;
+  }
+
+  .home-group {
+    margin-top: 26px;
+  }
+
+  /* плитки — списком: в две колонки описания не помещаются */
+  .home-tiles {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .home-tile {
+    grid-template-columns: 52px minmax(0, 1fr);
+    gap: 12px;
+    padding: 12px 14px;
+  }
+
+  .home-tile__icon {
+    width: 52px;
+    height: 52px;
+  }
+
+  .home-tile__name {
+    font-size: 18px;
+  }
+}

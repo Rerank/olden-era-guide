@@ -1,22 +1,23 @@
 /* ============================================================
-   site-header — шапка сайта: название игры слева, пункты
-   экранов справа, группами. Одна на все экраны, поэтому стоит
-   над шапкой экрана, а не внутри неё.
-   На узком экране пункты уходят второй строкой.
+   site-header — шапка сайта, одна на все экраны: название игры
+   и переключатель языка сверху, пункты экранов группами под
+   ними. Снизу — двойная линия, как под заголовком экрана.
+   На узком экране пункты листаются лентой.
    ============================================================ */
 
 .site-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px 24px;
-  /* строка на 4px выше прежнего надзаголовка (отбивка и черта у ссылок) —
-     отступ меньше на столько же, и заголовок экрана стоит на прежнем месте */
-  margin-bottom: 2px;
+  margin-bottom: 20px;
+  border-bottom: 3px double var(--color-rule);
 }
 
-/* Название игры — ссылка на корень сайта; выглядит как надзаголовок */
+.site-header__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* Название игры — надзаголовок; на всех экранах, кроме главной, — ссылка на неё */
 .site-header__game {
   font-family: var(--font-mono);
   font-size: 12px;
@@ -26,9 +27,20 @@
   color: var(--color-attacker);
 }
 
+/* Поиск и язык — справа, в одну строку */
+.site-header__tools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ─────────────  Пункты экранов  ───────────── */
+
 .site-header__nav {
   display: flex;
-  gap: 20px 32px;
+  justify-content: space-between;
+  gap: 8px 32px;
+  margin-top: 14px;
 }
 
 .site-header__group {
@@ -36,23 +48,24 @@
   gap: 20px;
 }
 
-/* Следующая группа отделена чертой: «Справочник» | «Инструменты» */
+/* Инструменты отделены чертой: группа другая, набор тот же */
 .site-header__group + .site-header__group {
   padding-left: 32px;
   border-left: 1px solid var(--color-divider);
 }
 
-/* Пункт шапки. Набор — как у названия игры, но тише:
-   красным остаётся только название */
 .site-header__link {
-  padding-bottom: 2px;
-  /* подчёркивание текущего экрана — рамкой: её толщина не зависит от шрифта */
+  padding-bottom: 8px;
+  /* черта текущего экрана садится на двойную линию шапки */
+  margin-bottom: -1px;
+  /* подчёркивание — рамкой: её толщина не зависит от шрифта */
   border-bottom: 2px solid transparent;
 
   font-family: var(--font-mono);
   font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.12em;
+  white-space: nowrap;
   text-decoration: none;
   color: var(--color-text-meta);
   transition: color 0.12s ease, border-color 0.12s ease;
@@ -71,11 +84,25 @@
   border-bottom-color: var(--color-attacker);
 }
 
-/* До 900px страница не шире 560px, и пункты всегда уходят второй
-   строкой — прямо над заголовком. Черте под текущим экраном нужен воздух */
 @media (max-width: 900px) {
-  .site-header {
-    margin-bottom: 10px;
+  /* Пункты — лентой с прокруткой до края экрана: все в строку не помещаются */
+  .site-header__nav {
+    margin-right: calc(-1 * var(--page-padding));
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .site-header__nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* последний пункт не прилипает к краю экрана */
+  .site-header__group:last-child {
+    padding-right: var(--page-padding);
+  }
+
+  .site-header__tools {
+    gap: 6px;
   }
 }
 
@@ -85,15 +112,16 @@
     letter-spacing: 0.16em;
   }
 
-  /* Три пункта на телефоне в строку при обычном наборе не помещаются:
-     им нужно около 383px, а на экране 375px есть 351px. Шрифт мельче
-     и плотнее — строка влезает и на самом узком поддерживаемом экране, 360px */
   .site-header__group {
-    gap: 12px;
+    gap: 14px;
+  }
+
+  .site-header__group + .site-header__group {
+    padding-left: 18px;
   }
 
   .site-header__link {
-    font-size: 10px;
-    letter-spacing: 0.04em;
+    font-size: 11px;
+    letter-spacing: 0.08em;
   }
 }

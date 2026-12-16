@@ -8,8 +8,9 @@ import {
   type LazyExoticComponent,
 } from 'react'
 import { t } from '../i18n'
+import { Toast } from '../shared/ui/Toast'
 import { useScreen } from './router'
-import { SCREENS, type Screen } from './routes'
+import { ROUTES, SCREENS, type Screen } from './routes'
 import { SiteHeader } from './SiteHeader'
 
 /**
@@ -18,6 +19,12 @@ import { SiteHeader } from './SiteHeader'
  * и справочник. В сборке каждый экран — отдельный файл.
  */
 const SCREEN_COMPONENTS: Record<Screen, LazyExoticComponent<ComponentType>> = {
+  home: lazy(() =>
+    import('../screens/home/HomeScreen').then((module) => ({ default: module.HomeScreen })),
+  ),
+  spells: lazy(() =>
+    import('../screens/spells/SpellsScreen').then((module) => ({ default: module.SpellsScreen })),
+  ),
   calculator: lazy(() =>
     import('../screens/calculator/CalculatorScreen').then((module) => ({
       default: module.CalculatorScreen,
@@ -32,7 +39,7 @@ const SCREEN_COMPONENTS: Record<Screen, LazyExoticComponent<ComponentType>> = {
 }
 
 /**
- * Оболочка: шапка сайта и экраны.
+ * Оболочка: шапка сайта, экраны и всплывающая подсказка.
  *
  * Открытый хотя бы раз экран не размонтируется: Activity прячет его через
  * display: none и отключает его эффекты. Поэтому при переключении
@@ -53,8 +60,12 @@ export function App() {
     document.title = t.screens[screen].documentTitle
   }, [screen])
 
+  // Ширина страницы — по экрану: инструменты сверстаны под прежние 1024px,
+  // а справочнику нужна ширина — список и карточка стоят рядом
+  const wide = ROUTES[screen].group !== 'tools'
+
   return (
-    <div className="page__inner">
+    <div className={'page__inner' + (wide ? ' page__inner--wide' : '')}>
       <SiteHeader screen={screen} />
 
       {SCREENS.filter((target) => opened.includes(target)).map((target) => {
@@ -68,6 +79,8 @@ export function App() {
           </Activity>
         )
       })}
+
+      <Toast />
     </div>
   )
 }

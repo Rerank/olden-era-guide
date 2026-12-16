@@ -8,7 +8,7 @@ import {
   type RatingOptions,
 } from './ratingTransitions'
 import { ROMAN } from '../../shared/roman'
-import { Chip, FilterRow } from '../../shared/ui/FilterRow'
+import { Chip, FilterRow, MultiChoice } from '../../shared/ui/FilterRow'
 import { Toggle } from '../../shared/ui/Toggle'
 import { Panel } from '../../shared/ui/Panel'
 import './rating-filters.css'
@@ -53,7 +53,7 @@ export function RatingFilters({
 }: Props) {
   return (
     <Panel className="rating-filters" aria-label={t.rating.filters}>
-      <Choice
+      <MultiChoice
         id="rating-tier-label"
         label={t.rating.tier}
         options={TIER_OPTIONS}
@@ -61,7 +61,7 @@ export function RatingFilters({
         onToggle={onToggleTier}
         onAll={onAllTiers}
       />
-      <Choice
+      <MultiChoice
         id="rating-faction-label"
         label={t.rating.faction}
         options={FACTION_OPTIONS}
@@ -100,47 +100,5 @@ export function RatingFilters({
         <span className="rating-filters__hint">{t.rating.weeklyHint}</span>
       </div>
     </Panel>
-  )
-}
-
-type ChoiceProps<T> = {
-  /** id подписи: по нему группа кнопок получает своё имя */
-  id: string
-  label: string
-  options: Array<{ value: T; label: string }>
-  /** выбранные значения; пусто — «Все» */
-  selected: T[]
-  onToggle: (value: T) => void
-  onAll: () => void
-}
-
-/**
- * Множественный выбор кнопками: клик включает или выключает значение,
- * «Все» сбрасывает выбор. Снятое последним значение — снова «Все»:
- * это правило живёт в переходах состояния.
- */
-function Choice<T extends string | number>({
-  id,
-  label,
-  options,
-  selected,
-  onToggle,
-  onAll,
-}: ChoiceProps<T>) {
-  return (
-    <FilterRow id={id} label={label}>
-      <Chip pressed={selected.length === 0} onClick={onAll}>
-        {t.rating.all}
-      </Chip>
-      {options.map((option) => (
-        <Chip
-          key={option.value}
-          pressed={selected.includes(option.value)}
-          onClick={() => onToggle(option.value)}
-        >
-          {option.label}
-        </Chip>
-      ))}
-    </FilterRow>
   )
 }

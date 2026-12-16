@@ -1,0 +1,94 @@
+/* ============================================================
+   wiki — раздел справочника: панель фильтров, под ней список
+   и карточка рядом. На узком экране список во всю ширину,
+   а карточка открывается поверх него (см. wiki-card.css).
+   ============================================================ */
+
+/* ─────────────  wiki-filters: фильтры раздела  ───────────── */
+
+/* Строки фильтров (shared/ui/FilterRow) встают в ряд, сколько поместится,
+   а не столбиком, как у рейтинга: фильтров у раздела немного */
+.wiki-filters {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 40px;
+  padding: 6px var(--panel-padding-x);
+}
+
+.wiki-filters .filter-row,
+.wiki-filters .filter-row:last-child {
+  /* кнопки не растягиваются, но, если ряд длиннее панели (13 категорий
+     специализаций у героев), сжимаются до её ширины и переносятся */
+  max-width: 100%;
+  padding: 8px 0;
+  border-bottom: 0;
+}
+
+.wiki-filters .filter-row__label {
+  width: auto;
+}
+
+.wiki-filters .filter-row__chips {
+  flex: 0 1 auto;
+}
+
+/* ─────────────  wiki: список и карточка рядом  ───────────── */
+
+.wiki {
+  display: grid;
+  grid-template-columns: minmax(340px, var(--wiki-list-width)) minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+  margin-top: 24px;
+}
+
+@media (max-width: 900px) {
+  .wiki-filters {
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
+
+  /* подпись остаётся слева: над кнопками она съела бы три строки высоты */
+  .wiki-filters .filter-row,
+  .wiki-filters .filter-row:last-child {
+    flex-direction: row;
+    align-items: center;
+    width: 100%;
+    padding: 5px 0;
+  }
+
+  /* не уже 88px, чтобы кнопки стояли ровно, но и не уже подписи:
+     «Специализация» у героев длиннее */
+  .wiki-filters .filter-row__label {
+    min-width: 88px;
+  }
+
+  /* кнопки — лентой, листаются вбок до края панели */
+  .wiki-filters .filter-row__chips {
+    flex: 1;
+    flex-wrap: nowrap;
+    width: auto;
+    margin-right: calc(-1 * var(--panel-padding-x));
+    padding-right: var(--panel-padding-x);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .wiki-filters .filter-row__chips::-webkit-scrollbar {
+    display: none;
+  }
+
+  .wiki-filters .button--small {
+    flex: none;
+  }
+
+  .wiki {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 20px;
+  }
+
+  /* карточка поверх списка: страница под ней не прокручивается */
+  .is-wiki-card-open {
+    overflow: hidden;
+  }
+}

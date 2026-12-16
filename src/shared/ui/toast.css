@@ -1,0 +1,19 @@
+/* ============================================================
+   toast — всплывающая подсказка внизу экрана: тёмная плашка
+   с моноширинным текстом и «бумажной» тенью.
+   ============================================================ */
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 70;
+  transform: translateX(-50%);
+  max-width: calc(100vw - 2 * var(--page-padding));
+  padding: 10px 16px;
+  background-color: var(--color-text);
+  color: var(--color-on-accent);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  box-shadow: 3px 3px 0 var(--color-shadow-accent);
+}

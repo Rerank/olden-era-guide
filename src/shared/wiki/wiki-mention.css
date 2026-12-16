@@ -1,0 +1,84 @@
+/* ============================================================
+   wiki-mention — упоминание объекта в тексте: ссылка с иконкой.
+   wiki-preview — мини-карточка при наведении на упоминание.
+   ============================================================ */
+
+.wiki-mention {
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
+.wiki-mention__icon {
+  display: inline-block;
+  width: 1.1em;
+  height: 1.1em;
+  margin-right: 0.25em;
+  vertical-align: -0.18em;
+}
+
+/* значки навыков — квадратные со скруглёнными углами */
+.wiki-mention__icon--square {
+  border-radius: 3px;
+}
+
+/* ─────────────  wiki-preview: мини-карточка  ───────────── */
+
+/* Мышь сквозь неё проходит: карточка не мешает вести указатель дальше */
+.wiki-preview {
+  position: absolute;
+  z-index: 40;
+  width: 320px;
+  padding: 12px 14px;
+  background-color: var(--color-field);
+  border: 1px solid var(--color-border-strong);
+  box-shadow: 0 8px 24px rgba(32, 29, 24, 0.18);
+  pointer-events: none;
+}
+
+/* иконка, название с метками, число справа (у заклинания — мана) */
+.wiki-preview__head {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+}
+
+.wiki-preview__icon {
+  width: 40px;
+  height: 40px;
+}
+
+.wiki-preview__name {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.wiki-preview__meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-text-meta);
+}
+
+.wiki-preview__number {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* текст — первые четыре строки, дальше — в карточке */
+.wiki-preview__text {
+  display: -webkit-box;
+  margin-top: 8px;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--color-text-label);
+}
