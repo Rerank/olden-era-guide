@@ -20,6 +20,7 @@ export const search = {
 
   /** группы совпадений по названию — ключи SearchType из shared/search/search.ts */
   groups: {
+    hero: 'Герои',
     skill: 'Навыки',
     subskill: 'Поднавыки',
     spell: 'Заклинания',
@@ -29,6 +30,8 @@ export const search = {
   /** строка под названием */
   meta: {
     spell: 'Заклинание · ранг {rank} · {mana} маны',
+    /** «Храм · воин · Путник» */
+    hero: '{faction} · {type} · {spec}',
     /** «Редкий · шлем» */
     artifact: '{rarity} · {slot}',
   },

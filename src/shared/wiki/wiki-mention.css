@@ -36,6 +36,12 @@
   transform: scale(1.15);
 }
 
+/* Упоминание строкой списка, а не в тексте: значок стоит отдельно,
+   длинное имя переносится */
+.wiki-mention--bare {
+  white-space: normal;
+}
+
 /* значки навыков — квадратные со скруглёнными углами */
 .wiki-mention__icon--square {
   border-radius: 3px;

@@ -68,13 +68,6 @@
   border-left: 1px solid var(--color-border);
 }
 
-.effect-tree__label {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  line-height: 1.6;
-  color: var(--color-text-meta);
-}
-
 .effect-tree__branch {
   margin: 0;
   padding: 0;
@@ -103,12 +96,6 @@
   top: var(--tree-mid);
   width: var(--tree-tick);
   border-top: 1px solid var(--color-border);
-}
-
-.effect-tree__text {
-  max-width: 62ch;
-  font-size: 16px;
-  line-height: 1.45;
 }
 
 /* Цены многоуровневого улучшения: уровни столбцами, на узком — прокрутка вбок */

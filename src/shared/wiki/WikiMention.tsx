@@ -21,6 +21,8 @@ type Props = {
    * Тогда label — её имя для скринридера
    */
   label?: string
+  /** свой класс ссылки — когда она стоит не в тексте, а строкой списка */
+  className?: string
   /** мини-карточка при наведении */
   preview: ReactNode
   children?: ReactNode
@@ -32,7 +34,17 @@ type Props = {
  * переход: «Назад» вернёт. При наведении мышью всплывает мини-карточка,
  * чтобы узнать главное, не уходя со страницы.
  */
-export function WikiMention({ to, id, query, icon, square, label, preview, children }: Props) {
+export function WikiMention({
+  to,
+  id,
+  query,
+  icon,
+  square,
+  label,
+  className,
+  preview,
+  children,
+}: Props) {
   // где ссылка на экране, пока над ней мышь; null — мини-карточки нет
   const [anchor, setAnchor] = useState<DOMRect | null>(null)
 
@@ -42,7 +54,9 @@ export function WikiMention({ to, id, query, icon, square, label, preview, child
         to={to}
         query={{ id, ...query }}
         state={CARD_STATE}
-        className={'wiki-mention' + (label ? ' wiki-mention--icon' : '')}
+        className={['wiki-mention', label && 'wiki-mention--icon', className]
+          .filter(Boolean)
+          .join(' ')}
         aria-label={label}
         onMouseEnter={(event) => {
           if (matches(HOVER)) setAnchor(event.currentTarget.getBoundingClientRect())

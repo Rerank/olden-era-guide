@@ -22,6 +22,9 @@ const SCREEN_COMPONENTS: Record<Screen, LazyExoticComponent<ComponentType>> = {
   home: lazy(() =>
     import('../screens/home/HomeScreen').then((module) => ({ default: module.HomeScreen })),
   ),
+  heroes: lazy(() =>
+    import('../screens/heroes/HeroesScreen').then((module) => ({ default: module.HeroesScreen })),
+  ),
   skills: lazy(() =>
     import('../screens/skills/SkillsScreen').then((module) => ({ default: module.SkillsScreen })),
   ),

@@ -3,10 +3,12 @@ import artifactsIcon from '../../assets/images/sections/Artifacts.webp'
 import buildingsIcon from '../../assets/images/sections/Buildings.webp'
 import ratingIcon from '../../assets/images/sections/Creature_Ranking.webp'
 import calculatorIcon from '../../assets/images/sections/Damage_Calculator.webp'
+import heroesIcon from '../../assets/images/sections/Heroes.webp'
 import skillsIcon from '../../assets/images/sections/Skills.webp'
 import spellsIcon from '../../assets/images/sections/Spells.webp'
 import type { Screen } from '../../app/routes'
 import { ARTIFACT_SETS, ARTIFACTS } from '../../data/artifacts'
+import { HEROES } from '../../data/heroes'
 import { SKILLS } from '../../data/skills'
 import { SCHOOLS, SPELLS } from '../../data/spells'
 import { t } from '../../i18n'
@@ -26,9 +28,14 @@ type Tile = {
 }
 
 /** Иконки и числа плиток; название и описание — в словаре, t.home.tiles. */
+const specCount = new Set(HEROES.map((hero) => hero.spec.en)).size
 const subskillCount = SKILLS.reduce((sum, skill) => sum + skill.subskills.length, 0)
 
 export const TILES: Record<TileScreen, Tile> = {
+  heroes: {
+    icon: heroesIcon,
+    count: `${count(HEROES.length, t.heroes.count)} · ${count(specCount, t.heroes.specCount)}`,
+  },
   skills: {
     icon: skillsIcon,
     count: `${count(SKILLS.length, t.skills.count)} · ${count(subskillCount, t.skills.subskillCount)}`,

@@ -6,8 +6,12 @@ import type { Artifact } from '../../data/types'
  * разделу «Артефакты» и поиску.
  */
 
-/** Иконки: путь из данных («Head/Crown_of_Courage.webp») → адрес. ?no-inline — как у существ. */
-const files = import.meta.glob<string>('../../assets/images/artifacts/*/*.webp', {
+/**
+ * Иконки: путь из данных («Head/Crown_of_Courage.webp») → адрес. У свитков
+ * папка глубже — «Item/Magic_Scroll/…», поэтому шаблон с **. ?no-inline —
+ * как у существ.
+ */
+const files = import.meta.glob<string>('../../assets/images/artifacts/**/*.webp', {
   eager: true,
   query: '?no-inline',
   import: 'default',

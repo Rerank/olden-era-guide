@@ -84,6 +84,8 @@ type RowProps = {
   /** модификатор раздела: свои столбцы справа, своя иконка */
   className: string
   icon?: string
+  /** свой вид иконки: портрет героя — в рамке со скруглёнными углами */
+  iconClassName?: string
   /** название и метки рядом с ним */
   name: ReactNode
   /** первая фраза описания — чтобы карточку часто и открывать не пришлось */
@@ -97,7 +99,16 @@ type RowProps = {
  * слева и, когда выбор пришёл со стрелок или по ссылке, прокручивается в поле
  * зрения — на ПК: на узком экране поверх списка открыта карточка.
  */
-export function WikiRow({ selected, onSelect, className, icon, name, effect, children }: RowProps) {
+export function WikiRow({
+  selected,
+  onSelect,
+  className,
+  icon,
+  iconClassName,
+  name,
+  effect,
+  children,
+}: RowProps) {
   const ref = useRef<HTMLButtonElement>(null)
   const wasSelected = useRef(selected)
 
@@ -118,8 +129,18 @@ export function WikiRow({ selected, onSelect, className, icon, name, effect, chi
       aria-current={selected}
       onClick={onSelect}
     >
-      {icon && (
-        <img className="wiki-row__icon" src={icon} alt="" loading="lazy" width={40} height={40} />
+      {/* без иконки место под неё остаётся: иначе текст встал бы в её узкий столбец */}
+      {icon ? (
+        <img
+          className={'wiki-row__icon' + (iconClassName ? ` ${iconClassName}` : '')}
+          src={icon}
+          alt=""
+          loading="lazy"
+          width={40}
+          height={40}
+        />
+      ) : (
+        <span className="wiki-row__icon" aria-hidden="true" />
       )}
       <span className="wiki-row__main">
         <span className="wiki-row__name">{name}</span>

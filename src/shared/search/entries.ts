@@ -1,8 +1,10 @@
 import { ARTIFACT_SETS, ARTIFACTS } from '../../data/artifacts'
+import { HEROES } from '../../data/heroes'
 import { SKILLS } from '../../data/skills'
 import { SPELLS } from '../../data/spells'
 import { fill, lang, t } from '../../i18n'
 import { artifactById, artifactIcon, slotName } from '../artifacts/artifacts'
+import { heroFactionName, heroIcon } from '../heroes/heroes'
 import { count } from '../plural'
 import { ROMAN } from '../roman'
 import { parentOf, skillIcon, subskillPlace } from '../skills/skills'
@@ -20,6 +22,22 @@ import { normalizeName, type SearchEntry } from './search'
  * в search.ts.
  */
 export const SEARCH_ENTRIES: SearchEntry[] = [
+  // героя находит и его специализация: в игре героя выбирают по ней
+  ...HEROES.map((hero): SearchEntry => ({
+    type: 'hero',
+    screen: 'heroes',
+    query: { id: hero.id },
+    title: hero.ru,
+    icon: heroIcon(hero.portrait),
+    square: true,
+    meta: fill(t.search.meta.hero, {
+      faction: heroFactionName(hero),
+      type: t.heroes.types[hero.type].name,
+      spec: hero.spec.ru,
+    }),
+    name: normalizeName(`${hero.ru} ${hero.en} ${hero.spec.ru} ${hero.spec.en}`),
+    text: [hero.spec.effect, hero.spec.growth].join(' · '),
+  })),
   ...SPELLS.map((spell): SearchEntry => ({
     type: 'spell',
     screen: 'spells',

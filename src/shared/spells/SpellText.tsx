@@ -66,19 +66,23 @@ export function SpellMention({
   spell,
   power = 0,
   iconOnly,
+  bare,
   children,
 }: {
   spell: Spell
   power?: number
   /** только значок, без названия — заклинания свитка */
   iconOnly?: boolean
+  /** без значка в тексте — строкой списка, где значок стоит отдельно (стартовая магия героя) */
+  bare?: boolean
   children?: string
 }) {
   return (
     <WikiMention
       to="spells"
       id={spell.id}
-      icon={spellIcon(spell.icon)}
+      icon={bare ? undefined : spellIcon(spell.icon)}
+      className={bare ? 'wiki-mention--bare' : undefined}
       label={iconOnly ? spell.ru : undefined}
       preview={<SpellPreview spell={spell} power={power} />}
     >

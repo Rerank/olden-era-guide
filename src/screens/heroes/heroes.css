@@ -1,0 +1,402 @@
+/* ============================================================
+   Раздел «Герои»: портрет в строке и карточке, подгруппы
+   «Воины» и «Маги», характеристики, специализация деревом,
+   стартовые навыки и магия, армия.
+   ============================================================ */
+/* Строка героя: портрет и текст, без столбцов. Двойной класс —
+   сильнее телефонного правила .wiki-row из wiki-list.css */
+.wiki-row.hero-row {
+  grid-template-columns: 40px minmax(0, 1fr);
+}
+
+/* Портреты квадратные, без своей рамки — даём тонкую и скругляем углы */
+.hero-row__portrait,
+.hero-portrait {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.hero-portrait {
+  width: 72px;
+  height: 72px;
+  border-radius: 6px;
+}
+
+/* В строке под именем — специализация: её название чуть темнее действия */
+.hero-row__spec {
+  font-weight: 600;
+  color: var(--color-text-label);
+}
+
+/* Подгруппа внутри фракции: «Воины», «Маги» */
+.hero-subgroup {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 0; /* у h4 свои отступы: base.css сбрасывает только h1–h3 */
+  padding: 8px 16px 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+/* ─────────────  hero-stats: четыре стартовые характеристики  ─────────────
+   Число сверху, подпись под ним — как мана у заклинаний. Так числа стоят
+   в линию, даже если длинная подпись «Сила магии» уйдёт на две строки */
+
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 18px 0 0;
+}
+
+.hero-stats__cell {
+  display: flex;
+  flex-direction: column-reverse; /* в разметке подпись первой: dt, потом dd */
+  justify-content: flex-end;
+  gap: 4px;
+  padding: 2px 12px 2px 0;
+}
+
+.hero-stats__cell + .hero-stats__cell {
+  padding-left: 14px;
+  border-left: 1px dotted var(--color-divider-dot);
+}
+
+.hero-stats__label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-text-meta);
+}
+
+.hero-stats__value {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-text-muted);
+}
+
+/* самая высокая характеристика — сильная сторона героя */
+.hero-stats__cell--top .hero-stats__value {
+  color: var(--color-power);
+}
+
+/* ─────────────  hero-spec: специализация деревом  ─────────────
+   Как уровень навыка и его поднавыки: значок — корень, рядом название,
+   под ним действие; рост с уровнем — ветка. Черта идёт вниз от центра
+   значка (48px / 2) и не заходит ни на значок, ни на текст */
+
+.hero-spec {
+  --spec-x: 23px;    /* где проходит вертикальная черта */
+  --spec-text: 60px; /* где начинается текст: значок 48 + отбивка 12 */
+  --spec-mid: 17px;  /* середина подписи ветки: 8px отбивки + половина строки 11px × 1,6 */
+}
+
+.hero-spec__head {
+  position: relative;
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  column-gap: 12px;
+  align-items: center;
+}
+
+/* черта от значка вниз — вдоль действия, к ветке роста */
+.hero-spec__head::after {
+  content: '';
+  position: absolute;
+  left: var(--spec-x);
+  top: 54px; /* значок 48 + зазор 6 */
+  bottom: 0;
+  border-left: 1px solid var(--color-border);
+}
+
+.hero-spec__icon {
+  grid-row: 1 / span 2;
+  align-self: start;
+  width: 48px;
+  height: 48px;
+}
+
+.hero-spec__name {
+  align-self: end;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.hero-spec__meta {
+  align-self: start;
+  margin-top: 2px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-text-meta);
+}
+
+.hero-spec__body {
+  grid-column: 2;
+  margin-top: 10px;
+}
+
+/* Существо специализации: значок, имя, ранг */
+.hero-spec__creature {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  font-size: 15px;
+}
+
+.hero-spec__creature-icon {
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--color-border);
+  border-radius: 3px;
+}
+
+.hero-spec__creature-name {
+  font-weight: 700;
+}
+
+.hero-spec__creature-meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-text-meta);
+}
+
+/* Ветка роста: уголок «└» от черты к подписи */
+.hero-spec__branch {
+  position: relative;
+  padding: 8px 0 0 var(--spec-text);
+}
+
+.hero-spec__branch::before {
+  content: '';
+  position: absolute;
+  left: var(--spec-x);
+  top: 0;
+  height: var(--spec-mid);
+  border-left: 1px solid var(--color-border);
+}
+
+.hero-spec__branch::after {
+  content: '';
+  position: absolute;
+  left: var(--spec-x);
+  top: var(--spec-mid);
+  width: calc(var(--spec-text) - var(--spec-x) - 7px); /* до текста зазор 7px */
+  border-top: 1px solid var(--color-border);
+}
+
+/* Та же специализация у других героев — ссылками с портретом */
+.hero-same {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  margin-top: 16px;
+  padding-top: 10px;
+  border-top: 1px dotted var(--color-divider-dot);
+  font-size: 15px;
+}
+
+.hero-same__label {
+  flex-basis: 100%;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-text-meta);
+}
+
+/* подчёркнуто только имя: у inline-flex подчёркивание ссылки
+   досталось бы и подписи фракции */
+.hero-same__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+}
+
+.hero-same__name {
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+
+.hero-same__portrait {
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--color-border);
+  border-radius: 3px;
+}
+
+.hero-same__faction {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-text-meta);
+}
+
+/* ─────────────  hero-start: стартовые навыки и магия  ───────────── */
+
+.hero-start {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hero-start__item {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 5px 0;
+}
+
+.hero-start__item + .hero-start__item {
+  border-top: 1px dotted var(--color-divider-dot);
+}
+
+.hero-start__icon {
+  width: 32px;
+  height: 32px;
+}
+
+.hero-start__link {
+  justify-self: start;
+  font-size: 16px;
+  font-weight: 600;
+  white-space: normal; /* у упоминаний в тексте nowrap, здесь длинное имя переносится */
+}
+
+.hero-start__meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-text-meta);
+  text-align: right;
+}
+
+.hero-start__masterful {
+  color: var(--color-power);
+}
+
+/* ─────────────  hero-army: стартовая армия  ─────────────
+   Три отряда в ряд, как в игре: портрет существа, имя, численность */
+
+.hero-army {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hero-army__unit {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 10px;
+  padding: 8px;
+  background-color: var(--color-field);
+  border: 1px solid var(--color-divider);
+}
+
+.hero-army__icon {
+  grid-row: 1 / span 2;
+  width: 48px;
+  height: 48px;
+  border-radius: 3px;
+}
+
+.hero-army__name {
+  align-self: end;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.hero-army__count {
+  align-self: start;
+  margin-top: 2px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+@media (max-width: 600px) {
+  .wiki-row.hero-row {
+    grid-template-columns: 36px minmax(0, 1fr);
+  }
+
+  .hero-row__portrait {
+    width: 36px;
+    height: 36px;
+  }
+
+  .hero-portrait {
+    width: 56px;
+    height: 56px;
+  }
+
+  .hero-subgroup {
+    padding: 6px 12px 2px;
+  }
+
+  .hero-stats__cell {
+    padding-right: 8px;
+  }
+
+  .hero-stats__cell + .hero-stats__cell {
+    padding-left: 10px;
+  }
+
+  .hero-stats__label {
+    font-size: 10px;
+    letter-spacing: 0.06em;
+  }
+
+  .hero-stats__value {
+    font-size: 22px;
+  }
+
+  /* уровень навыка и версия заклинания — под названием, а не рядом:
+     «Причастие к Бездне» и «продвинутый · фракционный» в строку не влезают */
+  .hero-start__item {
+    grid-template-columns: 32px minmax(0, 1fr);
+    row-gap: 0;
+  }
+
+  .hero-start__icon {
+    grid-row: 1 / span 2;
+  }
+
+  .hero-start__meta {
+    text-align: left;
+  }
+
+  /* отряд — столбиком: портрет над именем, иначе имя не помещается */
+  .hero-army__unit {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 4px;
+  }
+
+  .hero-army__icon {
+    grid-row: auto;
+    width: 40px;
+    height: 40px;
+  }
+
+  .hero-army__name,
+  .hero-army__count {
+    align-self: auto;
+  }
+}

@@ -127,6 +127,21 @@
   text-wrap: pretty;
 }
 
+/* Подпись и текст ветки дерева в карточке: улучшение артефакта, рост
+   специализации героя. Сами деревья — у разделов */
+.effect-tree__label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--color-text-meta);
+}
+
+.effect-tree__text {
+  max-width: 62ch;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
 .wiki-card__notes {
   margin-top: 24px;
   padding-top: 12px;

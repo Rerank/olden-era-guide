@@ -7,12 +7,22 @@ import { accessText, categoryName, parentOf, skillIcon, subskillPlace } from './
  * Упоминание навыка — ссылка с иконкой на него в разделе «Навыки»
  * и мини-карточкой: категория, кому доступен, эффект базового уровня.
  */
-export function SkillMention({ skill, children }: { skill: Skill; children?: string }) {
+export function SkillMention({
+  skill,
+  bare,
+  children,
+}: {
+  skill: Skill
+  /** без значка в тексте — строкой списка, где значок стоит отдельно (стартовые навыки героя) */
+  bare?: boolean
+  children?: string
+}) {
   return (
     <WikiMention
       to="skills"
       id={skill.id}
-      icon={skillIcon(skill.levels[0].icon)}
+      icon={bare ? undefined : skillIcon(skill.levels[0].icon)}
+      className={bare ? 'wiki-mention--bare' : undefined}
       preview={
         <>
           <div className="wiki-preview__head wiki-preview__head--plain">
