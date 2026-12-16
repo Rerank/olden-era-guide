@@ -6,7 +6,15 @@
  */
 
 export type Screen =
-  'home' | 'heroes' | 'skills' | 'spells' | 'artifacts' | 'calculator' | 'army' | 'rating'
+  | 'home'
+  | 'creatures'
+  | 'heroes'
+  | 'skills'
+  | 'spells'
+  | 'artifacts'
+  | 'calculator'
+  | 'army'
+  | 'rating'
 
 /** Группы в шапке: разделы справочника по игре и инструменты-калькуляторы. */
 export type ScreenGroup = 'reference' | 'tools'
@@ -25,6 +33,7 @@ type Route = {
 /** Порядок объявления — порядок пунктов в шапке и плиток на главной. */
 export const ROUTES: Record<Screen, Route> = {
   home: { path: '' },
+  creatures: { path: 'creatures/', group: 'reference' },
   heroes: { path: 'heroes/', group: 'reference' },
   skills: { path: 'skills/', group: 'reference' },
   spells: { path: 'spells/', group: 'reference' },

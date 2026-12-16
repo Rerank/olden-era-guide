@@ -2,16 +2,18 @@ import armyIcon from '../../assets/images/sections/Army_Comparison.webp'
 import artifactsIcon from '../../assets/images/sections/Artifacts.webp'
 import buildingsIcon from '../../assets/images/sections/Buildings.webp'
 import ratingIcon from '../../assets/images/sections/Creature_Ranking.webp'
+import creaturesIcon from '../../assets/images/sections/Creatures.webp'
 import calculatorIcon from '../../assets/images/sections/Damage_Calculator.webp'
 import heroesIcon from '../../assets/images/sections/Heroes.webp'
 import skillsIcon from '../../assets/images/sections/Skills.webp'
 import spellsIcon from '../../assets/images/sections/Spells.webp'
 import type { Screen } from '../../app/routes'
 import { ARTIFACT_SETS, ARTIFACTS } from '../../data/artifacts'
+import { CREATURE_TEMPLATES, FACTIONS } from '../../data/creatures'
 import { HEROES } from '../../data/heroes'
 import { SKILLS } from '../../data/skills'
 import { SCHOOLS, SPELLS } from '../../data/spells'
-import { t } from '../../i18n'
+import { fill, t } from '../../i18n'
 import { count } from '../../shared/plural'
 
 /** Экраны с плиткой на главной — все, кроме неё самой. */
@@ -31,7 +33,14 @@ type Tile = {
 const specCount = new Set(HEROES.map((hero) => hero.spec.en)).size
 const subskillCount = SKILLS.reduce((sum, skill) => sum + skill.subskills.length, 0)
 
+/** фракции без нейтралов: «6 фракций и нейтралы» */
+const factionCount = FACTIONS.filter((faction) => faction.id !== 'neutral').length
+
 export const TILES: Record<TileScreen, Tile> = {
+  creatures: {
+    icon: creaturesIcon,
+    count: `${count(CREATURE_TEMPLATES.length, t.creatures.count)} · ${fill(t.creatures.factions, { count: String(factionCount) })}`,
+  },
   heroes: {
     icon: heroesIcon,
     count: `${count(HEROES.length, t.heroes.count)} · ${count(specCount, t.heroes.specCount)}`,

@@ -12,6 +12,7 @@ import { army } from './army.ts'
 import { artifacts } from './artifacts.ts'
 import { calculator } from './calculator.ts'
 import { common } from './common.ts'
+import { creatures } from './creatures.ts'
 import { heroes } from './heroes.ts'
 import { home } from './home.ts'
 import { rating } from './rating.ts'
@@ -25,6 +26,7 @@ export const ru = {
   home,
   search,
   wiki,
+  creatures,
   heroes,
   spells,
   skills,

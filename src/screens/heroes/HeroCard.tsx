@@ -120,7 +120,12 @@ function Specialization({ hero }: { hero: Hero }) {
               <RichText text={spec.effect} />
             </p>
             {creature && (
-              <p className="hero-spec__creature">
+              <Link
+                to="creatures"
+                query={{ id: creature.id }}
+                state={CARD_STATE}
+                className="hero-spec__creature"
+              >
                 <img
                   className="hero-spec__creature-icon"
                   src={creatureIcon(creature.id)}
@@ -132,7 +137,7 @@ function Specialization({ hero }: { hero: Hero }) {
                 <span className="hero-spec__creature-meta">
                   {fill(t.heroes.creatureTier, { tier: ROMAN[creature.tier - 1] })}
                 </span>
-              </p>
+              </Link>
             )}
           </div>
         </div>
@@ -254,7 +259,14 @@ function Army({ hero }: { hero: Hero }) {
                 height={48}
                 loading="lazy"
               />
-              <span className="hero-army__name">{creature.name[lang]}</span>
+              <Link
+                to="creatures"
+                query={{ id: creature.id }}
+                state={CARD_STATE}
+                className="hero-army__name"
+              >
+                {creature.name[lang]}
+              </Link>
               <span className="hero-army__count">{unit.count}</span>
             </li>
           )

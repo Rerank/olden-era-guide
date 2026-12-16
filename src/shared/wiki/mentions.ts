@@ -1,6 +1,6 @@
 import { SKILLS } from '../../data/skills'
 import { SPELLS } from '../../data/spells'
-import type { Skill, Spell } from '../../data/types'
+import type { CreatureProperty, Skill, Spell } from '../../data/types'
 
 /**
  * Текст справочника → куски для отрисовки: упоминания других объектов
@@ -10,8 +10,15 @@ import type { Skill, Spell } from '../../data/types'
  * (shared/spells/spells.ts).
  */
 
-/** Что можно упомянуть в тексте. */
-export type Mention = { kind: 'skill'; skill: Skill } | { kind: 'spell'; spell: Spell }
+/**
+ * Что можно упомянуть в тексте. Свойство существ («Полёт», «Снайпер»)
+ * упоминают только тексты существ — оно ведёт не на страницу, а к фильтру
+ * списка «у кого ещё».
+ */
+export type Mention =
+  | { kind: 'skill'; skill: Skill }
+  | { kind: 'spell'; spell: Spell }
+  | { kind: 'prop'; prop: CreatureProperty }
 
 export type RichPart =
   | { kind: 'text'; text: string }

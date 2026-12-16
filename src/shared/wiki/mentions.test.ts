@@ -11,7 +11,13 @@ const flat = (parts: RichPart[]) =>
         ? part.text
         : part.kind === 'number'
           ? `[${part.text}]`
-          : `<${part.mention.kind === 'skill' ? part.mention.skill.id : part.mention.spell.id}>`,
+          : `<${
+              part.mention.kind === 'skill'
+                ? part.mention.skill.id
+                : part.mention.kind === 'spell'
+                  ? part.mention.spell.id
+                  : part.mention.prop.id
+            }>`,
     )
     .join('')
 

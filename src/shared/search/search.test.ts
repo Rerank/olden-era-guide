@@ -80,7 +80,8 @@ describe('поиск по справочнику', () => {
   })
 
   test('подсказка на месте: примеры из неё что-то находят', () => {
-    expect(shownEntries(search(SEARCH_ENTRIES, 'щит')).length).toBeGreaterThan(0)
-    expect(shownEntries(search(SEARCH_ENTRIES, 'воскреш')).length).toBeGreaterThan(0)
+    for (const example of ['дракон', 'счетовод', 'воскреш']) {
+      expect(shownEntries(search(SEARCH_ENTRIES, example)).length, example).toBeGreaterThan(0)
+    }
   })
 })

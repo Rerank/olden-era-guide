@@ -1,3 +1,4 @@
+import { PropMention } from '../creatures/PropMention'
 import { SkillMention } from '../skills/SkillMention'
 import { SpellMention } from '../spells/SpellText'
 import { parseRichText, type Candidate, type Mention } from './mentions'
@@ -37,5 +38,7 @@ function MentionLink({ mention, text }: { mention: Mention; text: string }) {
       return <SkillMention skill={mention.skill}>{text}</SkillMention>
     case 'spell':
       return <SpellMention spell={mention.spell}>{text}</SpellMention>
+    case 'prop':
+      return <PropMention prop={mention.prop}>{text}</PropMention>
   }
 }

@@ -42,6 +42,21 @@
   white-space: normal;
 }
 
+/* Упоминание-действие (свойство существ ставит фильтр) — кнопка
+   в виде ссылки: тот же цвет и пунктир */
+.wiki-mention--action {
+  padding: 0;
+  background: none;
+  border: 0;
+  font: inherit;
+  color: var(--color-attacker);
+  cursor: pointer;
+}
+
+.wiki-mention--action:hover {
+  color: var(--color-link-hover);
+}
+
 /* значки навыков — квадратные со скруглёнными углами */
 .wiki-mention__icon--square {
   border-radius: 3px;
@@ -76,6 +91,11 @@
 
 .wiki-preview__icon--square {
   border-radius: 4px;
+}
+
+/* только текст, без значка — свойство существ */
+.wiki-preview__head--text {
+  grid-template-columns: minmax(0, 1fr);
 }
 
 /* без числа справа — у всех, кроме заклинаний */

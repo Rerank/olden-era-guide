@@ -1,0 +1,556 @@
+/* ============================================================
+   Раздел «Существа»: прирост ранга в списке, фильтр свойств
+   меню «как в Excel», характеристики, свойства одной панелью,
+   способности, линия улучшения, найм и герои специализации.
+   Строка списка, портрет, подгруппы и ячейки характеристик —
+   как у героев: их стили подключает экран (heroes.css).
+   ============================================================ */
+
+/* Прирост ранга — справа от «I ранг»: одинаков у всего ранга фракции */
+.creature-subgroup__growth {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--color-text-meta);
+}
+
+/* Тексты игры абзацами: способность, свойство, тип атаки */
+.creature-text {
+  max-width: 62ch;
+  font-size: 16px;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.creature-text p + p {
+  margin-top: 6px;
+}
+
+/* Формула урона из текста игры: «[ 4 × численность отряда ]» */
+.formula-inline {
+  padding: 0 4px;
+  border: 1px solid var(--color-divider);
+  background-color: var(--color-field);
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+  white-space: nowrap;
+}
+
+/* ─────────────  prop-filter: свойства выпадающим меню  ─────────────
+   Как фильтр в Excel: кнопка с выбранным, под ней меню — поиск, список
+   с галочками и числом существ, «Сбросить» и «Готово» */
+
+.prop-filter {
+  position: relative;
+  min-width: 0;
+}
+
+.prop-filter__button {
+  gap: 10px;
+  max-width: 280px;
+}
+
+.prop-filter__value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.prop-filter__arrow {
+  font-size: 10px;
+}
+
+.prop-filter__menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 300px;
+  padding: 10px 0 12px;
+  background-color: var(--color-field);
+  border: 1px solid var(--color-border-strong);
+  box-shadow: 0 8px 24px rgba(32, 29, 24, 0.18);
+}
+
+.prop-filter__menu[hidden] {
+  display: none;
+}
+
+.prop-filter__menu--right {
+  left: auto;
+  right: 0;
+}
+
+.prop-filter__search {
+  height: 32px;
+  margin: 0 10px;
+  padding: 0 10px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 0;
+  background-color: var(--color-field);
+  font-family: var(--font-serif);
+  font-size: 15px;
+  color: var(--color-text);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.prop-filter__search::placeholder {
+  color: var(--color-text-disabled);
+}
+
+.prop-filter__list {
+  max-height: 340px;
+  overflow-y: auto;
+  border-top: 1px dotted var(--color-divider-dot);
+  border-bottom: 1px dotted var(--color-divider-dot);
+}
+
+/* строка: галочка, название, число существ справа */
+.prop-filter__item {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 12px;
+  font-size: 15px;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.prop-filter__item:hover {
+  background-color: var(--color-row-hover);
+}
+
+.prop-filter__item[hidden] {
+  display: none;
+}
+
+.prop-filter__item input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--color-attacker);
+}
+
+.prop-filter__count {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-text-meta);
+}
+
+.prop-filter__empty {
+  padding: 10px 12px;
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.prop-filter__hint {
+  padding: 0 12px;
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--color-text-muted);
+}
+
+.prop-filter__actions {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 12px;
+}
+
+@media (max-width: 600px) {
+  /* меню — снизу на всю ширину: от кнопки справа ему не хватило бы места */
+  .prop-filter__menu {
+    position: fixed;
+    top: auto;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    z-index: 60;
+    width: auto;
+    max-height: 78vh;
+  }
+
+  .prop-filter__list {
+    flex: 1;
+    min-height: 0;
+    max-height: none;
+  }
+
+  .prop-filter__item {
+    padding: 8px 12px; /* под палец */
+  }
+
+  .prop-filter__button {
+    max-width: 220px;
+  }
+}
+
+/* ─────────────  creature-stats: шесть характеристик  ─────────────
+   Ячейки — как у героев (hero-stats), только их шесть */
+
+.creature-stats {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+/* Боевой дух и удача — строкой ниже: обычно 0, важен диапазон */
+.creature-stats__more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  margin-top: 12px;
+  font-size: 15px;
+  color: var(--color-text-label);
+}
+
+.creature-stats__range {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-text-meta);
+}
+
+/* ─────────────  creature-section: секции карточки существа  ─────────────
+   Заголовок — как у панелей проекта («Существа» над списком): прописные
+   с разрядкой, жирный, линия под ним, — только тёмный. Так его не спутать
+   с именами свойств и способностей: у тех обычный регистр */
+
+.creature-section {
+  margin-top: 30px;
+}
+
+.creature-section__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 12px;
+  margin-bottom: 12px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--color-border-strong);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--color-text);
+}
+
+/* число способностей и пояснение — не прописными и тише */
+.creature-section__count,
+.creature-section__note {
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--color-text-meta);
+}
+
+.creature-section__count {
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.creature-section__note {
+  font-size: 14px;
+}
+
+/* ─────────────  creature-traits: свойства одной панелью  ─────────────
+   Справка «что за существо»: тип атаки, передвижение, общие свойства,
+   тип существа. Тёмная бумага с рамкой (как набор у артефактов) и шрифт
+   мельче — чтобы не сливалось со способностями ниже: те без подложки
+   и крупнее, они главное в карточке */
+
+.creature-traits {
+  margin: 0;
+  padding: 3px 16px;
+  background-color: var(--color-row-hover);
+  border: 1px solid var(--color-divider);
+}
+
+/* название слева, текст справа */
+.creature-traits__row {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  gap: 12px;
+  padding: 7px 0;
+}
+
+.creature-traits__row + .creature-traits__row {
+  border-top: 1px dotted var(--color-divider-dot);
+}
+
+.creature-traits__name {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--color-text-label);
+}
+
+/* «атака», «передвижение», «тип существа» — что это за строка */
+.creature-traits__kind {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-text-meta);
+}
+
+.creature-traits__text {
+  max-width: 62ch;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--color-text-muted);
+  text-wrap: pretty;
+}
+
+.creature-traits__text p + p {
+  margin-top: 4px;
+}
+
+/* «все 8 существ ›» — фильтр списка по свойству */
+.creature-traits__who {
+  display: block;
+  margin-top: 3px;
+  padding: 0;
+  background: none;
+  border: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--color-text-label);
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.creature-traits__who:hover {
+  color: var(--color-attacker);
+}
+
+/* Ответный удар — синей чертой, как ответный удар в калькуляторе */
+.creature-attack__counter {
+  margin-top: 6px;
+  padding-left: 8px;
+  border-left: 3px solid var(--color-defender);
+  color: var(--color-text-label);
+}
+
+/* ─────────────  creature-skills: собственные способности  ─────────────
+   Главный список карточки: имя, строка меток, текст. Метки — обычным
+   шрифтом через «•», без рамок и мелкого моноширинного: тонкий серый
+   текст между чёрным дробил способность на куски */
+
+.creature-skills {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.creature-skills__item {
+  padding: 12px 0;
+}
+
+.creature-skills__item:first-child {
+  padding-top: 0;
+}
+
+.creature-skills__item + .creature-skills__item {
+  border-top: 1px dotted var(--color-divider-dot);
+}
+
+.creature-skills__name {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+/* тип · концентрация · перезарядка · условия */
+.creature-skills__meta {
+  margin: 2px 0 6px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--color-text-muted);
+}
+
+/* метка не рвётся посередине: «перезарядка» и «1» — на одной строке */
+.creature-skills__meta span {
+  white-space: nowrap;
+}
+
+/* между метками пробел (место переноса) и «•»: отступ слева меньше —
+   пробел его уже дал */
+.creature-skills__meta span + span::before {
+  content: '•';
+  margin: 0 7px 0 3px;
+  color: var(--color-text-meta);
+}
+
+/* ─────────────  creature-line: линия улучшения таблицей  ───────────── */
+
+.creature-line {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.creature-line th,
+.creature-line td {
+  padding: 6px 8px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.creature-line thead th {
+  padding-top: 0;
+  border-bottom: 1px solid var(--color-divider);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-meta);
+}
+
+/* подписи столбцов и так видны — без пунктира под сокращением */
+.creature-line abbr[title] {
+  text-decoration: none;
+}
+
+.creature-line tbody tr + tr {
+  border-top: 1px dotted var(--color-divider-dot);
+}
+
+.creature-line th[scope='row'],
+.creature-line .creature-line__name-head {
+  padding-left: 0;
+  text-align: left;
+  white-space: normal;
+}
+
+.creature-line td {
+  font-family: var(--font-mono);
+  font-size: 14px;
+}
+
+.creature-line__row--current {
+  background-color: var(--color-row-selected);
+}
+
+.creature-line__row--current th[scope='row'] {
+  box-shadow: inset 3px 0 0 var(--color-attacker);
+  padding-left: 8px;
+}
+
+.creature-line__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.creature-line__name {
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+
+.creature-line__row--current .creature-line__name {
+  text-decoration: none;
+}
+
+.creature-line__icon {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--color-border);
+  border-radius: 3px;
+}
+
+/* выросло после улучшения — зелёным, как посчитанное в заклинаниях */
+.creature-line__up {
+  font-weight: 700;
+  color: var(--color-computed);
+}
+
+.creature-line__down {
+  color: var(--color-attacker);
+}
+
+/* ─────────────  Найм  ───────────── */
+
+.creature-hire {
+  font-size: 16px;
+}
+
+/* герои со специализацией на линии — ссылками с портретом, как «Та же
+   специализация» у героев, только без своей подписи: она в заголовке */
+.creature-heroes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  font-size: 15px;
+}
+
+@media (max-width: 600px) {
+  /* шесть ячеек — в два ряда по три */
+  .creature-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 14px;
+  }
+
+  .creature-stats .hero-stats__cell:nth-child(3n + 1) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  /* свойство — название над текстом */
+  .creature-traits {
+    padding: 2px 12px;
+  }
+
+  .creature-traits__row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+
+  .creature-skills__name {
+    font-size: 17px;
+  }
+
+  .creature-section__title {
+    font-size: 14px;
+    letter-spacing: 0.12em;
+  }
+
+  .creature-text {
+    font-size: 15px;
+  }
+
+  /* таблица линии: без значков и с узкими столбцами */
+  .creature-line th,
+  .creature-line td {
+    padding: 5px 4px;
+  }
+
+  .creature-line td {
+    font-size: 12px;
+  }
+
+  .creature-line thead th {
+    font-size: 10px;
+    letter-spacing: 0.02em;
+  }
+
+  .creature-line__icon {
+    display: none;
+  }
+
+  .creature-line__link {
+    font-size: 13px;
+  }
+}

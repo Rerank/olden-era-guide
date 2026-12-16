@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { Link } from '../../app/Link'
 import type { Query } from '../../app/router'
@@ -7,12 +7,24 @@ import { HOVER, matches } from '../media'
 import { CARD_STATE } from './useWikiSelection'
 import './wiki-mention.css'
 
-type Props = {
-  /** раздел объекта */
-  to: Screen
-  id: string
-  /** ещё параметры адреса: поднавык, который подсветить в карточке навыка */
-  query?: Query
+type Target =
+  | {
+      /** раздел объекта */
+      to: Screen
+      id: string
+      /** ещё параметры адреса: поднавык, который подсветить в карточке навыка */
+      query?: Query
+      action?: never
+    }
+  | {
+      to?: never
+      id?: never
+      query?: never
+      /** не переход, а действие: свойство существ ставит фильтр списка «у кого ещё» */
+      action: () => void
+    }
+
+type Props = Target & {
   icon?: string
   /** квадратная иконка со скруглёнными углами — у навыков; круглые медальоны — без неё */
   square?: boolean
@@ -31,13 +43,15 @@ type Props = {
 /**
  * Упоминание объекта в тексте — ссылка с иконкой: «Паутина» в описании
  * заклинания, навык в карточке героя. Ведёт к объекту в его разделе — как
- * переход: «Назад» вернёт. При наведении мышью всплывает мини-карточка,
- * чтобы узнать главное, не уходя со страницы.
+ * переход: «Назад» вернёт. Свойство существ вместо перехода ставит фильтр
+ * (action) — тогда это кнопка того же вида. При наведении мышью всплывает
+ * мини-карточка, чтобы узнать главное, не уходя со страницы.
  */
 export function WikiMention({
   to,
   id,
   query,
+  action,
   icon,
   square,
   label,
@@ -48,31 +62,59 @@ export function WikiMention({
   // где ссылка на экране, пока над ней мышь; null — мини-карточки нет
   const [anchor, setAnchor] = useState<DOMRect | null>(null)
 
+  const shared = {
+    className: [
+      'wiki-mention',
+      label && 'wiki-mention--icon',
+      action && 'wiki-mention--action',
+      className,
+    ]
+      .filter(Boolean)
+      .join(' '),
+    'aria-label': label,
+    onMouseEnter: (event: MouseEvent<HTMLElement>) => {
+      if (matches(HOVER)) setAnchor(event.currentTarget.getBoundingClientRect())
+    },
+    onMouseLeave: () => setAnchor(null),
+  }
+
+  const content = (
+    <>
+      {icon && (
+        <img
+          className={'wiki-mention__icon' + (square ? ' wiki-mention__icon--square' : '')}
+          src={icon}
+          alt=""
+        />
+      )}
+      {children}
+    </>
+  )
+
   return (
     <>
-      <Link
-        to={to}
-        query={{ id, ...query }}
-        state={CARD_STATE}
-        className={['wiki-mention', label && 'wiki-mention--icon', className]
-          .filter(Boolean)
-          .join(' ')}
-        aria-label={label}
-        onMouseEnter={(event) => {
-          if (matches(HOVER)) setAnchor(event.currentTarget.getBoundingClientRect())
-        }}
-        onMouseLeave={() => setAnchor(null)}
-        onClick={() => setAnchor(null)}
-      >
-        {icon && (
-          <img
-            className={'wiki-mention__icon' + (square ? ' wiki-mention__icon--square' : '')}
-            src={icon}
-            alt=""
-          />
-        )}
-        {children}
-      </Link>
+      {action ? (
+        <button
+          type="button"
+          {...shared}
+          onClick={() => {
+            setAnchor(null)
+            action()
+          }}
+        >
+          {content}
+        </button>
+      ) : (
+        <Link
+          to={to}
+          query={{ id, ...query }}
+          state={CARD_STATE}
+          {...shared}
+          onClick={() => setAnchor(null)}
+        >
+          {content}
+        </Link>
+      )}
 
       {anchor && <WikiPreview anchor={anchor}>{preview}</WikiPreview>}
     </>

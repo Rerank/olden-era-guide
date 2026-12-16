@@ -1,9 +1,20 @@
 import { ARTIFACT_SETS, ARTIFACTS } from '../../data/artifacts'
+import { CREATURE_PROPERTIES, MOVEMENT } from '../../data/creatureDetails'
+import { CREATURE_TEMPLATES } from '../../data/creatures'
 import { HEROES } from '../../data/heroes'
 import { SKILLS } from '../../data/skills'
 import { SPELLS } from '../../data/spells'
 import { fill, lang, t } from '../../i18n'
 import { artifactById, artifactIcon, slotName } from '../artifacts/artifacts'
+import { creatureIcon } from '../creatures/creatureIcons'
+import { plainText } from '../creatures/creatureMarkup'
+import {
+  abilitiesOf,
+  attackGroup,
+  FAMILIES,
+  FAMILY_COUNT,
+  factionName,
+} from '../creatures/creatures'
 import { heroFactionName, heroIcon } from '../heroes/heroes'
 import { count } from '../plural'
 import { ROMAN } from '../roman'
@@ -22,6 +33,40 @@ import { normalizeName, type SearchEntry } from './search'
  * в search.ts.
  */
 export const SEARCH_ENTRIES: SearchEntry[] = [
+  // существо находят имя и, ниже, тексты его способностей
+  ...CREATURE_TEMPLATES.map((creature): SearchEntry => ({
+    type: 'creature',
+    screen: 'creatures',
+    query: { id: creature.id },
+    title: creature.name.ru,
+    icon: creatureIcon(creature.id),
+    square: true,
+    meta: fill(t.search.meta.creature, {
+      faction: factionName(creature),
+      tier: ROMAN[creature.tier - 1],
+      attack: t.creatures.attackGroups[attackGroup(creature)].toLocaleLowerCase(lang),
+    }),
+    name: normalizeName(`${creature.name.ru} ${creature.name.en}`),
+    text: abilitiesOf(creature)
+      .map((ability) => `${ability.ru}: ${plainText(ability.text)}`)
+      .join(' · '),
+  })),
+  // свойство («дуэлянт», «полёт») — выбор ставит фильтр списка существ
+  ...FAMILIES.map((family): SearchEntry => {
+    const props = CREATURE_PROPERTIES.filter((prop) => prop.family === family)
+    const move = MOVEMENT.find((item) => item.ru === family)
+    return {
+      type: 'prop',
+      screen: 'creatures',
+      query: { prop: family },
+      title: family,
+      meta: fill(t.search.meta.prop, {
+        count: count(FAMILY_COUNT.get(family) ?? 0, t.creatures.count),
+      }),
+      name: normalizeName([family, ...props.map((prop) => prop.en)].join(' ')),
+      text: plainText(move ? move.text : props[0].text),
+    }
+  }),
   // героя находит и его специализация: в игре героя выбирают по ней
   ...HEROES.map((hero): SearchEntry => ({
     type: 'hero',

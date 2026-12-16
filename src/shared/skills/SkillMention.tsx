@@ -1,11 +1,12 @@
 import type { Skill, Subskill } from '../../data/types'
 import { RichText } from '../wiki/RichText'
 import { WikiMention } from '../wiki/WikiMention'
-import { accessText, categoryName, parentOf, skillIcon, subskillPlace } from './skills'
+import { accessTag, categoryName, parentOf, skillIcon, subskillPlace } from './skills'
 
 /**
  * Упоминание навыка — ссылка с иконкой на него в разделе «Навыки»
- * и мини-карточкой: категория, кому доступен, эффект базового уровня.
+ * и мини-карточкой: категория, кому доступен (коротко: «воины», «Храм»),
+ * эффект базового уровня.
  */
 export function SkillMention({
   skill,
@@ -30,7 +31,7 @@ export function SkillMention({
             <div>
               <p className="wiki-preview__name">{skill.ru}</p>
               <p className="wiki-preview__meta">
-                {[categoryName(skill), accessText(skill)].filter(Boolean).join(' · ')}
+                {[categoryName(skill), accessTag(skill)].filter(Boolean).join(' · ')}
               </p>
             </div>
           </div>
