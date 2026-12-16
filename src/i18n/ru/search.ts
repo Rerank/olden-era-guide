@@ -20,6 +20,8 @@ export const search = {
 
   /** группы совпадений по названию — ключи SearchType из shared/search/search.ts */
   groups: {
+    skill: 'Навыки',
+    subskill: 'Поднавыки',
     spell: 'Заклинания',
   },
   /** строка под названием */

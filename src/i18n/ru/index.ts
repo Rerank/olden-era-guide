@@ -14,6 +14,7 @@ import { common } from './common.ts'
 import { home } from './home.ts'
 import { rating } from './rating.ts'
 import { search } from './search.ts'
+import { skills } from './skills.ts'
 import { spells } from './spells.ts'
 import { wiki } from './wiki.ts'
 
@@ -23,6 +24,7 @@ export const ru = {
   search,
   wiki,
   spells,
+  skills,
   calculator,
   army,
   rating,

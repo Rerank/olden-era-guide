@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { Link } from '../../app/Link'
+import type { Query } from '../../app/router'
 import type { Screen } from '../../app/routes'
 import { HOVER, matches } from '../media'
 import { CARD_STATE } from './useWikiSelection'
@@ -10,6 +11,8 @@ type Props = {
   /** раздел объекта */
   to: Screen
   id: string
+  /** ещё параметры адреса: поднавык, который подсветить в карточке навыка */
+  query?: Query
   icon?: string
   /** квадратная иконка со скруглёнными углами — у навыков; круглые медальоны — без неё */
   square?: boolean
@@ -24,7 +27,7 @@ type Props = {
  * переход: «Назад» вернёт. При наведении мышью всплывает мини-карточка,
  * чтобы узнать главное, не уходя со страницы.
  */
-export function WikiMention({ to, id, icon, square, preview, children }: Props) {
+export function WikiMention({ to, id, query, icon, square, preview, children }: Props) {
   // где ссылка на экране, пока над ней мышь; null — мини-карточки нет
   const [anchor, setAnchor] = useState<DOMRect | null>(null)
 
@@ -32,7 +35,7 @@ export function WikiMention({ to, id, icon, square, preview, children }: Props) 
     <>
       <Link
         to={to}
-        query={{ id }}
+        query={{ id, ...query }}
         state={CARD_STATE}
         className="wiki-mention"
         onMouseEnter={(event) => {

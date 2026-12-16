@@ -2,8 +2,10 @@ import armyIcon from '../../assets/images/sections/Army_Comparison.webp'
 import buildingsIcon from '../../assets/images/sections/Buildings.webp'
 import ratingIcon from '../../assets/images/sections/Creature_Ranking.webp'
 import calculatorIcon from '../../assets/images/sections/Damage_Calculator.webp'
+import skillsIcon from '../../assets/images/sections/Skills.webp'
 import spellsIcon from '../../assets/images/sections/Spells.webp'
 import type { Screen } from '../../app/routes'
+import { SKILLS } from '../../data/skills'
 import { SCHOOLS, SPELLS } from '../../data/spells'
 import { t } from '../../i18n'
 import { count } from '../../shared/plural'
@@ -22,7 +24,13 @@ type Tile = {
 }
 
 /** Иконки и числа плиток; название и описание — в словаре, t.home.tiles. */
+const subskillCount = SKILLS.reduce((sum, skill) => sum + skill.subskills.length, 0)
+
 export const TILES: Record<TileScreen, Tile> = {
+  skills: {
+    icon: skillsIcon,
+    count: `${count(SKILLS.length, t.skills.count)} · ${count(subskillCount, t.skills.subskillCount)}`,
+  },
   spells: {
     icon: spellsIcon,
     count: `${count(SPELLS.length, t.spells.count)} · ${count(SCHOOLS.length, t.home.counts.schools)}`,

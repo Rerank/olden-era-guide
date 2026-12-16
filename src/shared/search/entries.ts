@@ -1,6 +1,8 @@
+import { SKILLS } from '../../data/skills'
 import { SPELLS } from '../../data/spells'
 import { fill, t } from '../../i18n'
 import { ROMAN } from '../roman'
+import { parentOf, skillIcon, subskillPlace } from '../skills/skills'
 import { spellIcon } from '../spells/spellIcons'
 import { normalizeName, type SearchEntry } from './search'
 
@@ -27,5 +29,27 @@ export const SEARCH_ENTRIES: SearchEntry[] = [
     }),
     name: normalizeName(`${spell.ru} ${spell.en}`),
     text: [...spell.levels, spell.masterful].filter(Boolean).join(' · '),
+  })),
+  ...SKILLS.map((skill): SearchEntry => ({
+    type: 'skill',
+    screen: 'skills',
+    query: { id: skill.id },
+    title: skill.ru,
+    icon: skillIcon(skill.levels[0].icon),
+    meta: skill.summary,
+    name: normalizeName(`${skill.ru} ${skill.en}`),
+    text: skill.levels.map((level) => level.effect).join(' · '),
+  })),
+  // поднавык открывается карточкой своего навыка, где он подсвечен
+  ...SKILLS.flatMap((skill) => skill.subskills).map((sub): SearchEntry => ({
+    type: 'subskill',
+    screen: 'skills',
+    query: { id: parentOf(sub).id, sub: sub.id },
+    title: sub.ru,
+    icon: skillIcon(sub.icon),
+    square: true,
+    meta: subskillPlace(sub),
+    name: normalizeName(`${sub.ru} ${sub.en}`),
+    text: sub.effect,
   })),
 ]

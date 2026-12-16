@@ -49,6 +49,15 @@
   height: 40px;
 }
 
+.wiki-preview__icon--square {
+  border-radius: 4px;
+}
+
+/* без числа справа — у всех, кроме заклинаний */
+.wiki-preview__head--plain {
+  grid-template-columns: 40px minmax(0, 1fr);
+}
+
 .wiki-preview__name {
   font-size: 17px;
   font-weight: 700;

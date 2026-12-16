@@ -16,6 +16,10 @@ export const common = {
       nav: 'Главная',
       documentTitle: 'Справочник по игре — HoMM: Olden Era',
     },
+    skills: {
+      nav: 'Навыки',
+      documentTitle: 'Навыки — справочник HoMM: Olden Era',
+    },
     spells: {
       nav: 'Заклинания',
       documentTitle: 'Заклинания — справочник HoMM: Olden Era',

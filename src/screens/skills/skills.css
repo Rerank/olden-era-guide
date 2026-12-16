@@ -1,0 +1,226 @@
+/* ============================================================
+   Раздел «Навыки»: уровни и поднавыки деревом в карточке
+   и чужие поднавыки, которые навык усиливает. Строка списка —
+   общая wiki-row: иконка и текст, без столбцов чисел.
+   ============================================================ */
+
+/* ─────────────  skill-tree: уровни и поднавыки деревом  ─────────────
+   Уровень — строка: иконка, название, эффект. Его поднавыки — ветка под ним:
+   вертикальная черта идёт от центра иконки уровня, к каждому поднавыку от неё
+   отходит короткая черта. Черты не заходят на иконки — между ними зазор. */
+
+.skill-tree {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skill-tree__level + .skill-tree__level {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px dotted var(--color-divider-dot);
+}
+
+/* Иконка слева на две строки, справа — название уровня, под ним эффект */
+.skill-tree__head {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  align-items: center;
+  gap: 1px 12px;
+  padding: 4px 0;
+}
+
+/* Иконка уровня крупнее иконки поднавыка: уровень — главное, поднавык — ветка */
+.skill-tree__icon {
+  grid-row: span 2;
+  width: 48px;
+  height: 48px;
+}
+
+.skill-tree__name {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-text-meta);
+}
+
+.skill-tree__text {
+  font-size: 16px;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+/* Ветка: черта по центру иконки уровня (48px / 2) */
+.skill-tree__branch {
+  --branch-x: 23px; /* где проходит вертикальная черта */
+  --branch-indent: 18px; /* от черты до строки поднавыка (иконка — ещё на 8px отбивки) */
+  --branch-tick: 20px; /* горизонтальная черта: до иконки остаётся зазор 6px */
+  --branch-mid: 22px; /* середина иконки поднавыка от верха строки: 6 + 32 / 2 */
+
+  margin-left: var(--branch-x);
+}
+
+.skill-tree__caption,
+.subskill-row {
+  position: relative;
+  padding-left: var(--branch-indent);
+}
+
+/* вертикальная черта — у подписи и у каждого поднавыка, кроме хвоста последнего */
+.skill-tree__caption::before,
+.subskill-row::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-left: 1px solid var(--color-border);
+}
+
+/* последний поднавык: черта доходит только до своей горизонтальной — «└» */
+.subskill-row:last-child::before {
+  bottom: auto;
+  height: var(--branch-mid);
+}
+
+/* горизонтальная черта к иконке поднавыка */
+.subskill-row::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: var(--branch-mid);
+  width: var(--branch-tick);
+  border-top: 1px solid var(--color-border);
+}
+
+.skill-tree__caption {
+  padding-top: 2px;
+  padding-bottom: 2px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-text-meta);
+}
+
+.skill-tree__subskills {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Поднавык: иконка и текст. Подложка — только у подсвеченного */
+.subskill-row__inner {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+  padding: 6px 8px;
+}
+
+.subskill-row__icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
+}
+
+.subskill-row__name {
+  margin: 0; /* у h4 свои отступы: base.css сбрасывает только h1–h3 */
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.subskill-row__effect {
+  max-width: 62ch;
+  margin-top: 2px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--color-text-label);
+  text-wrap: pretty;
+}
+
+/* «×2 с навыком …» и «Даёт заклинание …» — строкой под эффектом */
+.subskill-row__extra {
+  margin-top: 3px;
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.subskill-row__times {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--color-power);
+}
+
+/* Поднавык, открытый по ссылке или из поиска: вспыхивает и остаётся отмеченным */
+.subskill-row--highlight .subskill-row__inner {
+  background-color: var(--color-row-selected);
+  box-shadow: inset 3px 0 0 var(--color-attacker);
+  animation: subskill-found 1.2s ease-out;
+}
+
+@keyframes subskill-found {
+  from {
+    background-color: var(--color-mark);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .subskill-row--highlight .subskill-row__inner {
+    animation: none;
+  }
+}
+
+/* ─────────────  Чужие поднавыки, которые этот навык усиливает  ───────────── */
+
+.synergy {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 16px;
+}
+
+.synergy__parent {
+  margin-left: 6px;
+  font-size: 14px;
+  color: var(--color-text-meta);
+}
+
+@media (max-width: 600px) {
+  .skill-tree__head {
+    grid-template-columns: 40px minmax(0, 1fr);
+    column-gap: 10px;
+  }
+
+  .skill-tree__icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .skill-tree__text {
+    font-size: 15px;
+  }
+
+  .skill-tree__branch {
+    --branch-x: 19px;
+    --branch-indent: 12px;
+    --branch-tick: 11px;
+    --branch-mid: 20px; /* 6 + 28 / 2 */
+  }
+
+  .subskill-row__inner {
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: 10px;
+    padding: 6px 4px;
+  }
+
+  .subskill-row__icon {
+    width: 28px;
+    height: 28px;
+  }
+
+  .subskill-row__effect {
+    font-size: 14px;
+  }
+}

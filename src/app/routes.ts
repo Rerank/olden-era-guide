@@ -5,7 +5,7 @@
  * (зачем — см. там). Компоненты экранов подключает App.tsx.
  */
 
-export type Screen = 'home' | 'spells' | 'calculator' | 'army' | 'rating'
+export type Screen = 'home' | 'skills' | 'spells' | 'calculator' | 'army' | 'rating'
 
 /** Группы в шапке: разделы справочника по игре и инструменты-калькуляторы. */
 export type ScreenGroup = 'reference' | 'tools'
@@ -24,6 +24,7 @@ type Route = {
 /** Порядок объявления — порядок пунктов в шапке и плиток на главной. */
 export const ROUTES: Record<Screen, Route> = {
   home: { path: '' },
+  skills: { path: 'skills/', group: 'reference' },
   spells: { path: 'spells/', group: 'reference' },
   calculator: { path: 'calculator/', group: 'tools' },
   army: { path: 'army/', group: 'tools' },

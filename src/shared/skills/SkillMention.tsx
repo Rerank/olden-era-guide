@@ -1,0 +1,73 @@
+import type { Skill, Subskill } from '../../data/types'
+import { RichText } from '../wiki/RichText'
+import { WikiMention } from '../wiki/WikiMention'
+import { accessText, categoryName, parentOf, skillIcon, subskillPlace } from './skills'
+
+/**
+ * Упоминание навыка — ссылка с иконкой на него в разделе «Навыки»
+ * и мини-карточкой: категория, кому доступен, эффект базового уровня.
+ */
+export function SkillMention({ skill, children }: { skill: Skill; children?: string }) {
+  return (
+    <WikiMention
+      to="skills"
+      id={skill.id}
+      icon={skillIcon(skill.levels[0].icon)}
+      preview={
+        <>
+          <div className="wiki-preview__head wiki-preview__head--plain">
+            <img className="wiki-preview__icon" src={skillIcon(skill.levels[2].icon)} alt="" />
+            <div>
+              <p className="wiki-preview__name">{skill.ru}</p>
+              <p className="wiki-preview__meta">
+                {[categoryName(skill), accessText(skill)].filter(Boolean).join(' · ')}
+              </p>
+            </div>
+          </div>
+          <p className="wiki-preview__text">
+            <RichText text={skill.levels[0].effect} />
+          </p>
+        </>
+      }
+    >
+      {children ?? skill.ru}
+    </WikiMention>
+  )
+}
+
+/**
+ * Упоминание поднавыка — ссылка на его навык с подсвеченным поднавыком
+ * (`skills/?id=offense&sub=archery`) и мини-карточкой: где его выбирают
+ * и что он даёт.
+ */
+export function SubskillMention({ sub, children }: { sub: Subskill; children?: string }) {
+  return (
+    <WikiMention
+      to="skills"
+      id={parentOf(sub).id}
+      query={{ sub: sub.id }}
+      icon={skillIcon(sub.icon)}
+      square
+      preview={
+        <>
+          <div className="wiki-preview__head wiki-preview__head--plain">
+            <img
+              className="wiki-preview__icon wiki-preview__icon--square"
+              src={skillIcon(sub.icon)}
+              alt=""
+            />
+            <div>
+              <p className="wiki-preview__name">{sub.ru}</p>
+              <p className="wiki-preview__meta">{subskillPlace(sub)}</p>
+            </div>
+          </div>
+          <p className="wiki-preview__text">
+            <RichText text={sub.effect} />
+          </p>
+        </>
+      }
+    >
+      {children ?? sub.ru}
+    </WikiMention>
+  )
+}
