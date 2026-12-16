@@ -2,6 +2,7 @@ import { ARTIFACT_SETS, ARTIFACTS } from '../../data/artifacts'
 import { CREATURE_PROPERTIES, MOVEMENT } from '../../data/creatureDetails'
 import { CREATURE_TEMPLATES } from '../../data/creatures'
 import { HEROES } from '../../data/heroes'
+import { LAWS } from '../../data/laws'
 import { SKILLS } from '../../data/skills'
 import { SPELLS } from '../../data/spells'
 import { fill, lang, t } from '../../i18n'
@@ -16,6 +17,7 @@ import {
   factionName,
 } from '../creatures/creatures'
 import { heroFactionName, heroIcon } from '../heroes/heroes'
+import { lawIcon } from '../laws/lawIcons'
 import { count } from '../plural'
 import { ROMAN } from '../roman'
 import { parentOf, skillIcon, subskillPlace } from '../skills/skills'
@@ -117,6 +119,22 @@ export const SEARCH_ENTRIES: SearchEntry[] = [
     meta: subskillPlace(sub),
     name: normalizeName(`${sub.ru} ${sub.en}`),
     text: sub.effect,
+  })),
+  // закон открывается деревом своей фракции, где он подсвечен
+  ...LAWS.map((law): SearchEntry => ({
+    type: 'law',
+    screen: 'laws',
+    query: { faction: law.faction, law: law.id },
+    title: law.ru,
+    icon: lawIcon(law.icon),
+    square: true,
+    meta: fill(t.search.meta.law, {
+      faction: t.laws.genitive[law.faction as keyof typeof t.laws.genitive],
+      rank: ROMAN[law.rank - 1],
+      category: t.search.meta.lawCategories[law.category],
+    }),
+    name: normalizeName(`${law.ru} ${law.en}`),
+    text: law.effect,
   })),
   ...ARTIFACTS.map((artifact): SearchEntry => ({
     type: 'artifact',

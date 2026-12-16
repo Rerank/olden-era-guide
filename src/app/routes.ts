@@ -11,6 +11,7 @@ export type Screen =
   | 'heroes'
   | 'skills'
   | 'spells'
+  | 'laws'
   | 'artifacts'
   | 'calculator'
   | 'army'
@@ -37,6 +38,7 @@ export const ROUTES: Record<Screen, Route> = {
   heroes: { path: 'heroes/', group: 'reference' },
   skills: { path: 'skills/', group: 'reference' },
   spells: { path: 'spells/', group: 'reference' },
+  laws: { path: 'laws/', group: 'reference' },
   artifacts: { path: 'artifacts/', group: 'reference' },
   calculator: { path: 'calculator/', group: 'tools' },
   army: { path: 'army/', group: 'tools' },

@@ -5,12 +5,14 @@ import ratingIcon from '../../assets/images/sections/Creature_Ranking.webp'
 import creaturesIcon from '../../assets/images/sections/Creatures.webp'
 import calculatorIcon from '../../assets/images/sections/Damage_Calculator.webp'
 import heroesIcon from '../../assets/images/sections/Heroes.webp'
+import lawsIcon from '../../assets/images/sections/Laws.webp'
 import skillsIcon from '../../assets/images/sections/Skills.webp'
 import spellsIcon from '../../assets/images/sections/Spells.webp'
 import type { Screen } from '../../app/routes'
 import { ARTIFACT_SETS, ARTIFACTS } from '../../data/artifacts'
 import { CREATURE_TEMPLATES, FACTIONS } from '../../data/creatures'
 import { HEROES } from '../../data/heroes'
+import { LAWS } from '../../data/laws'
 import { SKILLS } from '../../data/skills'
 import { SCHOOLS, SPELLS } from '../../data/spells'
 import { fill, t } from '../../i18n'
@@ -52,6 +54,10 @@ export const TILES: Record<TileScreen, Tile> = {
   spells: {
     icon: spellsIcon,
     count: `${count(SPELLS.length, t.spells.count)} · ${count(SCHOOLS.length, t.home.counts.schools)}`,
+  },
+  laws: {
+    icon: lawsIcon,
+    count: `${count(LAWS.length, t.laws.count)} · ${count(new Set(LAWS.map((law) => law.faction)).size, t.laws.factionCount)}`,
   },
   artifacts: {
     icon: artifactsIcon,

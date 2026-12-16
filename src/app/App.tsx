@@ -36,6 +36,9 @@ const SCREEN_COMPONENTS: Record<Screen, LazyExoticComponent<ComponentType>> = {
   spells: lazy(() =>
     import('../screens/spells/SpellsScreen').then((module) => ({ default: module.SpellsScreen })),
   ),
+  laws: lazy(() =>
+    import('../screens/laws/LawsScreen').then((module) => ({ default: module.LawsScreen })),
+  ),
   artifacts: lazy(() =>
     import('../screens/artifacts/ArtifactsScreen').then((module) => ({
       default: module.ArtifactsScreen,

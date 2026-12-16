@@ -26,6 +26,7 @@ export const search = {
     skill: 'Навыки',
     subskill: 'Поднавыки',
     spell: 'Заклинания',
+    law: 'Законы',
     artifact: 'Артефакты',
     set: 'Наборы',
   },
@@ -38,6 +39,9 @@ export const search = {
     prop: 'Свойство · {count}',
     /** «Храм · воин · Путник» */
     hero: '{faction} · {type} · {spec}',
+    /** «Закон Храма · ранг I · фракция» */
+    law: 'Закон {faction} · ранг {rank} · {category}',
+    lawCategories: { faction: 'фракция', army: 'армия' },
     /** «Редкий · шлем» */
     artifact: '{rarity} · {slot}',
   },

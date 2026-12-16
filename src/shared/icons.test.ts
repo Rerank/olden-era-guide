@@ -1,10 +1,12 @@
 import { describe, expect, test } from 'vitest'
 import { ARTIFACTS } from '../data/artifacts'
 import { HEROES } from '../data/heroes'
+import { LAWS } from '../data/laws'
 import { SKILLS } from '../data/skills'
 import { SPELLS } from '../data/spells'
 import { artifactIcon } from './artifacts/artifacts'
 import { heroIcon } from './heroes/heroes'
+import { lawIcon } from './laws/lawIcons'
 import { skillIcon } from './skills/skills'
 import { spellIcon } from './spells/spellIcons'
 
@@ -37,5 +39,9 @@ describe('иконки справочника подключены', () => {
       expect(heroIcon(hero.portrait), hero.portrait).toBeTruthy()
       expect(heroIcon(hero.spec.icon), hero.spec.icon).toBeTruthy()
     }
+  })
+
+  test('законы', () => {
+    for (const law of LAWS) expect(lawIcon(law.icon), law.icon).toBeTruthy()
   })
 })

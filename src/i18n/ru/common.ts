@@ -32,6 +32,10 @@ export const common = {
       nav: 'Заклинания',
       documentTitle: 'Заклинания — справочник HoMM: Olden Era',
     },
+    laws: {
+      nav: 'Законы',
+      documentTitle: 'Законы — справочник HoMM: Olden Era',
+    },
     artifacts: {
       nav: 'Артефакты',
       documentTitle: 'Артефакты — справочник HoMM: Olden Era',

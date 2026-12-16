@@ -1,0 +1,366 @@
+/* ============================================================
+   Раздел «Законы»: тумблер планировщика, дерево законов
+   фракции (ранги строками, «Фракция» и «Армия» столбцами),
+   закон строкой и сводка планировщика.
+   ============================================================ */
+
+/* ─────────────  Планировщик: тумблер в панели фильтров  ───────────── */
+
+.law-planner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 8px 0;
+}
+
+.law-planner__label {
+  font-size: 16px;
+  color: var(--color-text-label);
+  cursor: pointer;
+}
+
+.law-planner__hint {
+  flex: 1 1 280px;
+  min-width: 0;
+  font-size: 14px;
+  color: var(--color-text-muted);
+  text-wrap: pretty;
+}
+
+/* сводка без планировщика: «31 закон · все уровни — 150 печатей» */
+.law-plan__meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--color-text-meta);
+  white-space: nowrap;
+}
+
+/* Дерево отстоит от фильтров так же, как список и карточка у других разделов */
+.law-tree {
+  margin-top: 24px;
+}
+
+/* Шапка дерева: «Законы Храма» и сводка (или сводка планировщика).
+   Прилипает к верху окна: дерево длинное, а счёт печатей нужен всё время */
+.law-tree__header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  background-color: var(--color-panel);
+}
+
+.law-plan {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px 14px;
+}
+
+.law-plan__line {
+  font-size: 15px;
+  color: var(--color-text-muted);
+}
+
+.law-plan__spent {
+  font-family: var(--font-mono);
+  font-size: 17px;
+  color: var(--color-computed);
+}
+
+.law-plan__warning {
+  font-size: 14px;
+  color: var(--color-attacker);
+}
+
+/* Подписи столбцов дерева: ранг, «Фракция», «Армия» */
+.law-tree__columns,
+.law-rank {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 20px;
+  padding-left: var(--panel-padding-x);
+  padding-right: var(--panel-padding-x);
+}
+
+.law-tree__columns {
+  padding-top: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--color-divider);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-text-meta);
+}
+
+.law-tree__columns-note {
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+/* Ранг — строка дерева: слева номер и порог, справа два столбца законов */
+.law-rank {
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+
+.law-rank + .law-rank {
+  border-top: 1px dotted var(--color-divider-dot);
+}
+
+.law-rank__head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.law-rank__num {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.law-rank__rule {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--color-text-meta);
+}
+
+.law-rank__open {
+  color: var(--color-computed);
+}
+
+.law-rank__closed {
+  color: var(--color-attacker);
+}
+
+.law-rank__col {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* Разделитель «Фракция | Армия»: черта слева у столбца армии. Столбец
+   вытянут на отступы ранга, поэтому черта идёт через всё дерево без разрывов —
+   от подписей столбцов до последнего ранга */
+.law-rank__col + .law-rank__col,
+.law-tree__columns > :last-child {
+  padding-left: 19px;
+  border-left: 1px solid var(--color-divider);
+}
+
+.law-rank__col + .law-rank__col {
+  margin-top: -14px;
+  margin-bottom: -14px;
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+
+/* в подписях столбцов то же: черта на всю высоту строки подписей */
+.law-tree__columns > :last-child {
+  margin-top: -8px;
+  margin-bottom: -6px;
+  padding-top: 8px;
+  padding-bottom: 6px;
+}
+
+/* В планировщике закрытый ранг притихает: выбрать в нём ничего нельзя */
+.law-rank--locked .law-rank__col {
+  opacity: 0.5;
+}
+
+/* Закон: иконка, название с эффектом, цена уровней в печатях.
+   Строка стоит прямо на панели, без своей подложки и рамки — законы одного
+   столбца разделяет пунктир, как уровни навыков */
+.law {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 4px 12px;
+  padding: 8px 8px 8px 11px;
+}
+
+.law + .law {
+  border-top: 1px dotted var(--color-divider-dot);
+}
+
+.law__icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 3px;
+}
+
+.law__name {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.law__effect {
+  margin-top: 2px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--color-text-label);
+  text-wrap: pretty;
+}
+
+.law__price {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--color-text-muted);
+}
+
+/* Значения по уровням «+2/4»: в планировщике выбранный уровень выделен */
+.law-values__v {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  font-weight: 500;
+}
+
+.law-values__sep {
+  color: var(--color-text-meta);
+}
+
+.law-values__v--on {
+  font-weight: 700;
+  color: var(--color-computed);
+}
+
+.law-values__v--off {
+  color: var(--color-text-meta);
+}
+
+/* Выбор уровня в планировщике — под эффектом */
+.law__steps {
+  grid-column: 2 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.law__step.button--small {
+  height: 26px;
+  padding: 0 10px;
+  font-size: 12px;
+}
+
+.law__step:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Взятый в план закон — зелёная черта слева, как у посчитанных чисел */
+.law--taken {
+  box-shadow: inset 3px 0 0 var(--color-computed);
+}
+
+/* Взят, но ранг закрыт — печатей на младших рангах не хватает: черта красная */
+.law--invalid {
+  box-shadow: inset 3px 0 0 var(--color-attacker);
+}
+
+/* Закон, открытый из поиска: вспыхивает и остаётся отмеченным, как выбранная строка списка */
+.law--highlight {
+  background-color: var(--color-row-selected);
+  box-shadow: inset 3px 0 0 var(--color-attacker);
+  animation: law-found 1.2s ease-out;
+}
+
+@keyframes law-found {
+  from {
+    background-color: var(--color-mark);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .law--highlight {
+    animation: none;
+  }
+}
+
+.law-tree__notes {
+  padding: 12px var(--panel-padding-x);
+  border-top: 1px dotted var(--color-divider-dot);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--color-text-meta);
+}
+
+@media (max-width: 900px) {
+  /* столбцы встают друг под другом, подпись столбца — над его законами */
+  .law-tree__columns {
+    display: none;
+  }
+
+  .law-rank {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 10px;
+  }
+
+  .law-rank__head {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 10px;
+  }
+
+  .law-rank__num {
+    font-size: 24px;
+  }
+
+  /* на узком экране столбцы друг под другом: разделитель — пунктир сверху */
+  .law-rank__col + .law-rank__col {
+    margin: 0;
+    padding: 10px 0 0;
+    border-left: 0;
+    border-top: 1px dotted var(--color-divider-dot);
+  }
+
+  .law-rank__col::before {
+    content: attr(data-label);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-text-meta);
+  }
+
+  .law-plan {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 600px) {
+  .law {
+    grid-template-columns: 32px minmax(0, 1fr) auto;
+    gap: 4px 10px;
+    padding: 8px 4px 8px 9px;
+  }
+
+  .law__icon {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+@media (max-width: 900px) {
+  .law-planner {
+    width: 100%;
+    gap: 6px 12px;
+    padding: 5px 0;
+  }
+
+  .law-planner__hint {
+    flex-basis: 100%;
+  }
+}

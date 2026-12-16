@@ -15,7 +15,7 @@ import type { Screen } from '../../app/routes'
 
 /** Вид записи: по нему результаты собираются в группы. */
 export type SearchType =
-  'creature' | 'prop' | 'hero' | 'spell' | 'skill' | 'subskill' | 'artifact' | 'set'
+  'creature' | 'prop' | 'hero' | 'spell' | 'skill' | 'subskill' | 'law' | 'artifact' | 'set'
 
 /** Группы в порядке выдачи. */
 export const SEARCH_TYPES: SearchType[] = [
@@ -25,6 +25,7 @@ export const SEARCH_TYPES: SearchType[] = [
   'spell',
   'skill',
   'subskill',
+  'law',
   'artifact',
   'set',
 ]
