@@ -59,7 +59,7 @@
   --row-gap:              8px;
 
   /* — Движение — */
-  /* появление и уход панели результата; продублировано в state/calculator.ts */
+  /* появление и уход панели результата; продублировано в screens/calculator/useCalculator.ts */
   --result-anim:          160ms;
 }
 

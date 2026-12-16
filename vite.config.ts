@@ -1,7 +1,7 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig, type Plugin } from 'vite'
 import { ru } from './src/i18n/ru.ts'
-import { ROUTES, SCREENS } from './src/state/routes.ts'
+import { ROUTES, SCREENS } from './src/app/routes.ts'
 
 /**
  * Копия index.html по адресу каждого экрана, кроме главной.

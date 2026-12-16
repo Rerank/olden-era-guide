@@ -1,5 +1,3 @@
-import type { Input } from './types'
-
 /**
  * Константы боевой механики Olden Era.
  * Собраны в одном месте: если разработчики поменяют цифры патчем,
@@ -31,7 +29,7 @@ export const ARMY_RULES = {
   slots: 7,
   /** армий на экране: последнюю убрать нельзя */
   minArmies: 1,
-  /** армии нумеруются римскими цифрами — их список в components/roman.ts не короче */
+  /** армии нумеруются римскими цифрами — их список в shared/roman.ts не короче */
   maxArmies: 9,
   /**
    * Разницу мощности в пределах этой доли считаем ничьей. Оценка грубая,
@@ -40,59 +38,3 @@ export const ARMY_RULES = {
    */
   tieThreshold: 0.03,
 } as const
-
-/**
- * Границы и шаг полей ввода. Раскладываются прямо в поле:
- * `<NumberField {...F.hp} />`. Отдельного слоя валидации нет —
- * поле само не выпустит наружу значение вне границ.
- */
-export const F = {
-  hp: { min: 1, max: 9999, step: 1 },
-  /** верхнюю границу задаёт hp стороны, поэтому здесь только минимум */
-  topHp: { min: 1, max: 9999, step: 1 },
-  /** трёхзначные — с запасом на баффы; с бонусом героя в поле видна сумма, до 1098 */
-  attack: { min: 0, max: 999, step: 1 },
-  defense: { min: 0, max: 999, step: 1 },
-  damage: { min: 0, max: 9999, step: 1 },
-  count: { min: 1, max: 9999, step: 1 },
-  hero: { min: 0, max: 99, step: 1 },
-  /** шаг 10: в игре штраф набегает по −10% за гекс свыше трёх */
-  rangePenalty: { min: 0, max: RULES.rangePenaltyMax, step: 10 },
-  outgoing: { min: 0, max: 500, step: 5 },
-  incoming: { min: 0, max: 100, step: 5 },
-} as const
-
-export const DEFAULT_INPUT: Input = {
-  attacker: {
-    templateId: 'custom',
-    hp: 35,
-    topHp: 35,
-    attack: 10,
-    defense: 12,
-    damageMin: 7,
-    damageMax: 9,
-    count: 10,
-    heroAttack: 0,
-    heroDefense: 0,
-    outgoing: 0,
-    incoming: 0,
-    counterHalved: false,
-  },
-  defender: {
-    templateId: 'custom',
-    hp: 25,
-    topHp: 25,
-    attack: 8,
-    defense: 8,
-    damageMin: 3,
-    damageMax: 6,
-    count: 8,
-    heroAttack: 0,
-    heroDefense: 0,
-    outgoing: 0,
-    incoming: 0,
-    counterHalved: false,
-  },
-  ranged: false,
-  rangePenalty: 0,
-}

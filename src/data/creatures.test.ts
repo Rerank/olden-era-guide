@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { F } from '../domain/rules'
+import { F } from '../shared/fields'
 import { CREATURE_TEMPLATES, CUSTOM_TEMPLATE_ID } from './creatures'
 
 /**
