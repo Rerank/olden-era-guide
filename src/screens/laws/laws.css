@@ -364,3 +364,13 @@
     flex-basis: 100%;
   }
 }
+
+@media (max-width: 600px) {
+  .law-planner__label {
+    font-size: 15px;
+  }
+
+  .law-planner__hint {
+    font-size: 13px;
+  }
+}
