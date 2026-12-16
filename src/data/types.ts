@@ -1,0 +1,263 @@
+/**
+ * Типы данных справочника: заклинания, навыки, законы, артефакты, герои
+ * и подробности о существах. Сами данные генерирует scripts/import/ —
+ * файлы spells.ts, skills.ts, laws.ts, artifacts.ts, heroes.ts
+ * и creatureDetails.ts рядом. Тексты — как в игре, на русском; английские
+ * названия есть у всего, что поиск должен находить по-английски.
+ *
+ * Записи ссылаются друг на друга по id: герой — на навыки, заклинания
+ * и существ, артефакт — на набор и заклинания свитка. Что ссылки целы,
+ * проверяет reference.test.ts. Фракции — общие с калькулятором, FACTIONS
+ * из creatures.ts.
+ *
+ * Иконка — путь внутри папки раздела в src/assets/images: «Daylight/Healing_Water.webp»
+ * у заклинания лежит в src/assets/images/spells/.
+ */
+import type { FactionId } from './creatures'
+
+/** Перечни, которые задаёт игра. Остальные id проверяет тест ссылок. */
+export type SchoolId = 'daylight' | 'nightshade' | 'arcane' | 'primal' | 'neutral'
+export type SkillLevel = 'basic' | 'advanced' | 'expert'
+export type SkillCategoryId = 'might' | 'magic' | 'general' | 'faction'
+export type HeroType = 'might' | 'magic'
+
+/** Группа в списке: школа магии, категория навыков, слот артефакта. */
+export interface Group<Id extends string = string> {
+  id: Id
+  name: string
+}
+
+// ─── Заклинания ───
+
+export interface School extends Group<SchoolId> {
+  /** короткое название для узких мест: «Дня», «Ночи» */
+  short: string
+}
+
+export interface Spell {
+  id: string
+  ru: string
+  en: string
+  school: SchoolId
+  rank: number
+  /** походное — применяется на карте, а не в бою */
+  adventure: boolean
+  mana: number
+  /**
+   * Уровни 1–4: первый — полное описание, следующие — изменение к предыдущему;
+   * null — у уровня изменений нет
+   */
+  levels: [string, ...Array<string | null>]
+  /** искусная версия; null — её нет */
+  masterful: string | null
+  /** с какого уровня герой может изучить; null — с любого */
+  heroLevel: number | null
+  icon: string
+}
+
+// ─── Навыки ───
+
+export interface SkillLevelInfo {
+  level: SkillLevel
+  /** название уровня: «Основы нападения» */
+  name: string
+  effect: string
+  icon: string
+}
+
+export interface Subskill {
+  id: string
+  ru: string
+  en: string
+  /** уровень навыка, на котором поднавык выбирают */
+  level: SkillLevel
+  effect: string
+  icon: string
+  /** навык, с которым эффект поднавыка вдвое сильнее; null — такого нет */
+  doubledBy: string | null
+}
+
+export interface Skill {
+  id: string
+  ru: string
+  en: string
+  category: SkillCategoryId
+  /** кому доступен: всем, только воинам или магам, или героям одной фракции */
+  access: 'all' | 'warrior' | 'mage' | FactionId
+  /** чем навык полезен — одной строкой */
+  summary: string
+  levels: SkillLevelInfo[]
+  subskills: Subskill[]
+}
+
+// ─── Законы ───
+
+export interface Law {
+  /** id закона; одинаковый закон у разных фракций — с одним id */
+  id: string
+  faction: FactionId
+  ru: string
+  en: string
+  /** ранг I–V */
+  rank: number
+  /** столбец дерева: законы фракции или законы армии */
+  category: 'faction' | 'army'
+  effect: string
+  /** цена каждого уровня в печатях */
+  costs: number[]
+  icon: string
+}
+
+// ─── Артефакты ───
+
+export interface ArtifactLevel {
+  level: number
+  /** цена этого уровня в алхимической пыли */
+  cost: number
+  /** сколько пыли потрачено до него всего */
+  total: number
+}
+
+export interface Artifact {
+  id: string
+  ru: string
+  en: string
+  slot: string
+  /** 1 — обычный, 2 — редкий, 3 — эпический, 4 — легендарный */
+  rarity: 1 | 2 | 3 | 4
+  effect: string
+  /** эффект улучшения; null — артефакт не улучшается */
+  upgrade: string | null
+  /** цена улучшения в пыли; null — не улучшается или цена по уровням */
+  dust: number | null
+  /** набор, в который входит; null — ни в какой */
+  set: string | null
+  /** цены многоуровневого улучшения; null — улучшение одно */
+  levels: ArtifactLevel[] | null
+  /** id заклинаний свитка; null — не свиток */
+  scrolls: string[] | null
+  icon: string
+}
+
+export interface ArtifactSet {
+  id: string
+  ru: string
+  en: string
+  /** id артефактов набора */
+  members: string[]
+  /** бонусы по числу собранных предметов */
+  bonuses: Array<{ count: number; text: string }>
+}
+
+// ─── Герои ───
+
+export interface HeroSpecialization {
+  ru: string
+  en: string
+  /** категория для фильтра — из SPEC_CATEGORIES */
+  category: string
+  effect: string
+  /** рост с уровнем героя */
+  growth: string
+  icon: string
+  /** существо специализации (id из creatures.ts) — у специализаций на существ */
+  creature?: string
+}
+
+export interface Hero {
+  id: string
+  ru: string
+  en: string
+  faction: FactionId
+  type: HeroType
+  /** атака, защита, сила магии, знания */
+  stats: [number, number, number, number]
+  portrait: string
+  spec: HeroSpecialization
+  /** стартовые навыки; faction — фракционный навык */
+  skills: Array<{ id: string; level: SkillLevel; faction?: boolean }>
+  /** стартовое заклинание; masterful — искусная версия */
+  spell: { id: string; masterful: boolean } | null
+  /** заклинания, которые герой знает сверх стартового */
+  extraSpells: string[]
+  /** стартовая армия: существо (id из creatures.ts) и численность «11–16» */
+  army: Array<{ creature: string; count: string }>
+}
+
+// ─── Существа: то, чего нет в creatures.ts ───
+
+/** Тип атаки: ближний бой, выстрел или атака на расстоянии (через гекс). */
+export interface AttackType {
+  id: string
+  group: 'melee' | 'ranged' | 'reach'
+  ru: string
+  text: string
+}
+
+/** Тип существа: живое, нежить, воплощение… — без описания мира, только правило. */
+export interface CreatureType {
+  id: string
+  ru: string
+  /** можно ли поднять погибших в нежить */
+  note: string
+}
+
+/** Передвижение: полёт или скачок; по земле — отсутствие записи. */
+export interface Movement {
+  id: 'fly' | 'teleport'
+  ru: string
+  text: string
+}
+
+/** Общее свойство существ: «Снайпер», «Полёт»… — один текст на всех, у кого оно есть. */
+export interface CreatureProperty {
+  id: string
+  ru: string
+  en: string
+  /** название без ступени: «Невосприимчивость к заклинаниям» у ступеней I–V */
+  family: string
+  text: string
+}
+
+/** Собственная способность существа. Повторы у линии улучшения хранятся один раз. */
+export interface CreatureAbility {
+  id: string
+  ru: string
+  en: string
+  kind: 'active' | 'passive'
+  /** тип активной способности: «Особая способность», «Атака»… */
+  type?: string
+  /** сколько зарядов концентрации нужно; null — нисколько */
+  energy?: number | null
+  /** перезарядка в раундах; null — без перезарядки */
+  cd?: number | null
+  /** условия применения: «Не завершает ход.» */
+  flags?: string | null
+  /** на кого не действует; null — ограничений нет */
+  except: string | null
+  text: string
+}
+
+/** Подробности о существе — по id из creatures.ts. Числа для расчёта лежат там. */
+export interface CreatureDetails {
+  initiative: number
+  speed: number
+  /** боевой дух: [значение, минимум, максимум] */
+  morale: [number, number, number]
+  /** удача: [значение, минимум, максимум] */
+  luck: [number, number, number]
+  /** цена найма: [ресурс, количество] */
+  cost: Array<[string, number]>
+  /** тип атаки — id из ATTACK_TYPES */
+  attack: string
+  /** ответный удар: [тип атаки, множитель урона; 1 — полный] */
+  counter: [string, number]
+  /** тип существа — id из CREATURE_TYPES */
+  type: string
+  /** передвижение; null — по земле */
+  move: Movement['id'] | null
+  /** общие свойства — id из CREATURE_PROPERTIES */
+  props: string[]
+  /** собственные способности — id из CREATURE_ABILITIES */
+  abilities: string[]
+}

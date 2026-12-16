@@ -7,8 +7,8 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "format": "prettier --write \"src/**/*.{ts,tsx}\" vite.config.ts \"scripts/**/*.js\"",
-    "format:check": "prettier --check \"src/**/*.{ts,tsx}\" vite.config.ts \"scripts/**/*.js\"",
+    "format": "prettier --write \"src/**/*.{ts,tsx}\" vite.config.ts \"scripts/**/*.{js,mjs}\"",
+    "format:check": "prettier --check \"src/**/*.{ts,tsx}\" vite.config.ts \"scripts/**/*.{js,mjs}\"",
     "test": "vitest run",
     "preview": "vite preview",
     "predeploy": "node scripts/check-clean.js && npm run lint && npm run format:check && npm test && npm run build",
@@ -30,6 +30,7 @@
     "happy-dom": "^21.0.4",
     "oxlint": "^1.81.0",
     "prettier": "^3.10.3",
+    "sharp": "^0.35.6",
     "typescript": "~6.0.2",
     "vite": "^8.3.0",
     "vitest": "^5.0.1"

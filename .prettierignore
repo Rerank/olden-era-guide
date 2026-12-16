@@ -1,3 +1,11 @@
 # Справочник существ — таблица данных: характеристики существа записаны
 # в одну строку намеренно, по строке на существо читать и сверять проще
 src/data/creatures.ts
+
+# Данные справочника генерирует scripts/import/ — формат задаёт генератор
+src/data/artifacts.ts
+src/data/creatureDetails.ts
+src/data/heroes.ts
+src/data/laws.ts
+src/data/skills.ts
+src/data/spells.ts
