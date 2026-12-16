@@ -9,6 +9,7 @@
 // Пути — с расширением .ts: этот модуль читает и сборка (vite.config.ts),
 // а в её настройках TypeScript без расширения импорт не найдёт
 import { army } from './army.ts'
+import { artifacts } from './artifacts.ts'
 import { calculator } from './calculator.ts'
 import { common } from './common.ts'
 import { home } from './home.ts'
@@ -25,6 +26,7 @@ export const ru = {
   wiki,
   spells,
   skills,
+  artifacts,
   calculator,
   army,
   rating,

@@ -24,6 +24,10 @@ export const common = {
       nav: 'Заклинания',
       documentTitle: 'Заклинания — справочник HoMM: Olden Era',
     },
+    artifacts: {
+      nav: 'Артефакты',
+      documentTitle: 'Артефакты — справочник HoMM: Olden Era',
+    },
     calculator: {
       nav: 'Калькулятор',
       documentTitle: 'Калькулятор входящего урона — HoMM: Olden Era',

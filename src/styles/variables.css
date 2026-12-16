@@ -54,6 +54,11 @@
   --school-arcane:       #3e6d77;
   --school-primal:       #6b7733;
   --school-neutral:      #9a917e;
+  /* Метки редкости артефактов — как метки школ: ромб, приглушённые цвета */
+  --rarity-1:            #9a917e;
+  --rarity-2:            #3e6d77;
+  --rarity-3:            #5f4b7c;
+  --rarity-4:            #b08a2e;
 
   /* — Типографика — */
   --font-serif: "Spectral", Georgia, "Times New Roman", serif;

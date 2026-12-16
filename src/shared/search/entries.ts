@@ -1,6 +1,9 @@
+import { ARTIFACT_SETS, ARTIFACTS } from '../../data/artifacts'
 import { SKILLS } from '../../data/skills'
 import { SPELLS } from '../../data/spells'
-import { fill, t } from '../../i18n'
+import { fill, lang, t } from '../../i18n'
+import { artifactById, artifactIcon, slotName } from '../artifacts/artifacts'
+import { count } from '../plural'
 import { ROMAN } from '../roman'
 import { parentOf, skillIcon, subskillPlace } from '../skills/skills'
 import { spellIcon } from '../spells/spellIcons'
@@ -51,5 +54,29 @@ export const SEARCH_ENTRIES: SearchEntry[] = [
     meta: subskillPlace(sub),
     name: normalizeName(`${sub.ru} ${sub.en}`),
     text: sub.effect,
+  })),
+  ...ARTIFACTS.map((artifact): SearchEntry => ({
+    type: 'artifact',
+    screen: 'artifacts',
+    query: { id: artifact.id },
+    title: artifact.ru,
+    icon: artifactIcon(artifact.icon),
+    meta: fill(t.search.meta.artifact, {
+      rarity: t.artifacts.rarities[artifact.rarity].name,
+      slot: slotName(artifact).toLocaleLowerCase(lang),
+    }),
+    name: normalizeName(`${artifact.ru} ${artifact.en}`),
+    text: [artifact.effect, artifact.upgrade].filter(Boolean).join(' · '),
+  })),
+  // набор открывается карточкой первого предмета, прокрученной к набору
+  ...ARTIFACT_SETS.map((set): SearchEntry => ({
+    type: 'set',
+    screen: 'artifacts',
+    query: { id: set.members[0], set: '1' },
+    title: fill(t.search.set, { name: set.ru }),
+    icon: artifactIcon(artifactById(set.members[0]).icon),
+    meta: count(set.members.length, t.artifacts.items),
+    name: normalizeName(`${set.ru} ${set.en}`),
+    text: set.bonuses.map((bonus) => bonus.text).join(' · '),
   })),
 ]

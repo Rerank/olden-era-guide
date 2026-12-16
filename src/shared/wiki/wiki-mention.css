@@ -17,6 +17,25 @@
   vertical-align: -0.18em;
 }
 
+/* Ссылка одной иконкой — значки заклинаний свитка: крупнее, без подчёркивания,
+   при наведении чуть растёт */
+.wiki-mention--icon {
+  text-decoration: none;
+  white-space: normal;
+}
+
+.wiki-mention--icon .wiki-mention__icon {
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  vertical-align: top;
+  transition: transform 0.12s ease;
+}
+
+.wiki-mention--icon:hover .wiki-mention__icon {
+  transform: scale(1.15);
+}
+
 /* значки навыков — квадратные со скруглёнными углами */
 .wiki-mention__icon--square {
   border-radius: 3px;

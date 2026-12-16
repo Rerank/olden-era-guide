@@ -1,0 +1,281 @@
+/* ============================================================
+   Раздел «Артефакты»: столбец редкости в списке, эффект
+   и улучшение деревом, таблица цен по уровням, набор
+   и заклинания свитка.
+   ============================================================ */
+
+/* ─────────────  Список: столбец редкости  ───────────── */
+
+/* двойной класс — сильнее телефонного правила .wiki-row из wiki-list.css */
+.wiki-row.artifact-row {
+  grid-template-columns: 40px minmax(0, 1fr) 64px;
+}
+
+.wiki-list__columns--artifacts {
+  grid-template-columns: minmax(0, 1fr) 64px;
+}
+
+.artifact-columns__rarity {
+  text-align: center;
+}
+
+.artifact-row__rarity {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--color-text-meta);
+}
+
+/* ─────────────  effect-tree: эффект и улучшение деревом  ─────────────
+   Как уровень навыка и его поднавыки: у базового эффекта — узел-кружок,
+   от него вниз идёт черта, к улучшению отходит короткая горизонтальная.
+   Черты не заходят на текст — между ними зазор */
+
+.effect-tree {
+  --node-size: 10px;
+  --tree-x: 5px; /* где проходит вертикальная черта: середина узла */
+  --tree-indent: 26px; /* от черты до текста */
+  --tree-tick: 14px; /* горизонтальная черта: до текста остаётся зазор 7px */
+  --tree-mid: 17px; /* середина подписи улучшения: 8px отбивки + половина строки 11px × 1,6 */
+}
+
+.effect-tree__root {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--node-size) minmax(0, 1fr);
+  column-gap: calc(var(--tree-indent) - var(--node-size));
+}
+
+/* узел — на уровне подписи «Базовый эффект» */
+.effect-tree__node {
+  width: var(--node-size);
+  height: var(--node-size);
+  margin-top: 4px;
+  border-radius: 50%;
+  background-color: var(--color-border-strong);
+}
+
+/* от узла черта идёт вниз, к ветке улучшения */
+.effect-tree--branched .effect-tree__root::before {
+  content: '';
+  position: absolute;
+  left: var(--tree-x);
+  top: calc(4px + var(--node-size) + 3px);
+  bottom: 0;
+  border-left: 1px solid var(--color-border);
+}
+
+.effect-tree__label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--color-text-meta);
+}
+
+.effect-tree__branch {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.effect-tree__item {
+  position: relative;
+  padding: 8px 0 0 var(--tree-indent);
+}
+
+/* вертикальная черта доходит до горизонтальной — уголок «└» */
+.effect-tree__item::before {
+  content: '';
+  position: absolute;
+  left: var(--tree-x);
+  top: 0;
+  height: var(--tree-mid);
+  border-left: 1px solid var(--color-border);
+}
+
+.effect-tree__item::after {
+  content: '';
+  position: absolute;
+  left: var(--tree-x);
+  top: var(--tree-mid);
+  width: var(--tree-tick);
+  border-top: 1px solid var(--color-border);
+}
+
+.effect-tree__text {
+  max-width: 62ch;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+/* Цены многоуровневого улучшения: уровни столбцами, на узком — прокрутка вбок */
+.artifact-levels {
+  margin-top: 10px;
+  overflow-x: auto;
+}
+
+.artifact-levels__table {
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.artifact-levels__table th {
+  padding: 4px 12px 4px 0;
+  font-size: 11px;
+  font-weight: 400;
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-text-meta);
+  white-space: nowrap;
+}
+
+.artifact-levels__table td {
+  min-width: 44px;
+  padding: 4px 8px;
+  text-align: right;
+  border-left: 1px dotted var(--color-divider-dot);
+  white-space: nowrap;
+}
+
+.artifact-levels__table tr:first-child td {
+  color: var(--color-text-meta);
+}
+
+.artifact-levels__table tr + tr {
+  border-top: 1px dotted var(--color-divider-dot);
+}
+
+/* ─────────────  Набор  ─────────────
+   Отдельный блок на чуть более тёмной бумаге: набор — не свойство самого
+   артефакта, и с его описанием он сливаться не должен */
+
+.artifact-set {
+  margin-top: 28px;
+  padding: 14px 16px 16px;
+  background-color: var(--color-row-hover);
+  border: 1px solid var(--color-divider);
+}
+
+.artifact-set__members {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.artifact-set__member {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 3px 6px;
+  font-size: 15px;
+}
+
+/* текущий артефакт в составе — как выбранная строка списка */
+.artifact-set__member--current {
+  background-color: var(--color-row-selected);
+  box-shadow: inset 3px 0 0 var(--color-attacker);
+}
+
+.artifact-set__icon {
+  width: 28px;
+  height: 28px;
+}
+
+.artifact-set__current {
+  font-weight: 700;
+}
+
+.artifact-set__link {
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+
+.artifact-set__slot {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-text-meta);
+}
+
+.artifact-set__bonuses {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 62ch;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.artifact-set__bonus {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 10px;
+}
+
+.artifact-set__count {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.9;
+  color: var(--color-text-meta);
+}
+
+/* ─────────────  Заклинания свитка: значки по школам  ───────────── */
+
+.scroll-spells {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  align-items: start;
+  gap: 10px;
+  padding: 4px 0;
+}
+
+.scroll-spells + .scroll-spells {
+  border-top: 1px dotted var(--color-divider-dot);
+}
+
+.scroll-spells__school {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-text-meta);
+}
+
+.scroll-spells__icons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+@media (max-width: 600px) {
+  .wiki-row.artifact-row {
+    grid-template-columns: 36px minmax(0, 1fr) 48px;
+  }
+
+  .wiki-list__columns--artifacts {
+    grid-template-columns: minmax(0, 1fr) 48px;
+  }
+
+  .artifact-set__bonus {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .scroll-spells {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+}

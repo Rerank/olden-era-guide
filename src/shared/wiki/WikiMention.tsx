@@ -16,9 +16,14 @@ type Props = {
   icon?: string
   /** квадратная иконка со скруглёнными углами — у навыков; круглые медальоны — без неё */
   square?: boolean
+  /**
+   * Ссылка одной иконкой, крупнее, без текста — значки заклинаний свитка.
+   * Тогда label — её имя для скринридера
+   */
+  label?: string
   /** мини-карточка при наведении */
   preview: ReactNode
-  children: ReactNode
+  children?: ReactNode
 }
 
 /**
@@ -27,7 +32,7 @@ type Props = {
  * переход: «Назад» вернёт. При наведении мышью всплывает мини-карточка,
  * чтобы узнать главное, не уходя со страницы.
  */
-export function WikiMention({ to, id, query, icon, square, preview, children }: Props) {
+export function WikiMention({ to, id, query, icon, square, label, preview, children }: Props) {
   // где ссылка на экране, пока над ней мышь; null — мини-карточки нет
   const [anchor, setAnchor] = useState<DOMRect | null>(null)
 
@@ -37,7 +42,8 @@ export function WikiMention({ to, id, query, icon, square, preview, children }: 
         to={to}
         query={{ id, ...query }}
         state={CARD_STATE}
-        className="wiki-mention"
+        className={'wiki-mention' + (label ? ' wiki-mention--icon' : '')}
+        aria-label={label}
         onMouseEnter={(event) => {
           if (matches(HOVER)) setAnchor(event.currentTarget.getBoundingClientRect())
         }}

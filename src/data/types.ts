@@ -128,7 +128,7 @@ export interface Artifact {
   effect: string
   /** эффект улучшения; null — артефакт не улучшается */
   upgrade: string | null
-  /** цена улучшения в пыли; null — не улучшается или цена по уровням */
+  /** цена улучшения в пыли, у многоуровневых — первого; null — не улучшается */
   dust: number | null
   /** набор, в который входит; null — ни в какой */
   set: string | null

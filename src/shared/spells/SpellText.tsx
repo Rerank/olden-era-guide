@@ -65,10 +65,13 @@ function Parts({ parts, power }: { parts: TextPart[]; power: number }) {
 export function SpellMention({
   spell,
   power = 0,
+  iconOnly,
   children,
 }: {
   spell: Spell
   power?: number
+  /** только значок, без названия — заклинания свитка */
+  iconOnly?: boolean
   children?: string
 }) {
   return (
@@ -76,9 +79,10 @@ export function SpellMention({
       to="spells"
       id={spell.id}
       icon={spellIcon(spell.icon)}
+      label={iconOnly ? spell.ru : undefined}
       preview={<SpellPreview spell={spell} power={power} />}
     >
-      {children ?? spell.ru}
+      {iconOnly ? null : (children ?? spell.ru)}
     </WikiMention>
   )
 }

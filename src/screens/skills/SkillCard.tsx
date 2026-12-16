@@ -2,7 +2,6 @@ import { useEffect } from 'react'
 import { SPELLS } from '../../data/spells'
 import type { Skill, SkillLevelInfo, Subskill } from '../../data/types'
 import { fill, t } from '../../i18n'
-import { matches, NARROW } from '../../shared/media'
 import { SkillMention, SubskillMention } from '../../shared/skills/SkillMention'
 import {
   accessText,
@@ -13,6 +12,7 @@ import {
 } from '../../shared/skills/skills'
 import { SpellMention } from '../../shared/spells/SpellText'
 import type { Mention } from '../../shared/wiki/mentions'
+import { revealInCard } from '../../shared/wiki/revealInCard'
 import { RichText } from '../../shared/wiki/RichText'
 import { WikiCard } from '../../shared/wiki/WikiCard'
 
@@ -40,16 +40,10 @@ export function SkillCard({ skill, highlight, index, total, onStep, onClose }: P
   // упоминание навыка, чья карточка открыта, ссылкой не становится: он уже на экране
   const skipSelf = (mention: Mention) => mention.kind === 'skill' && mention.skill.id === skill.id
 
-  // Поднавык открыли по ссылке — показать его, а не начало карточки. Если
-  // карточка целиком на экране, прокручивать нечего: страница не дёргается
+  // поднавык открыли по ссылке — показать его посередине карточки, а не её начало
   useEffect(() => {
-    if (!highlight) return
-    const target = document.getElementById(subskillAnchor(highlight))
-    const card = target?.closest<HTMLElement>('.wiki-card')
-    if (!target || !card) return
-    if (matches(NARROW) || card.scrollHeight > card.clientHeight) {
-      target.scrollIntoView({ block: 'center' })
-    }
+    const target = highlight && document.getElementById(subskillAnchor(highlight))
+    if (target) revealInCard(target, 'center')
   }, [skill.id, highlight])
 
   return (

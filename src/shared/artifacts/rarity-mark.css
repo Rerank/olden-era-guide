@@ -1,0 +1,29 @@
+/* ============================================================
+   rarity-mark — ромб редкости артефакта, цвета --rarity-1…4
+   в variables.css.
+   ============================================================ */
+
+.rarity-mark {
+  display: inline-block;
+  flex: none;
+  width: 8px;
+  height: 8px;
+  transform: rotate(45deg);
+  background-color: var(--rarity-color, var(--rarity-1));
+}
+
+.rarity-mark--1 {
+  --rarity-color: var(--rarity-1);
+}
+
+.rarity-mark--2 {
+  --rarity-color: var(--rarity-2);
+}
+
+.rarity-mark--3 {
+  --rarity-color: var(--rarity-3);
+}
+
+.rarity-mark--4 {
+  --rarity-color: var(--rarity-4);
+}
