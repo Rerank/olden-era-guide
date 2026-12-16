@@ -2,7 +2,9 @@
  * Справочник существ Olden Era — разовая выгрузка из таблицы. Характеристики
  * и прирост обновлены по списку изменений патча 0.82.06, новые нейтралы
  * этого патча — Мумия и Кицунэ — добавлены по их карточкам в игре, Красный
- * дракон — по патчу 0.82.09.
+ * дракон — по патчу 0.82.09. В декабре 2026 года всё сверено с данными
+ * официальной вики, а расхождения — в игре: поправлены семь существ и флаги
+ * ответного удара, убран нейтральный «Дракон» — в игре его нет.
  *
  * Здесь то, что влияет на урон, — параметры и два флага, — недельный
  * прирост и признак улучшения. Стоимость, инициатива, скорость, боевой дух
@@ -57,7 +59,9 @@ export interface CreatureTemplate {
   ranged?: boolean
   /**
    * −50% в ближнем бою: стрелки и снайперы. У защищающегося включает
-   * «Контратаку 50%». У «атаки на расстоянии» такого штрафа нет.
+   * «Контратаку 50%». У «атаки на расстоянии» такого штрафа нет, у стрелков
+   * с «Дуэлянтом» — тоже, а Яшмовая танцовщица вплотную бьёт даже вдвое
+   * сильнее («Драконий клинок»; способности калькулятор не учитывает).
    */
   counterHalved?: boolean
 }
@@ -190,7 +194,7 @@ export const CREATURE_TEMPLATES: CreatureTemplate[] = [
     faction: 'temple',
     tier: 5,
     growth: 3,
-    hp: 85, attack: 12, defense: 18, damageMin: 10, damageMax: 14,
+    hp: 85, attack: 14, defense: 18, damageMin: 10, damageMax: 14,
   },
   {
     id: 'noblecavalry',
@@ -199,7 +203,7 @@ export const CREATURE_TEMPLATES: CreatureTemplate[] = [
     tier: 5,
     growth: 3,
     upgraded: true,
-    hp: 85, attack: 12, defense: 18, damageMin: 10, damageMax: 14,
+    hp: 85, attack: 14, defense: 18, damageMin: 10, damageMax: 14,
   },
   {
     id: 'sunspearcavalry',
@@ -255,7 +259,6 @@ export const CREATURE_TEMPLATES: CreatureTemplate[] = [
     upgraded: true,
     hp: 225, attack: 35, defense: 30, damageMin: 50, damageMax: 75,
     ranged: true,
-    counterHalved: true,
   },
   {
     id: 'apotheosis',
@@ -266,7 +269,6 @@ export const CREATURE_TEMPLATES: CreatureTemplate[] = [
     upgraded: true,
     hp: 300, attack: 30, defense: 35, damageMin: 50, damageMax: 75,
     ranged: true,
-    counterHalved: true,
   },
 
   // Некрополь
@@ -537,7 +539,7 @@ export const CREATURE_TEMPLATES: CreatureTemplate[] = [
     tier: 3,
     growth: 6,
     upgraded: true,
-    hp: 40, attack: 4, defense: 12, damageMin: 4, damageMax: 8,
+    hp: 40, attack: 4, defense: 12, damageMin: 5, damageMax: 7,
   },
   {
     id: 'crystaliriyad',
@@ -733,7 +735,7 @@ export const CREATURE_TEMPLATES: CreatureTemplate[] = [
     tier: 3,
     growth: 7,
     upgraded: true,
-    hp: 25, attack: 7, defense: 9, damageMin: 2, damageMax: 12,
+    hp: 24, attack: 7, defense: 9, damageMin: 2, damageMax: 12,
   },
   {
     id: 'stinger',
@@ -830,7 +832,6 @@ export const CREATURE_TEMPLATES: CreatureTemplate[] = [
     upgraded: true,
     hp: 120, attack: 20, defense: 20, damageMin: 20, damageMax: 24,
     ranged: true,
-    counterHalved: true,
   },
   {
     id: 'hivequeen',
@@ -999,7 +1000,6 @@ export const CREATURE_TEMPLATES: CreatureTemplate[] = [
     upgraded: true,
     hp: 60, attack: 15, defense: 18, damageMin: 16, damageMax: 20,
     ranged: true,
-    counterHalved: true,
   },
   {
     id: 'arbitrator',
@@ -1132,7 +1132,6 @@ export const CREATURE_TEMPLATES: CreatureTemplate[] = [
     upgraded: true,
     hp: 20, attack: 8, defense: 9, damageMin: 5, damageMax: 7,
     ranged: true,
-    counterHalved: true,
   },
   {
     id: 'aureatedancer',
@@ -1190,7 +1189,6 @@ export const CREATURE_TEMPLATES: CreatureTemplate[] = [
     upgraded: true,
     hp: 55, attack: 18, defense: 16, damageMin: 14, damageMax: 17,
     ranged: true,
-    counterHalved: true,
   },
   {
     id: 'medusaqueen',
@@ -1292,7 +1290,6 @@ export const CREATURE_TEMPLATES: CreatureTemplate[] = [
     tier: 2,
     hp: 6, attack: 6, defense: 6, damageMin: 3, damageMax: 3,
     ranged: true,
-    counterHalved: true,
   },
   {
     id: 'animatedarmor',
@@ -1306,7 +1303,7 @@ export const CREATURE_TEMPLATES: CreatureTemplate[] = [
     name: { ru: 'Гролл', en: 'Groll' },
     faction: 'neutral',
     tier: 3,
-    hp: 40, attack: 8, defense: 6, damageMin: 5, damageMax: 7,
+    hp: 40, attack: 11, defense: 6, damageMin: 5, damageMax: 7,
   },
   {
     id: 'starchild',
@@ -1322,7 +1319,7 @@ export const CREATURE_TEMPLATES: CreatureTemplate[] = [
     name: { ru: 'Котярог', en: 'Kittenhorn' },
     faction: 'neutral',
     tier: 4,
-    hp: 40, attack: 10, defense: 10, damageMin: 10, damageMax: 15,
+    hp: 40, attack: 10, defense: 10, damageMin: 10, damageMax: 16,
   },
   {
     id: 'unicorn',
@@ -1366,7 +1363,6 @@ export const CREATURE_TEMPLATES: CreatureTemplate[] = [
     tier: 6,
     hp: 75, attack: 25, defense: 25, damageMin: 25, damageMax: 25,
     ranged: true,
-    counterHalved: true,
   },
   {
     id: 'dragonslayer',
@@ -1390,18 +1386,11 @@ export const CREATURE_TEMPLATES: CreatureTemplate[] = [
     hp: 400, attack: 40, defense: 40, damageMin: 50, damageMax: 50,
   },
   {
-    id: 'dragon',
-    name: { ru: 'Дракон', en: 'Dragon' },
-    faction: 'neutral',
-    tier: 7,
-    hp: 250, attack: 29, defense: 32, damageMin: 50, damageMax: 60,
-  },
-  {
     id: 'reddragon',
     name: { ru: 'Красный дракон', en: 'Red Dragon' },
     faction: 'neutral',
     tier: 7,
-    hp: 250, attack: 33, defense: 33, damageMin: 45, damageMax: 70,
+    hp: 250, attack: 32, defense: 33, damageMin: 45, damageMax: 70,
   },
   {
     id: 'kitsune',
