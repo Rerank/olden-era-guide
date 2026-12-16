@@ -32,7 +32,10 @@ export function useCalculator() {
   /** Помечает панель появившейся на время анимации. */
   const markEntering = (id: string) => {
     setEnteringIds((current) => [...current, id])
-    setTimeout(() => setEnteringIds((current) => current.filter((item) => item !== id)), ANIMATION_MS)
+    setTimeout(
+      () => setEnteringIds((current) => current.filter((item) => item !== id)),
+      ANIMATION_MS,
+    )
   }
 
   /** Помечает панель уходящей и убирает её, когда анимация доиграет. */

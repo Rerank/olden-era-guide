@@ -30,10 +30,17 @@ const entry = (value: number, place = 1, soloPlace = place): RatingEntry => ({
   soloPlace,
 })
 
-const options = (patch: Partial<RatingOptions> = {}): RatingOptions => ({ ...DEFAULT_RATING, ...patch })
+const options = (patch: Partial<RatingOptions> = {}): RatingOptions => ({
+  ...DEFAULT_RATING,
+  ...patch,
+})
 
 /** id существ по блокам: [ранг, [id…]] */
-const layout = (creatures: RatedCreature[], entries: RatingEntry[], patch: Partial<RatingOptions>) =>
+const layout = (
+  creatures: RatedCreature[],
+  entries: RatingEntry[],
+  patch: Partial<RatingOptions>,
+) =>
   ratingGroups(creatures, entries, options(patch)).map((group) => [
     group.tier,
     group.rows.map((row) => row.creature.id),

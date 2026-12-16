@@ -108,7 +108,12 @@ describe('куда встанет новый отряд — по этому но
 })
 
 describe('полная армия и то, что ничего не меняет', () => {
-  const full = () => [army('a', Array.from({ length: ARMY_RULES.slots }, (_, i) => troop(`t${i}`)))]
+  const full = () => [
+    army(
+      'a',
+      Array.from({ length: ARMY_RULES.slots }, (_, i) => troop(`t${i}`)),
+    ),
+  ]
 
   test('в полную армию не добавить ни на ПК, ни на узком экране', () => {
     const armies = full()

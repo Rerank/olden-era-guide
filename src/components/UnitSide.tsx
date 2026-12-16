@@ -31,7 +31,11 @@ type Props = {
  * на бонус: собственное значение существа при любом вводе остаётся в своих
  * пределах, а «−» гаснет там, где от существа уже ничего не осталось.
  */
-const withHero = (own: number, hero: number, limits: { min: number; max: number; step: number }) => ({
+const withHero = (
+  own: number,
+  hero: number,
+  limits: { min: number; max: number; step: number },
+) => ({
   value: own + hero,
   min: limits.min + hero,
   max: limits.max + hero,

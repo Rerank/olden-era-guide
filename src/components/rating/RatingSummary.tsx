@@ -42,14 +42,7 @@ const cellClass = (cell: SummaryCell | null) =>
  * На узком экране ранги прокручиваются вбок, а фракция и «Среднее»
  * закреплены по краям.
  */
-export function RatingSummary({
-  summary,
-  metric,
-  kind,
-  weekly,
-  example,
-  someFactions,
-}: Props) {
+export function RatingSummary({ summary, metric, kind, weekly, example, someFactions }: Props) {
   const category = t.ratingCategories[metric]
   const aside = [
     t.summaryAside,

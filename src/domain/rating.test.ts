@@ -15,25 +15,33 @@ import type { RatedUnit } from './types'
  */
 const noOpponent = () => NO_OPPONENT
 
+// Существа — по две строки, как в справочнике: ранг, фракция и прирост, затем
+// характеристики. Prettier разложил бы их по полю на строку, сверять стало бы труднее
+
+// prettier-ignore
 const faunWarrior: RatedUnit = {
   tier: 1, faction: 'grove', growth: 13,
   hp: 11, attack: 6, defense: 6, damageMin: 4, damageMax: 6,
 }
+// prettier-ignore
 const faun: RatedUnit = {
   tier: 1, faction: 'grove', growth: 13,
   hp: 11, attack: 4, defense: 3, damageMin: 3, damageMax: 5,
 }
 // те же числа, что у фавна: делят с ним место
 const faunArcher: RatedUnit = { ...faun }
+// prettier-ignore
 const ravagerParasite: RatedUnit = {
   tier: 1, faction: 'hive', growth: 22,
   hp: 7, attack: 6, defense: 3, damageMin: 2, damageMax: 4,
 }
+// prettier-ignore
 const skeletonWarrior: RatedUnit = {
   tier: 1, faction: 'necropolis', growth: 30,
   hp: 6, attack: 4, defense: 3, damageMin: 2, damageMax: 3,
 }
 // II ранг: по урону сильнее всех выше, но соревнуется только со своим рангом
+// prettier-ignore
 const votary: RatedUnit = {
   tier: 2, faction: 'schism', growth: 12,
   hp: 15, attack: 9, defense: 4, damageMin: 4, damageMax: 8,
@@ -57,7 +65,7 @@ describe('рейтинг существ', () => {
 
     // доли от 6,17: 4,6304 / 6,17 ≈ 0,7505; 3,702 / 6,17 = 0,6; 2,894 / 6,17 ≈ 0,4690
     expect(entries[0].share).toBe(1)
-    expect(entries[1].share).toBeCloseTo(0.750470, 6)
+    expect(entries[1].share).toBeCloseTo(0.75047, 6)
     expect(entries[3].share).toBeCloseTo(0.6, 9)
     expect(entries[4].share).toBeCloseTo(0.469044, 6)
     expect(entries[5].share).toBe(1)

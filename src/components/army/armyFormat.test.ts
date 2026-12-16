@@ -3,14 +3,7 @@ import { CREATURE_TEMPLATES } from '../../data/creatures'
 import { ARMY_RULES } from '../../domain/rules'
 import { lang } from '../../i18n'
 import { ROMAN } from '../roman'
-import {
-  armyName,
-  creatureName,
-  formatInteger,
-  formatLag,
-  joinList,
-  troopName,
-} from './armyFormat'
+import { armyName, creatureName, formatInteger, formatLag, joinList, troopName } from './armyFormat'
 
 describe('подписи экрана армий', () => {
   test('индекс — целое, половина округляется вверх, разряды через неразрывный пробел', () => {

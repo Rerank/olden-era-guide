@@ -39,8 +39,14 @@ export const USED_STATS: Record<Metric, Stat[]> = {
   power: ['attack', 'damage', 'hp', 'defense'],
 }
 
-const TWO_DIGITS = new Intl.NumberFormat(lang, { minimumFractionDigits: 2, maximumFractionDigits: 2 })
-const ONE_DIGIT = new Intl.NumberFormat(lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 })
+const TWO_DIGITS = new Intl.NumberFormat(lang, {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+})
+const ONE_DIGIT = new Intl.NumberFormat(lang, {
+  minimumFractionDigits: 1,
+  maximumFractionDigits: 1,
+})
 
 /** Индекс — два знака после запятой: 6,5 → «6,50». */
 export const formatIndex = (value: number) => TWO_DIGITS.format(value)
@@ -55,7 +61,8 @@ export const formatShare = (share: number) => `${ONE_DIGIT.format(share * 100)}%
 export const formatAverage = (share: number) => ONE_DIGIT.format(share * 100)
 
 /** Урон как в игре: «4–6», без разброса — одно число. */
-export const formatDamage = (min: number, max: number) => (min === max ? String(min) : `${min}–${max}`)
+export const formatDamage = (min: number, max: number) =>
+  min === max ? String(min) : `${min}–${max}`
 
 /** Недельный прирост: «×13». */
 export const formatGrowth = (growth: number) => `×${growth}`
@@ -175,7 +182,14 @@ export function summaryExample(
  * категории — «Роща · ×13 · атк 6 · урон 4–6». Между подписью и числом —
  * неразрывный пробел: перенос их не разорвёт.
  */
-export function metaLine(creature: RatedCreature, faction: string, metric: Metric, weekly: boolean) {
-  const stats = USED_STATS[metric].map((stat) => `${t.ratingStats[stat]} ${formatStat(creature, stat)}`)
+export function metaLine(
+  creature: RatedCreature,
+  faction: string,
+  metric: Metric,
+  weekly: boolean,
+) {
+  const stats = USED_STATS[metric].map(
+    (stat) => `${t.ratingStats[stat]} ${formatStat(creature, stat)}`,
+  )
   return [faction, ...(weekly ? [formatGrowth(creature.growth)] : []), ...stats].join(' · ')
 }

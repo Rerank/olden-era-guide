@@ -13,7 +13,10 @@ import {
   type RatingOptions,
 } from './ratingTransitions'
 
-const options = (patch: Partial<RatingOptions> = {}): RatingOptions => ({ ...DEFAULT_RATING, ...patch })
+const options = (patch: Partial<RatingOptions> = {}): RatingOptions => ({
+  ...DEFAULT_RATING,
+  ...patch,
+})
 
 describe('категория', () => {
   test('по умолчанию — урон поштучно, все существа, ранги и фракции, свой ранг, по индексу ▼', () => {

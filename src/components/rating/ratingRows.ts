@@ -32,7 +32,8 @@ const byIndex: Compare = (a, b) => a.entry.value - b.entry.value
 const COMPARE: Record<SortKey, Compare> = {
   place: (a, b) => a.entry.place - b.entry.place,
   name: (a, b) => collator.compare(a.creature.name[lang], b.creature.name[lang]),
-  faction: (a, b) => collator.compare(factionName(a.creature.faction), factionName(b.creature.faction)),
+  faction: (a, b) =>
+    collator.compare(factionName(a.creature.faction), factionName(b.creature.faction)),
   attack: (a, b) => a.creature.attack - b.creature.attack,
   // урон показан как в игре, «4–6», а в расчёт идёт среднее — по нему и сортируем;
   // сумма границ упорядочивает так же, как среднее

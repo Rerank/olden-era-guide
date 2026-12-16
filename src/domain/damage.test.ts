@@ -47,7 +47,10 @@ describe('удар по защищающемуся', () => {
     // Разница 13 − 8 = 5 очков: 4 + 3,96 + 3,92 + 3,88 + 3,84 = 19,6%, множитель 1,196.
     // 10 шт × 7–9 урона × 1,196 = 83,72 / 107,64 / 95,68
     const { strike } = calculate(
-      input({ count: 10, damageMin: 7, damageMax: 9, attack: 13 }, { defense: 8, hp: 28, count: 8 }),
+      input(
+        { count: 10, damageMin: 7, damageMax: 9, attack: 13 },
+        { defense: 8, hp: 28, count: 8 },
+      ),
     )
 
     expect(strike.min.damage).toBe(84)
@@ -72,10 +75,7 @@ describe('удар по защищающемуся', () => {
     // +25% исходящего против −25% входящего гасят друг друга: ×1.0.
     // Если бы множители перемножались (1.25 × 0.75), вышло бы 93.
     const { strike } = calculate(
-      input(
-        { count: 10, damageMin: 10, damageMax: 10, outgoing: 25 },
-        { incoming: 25, hp: 1000 },
-      ),
+      input({ count: 10, damageMin: 10, damageMax: 10, outgoing: 25 }, { incoming: 25, hp: 1000 }),
     )
 
     expect(strike.min.damage).toBe(100)
@@ -138,14 +138,18 @@ describe('удар по защищающемуся', () => {
 describe('множитель от разницы атаки и защиты', () => {
   // 10 шт × 10 урона без модификаторов = 100, урон умножается только на множитель
   const hit = (attacker: Partial<Side>, defender: Partial<Side>) =>
-    calculate(input({ count: 10, damageMin: 10, damageMax: 10, ...attacker }, { hp: 1000, ...defender }))
-      .strike.min.damage
+    calculate(
+      input({ count: 10, damageMin: 10, damageMax: 10, ...attacker }, { hp: 1000, ...defender }),
+    ).strike.min.damage
 
   test('пример разработчиков: 1000 троглодитов бьют чревеней', () => {
     // Атака 2 против защиты 20, разница 18: 4 + 3,96 + … + 3,32 = 65,88%.
     // 1000 шт × 2 урона / 1,6588 = 1205,7 — в посте патча 1206
     const { strike } = calculate(
-      input({ count: 1000, damageMin: 1, damageMax: 3, attack: 2 }, { defense: 20, hp: 120, count: 100 }),
+      input(
+        { count: 1000, damageMin: 1, damageMax: 3, attack: 2 },
+        { defense: 20, hp: 120, count: 100 },
+      ),
     )
 
     expect(strike.avg.damage).toBe(1206)
@@ -155,7 +159,10 @@ describe('множитель от разницы атаки и защиты', ()
     // Атака 20 против защиты 3, разница 17: 62,56%.
     // 75 шт × 22,5 урона × 1,6256 = 2743,2 — в посте патча 2743
     const { strike } = calculate(
-      input({ count: 75, damageMin: 22, damageMax: 23, attack: 20 }, { defense: 3, hp: 9, count: 1000 }),
+      input(
+        { count: 75, damageMin: 22, damageMax: 23, attack: 20 },
+        { defense: 3, hp: 9, count: 1000 },
+      ),
     )
 
     expect(strike.avg.damage).toBe(2743)

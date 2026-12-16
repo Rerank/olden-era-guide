@@ -162,7 +162,9 @@ function Row({
             <span className="rating-table__name">{creature.name[lang]}</span>
             {/* английское имя — подсказка тем, кто играет на английском */}
             {lang !== 'en' && <span className="rating-table__name-en">{creature.name.en}</span>}
-            <span className="rating-table__meta">{metaLine(creature, faction, metric, weekly)}</span>
+            <span className="rating-table__meta">
+              {metaLine(creature, faction, metric, weekly)}
+            </span>
           </span>
         </span>
       </td>

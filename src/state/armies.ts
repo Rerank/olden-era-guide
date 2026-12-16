@@ -34,8 +34,7 @@ export function useArmies() {
 
     addArmy: () => setArmies((current) => transitions.addArmy(current, crypto.randomUUID())),
 
-    removeArmy: (armyId: string) =>
-      setArmies((current) => transitions.removeArmy(current, armyId)),
+    removeArmy: (armyId: string) => setArmies((current) => transitions.removeArmy(current, armyId)),
 
     addTroop: (armyId: string, slot: number, creatureId: string, narrow: boolean) =>
       setArmies((current) => transitions.addTroop(current, armyId, slot, creatureId, narrow)),

@@ -6,7 +6,10 @@ const option = (value: string, ...keywords: string[]) => ({ value, label: keywor
 const groups: ComboboxGroup[] = [
   {
     label: 'Храм',
-    options: [option('marksman', 'Тяжелый арбалетчик', 'Marksman'), option('griffin', 'Грифон', 'Griffin')],
+    options: [
+      option('marksman', 'Тяжелый арбалетчик', 'Marksman'),
+      option('griffin', 'Грифон', 'Griffin'),
+    ],
   },
   {
     label: 'Подземелье',
@@ -18,7 +21,8 @@ const groups: ComboboxGroup[] = [
   },
 ]
 
-const found = (query: string) => filterGroups(groups, query).flatMap((g) => g.options.map((o) => o.value))
+const found = (query: string) =>
+  filterGroups(groups, query).flatMap((g) => g.options.map((o) => o.value))
 
 describe('поиск в комбобоксе', () => {
   test('пустой запрос оставляет список целиком', () => {

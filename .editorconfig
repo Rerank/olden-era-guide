@@ -1,0 +1,14 @@
+# Общие настройки редактора: отступ в два пробела, UTF-8, перевод строки в конце файла.
+# Перевод строк не задан: git с core.autocrlf сам приводит их к LF в репозитории.
+root = true
+
+[*]
+charset = utf-8
+indent_style = space
+indent_size = 2
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.md]
+# в Markdown два пробела в конце строки — перенос строки
+trim_trailing_whitespace = false

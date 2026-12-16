@@ -160,9 +160,7 @@ export type ArmyPlaces = Record<Metric, ArmyPlace>
  * none — сравнивать нечего: существа есть меньше чем в двух армиях.
  */
 export type ArmyVerdict =
-  | { kind: 'none' }
-  | { kind: 'leader'; army: number }
-  | { kind: 'tie'; armies: number[] }
+  { kind: 'none' } | { kind: 'leader'; army: number } | { kind: 'tie'; armies: number[] }
 
 export interface ArmyComparison {
   /** места армий — в том же порядке, что и армии на входе */

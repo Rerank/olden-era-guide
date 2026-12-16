@@ -1,5 +1,10 @@
 import { useState } from 'react'
-import { CREATURE_TEMPLATES, FACTIONS, type CreatureTemplate, type FactionId } from '../data/creatures'
+import {
+  CREATURE_TEMPLATES,
+  FACTIONS,
+  type CreatureTemplate,
+  type FactionId,
+} from '../data/creatures'
 import { factionSummary, rateUnits } from '../domain/rating'
 import type { Metric, Opponent } from '../domain/types'
 import * as transitions from './ratingTransitions'
@@ -73,7 +78,12 @@ const selected = <T>(values: T[]) => (values.length > 0 ? values : undefined)
 export function useRating() {
   const [options, setOptions] = useState(transitions.DEFAULT_RATING)
   const creatures = ratingPool(options.kind)
-  const entries = rateUnits(creatures, options.metric, options.weekly, opponentFor(options.opponent))
+  const entries = rateUnits(
+    creatures,
+    options.metric,
+    options.weekly,
+    opponentFor(options.opponent),
+  )
 
   return {
     options,

@@ -20,7 +20,8 @@ type Props = {
 export function AppNav({ screen, hrefOf, onNavigate }: Props) {
   const onClick = (event: MouseEvent<HTMLAnchorElement>, target: Screen) => {
     // клик с модификатором или не левой кнопкой — пусть браузер откроет вкладку сам
-    if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+    if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)
+      return
 
     event.preventDefault()
     onNavigate(target)

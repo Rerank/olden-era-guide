@@ -13,9 +13,7 @@ const multiplierFormat = new Intl.NumberFormat(lang, {
 })
 
 const templateName = (id: string) =>
-  id === CUSTOM_TEMPLATE_ID
-    ? t.customTemplate
-    : (findTemplate(id)?.name[lang] ?? id)
+  id === CUSTOM_TEMPLATE_ID ? t.customTemplate : (findTemplate(id)?.name[lang] ?? id)
 
 /**
  * Строка под таблицей результата: из чего сложился этот урон.

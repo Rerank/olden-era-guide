@@ -76,7 +76,11 @@ type Placement = {
  * Список шире своей кнопки (ячейка армии — 98px) растёт вправо от её левого
  * края, а если там не хватает места — влево от правого.
  */
-function placeNear(trigger: HTMLElement, popupWidth: number | null, fullscreenQuery: string): Placement {
+function placeNear(
+  trigger: HTMLElement,
+  popupWidth: number | null,
+  fullscreenQuery: string,
+): Placement {
   const box = trigger.getBoundingClientRect()
   const below = window.innerHeight - box.bottom - GAP - EDGE_MARGIN
   const above = box.top - GAP - EDGE_MARGIN
@@ -155,7 +159,8 @@ export function Combobox({
   const options = useMemo(() => filtered.flatMap((group) => group.options), [filtered])
   /** с какого сквозного номера начинается каждая группа */
   const offsets = useMemo(
-    () => filtered.map((_, i) => filtered.slice(0, i).reduce((sum, g) => sum + g.options.length, 0)),
+    () =>
+      filtered.map((_, i) => filtered.slice(0, i).reduce((sum, g) => sum + g.options.length, 0)),
     [filtered],
   )
 
