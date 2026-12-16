@@ -10,6 +10,7 @@ import {
 } from 'react'
 import searchIcon from '../../assets/images/search.svg'
 import { t } from '../../i18n'
+import { FINE_POINTER, matches, PHONE } from '../media'
 import { filterGroups, type ComboboxGroup } from './comboboxFilter'
 import './combobox.css'
 
@@ -55,8 +56,6 @@ const MIN_HEIGHT = 120
  * Совпадает с combobox.css. При обычном поле список шириной с поле.
  */
 const BUTTON_POPUP_WIDTH = 340
-/** Телефон: список на весь экран. Совпадает с компактной метрикой в variables.css. */
-const PHONE = '(max-width: 600px)'
 
 type Placement = {
   up: boolean
@@ -90,7 +89,7 @@ function placeNear(
     up,
     maxHeight: Math.max(MIN_HEIGHT, Math.min(MAX_HEIGHT, up ? above : below)),
     end: popupWidth !== null && box.left + popupWidth > window.innerWidth - EDGE_MARGIN,
-    fullscreen: matchMedia(fullscreenQuery).matches,
+    fullscreen: matches(fullscreenQuery),
   }
 }
 
@@ -283,7 +282,7 @@ export function Combobox({
     'aria-haspopup': 'listbox',
     'aria-expanded': open,
     'aria-controls': open ? listId : undefined,
-    onClick: () => (open ? close(false) : openList('', matchMedia('(pointer: fine)').matches)),
+    onClick: () => (open ? close(false) : openList('', matches(FINE_POINTER))),
     onKeyDown: onTriggerKeyDown,
   } as const
 

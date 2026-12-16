@@ -4,9 +4,7 @@ import type { CreatureKind, OpponentChoice, RatingSort, SortKey } from './rating
 import { METRIC_ICONS, opponentNote } from './ratingFormat'
 import type { RatingGroup } from './ratingRows'
 import { RatingTable } from './RatingTable'
-// Панель — микс с result-panel: фон, рамку, тень и шапку даёт он.
-// Импорт раньше своих стилей — свои правила должны идти после и перекрывать его.
-import '../calculator/result-panel.css'
+import { Panel, PanelTitle } from '../../shared/ui/Panel'
 import './rating-panel.css'
 
 type Props = {
@@ -38,16 +36,17 @@ export function RatingPanel({ metric, kind, opponent, weekly, groups, sort, onSo
   ]
 
   return (
-    <section className="result-panel rating-panel">
-      <header className="result-panel__header">
-        <div className="rating-panel__heading">
-          <img className="rating-panel__icon" src={METRIC_ICONS[metric]} alt="" />
-          <h2 className="result-panel__title" id={TITLE_ID}>
-            {weekly ? titles.tableWeekly : titles.table}
-          </h2>
-        </div>
-      </header>
-
+    <Panel
+      className="rating-panel"
+      header={
+        <>
+          <div className="rating-panel__heading">
+            <img className="rating-panel__icon" src={METRIC_ICONS[metric]} alt="" />
+            <PanelTitle id={TITLE_ID}>{weekly ? titles.tableWeekly : titles.table}</PanelTitle>
+          </div>
+        </>
+      }
+    >
       <div className="rating-panel__scroll">
         {groups.length > 0 ? (
           <RatingTable
@@ -66,6 +65,6 @@ export function RatingPanel({ metric, kind, opponent, weekly, groups, sort, onSo
       </div>
 
       <p className="rating-panel__note">{note.join(' ')}</p>
-    </section>
+    </Panel>
   )
 }

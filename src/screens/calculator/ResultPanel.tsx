@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { Panel, PanelTitle } from '../../shared/ui/Panel'
 import './result-panel.css'
 
 type Props = {
@@ -26,14 +27,18 @@ export function ResultPanel({ title, action, pinned, single, entering, leaving, 
     .join(' ')
 
   return (
-    <section className={className}>
-      <header className="result-panel__header">
-        <h2 className="result-panel__title">{title}</h2>
-        {action}
-      </header>
+    <Panel
+      className={className}
+      header={
+        <>
+          <PanelTitle>{title}</PanelTitle>
+          {action}
+        </>
+      }
+    >
       <div className={'result-panel__body' + (single ? ' result-panel__body--single' : '')}>
         {children}
       </div>
-    </section>
+    </Panel>
   )
 }

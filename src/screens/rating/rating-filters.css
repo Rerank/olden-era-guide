@@ -1,8 +1,9 @@
 /* ============================================================
-   rating-filters — фильтры рейтинга: ранг, фракция и
-   «Учитывать прирост».
+   rating-filters — фильтры рейтинга: строки выбора (ранг,
+   фракция, вид существ, противник — shared/ui/FilterRow)
+   и последней строкой «Учитывать прирост».
 
-   Фон, рамку и тень даёт result-panel (микс классов в разметке).
+   Фон, рамку и тень даёт общая панель (shared/ui/Panel).
    ============================================================ */
 
 .rating-filters {
@@ -11,38 +12,14 @@
   padding: 12px var(--panel-padding-x);
 }
 
-.rating-filters__row {
+/* «Учитывать прирост» — тумблер, подпись и пояснение; строка последняя,
+   поэтому без пунктира снизу */
+.rating-filters__toggle {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 16px;
-  padding: 8px 0;
-  border-bottom: 1px dotted var(--color-divider-dot);
-}
-
-.rating-filters__row:last-child {
   padding: 10px 0 8px;
-  border-bottom: 0;
-}
-
-/* Подпись группы — как «Шаблон» и «Герой» в калькуляторе */
-.rating-filters__label {
-  width: 96px;
-  flex-shrink: 0;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--color-text-meta);
-}
-
-/* Кнопки выбора — Button small; выбранная — без quiet, красная */
-.rating-filters__chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  flex: 1 1 300px;
-  min-width: 0;
 }
 
 .rating-filters__toggle-label {
@@ -59,31 +36,10 @@
   text-wrap: pretty;
 }
 
-/* До 900px страница не шире 560px: подпись встаёт над кнопками —
-   слева она отняла бы у них пятую часть строки */
+/* До 900px тумблер и подпись по-прежнему в строку, пояснение — под ними */
 @media (max-width: 900px) {
-  .rating-filters__row {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
-  }
-
-  /* строка прироста остаётся строкой: тумблер и подпись рядом,
-     пояснение — под ними */
-  .rating-filters__row--toggle {
-    flex-direction: row;
-    align-items: center;
+  .rating-filters__toggle {
     gap: 6px 12px;
-  }
-
-  .rating-filters__label {
-    width: auto;
-  }
-
-  /* в столбце flex-basis задал бы высоту, а не ширину */
-  .rating-filters__chips {
-    flex: none;
-    width: 100%;
   }
 
   .rating-filters__hint {
@@ -92,12 +48,6 @@
 }
 
 @media (max-width: 600px) {
-  /* кнопки с отбивками поуже — все восемь рангов встают в одну строку
-     даже на самом узком экране, 360px */
-  .rating-filters__chips .button--small {
-    padding: 0 8px;
-  }
-
   .rating-filters__toggle-label {
     font-size: 15px;
   }

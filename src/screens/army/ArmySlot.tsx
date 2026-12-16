@@ -6,7 +6,7 @@ import { TEMPLATE_GROUPS } from '../../shared/creatures/templateGroups'
 import { Combobox } from '../../shared/ui/Combobox'
 import { Stepper } from '../../shared/ui/Stepper'
 import { creatureName } from './armyFormat'
-import { NARROW } from './narrow'
+import { NARROW } from '../../shared/media'
 import './army-slot.css'
 
 type Props = {

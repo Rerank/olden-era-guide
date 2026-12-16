@@ -1,4 +1,3 @@
-import type { ReactNode } from 'react'
 import type { FactionId } from '../../data/creatures'
 import { lang, t } from '../../i18n'
 import { RATING_FACTIONS, RATING_TIERS } from './useRating'
@@ -9,11 +8,9 @@ import {
   type RatingOptions,
 } from './ratingTransitions'
 import { ROMAN } from '../../shared/roman'
-import { Button } from '../../shared/ui/Button'
+import { Chip, FilterRow } from '../../shared/ui/FilterRow'
 import { Toggle } from '../../shared/ui/Toggle'
-// Панель — микс с result-panel: фон, рамку и тень даёт он.
-// Импорт раньше своих стилей — свои правила должны идти после и перекрывать его.
-import '../calculator/result-panel.css'
+import { Panel } from '../../shared/ui/Panel'
 import './rating-filters.css'
 
 type Props = {
@@ -55,7 +52,7 @@ export function RatingFilters({
   onWeeklyChange,
 }: Props) {
   return (
-    <section className="result-panel rating-filters" aria-label={t.ratingFilters}>
+    <Panel className="rating-filters" aria-label={t.ratingFilters}>
       <Choice
         id="rating-tier-label"
         label={t.tier}
@@ -95,39 +92,21 @@ export function RatingFilters({
         ))}
       </FilterRow>
 
-      <div className="rating-filters__row rating-filters__row--toggle">
+      <div className="rating-filters__toggle">
         <Toggle id="rating-weekly" checked={options.weekly} onChange={onWeeklyChange} />
         <label className="rating-filters__toggle-label" htmlFor="rating-weekly">
           {t.weekly}
         </label>
         <span className="rating-filters__hint">{t.weeklyHint}</span>
       </div>
-    </section>
+    </Panel>
   )
 }
 
-type RowProps = {
+type ChoiceProps<T> = {
   /** id подписи: по нему группа кнопок получает своё имя */
   id: string
   label: string
-  children: ReactNode
-}
-
-/** Строка фильтра: подпись и группа кнопок выбора. */
-function FilterRow({ id, label, children }: RowProps) {
-  return (
-    <div className="rating-filters__row">
-      <span className="rating-filters__label" id={id}>
-        {label}
-      </span>
-      <div className="rating-filters__chips" role="group" aria-labelledby={id}>
-        {children}
-      </div>
-    </div>
-  )
-}
-
-type ChoiceProps<T> = Omit<RowProps, 'children'> & {
   options: Array<{ value: T; label: string }>
   /** выбранные значения; пусто — «Все» */
   selected: T[]
@@ -163,22 +142,5 @@ function Choice<T extends string | number>({
         </Chip>
       ))}
     </FilterRow>
-  )
-}
-
-/** Кнопка выбора: выбранная — красная, остальные — тихие. */
-function Chip({
-  pressed,
-  onClick,
-  children,
-}: {
-  pressed: boolean
-  onClick: () => void
-  children: ReactNode
-}) {
-  return (
-    <Button variant="small" quiet={!pressed} aria-pressed={pressed} onClick={onClick}>
-      {children}
-    </Button>
   )
 }

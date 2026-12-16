@@ -4,9 +4,7 @@ import type { Army } from './armyTransitions'
 import { Button } from '../../shared/ui/Button'
 import { ARMY_METRICS, formatInteger, NO_VALUE } from './armyFormat'
 import { ArmySlot } from './ArmySlot'
-// Панель — микс с result-panel: фон, рамку, тень и шапку даёт он.
-// Импорт раньше своих стилей — свои правила должны идти после и перекрывать его.
-import '../calculator/result-panel.css'
+import { Panel, PanelTitle } from '../../shared/ui/Panel'
 import './army-panel.css'
 import './army-stat.css'
 
@@ -43,22 +41,26 @@ export function ArmyPanel({
   const filled = stats.count > 0
 
   return (
-    <section className="result-panel army-panel">
-      <header className="result-panel__header army-panel__header">
-        <div className="army-panel__heading">
-          <h2 className="result-panel__title">{name}</h2>
-          <span className="army-panel__count">
-            {formatInteger(stats.count)}&nbsp;{t.pcs}
-          </span>
-        </div>
+    <Panel
+      className="army-panel"
+      headerClassName="army-panel__header"
+      header={
+        <>
+          <div className="army-panel__heading">
+            <PanelTitle>{name}</PanelTitle>
+            <span className="army-panel__count">
+              {formatInteger(stats.count)}&nbsp;{t.pcs}
+            </span>
+          </div>
 
-        {removable && (
-          <Button variant="small" quiet collapsible narrowIcon="×" onClick={onRemove}>
-            {t.removeArmy}
-          </Button>
-        )}
-      </header>
-
+          {removable && (
+            <Button variant="small" quiet collapsible narrowIcon="×" onClick={onRemove}>
+              {t.removeArmy}
+            </Button>
+          )}
+        </>
+      }
+    >
       {/* Ячеек всегда семь, и стоят они на своих местах: ключ — номер ячейки */}
       <ul className="army-panel__slots">
         {army.slots.map((troop, slot) => (
@@ -82,6 +84,6 @@ export function ArmyPanel({
           </div>
         ))}
       </dl>
-    </section>
+    </Panel>
   )
 }

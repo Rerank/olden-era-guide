@@ -12,9 +12,7 @@ import {
   NO_VALUE,
   troopName,
 } from './armyFormat'
-// Панель — микс с result-panel, как и панели армий: это тот же «Итог»,
-// что в калькуляторе. Импорт раньше своих стилей — свои должны перекрывать его.
-import '../calculator/result-panel.css'
+import { Panel, PanelTitle } from '../../shared/ui/Panel'
 import './army-summary.css'
 import './army-table.css'
 
@@ -38,12 +36,16 @@ type Props = {
  */
 export function ArmySummary({ troops, stats, comparison }: Props) {
   return (
-    <section className="result-panel army-summary">
-      <header className="result-panel__header army-summary__header">
-        <h2 className="result-panel__title">{t.resultTitle}</h2>
-        <Verdict verdict={comparison.verdict} troops={troops} />
-      </header>
-
+    <Panel
+      className="army-summary"
+      headerClassName="army-summary__header"
+      header={
+        <>
+          <PanelTitle>{t.resultTitle}</PanelTitle>
+          <Verdict verdict={comparison.verdict} troops={troops} />
+        </>
+      }
+    >
       <div className="army-summary__body">
         <table className="army-table">
           <colgroup>
@@ -110,7 +112,7 @@ export function ArmySummary({ troops, stats, comparison }: Props) {
 
         <p className="army-summary__note">{troops ? t.troopNote : t.armyNote}</p>
       </div>
-    </section>
+    </Panel>
   )
 }
 

@@ -1,0 +1,66 @@
+/* ============================================================
+   filter-row — строка фильтра: подпись и группа кнопок выбора
+   (Button small: выбранная — красная, остальные — quiet).
+   Строки идут столбиком и разделены пунктиром.
+   ============================================================ */
+
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 8px 0;
+  border-bottom: 1px dotted var(--color-divider-dot);
+}
+
+.filter-row:last-child {
+  padding: 10px 0 8px;
+  border-bottom: 0;
+}
+
+/* Подпись группы — как «Шаблон» и «Герой» в калькуляторе */
+.filter-row__label {
+  width: 96px;
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-text-meta);
+}
+
+.filter-row__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex: 1 1 300px;
+  min-width: 0;
+}
+
+/* До 900px страница не шире 560px: подпись встаёт над кнопками —
+   слева она отняла бы у них пятую часть строки */
+@media (max-width: 900px) {
+  .filter-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .filter-row__label {
+    width: auto;
+  }
+
+  /* в столбце flex-basis задал бы высоту, а не ширину */
+  .filter-row__chips {
+    flex: none;
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  /* кнопки с отбивками поуже — все восемь рангов встают в одну строку
+     даже на самом узком экране, 360px */
+  .filter-row__chips .button--small {
+    padding: 0 8px;
+  }
+}

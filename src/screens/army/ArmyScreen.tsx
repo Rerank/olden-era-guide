@@ -8,7 +8,7 @@ import { Button } from '../../shared/ui/Button'
 import { ArmyPanel } from './ArmyPanel'
 import { ArmySummary } from './ArmySummary'
 import { armyName } from './armyFormat'
-import { isNarrow } from './narrow'
+import { FINE_POINTER, matches, NARROW, REDUCED_MOTION } from '../../shared/media'
 import './army-compare.css'
 
 /** Экран сравнения армий: шапка, армии и «Итог» под ними. */
@@ -30,12 +30,12 @@ export function ArmyScreen() {
    * поверх армии — поэтому и поиск в списке там фокус не получает.
    */
   const onAddTroop = (army: Army, slot: number, creatureId: string) => {
-    const narrow = isNarrow()
+    const narrow = matches(NARROW)
     const landed = landingSlot(army, slot, narrow)
 
     addTroop(army.id, slot, creatureId, narrow)
 
-    const pointer = matchMedia('(pointer: fine)').matches
+    const pointer = matches(FINE_POINTER)
     setFocusTarget(pointer && landed >= 0 ? { armyId: army.id, slot: landed } : null)
   }
 
@@ -43,7 +43,7 @@ export function ArmyScreen() {
   // может въехать другой отряд — его поле перехватило бы фокус. Цель сбрасываем.
   const onRemoveTroop = (armyId: string, slot: number) => {
     setFocusTarget(null)
-    removeTroop(armyId, slot, isNarrow())
+    removeTroop(armyId, slot, matches(NARROW))
   }
 
   const notes = t.armyNotes
@@ -58,7 +58,7 @@ export function ArmyScreen() {
     // не делает. Кадр ждём, чтобы новая армия уже была в разметке.
     requestAnimationFrame(() => {
       const list = armiesRef.current
-      const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches
+      const smooth = !matches(REDUCED_MOTION)
       list?.scrollTo({ left: list.scrollWidth, behavior: smooth ? 'smooth' : 'auto' })
     })
   }

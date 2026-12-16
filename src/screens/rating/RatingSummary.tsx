@@ -3,9 +3,7 @@ import { t } from '../../i18n'
 import type { CreatureKind } from './ratingTransitions'
 import { ROMAN } from '../../shared/roman'
 import { factionName, formatAverage } from './ratingFormat'
-// Панель — микс с result-panel: фон, рамку, тень и шапку даёт он.
-// Импорт раньше своих стилей — свои правила должны идти после и перекрывать его.
-import '../calculator/result-panel.css'
+import { Panel, PanelTitle } from '../../shared/ui/Panel'
 import './rating-summary.css'
 
 type Props = {
@@ -51,12 +49,16 @@ export function RatingSummary({ summary, metric, kind, weekly, example, someFact
   ]
 
   return (
-    <section className="result-panel rating-summary">
-      <header className="result-panel__header rating-summary__header">
-        <h2 className="result-panel__title">{t.summaryTitle}</h2>
-        <span className="rating-summary__aside">{aside.join(' · ')}</span>
-      </header>
-
+    <Panel
+      className="rating-summary"
+      headerClassName="rating-summary__header"
+      header={
+        <>
+          <PanelTitle>{t.summaryTitle}</PanelTitle>
+          <span className="rating-summary__aside">{aside.join(' · ')}</span>
+        </>
+      }
+    >
       <div className="rating-summary__scroll">
         <table className="rating-summary__table">
           <thead>
@@ -100,6 +102,6 @@ export function RatingSummary({ summary, metric, kind, weekly, example, someFact
           .filter(Boolean)
           .join(' ')}
       </p>
-    </section>
+    </Panel>
   )
 }
