@@ -1,11 +1,11 @@
 /* ============================================================
-   app-nav — верхняя строка страницы: название игры слева,
-   переключатель экранов справа. Одна на все экраны, поэтому
-   стоит над шапкой экрана, а не внутри неё.
-   На узком экране переключатель уходит второй строкой.
+   site-header — шапка сайта: название игры слева, пункты
+   экранов справа, группами. Одна на все экраны, поэтому стоит
+   над шапкой экрана, а не внутри неё.
+   На узком экране пункты уходят второй строкой.
    ============================================================ */
 
-.app-nav {
+.site-header {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -16,23 +16,35 @@
   margin-bottom: 2px;
 }
 
-/* Надзаголовок с названием игры */
-.app-nav__game {
+/* Название игры — ссылка на корень сайта; выглядит как надзаголовок */
+.site-header__game {
   font-family: var(--font-mono);
   font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.18em;
+  text-decoration: none;
   color: var(--color-attacker);
 }
 
-.app-nav__links {
+.site-header__nav {
+  display: flex;
+  gap: 20px 32px;
+}
+
+.site-header__group {
   display: flex;
   gap: 20px;
 }
 
-/* Пункт переключателя. Набор — как у надзаголовка, но тише:
-   красным остаётся только название игры */
-.app-nav__link {
+/* Следующая группа отделена чертой: «Справочник» | «Инструменты» */
+.site-header__group + .site-header__group {
+  padding-left: 32px;
+  border-left: 1px solid var(--color-divider);
+}
+
+/* Пункт шапки. Набор — как у названия игры, но тише:
+   красным остаётся только название */
+.site-header__link {
   padding-bottom: 2px;
   /* подчёркивание текущего экрана — рамкой: её толщина не зависит от шрифта */
   border-bottom: 2px solid transparent;
@@ -47,28 +59,28 @@
 }
 
 /* двойной класс — сильнее общего a:hover из base.css */
-.app-nav__link:hover {
+.site-header__link:hover {
   color: var(--color-attacker);
 }
 
 /* Текущий экран: тёмный текст и красная черта под ним. На ховер
    не реагирует — переходить некуда */
-.app-nav__link--current,
-.app-nav__link--current:hover {
+.site-header__link--current,
+.site-header__link--current:hover {
   color: var(--color-text);
   border-bottom-color: var(--color-attacker);
 }
 
-/* До 900px страница не шире 560px, и переключатель всегда уходит второй
+/* До 900px страница не шире 560px, и пункты всегда уходят второй
    строкой — прямо над заголовком. Черте под текущим экраном нужен воздух */
 @media (max-width: 900px) {
-  .app-nav {
+  .site-header {
     margin-bottom: 10px;
   }
 }
 
 @media (max-width: 600px) {
-  .app-nav__game {
+  .site-header__game {
     font-size: 10px;
     letter-spacing: 0.16em;
   }
@@ -76,11 +88,11 @@
   /* Три пункта на телефоне в строку при обычном наборе не помещаются:
      им нужно около 383px, а на экране 375px есть 351px. Шрифт мельче
      и плотнее — строка влезает и на самом узком поддерживаемом экране, 360px */
-  .app-nav__links {
+  .site-header__group {
     gap: 12px;
   }
 
-  .app-nav__link {
+  .site-header__link {
     font-size: 10px;
     letter-spacing: 0.04em;
   }

@@ -27,6 +27,11 @@ export const ru = {
     },
   },
   nav: 'Экраны',
+  /** группы пунктов в шапке сайта — ключи ScreenGroup из app/routes.ts */
+  screenGroups: {
+    reference: 'Справочник',
+    tools: 'Инструменты',
+  },
 
   // Шапка калькулятора
   calculatorTitle: 'Калькулятор входящего урона',

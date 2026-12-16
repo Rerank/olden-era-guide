@@ -1,41 +1,73 @@
-import { Activity, useEffect } from 'react'
-import { AppNav } from './AppNav'
-import { ArmyScreen } from '../screens/army/ArmyScreen'
-import { CalculatorScreen } from '../screens/calculator/CalculatorScreen'
-import { RatingScreen } from '../screens/rating/RatingScreen'
+import {
+  Activity,
+  lazy,
+  Suspense,
+  useEffect,
+  useState,
+  type ComponentType,
+  type LazyExoticComponent,
+} from 'react'
 import { t } from '../i18n'
-import { useScreen } from './screen'
+import { useScreen } from './router'
+import { SCREENS, type Screen } from './routes'
+import { SiteHeader } from './SiteHeader'
 
 /**
- * Оболочка: верхняя строка с переключателем и экраны.
+ * Экраны грузятся лениво: код экрана — и его данные — скачивается, когда
+ * экран открывают впервые. Калькулятор не тянет за собой рейтинг, а потом —
+ * и справочник. В сборке каждый экран — отдельный файл.
+ */
+const SCREEN_COMPONENTS: Record<Screen, LazyExoticComponent<ComponentType>> = {
+  calculator: lazy(() =>
+    import('../screens/calculator/CalculatorScreen').then((module) => ({
+      default: module.CalculatorScreen,
+    })),
+  ),
+  army: lazy(() =>
+    import('../screens/army/ArmyScreen').then((module) => ({ default: module.ArmyScreen })),
+  ),
+  rating: lazy(() =>
+    import('../screens/rating/RatingScreen').then((module) => ({ default: module.RatingScreen })),
+  ),
+}
+
+/**
+ * Оболочка: шапка сайта и экраны.
  *
- * Скрытый экран не размонтируется: Activity прячет его через display: none
- * и отключает его эффекты. Поэтому при переключении сохраняется всё — ввод,
- * результаты, раскрытые блоки, прокрутка. Самим экранам об этом знать
- * не нужно: их состояние живёт в них же.
+ * Открытый хотя бы раз экран не размонтируется: Activity прячет его через
+ * display: none и отключает его эффекты. Поэтому при переключении
+ * сохраняется всё — ввод, результаты, раскрытые блоки, прокрутка. Самим
+ * экранам об этом знать не нужно: их состояние живёт в них же.
  */
 export function App() {
-  const { screen, hrefOf, navigate } = useScreen()
+  const screen = useScreen()
+
+  // Экраны, которые уже открывали. Список дополняется прямо при отрисовке,
+  // а не в эффекте: новый экран появляется в том же кадре, без лишнего прохода
+  const [opened, setOpened] = useState<Screen[]>([screen])
+  if (!opened.includes(screen)) setOpened([...opened, screen])
 
   // Заголовок вкладки браузера — по экрану. До запуска скриптов его задаёт
-  // сам HTML: index.html у главной, копия с подставленным заголовком у остальных
+  // сам HTML: index.html у корня сайта, копия с подставленным заголовком у остальных
   useEffect(() => {
     document.title = t.screens[screen].documentTitle
   }, [screen])
 
   return (
     <div className="page__inner">
-      <AppNav screen={screen} hrefOf={hrefOf} onNavigate={navigate} />
+      <SiteHeader screen={screen} />
 
-      <Activity mode={screen === 'calculator' ? 'visible' : 'hidden'}>
-        <CalculatorScreen />
-      </Activity>
-      <Activity mode={screen === 'army' ? 'visible' : 'hidden'}>
-        <ArmyScreen />
-      </Activity>
-      <Activity mode={screen === 'rating' ? 'visible' : 'hidden'}>
-        <RatingScreen />
-      </Activity>
+      {SCREENS.filter((target) => opened.includes(target)).map((target) => {
+        const ScreenComponent = SCREEN_COMPONENTS[target]
+        return (
+          <Activity key={target} mode={target === screen ? 'visible' : 'hidden'}>
+            {/* пока код экрана грузится, на его месте пусто — это доли секунды */}
+            <Suspense fallback={null}>
+              <ScreenComponent />
+            </Suspense>
+          </Activity>
+        )
+      })}
     </div>
   )
 }

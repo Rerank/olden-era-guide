@@ -31,12 +31,12 @@ function screenPages(): Plugin {
       }
 
       for (const screen of SCREENS) {
-        if (ROUTES[screen] === '') continue
+        if (ROUTES[screen].path === '') continue
 
         const title = ru.screens[screen].documentTitle
         this.emitFile({
           type: 'asset',
-          fileName: `${ROUTES[screen]}index.html`,
+          fileName: `${ROUTES[screen].path}index.html`,
           source: index.source.replace(/<title>.*<\/title>/, `<title>${title}</title>`),
         })
       }
