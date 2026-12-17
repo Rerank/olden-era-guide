@@ -2,6 +2,8 @@
 import { cleanup, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, test } from 'vitest'
+import { hrefOf } from '../../app/router'
+import { HEROES } from '../../data/heroes'
 import { SCHOOLS, SPELLS } from '../../data/spells'
 import { fill, t } from '../../i18n'
 import { ORDERED_SPELLS, parseSpellText } from '../../shared/spells/spells'
@@ -9,7 +11,8 @@ import { SpellsScreen } from './SpellsScreen'
 
 /**
  * Дымовой тест раздела «Заклинания»: выбор в списке и по адресу, листание
- * стрелками, фильтр, пересчёт формул от силы магии и переход по упоминанию.
+ * стрелками, фильтр, пересчёт формул от силы магии, переход по упоминанию
+ * и герои у искусной версии.
  * Сам разбор текста проверяет shared/spells/spells.test.ts.
  *
  * Тест не завязан на конкретные заклинания: нужные берутся из данных.
@@ -115,6 +118,23 @@ describe('раздел «Заклинания»', () => {
     expect(location.search).toBe(`?id=${found.mention.spell.id}`)
     // переход, а не замена: «Назад» вернёт к прежнему заклинанию
     expect(history.length).toBe(historyBefore + 1)
+  })
+
+  test('у искусной версии — ссылка на героя, который ею владеет', () => {
+    const hero = HEROES.find((candidate) => candidate.spell?.masterful)!
+    history.replaceState(null, '', `${BASE}spells/?id=${hero.spell!.id}`)
+    render(<SpellsScreen />)
+
+    const link = screen.getByRole('link', { name: new RegExp(hero.ru) })
+    expect(link.getAttribute('href')).toBe(hrefOf('heroes', { id: hero.id }))
+  })
+
+  test('у каждого героя с искусным заклинанием у заклинания есть искусная версия', () => {
+    for (const hero of HEROES) {
+      if (!hero.spell?.masterful) continue
+      const spell = SPELLS.find((candidate) => candidate.id === hero.spell!.id)
+      expect(spell?.masterful, hero.id).toBeTruthy()
+    }
   })
 
   test('у заклинания с требованием к уровню героя — красная плашка', () => {

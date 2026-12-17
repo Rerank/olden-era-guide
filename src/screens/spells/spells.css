@@ -154,6 +154,11 @@
   color: var(--color-power);
 }
 
+/* герои с искусной версией: во вставке отступ сверху меньше, чем в карточке героя */
+.spell-masterful .hero-same {
+  margin-top: 10px;
+}
+
 @media (max-width: 600px) {
   .wiki-row.spell-row {
     grid-template-columns: 36px minmax(0, 1fr) 28px 36px;

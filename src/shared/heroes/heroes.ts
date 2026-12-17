@@ -49,3 +49,10 @@ export const heroFactionName = (hero: Hero) =>
 /** Другие герои с той же специализацией — специализация общая у героев разных фракций. */
 export const sameSpec = (hero: Hero) =>
   ORDERED_HEROES.filter((other) => other.spec.en === hero.spec.en && other.id !== hero.id)
+
+/**
+ * Герои, которые начинают игру с искусной версией заклинания, — у них это
+ * специализация категории «Искусное заклинание».
+ */
+export const masterfulHeroes = (spellId: string) =>
+  ORDERED_HEROES.filter((hero) => hero.spell?.masterful && hero.spell.id === spellId)

@@ -7,6 +7,8 @@ import { SpellCard } from './SpellCard'
 import { SpellFiltersPanel } from './SpellFiltersPanel'
 import { SpellList } from './SpellList'
 import { matchesFilters, NO_FILTERS } from './spellFilters'
+// ссылки на героев с искусной версией — как «Та же специализация» у героев
+import '../heroes/heroes.css'
 import './spells.css'
 
 /**

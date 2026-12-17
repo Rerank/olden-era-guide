@@ -1,11 +1,15 @@
+import { Link } from '../../app/Link'
 import type { Spell } from '../../data/types'
 import { fill, t } from '../../i18n'
+import { heroFactionName, heroIcon, masterfulHeroes } from '../../shared/heroes/heroes'
+import { plural } from '../../shared/plural'
 import { ROMAN } from '../../shared/roman'
 import { SchoolMark } from '../../shared/spells/SchoolMark'
 import { spellIcon } from '../../shared/spells/spellIcons'
 import { schoolOf, usesPower } from '../../shared/spells/spells'
 import { SpellText } from '../../shared/spells/SpellText'
 import { Stepper } from '../../shared/ui/Stepper'
+import { CARD_STATE } from '../../shared/wiki/useWikiSelection'
 import { WikiCard } from '../../shared/wiki/WikiCard'
 
 /** Сила магии героя в поле карточки: в игре она двузначная. */
@@ -25,7 +29,7 @@ type Props = {
 /**
  * Карточка заклинания: шапка (школа, ранг, мана), поле силы магии героя,
  * действие первого уровня, улучшения уровней 2–4 — каждое изменением
- * к предыдущему, — и искусная версия.
+ * к предыдущему, — и искусная версия с героями, которые ею владеют.
  */
 export function SpellCard({ spell, index, total, power, onPowerChange, onStep, onClose }: Props) {
   // уровни 2–4 без изменений в данных — null, их не показываем
@@ -138,6 +142,7 @@ export function SpellCard({ spell, index, total, power, onPowerChange, onStep, o
           <p>
             <SpellText text={spell.masterful} power={power} />
           </p>
+          <MasterfulHeroes spellId={spell.id} />
         </section>
       )}
 
@@ -145,5 +150,40 @@ export function SpellCard({ spell, index, total, power, onPowerChange, onStep, o
         {t.spells.notes} <span className="wiki-card__hint">{t.spells.hint}</span>
       </p>
     </WikiCard>
+  )
+}
+
+/**
+ * Герои с искусной версией в специализации — ссылками с портретом, как
+ * «Та же специализация» у героев. Не у каждой искусной версии есть свой
+ * герой (её даёт и артефакт) — тогда блока нет.
+ */
+function MasterfulHeroes({ spellId }: { spellId: string }) {
+  const heroes = masterfulHeroes(spellId)
+  if (heroes.length === 0) return null
+
+  return (
+    <p className="hero-same">
+      <span className="hero-same__label">{plural(heroes.length, t.spells.masterfulHeroes)}</span>
+      {heroes.map((hero) => (
+        <Link
+          key={hero.id}
+          to="heroes"
+          query={{ id: hero.id }}
+          state={CARD_STATE}
+          className="hero-same__link"
+        >
+          <img
+            className="hero-same__portrait"
+            src={heroIcon(hero.portrait)}
+            alt=""
+            width={24}
+            height={24}
+          />
+          <span className="hero-same__name">{hero.ru}</span>
+          <span className="hero-same__faction">{heroFactionName(hero)}</span>
+        </Link>
+      ))}
+    </p>
   )
 }
