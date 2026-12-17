@@ -1,0 +1,1 @@
+import"./index-CIF7LCYZ.js";var e=new Intl.PluralRules(`ru`);function t(t,n){let r=e.select(t);return r===`one`||r===`many`?n[r]:n.few}var n=(e,n)=>`${e} ${t(e,n)}`;export{t as n,n as t};
