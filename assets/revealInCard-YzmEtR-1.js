@@ -1,0 +1,1 @@
+function e(e,t){let n=e.closest(`.wiki-card`);if(!n)return;let r=n.getBoundingClientRect(),i=e.getBoundingClientRect();if(t===`center`)n.scrollTop+=i.top-r.top-(r.height-i.height)/2;else{let e=n.querySelector(`.wiki-card__bar`)?.offsetHeight??0;n.scrollTop+=i.top-r.top-e}}export{e as t};
