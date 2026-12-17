@@ -56,7 +56,7 @@ export const SCREEN_GROUPS = (['reference', 'tools'] as const)
 /** Экран в корне сайта — им же открывается неизвестный адрес. */
 export const HOME_SCREEN = SCREENS.find((screen) => ROUTES[screen].path === '')!
 
-/** Полный адрес экрана: `base` — корень сайта, например '/calcDmgOldenEra/'. */
+/** Полный адрес экрана: `base` — корень сайта, например '/olden-era-guide/'. */
 export const screenPath = (screen: Screen, base: string) => base + ROUTES[screen].path
 
 /**

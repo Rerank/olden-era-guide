@@ -40,7 +40,7 @@
 | Сравнение армий | `/army/` | до девяти армий по семь отрядов, индексы урона, живучести и мощности |
 | Рейтинг существ | `/rating/` | существа внутри ранга по тем же индексам, сводка по фракциям |
 
-- **Сайт:** https://rerank.github.io/calcDmgOldenEra/
+- **Сайт:** https://rerank.github.io/olden-era-guide/
 - **Данные:** числа существ для расчётов — [creatures.ts](src/data/creatures.ts), ведётся вручную и сверен
   с игрой. Остальное в справочнике — заклинания, навыки, законы, артефакты, герои, подробности о
   существах — генерируется скриптами из таблиц игровых данных и выгрузки официальной вики, см.
@@ -62,16 +62,16 @@
 Нужен **Node.js 20.19+ или 22.12+** — этого требует Vite 8. Проект разрабатывается на Node 24.
 
 ```bash
-git clone https://github.com/Rerank/calcDmgOldenEra.git
-cd calcDmgOldenEra
+git clone https://github.com/Rerank/olden-era-guide.git
+cd olden-era-guide
 npm install
 npm run dev
 ```
 
-Открой **http://localhost:5173/calcDmgOldenEra/** — именно с подпапкой. Сайт публикуется на GitHub
+Открой **http://localhost:5173/olden-era-guide/** — именно с подпапкой. Сайт публикуется на GitHub
 Pages в подпапку с именем репозитория, и в [vite.config.ts](vite.config.ts) она задана для всех
-режимов, включая разработку. Экраны — по своим адресам: `…/calcDmgOldenEra/spells/`,
-`…/calcDmgOldenEra/calculator/` и т. д.
+режимов, включая разработку. Экраны — по своим адресам: `…/olden-era-guide/spells/`,
+`…/olden-era-guide/calculator/` и т. д.
 
 | Команда | Что делает |
 |---|---|
@@ -81,7 +81,7 @@ Pages в подпапку с именем репозитория, и в [vite.co
 | `npm run lint` | линтер oxlint |
 | `npm run format` / `npm run format:check` | Prettier: отформатировать / только проверить |
 | `npm run build` | проверка типов (`tsc -b`) и сборка в `dist` |
-| `npm run preview` | сервер для собранного `dist` — ровно то, что уедет на сайт: http://localhost:4173/calcDmgOldenEra/ |
+| `npm run preview` | сервер для собранного `dist` — ровно то, что уедет на сайт: http://localhost:4173/olden-era-guide/ |
 | `npm run predeploy` | все проверки перед публикацией, ничего не публикуя |
 | `npm run deploy` | проверки, сборка и публикация на GitHub Pages — см. [Публикация](#проверки-и-публикация) |
 

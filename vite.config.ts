@@ -47,7 +47,7 @@ function screenPages(): Plugin {
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), screenPages()],
-  // Проект публикуется в подпапке GitHub Pages: https://rerank.github.io/calcDmgOldenEra/
+  // Проект публикуется в подпапке GitHub Pages: https://rerank.github.io/olden-era-guide/
   // Без этого на Pages отвалятся ассеты. В dev адрес тоже будет с префиксом.
-  base: '/calcDmgOldenEra/',
+  base: '/olden-era-guide/',
 })
