@@ -1,6 +1,6 @@
 /* ============================================================
    army-stat — итоговый индекс армии: подпись и число.
-   Модификатор — метрика: --damage, --hardiness, --power.
+   Модификатор — метрика: --damage, --hardiness, --power, --gold.
    ============================================================ */
 
 /* Урон, живучесть и мощность окрашены везде одинаково: в итогах армии,
@@ -16,6 +16,11 @@
 
 .army-stat--power {
   --metric-accent: var(--color-power);
+}
+
+/* цена — не сила армии: без цвета метрики, обычным тёмным текстом */
+.army-stat--gold {
+  --metric-accent: var(--color-text);
 }
 
 .army-stat {
@@ -36,6 +41,18 @@
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--color-text-meta);
+}
+
+/* у цены вместо подписи — значок золота; у значка нет базовой линии текста,
+   поэтому число выравнивается с ним по центру */
+.army-stat--gold {
+  align-items: center;
+}
+
+.army-stat__icon {
+  display: block;
+  width: 28px;
+  height: 28px;
 }
 
 .army-stat__value {

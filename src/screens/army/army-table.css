@@ -21,6 +21,11 @@
   --metric-accent: var(--color-power);
 }
 
+.army-table__head--gold,
+.army-table__cell--gold {
+  --metric-accent: var(--color-text);
+}
+
 .army-table {
   width: 100%;
   border-collapse: collapse;
@@ -48,6 +53,14 @@
   text-transform: lowercase;
   letter-spacing: 0.06em;
   color: var(--metric-accent);
+}
+
+/* значок золота вместо подписи цены — по правому краю, как подписи */
+.army-table__icon {
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  vertical-align: middle;
 }
 
 .army-table__label,

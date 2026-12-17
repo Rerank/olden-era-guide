@@ -72,6 +72,8 @@ export function ArmyScreen() {
           <strong>{t.hardinessIndex}</strong>&nbsp;— {notes.hardiness}
           <br />
           <strong>{t.powerIndex}</strong>&nbsp;— {notes.power}
+          <br />
+          <strong>{t.army.gold}</strong>&nbsp;— {notes.gold}
         </p>
         <p>{notes.multiplier}</p>
       </ScreenHeader>

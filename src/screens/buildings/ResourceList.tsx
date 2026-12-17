@@ -1,6 +1,6 @@
 import { lang, t } from '../../i18n'
 import type { Cost } from './planner'
-import { resourceIcon, RESOURCES } from './icons'
+import { resourceIcon, RESOURCES } from '../../shared/resources'
 
 type Props = {
   cost: Cost

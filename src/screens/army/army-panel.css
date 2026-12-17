@@ -32,7 +32,8 @@
 /* Итоговые индексы армии: три колонки под ячейками */
 .army-panel__stats {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  /* три индекса поровну, цене — по содержимому: вместо подписи у неё значок */
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
   margin: 0;
   border-top: 1px solid var(--color-divider);
 }

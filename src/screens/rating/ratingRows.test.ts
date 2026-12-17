@@ -15,6 +15,7 @@ const creature = (id: string, patch: Partial<RatedCreature> = {}): RatedCreature
   faction: 'temple',
   tier: 1,
   growth: 10,
+  gold: 100,
   hp: 10,
   attack: 5,
   defense: 5,

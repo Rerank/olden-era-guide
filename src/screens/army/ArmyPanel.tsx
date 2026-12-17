@@ -77,9 +77,22 @@ export function ArmyPanel({
       </ul>
 
       <dl className="army-panel__stats">
-        {ARMY_METRICS.map(({ key, label }) => (
+        {ARMY_METRICS.map(({ key, label, icon }) => (
           <div key={key} className={`army-stat army-stat--${key}`}>
-            <dt className="army-stat__label">{label}</dt>
+            <dt className="army-stat__label">
+              {icon ? (
+                <img
+                  className="army-stat__icon"
+                  src={icon}
+                  alt={label}
+                  title={label}
+                  width={28}
+                  height={28}
+                />
+              ) : (
+                label
+              )}
+            </dt>
             <dd className="army-stat__value">{filled ? formatInteger(stats[key]) : NO_VALUE}</dd>
           </div>
         ))}

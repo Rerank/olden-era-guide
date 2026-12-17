@@ -123,6 +123,12 @@ describe('ссылки ведут на существующие записи', (
     expect(missing(Object.keys(CREATURE_DETAILS), CREATURE_IDS)).toEqual([])
   })
 
+  test('существо: цена в золоте в калькуляторе — та же, что в подробностях справочника', () => {
+    const gold = (id: string) =>
+      CREATURE_DETAILS[id].cost.find(([resource]) => resource === 'gold')?.[1]
+    expect(CREATURE_TEMPLATES.filter((c) => c.gold !== gold(c.id)).map((c) => c.id)).toEqual([])
+  })
+
   test('существо: тип атаки, ответный удар, тип существа, свойства, способности и цена', () => {
     const details = Object.values(CREATURE_DETAILS)
     const attacks = ids(ATTACK_TYPES)

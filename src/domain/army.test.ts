@@ -37,7 +37,18 @@ describe('итог армии', () => {
   })
 
   test('пустая армия — одни нули', () => {
-    expect(armyStats([])).toEqual({ count: 0, damage: 0, hardiness: 0, power: 0 })
+    expect(armyStats([])).toEqual({ count: 0, gold: 0, damage: 0, hardiness: 0, power: 0 })
+  })
+
+  test('цена — количество × цена существа по всем отрядам; без цены отряд не стоит ничего', () => {
+    const stats = armyStats([
+      { unit: { ...swordsman, gold: 75 }, count: 20 },
+      { unit: { ...griffin, gold: 200 }, count: 14 },
+      { unit: cavalry, count: 6 },
+    ])
+
+    // 20 × 75 + 14 × 200 = 1500 + 2800
+    expect(stats.gold).toBe(4300)
   })
 })
 
@@ -46,12 +57,22 @@ describe('итог армии', () => {
  * не пересчитывает, поэтому мощность здесь условная и с уроном и живучестью
  * не связана.
  */
-const army = (damage: number, hardiness: number, power: number, count = 10): ArmyStats => ({
+const army = (
+  damage: number,
+  hardiness: number,
+  power: number,
+  count = 10,
+  gold = 0,
+): ArmyStats => ({
   count,
+  gold,
   damage,
   hardiness,
   power,
 })
+
+/** места армии без цены: в колонке цены ей ставить нечего */
+const NO_GOLD = { gold: { share: 0, leader: false } }
 
 const EMPTY = army(0, 0, 0, 0)
 
@@ -65,11 +86,13 @@ describe('сравнение армий', () => {
       damage: { share: 0.75, leader: false },
       hardiness: { share: 1, leader: true },
       power: { share: 1, leader: true },
+      ...NO_GOLD,
     })
     expect(places[1]).toEqual({
       damage: { share: 1, leader: true },
       hardiness: { share: 0.5, leader: false },
       power: { share: 0.9, leader: false },
+      ...NO_GOLD,
     })
 
     // отрыв по мощности 10% — больше порога ничьей
@@ -83,9 +106,25 @@ describe('сравнение армий', () => {
       damage: { share: 0, leader: false },
       hardiness: { share: 0, leader: false },
       power: { share: 0, leader: false },
+      ...NO_GOLD,
     })
     expect(places[2].damage).toEqual({ share: 1, leader: true })
     expect(verdict).toEqual({ kind: 'leader', army: 0 })
+  })
+
+  test('цена — как индексы: доля от самой дорогой; в вердикт не входит', () => {
+    const { places, verdict } = compareArmies([
+      army(1, 1, 90, 10, 4000),
+      army(1, 1, 100, 10, 3000),
+      army(0, 0, 0, 0, 0),
+    ])
+
+    expect(places[0].gold).toEqual({ share: 1, leader: true })
+    // 3000 / 4000 — вторая дешевле на четверть
+    expect(places[1].gold).toEqual({ share: 0.75, leader: false })
+    expect(places[2].gold).toEqual({ share: 0, leader: false })
+    // вердикт — по мощности: сильнее дешёвая вторая
+    expect(verdict).toEqual({ kind: 'leader', army: 1 })
   })
 
   test('погрешность дробных чисел не отнимает лидерство у равных', () => {

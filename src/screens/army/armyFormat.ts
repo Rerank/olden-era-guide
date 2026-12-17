@@ -1,6 +1,7 @@
 import { findTemplate } from '../../data/creatures'
-import type { Metric } from '../../domain/types'
+import type { ArmyColumn } from '../../domain/types'
 import { lang, t } from '../../i18n'
+import { resourceIcon } from '../../shared/resources'
 import type { Troop } from './armyTransitions'
 import { ROMAN } from '../../shared/roman'
 
@@ -9,11 +10,22 @@ import { ROMAN } from '../../shared/roman'
  * округляются они только здесь, при показе.
  */
 
-/** Колонки сравнения в порядке показа: в итогах армии и в таблице «Итога». */
-export const ARMY_METRICS: Array<{ key: Metric; label: string }> = [
+/**
+ * Колонки сравнения в порядке показа: в итогах армии и в таблице «Итога».
+ * У цены вместо подписи — значок золота, как у построек; подпись остаётся
+ * подсказкой и текстом для скринридера. В заголовке таблицы одинокий значок
+ * теряется — там перед ним слово (short).
+ */
+export const ARMY_METRICS: Array<{
+  key: ArmyColumn
+  label: string
+  icon?: string
+  short?: string
+}> = [
   { key: 'damage', label: t.damageIndex },
   { key: 'hardiness', label: t.hardinessIndex },
   { key: 'power', label: t.powerIndex },
+  { key: 'gold', label: t.army.gold, icon: resourceIcon('gold'), short: t.army.cost },
 ]
 
 /** Прочерк вместо индексов пустой армии: ноль читался бы как результат. */
@@ -46,10 +58,11 @@ export const formatInteger = (value: number) => INTEGER.format(value)
  * не попадает: у равных лидеров процента нет вовсе.
  */
 export function formatLag(share: number): string {
-  const percent = (1 - share) * 100
-  const value = percent < 1 ? ONE_DIGIT.format(percent) : formatInteger(percent)
-  return `(−${value}%)`
+  return `(−${formatPercent((1 - share) * 100)}%)`
 }
+
+const formatPercent = (percent: number) =>
+  percent < 1 ? ONE_DIGIT.format(percent) : formatInteger(percent)
 
 /**
  * Отряд в вердикте «Итога»: «Наяда (8 шт)». Количество — часть имени:
