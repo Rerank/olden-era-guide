@@ -1,9 +1,8 @@
 import { ROUTES, SCREENS, type ScreenGroup } from '../../app/routes'
-import { fill, t } from '../../i18n'
+import { t } from '../../i18n'
 import { SiteSearch } from '../../shared/search/SiteSearch'
-import { showToast } from '../../shared/ui/toastStore'
 import { HomeTile } from './HomeTile'
-import { BUILDINGS_ICON, TILES, type TileScreen } from './tiles'
+import { TILES, type TileScreen } from './tiles'
 import './home.css'
 
 const GROUPS: ScreenGroup[] = ['reference', 'tools']
@@ -15,12 +14,9 @@ const screensOf = (group: ScreenGroup) =>
 /**
  * Главная — точка входа: заголовок, крупный поиск по всему справочнику
  * и плитки разделов двумя группами, как в шапке, — «Справочник»
- * и «Инструменты». В конце справочника — место под «Постройки»: раздел
- * будет, данных пока нет.
+ * и «Инструменты».
  */
 export function HomeScreen() {
-  const buildings = t.home.tiles.buildings
-
   return (
     <>
       <section className="home-hero" aria-labelledby="home-title">
@@ -47,17 +43,6 @@ export function HomeScreen() {
                 {...t.home.tiles[screen]}
               />
             ))}
-
-            {group === 'reference' && (
-              <HomeTile
-                icon={BUILDINGS_ICON}
-                {...buildings}
-                soon={{
-                  label: t.home.soon,
-                  onClick: () => showToast(fill(t.home.soonToast, { name: buildings.name })),
-                }}
-              />
-            )}
           </div>
         </section>
       ))}

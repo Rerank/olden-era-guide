@@ -26,6 +26,8 @@ const LOADERS: Record<Screen, () => Promise<{ default: ComponentType }>> = {
     })),
   army: () => import('../screens/army/ArmyScreen').then((m) => ({ default: m.ArmyScreen })),
   rating: () => import('../screens/rating/RatingScreen').then((m) => ({ default: m.RatingScreen })),
+  buildings: () =>
+    import('../screens/buildings/BuildingsScreen').then((m) => ({ default: m.BuildingsScreen })),
 }
 
 /** Экраны, чей код уже скачан, — их можно рисовать сразу. */

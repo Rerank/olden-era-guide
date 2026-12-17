@@ -52,6 +52,10 @@ export const common = {
       nav: 'Рейтинг',
       documentTitle: 'Рейтинг существ — HoMM: Olden Era',
     },
+    buildings: {
+      nav: 'Постройки',
+      documentTitle: 'Планировщик построек — HoMM: Olden Era',
+    },
   },
   nav: 'Разделы',
   /** title у названия игры в шапке: оно ведёт на главную */

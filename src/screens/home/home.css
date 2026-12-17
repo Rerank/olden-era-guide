@@ -127,33 +127,6 @@
   color: var(--color-text-muted);
 }
 
-/* Раздел, которого ещё нет: без подложки и тени, пунктиром, иконка бледная */
-.home-tile--soon {
-  background-color: transparent;
-  border-style: dashed;
-  box-shadow: none;
-  cursor: default;
-}
-
-.home-tile--soon:hover {
-  border-color: var(--color-border);
-}
-
-.home-tile--soon:hover .home-tile__name,
-.home-tile--soon .home-tile__name {
-  color: var(--color-text-muted);
-}
-
-.home-tile--soon:active {
-  transform: none;
-  box-shadow: none;
-}
-
-.home-tile--soon .home-tile__icon {
-  filter: grayscale(1);
-  opacity: 0.5;
-}
-
 @media (max-width: 900px) {
   .home-hero {
     padding: 12px 0 4px;

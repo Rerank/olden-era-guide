@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import { ARTIFACT_SETS, ARTIFACT_SLOTS, ARTIFACTS } from './artifacts'
+import { BUILDINGS } from './buildings'
 import {
   ATTACK_TYPES,
   CREATURE_ABILITIES,
@@ -46,6 +47,8 @@ describe('id не повторяются', () => {
     expect(duplicates(HEROES.map((h) => h.id))).toEqual([])
     expect(duplicates(CREATURE_ABILITIES.map((a) => a.id))).toEqual([])
     expect(duplicates(CREATURE_PROPERTIES.map((p) => p.id))).toEqual([])
+    for (const list of Object.values(BUILDINGS))
+      expect(duplicates(list.map((b) => b.id))).toEqual([])
   })
 
   test('закон — один на фракцию: одинаковый id бывает только у разных фракций', () => {
@@ -161,6 +164,40 @@ describe('ссылки ведут на существующие записи', (
       ),
     ).toEqual([])
   })
+
+  test('постройки: у каждой фракции городов, требования — в той же фракции, найм — существа калькулятора', () => {
+    expect(Object.keys(BUILDINGS).sort()).toEqual([...TOWN_FACTIONS].sort())
+    for (const [faction, list] of Object.entries(BUILDINGS)) {
+      const known = ids(list)
+      expect(
+        missing(
+          list.flatMap((b) => b.requires),
+          known,
+        ),
+        faction,
+      ).toEqual([])
+      expect(
+        missing(
+          list.flatMap((b) => b.hires ?? []),
+          CREATURE_IDS,
+        ),
+        faction,
+      ).toEqual([])
+      // прирост в описании жилища — тот же, что у нанимаемых существ в калькуляторе и рейтинге
+      const growth = new Map(CREATURE_TEMPLATES.map((c) => [c.id, c.growth]))
+      expect(
+        list.filter((b) => b.hires?.some((id) => growth.get(id) !== b.weekly)).map((b) => b.id),
+        faction,
+      ).toEqual([])
+      // клетки дерева не повторяются, требования стоят выше зависимой — линии идут сверху вниз
+      expect(duplicates(list.map((b) => `${b.x}:${b.y}`)), faction).toEqual([])
+      const row = new Map(list.map((b) => [b.id, b.y]))
+      expect(
+        list.filter((b) => b.requires.some((r) => row.get(r)! >= b.y)).map((b) => b.id),
+        faction,
+      ).toEqual([])
+    }
+  })
 })
 
 /*
@@ -173,6 +210,7 @@ const ICON_FILES: Record<string, string[]> = {
   laws: Object.keys(import.meta.glob('../assets/images/laws/**/*.webp')),
   artifacts: Object.keys(import.meta.glob('../assets/images/artifacts/**/*.webp')),
   heroes: Object.keys(import.meta.glob('../assets/images/heroes/**/*.webp')),
+  buildings: Object.keys(import.meta.glob('../assets/images/buildings/**/*.webp')),
 }
 
 const ICONS_IN_DATA: Record<string, string[]> = {
@@ -184,6 +222,7 @@ const ICONS_IN_DATA: Record<string, string[]> = {
   laws: LAWS.map((law) => law.icon),
   artifacts: ARTIFACTS.map((a) => a.icon),
   heroes: HEROES.flatMap((h) => [h.portrait, h.spec.icon]),
+  buildings: Object.values(BUILDINGS).flatMap((list) => list.map((b) => b.icon)),
 }
 
 describe('иконки', () => {

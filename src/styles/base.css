@@ -76,6 +76,10 @@ a:hover {
   .page__inner--wide {
     max-width: var(--container-wide);
   }
+
+  .page__inner--full {
+    max-width: var(--container-full);
+  }
 }
 
 /* Когда раскладка становится одноколоночной, содержимое не растягиваем

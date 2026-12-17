@@ -65,7 +65,7 @@ describe('оболочка', () => {
     expect(location.pathname).toBe(`${BASE}rating/`)
   })
 
-  test('несделанное отвечает подсказкой: английский язык и «Постройки»', async () => {
+  test('английского пока нет — переключатель отвечает подсказкой', async () => {
     history.replaceState(null, '', BASE)
     const user = userEvent.setup()
     render(<App />)
@@ -73,9 +73,18 @@ describe('оболочка', () => {
 
     await user.click(screen.getByRole('button', { name: 'EN' }))
     expect(screen.getByRole('status').textContent).toBe(t.languageSoon)
+  })
 
-    await user.click(screen.getByRole('button', { name: new RegExp(t.home.tiles.buildings.name) }))
-    expect(screen.getByRole('status').textContent).toContain(t.home.tiles.buildings.name)
+  test('плитка планировщика построек ведёт на его экран', async () => {
+    history.replaceState(null, '', BASE)
+    const user = userEvent.setup()
+    render(<App />)
+    await shown(homeTitle)
+
+    await user.click(screen.getByRole('link', { name: new RegExp(t.home.tiles.buildings.name) }))
+
+    expect(await shown(t.buildings.title)).toBeTruthy()
+    expect(location.pathname).toBe(`${BASE}buildings/`)
   })
 
   test('экран открывается по прямой ссылке', async () => {

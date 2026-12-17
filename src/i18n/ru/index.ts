@@ -10,6 +10,7 @@
 // а в её настройках TypeScript без расширения импорт не найдёт
 import { army } from './army.ts'
 import { artifacts } from './artifacts.ts'
+import { buildings } from './buildings.ts'
 import { calculator } from './calculator.ts'
 import { common } from './common.ts'
 import { creatures } from './creatures.ts'
@@ -36,6 +37,7 @@ export const ru = {
   calculator,
   army,
   rating,
+  buildings,
 }
 
 export type Dictionary = typeof ru

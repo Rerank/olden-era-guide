@@ -1,8 +1,8 @@
 /**
  * Типы данных справочника: заклинания, навыки, законы, артефакты, герои
- * и подробности о существах. Сами данные генерирует scripts/import/ —
- * файлы spells.ts, skills.ts, laws.ts, artifacts.ts, heroes.ts
- * и creatureDetails.ts рядом. Тексты — как в игре, на русском; английские
+ * и подробности о существах, а также постройки городов для планировщика.
+ * Сами данные генерирует scripts/import/ — файлы spells.ts, skills.ts,
+ * laws.ts, artifacts.ts, heroes.ts, creatureDetails.ts и buildings.ts рядом. Тексты — как в игре, на русском; английские
  * названия есть у всего, что поиск должен находить по-английски.
  *
  * Записи ссылаются друг на друга по id: герой — на навыки, заклинания
@@ -260,4 +260,38 @@ export interface CreatureDetails {
   props: string[]
   /** собственные способности — id из CREATURE_ABILITIES */
   abilities: string[]
+}
+
+/** Ресурсы цены постройки: шесть ресурсов игры, золото и грааль. */
+export type ResourceId =
+  'gold' | 'wood' | 'ore' | 'gemstones' | 'crystals' | 'mercury' | 'dust' | 'graal'
+
+/**
+ * Постройка города — клетка дерева строительства фракции. Данные — buildings.ts,
+ * по фракциям (id из FACTIONS, без нейтралов); id постройки уникален внутри
+ * фракции: «Build_Tier_6_L2» — жилище 6-го ранга, второй уровень.
+ */
+export interface Building {
+  id: string
+  ru: string
+  en: string
+  /** что даёт — как в игре */
+  text: string
+  /** файл в src/assets/images/buildings */
+  icon: string
+  /** клетка в дереве строительства: столбец 0–8, строка 0–4 */
+  x: number
+  y: number
+  /** что нужно построить раньше — id построек той же фракции */
+  requires: string[]
+  /** цена; пустая — у построенного с начала игры */
+  cost: Partial<Record<ResourceId, number>>
+  /** построено с начала игры на всех шаблонах карт — цену в игре не узнать */
+  startBuilt?: true
+  /** кого нанимает жилище — id из creatures.ts */
+  hires?: string[]
+  /** недельный прирост нанимаемых */
+  weekly?: number
+  /** улучшения на выбор — одно из трёх: у главного здания II–III и укреплений */
+  upgrades?: string[]
 }

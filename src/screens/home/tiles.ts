@@ -66,7 +66,5 @@ export const TILES: Record<TileScreen, Tile> = {
   calculator: { icon: calculatorIcon },
   army: { icon: armyIcon },
   rating: { icon: ratingIcon },
+  buildings: { icon: buildingsIcon },
 }
-
-/** Раздел, которого ещё нет: данные о постройках пока собираются. */
-export const BUILDINGS_ICON = buildingsIcon

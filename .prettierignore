@@ -4,6 +4,7 @@ src/data/creatures.ts
 
 # Данные справочника генерирует scripts/import/ — формат задаёт генератор
 src/data/artifacts.ts
+src/data/buildings.ts
 src/data/creatureDetails.ts
 src/data/heroes.ts
 src/data/laws.ts

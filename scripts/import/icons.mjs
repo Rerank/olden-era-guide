@@ -3,7 +3,7 @@
  *
  * Запуск из корня проекта (после генератора раздела):
  *   node scripts/import/icons.mjs <раздел> <папка с PNG>
- * Разделы: spells, skills, laws, artifacts, heroes.
+ * Разделы: spells, skills, laws, artifacts, heroes, buildings.
  *
  * Какие иконки нужны, знают данные: берутся все пути к .webp из src/data/<раздел>.ts
  * (поля icon и portrait). Путь сохраняется: «Daylight/Healing_Water.webp» делается
@@ -19,7 +19,7 @@ import { mkdir, readdir, readFile, rm } from 'node:fs/promises'
 import path from 'node:path'
 import sharp from 'sharp'
 
-const SECTIONS = ['spells', 'skills', 'laws', 'artifacts', 'heroes']
+const SECTIONS = ['spells', 'skills', 'laws', 'artifacts', 'heroes', 'buildings']
 const [section, sourceDir] = process.argv.slice(2)
 if (!SECTIONS.includes(section) || !sourceDir) {
   console.error(`Запуск: node scripts/import/icons.mjs <${SECTIONS.join('|')}> <папка с PNG>`)

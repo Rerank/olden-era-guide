@@ -16,6 +16,7 @@ export type Screen =
   | 'calculator'
   | 'army'
   | 'rating'
+  | 'buildings'
 
 /** Группы в шапке: разделы справочника по игре и инструменты-калькуляторы. */
 export type ScreenGroup = 'reference' | 'tools'
@@ -29,6 +30,11 @@ type Route = {
   path: string
   /** группа в шапке; у главной группы нет — на неё ведёт название игры */
   group?: ScreenGroup
+  /**
+   * Страница шире справочника: планировщику построек нужны сетка в 9 столбцов,
+   * как в игре, и план рядом. Без флага ширина — по группе (см. App.tsx).
+   */
+  full?: boolean
 }
 
 /** Порядок объявления — порядок пунктов в шапке и плиток на главной. */
@@ -43,6 +49,7 @@ export const ROUTES: Record<Screen, Route> = {
   calculator: { path: 'calculator/', group: 'tools' },
   army: { path: 'army/', group: 'tools' },
   rating: { path: 'rating/', group: 'tools' },
+  buildings: { path: 'buildings/', group: 'tools', full: true },
 }
 
 /** Экраны в порядке объявления. */

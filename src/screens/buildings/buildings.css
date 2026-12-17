@@ -1,0 +1,961 @@
+/* ============================================================
+   Планировщик построек: полотна планов, города вкладками, дерево
+   построек как в игре с линиями требований, описание постройки
+   (подсказка и окно «i»), панель плана справа.
+   ============================================================ */
+
+.build-planner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  gap: 20px;
+  align-items: start;
+}
+
+.build-planner__main {
+  min-width: 0;
+}
+
+/* ─────────────  Полотна планов  ───────────── */
+
+.build-canvases {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.build-canvases__add {
+  display: flex;
+  justify-content: center;
+  margin-top: 14px;
+}
+
+/* «+ План», «+ Город»: у маленькой кнопки сайта нет отступа между значком и словом */
+.build-add {
+  gap: 6px;
+}
+
+.build-canvas__head {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding-right: 12px;
+  border-bottom: 1px solid transparent;
+  transition: border-color 180ms;
+}
+
+.build-canvas--open .build-canvas__head {
+  border-bottom-color: var(--color-divider);
+}
+
+/* Шапка — кнопка на всю ширину: щелчок разворачивает или сворачивает план */
+.build-canvas__toggle {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  min-width: 0;
+  padding: 14px 8px 14px var(--panel-padding-x);
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+.build-canvas__toggle:hover {
+  background-color: var(--color-row-hover);
+}
+
+.build-canvas__arrow {
+  display: inline-block;
+  width: 12px;
+  font-size: 13px;
+  color: var(--color-text-meta);
+  transition: transform 180ms ease-in-out;
+}
+
+.build-canvas--open .build-canvas__arrow {
+  transform: rotate(90deg);
+}
+
+/* как заголовки панелей сайта: прописные с разрядкой */
+.build-canvas__name {
+  font-size: 15px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+
+.build-canvas__meta {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-text-meta);
+}
+
+.build-canvas__meta--ok {
+  color: var(--color-computed);
+}
+
+.build-canvas__meta--late {
+  color: var(--color-attacker);
+}
+
+.build-canvas__remove {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--color-text-meta);
+  font-size: 20px;
+  line-height: 1;
+}
+
+.build-canvas__remove:hover {
+  background-color: var(--color-control-hover);
+  color: var(--color-text);
+}
+
+/* Раскрытие и сворачивание — высота от 0 до содержимого (0fr → 1fr),
+   быстро: только чтобы глаз видел, откуда что взялось */
+.build-canvas__body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 180ms ease-in-out;
+}
+
+.build-canvas--open .build-canvas__body {
+  grid-template-rows: 1fr;
+}
+
+.build-canvas__inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.build-canvas__work {
+  padding: 4px var(--panel-padding-x) 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .build-canvas__body,
+  .build-canvas__arrow,
+  .build-canvas__head {
+    transition: none;
+  }
+}
+
+/* ─────────────  Города — вкладки над деревом  ───────────── */
+
+.build-towns {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 2px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--color-divider);
+}
+
+/* вкладка: сам город и рядом «×»; черта снизу — у открытого */
+.build-town {
+  display: flex;
+  align-items: center;
+  margin-bottom: -1px;
+  border-bottom: 3px solid transparent;
+}
+
+.build-town:hover {
+  background-color: var(--color-row-hover);
+}
+
+.build-town--active {
+  border-bottom-color: var(--color-attacker);
+}
+
+.build-town__tab {
+  padding: 10px 6px 8px 12px;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+.build-town__name {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.build-town__meta {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-text-meta);
+}
+
+.build-town__close {
+  width: 22px;
+  height: 22px;
+  margin-right: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--color-text-meta);
+  font-size: 16px;
+  line-height: 1;
+}
+
+.build-town__close:hover {
+  background-color: var(--color-control-hover);
+  color: var(--color-text);
+}
+
+.build-towns__add {
+  align-self: center;
+  margin-left: 8px;
+}
+
+/* ─────────────  Дерево: сетка 9 × 5 и линии  ───────────── */
+
+/*
+ * Размеры сетки — здесь же их берут линии (BuildingTree.tsx, TreeLines):
+ * столбец, шаг строки, середина зазора. --tree-col — ширина столбца;
+ * 100% в нём считается от ширины дерева там, где переменную используют.
+ */
+.build-tree {
+  --tree-row: 112px;
+  --tree-row-gap: 28px;
+  --tree-col-gap: 8px;
+  --tree-col: calc((100% - 8 * var(--tree-col-gap)) / 9);
+  --tree-step: calc(var(--tree-row) + var(--tree-row-gap));
+
+  position: relative;
+  margin-top: 18px;
+}
+
+.build-tree__grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  grid-template-rows: repeat(5, var(--tree-row));
+  column-gap: var(--tree-col-gap);
+  row-gap: var(--tree-row-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Линии — под клетками: где линия проходит за постройкой, её закрывает клетка */
+.build-tree__lines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.build-line {
+  position: absolute;
+  background-color: var(--color-border-strong);
+}
+
+/* к цели и нужным для неё — красным, как выбранное на сайте */
+.build-line--plan {
+  background-color: var(--color-attacker);
+}
+
+/* цепочка требований под курсором — синим, как подсветка в игре */
+.build-line--chain {
+  background-color: var(--color-defender);
+}
+
+/* вертикали: от низа нужной постройки до середины зазора и от него к зависимой */
+.build-line--down,
+.build-line--stub {
+  left: calc(var(--tree-col) * (var(--x) + 0.5) + var(--tree-col-gap) * var(--x));
+  width: 1px;
+  translate: -50% 0;
+}
+
+.build-line--down {
+  top: calc(var(--y) * var(--tree-step) + var(--tree-row));
+  height: calc(
+    (var(--to) - var(--y)) * var(--tree-step) - var(--tree-row) - var(--tree-row-gap) / 2
+  );
+}
+
+.build-line--stub {
+  top: calc(var(--to) * var(--tree-step) - var(--tree-row-gap) / 2);
+  height: calc(var(--tree-row-gap) / 2);
+}
+
+/* горизонталь — в середине зазора над зависимой */
+.build-line--across {
+  left: calc(var(--tree-col) * (var(--x) + 0.5) + var(--tree-col-gap) * var(--x));
+  top: calc(var(--to) * var(--tree-step) - var(--tree-row-gap) / 2);
+  width: calc((var(--tree-col) + var(--tree-col-gap)) * var(--span));
+  height: 1px;
+  translate: 0 -50%;
+}
+
+.build-line--plan.build-line--down,
+.build-line--plan.build-line--stub,
+.build-line--chain.build-line--down,
+.build-line--chain.build-line--stub {
+  width: 2px;
+}
+
+.build-line--plan.build-line--across,
+.build-line--chain.build-line--across {
+  height: 2px;
+}
+
+/* ─────────────  Клетка постройки  ───────────── */
+
+.build-cell {
+  position: relative;
+  min-width: 0;
+}
+
+.build-cell__body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+  height: 100%;
+  padding: 7px 3px 4px;
+  border: 2px solid transparent;
+  border-radius: 5px;
+  background-color: var(--color-panel);
+  text-align: center;
+}
+
+.build-cell__body:hover {
+  background-color: var(--color-row-hover);
+}
+
+.build-cell__frame {
+  width: 62px;
+  height: 62px;
+  flex-shrink: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  background-color: var(--color-field);
+}
+
+.build-cell__icon {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.build-cell__name {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  max-width: 100%;
+  font-size: 13px;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+/* Не построено — приглушено, как тёмные клетки в игре */
+.build-cell--none .build-cell__icon {
+  filter: grayscale(0.9);
+  opacity: 0.55;
+}
+
+.build-cell--none .build-cell__name {
+  color: var(--color-text-muted);
+}
+
+/* Цель — сплошная красная рамка; нужное для цели — пунктирная */
+.build-cell--target .build-cell__body {
+  border-color: var(--color-attacker);
+  background-color: #f7ebe3;
+}
+
+.build-cell--target .build-cell__name {
+  font-weight: 700;
+}
+
+.build-cell--required .build-cell__body {
+  border-color: var(--color-attacker);
+  border-style: dashed;
+}
+
+/* цепочка требований под курсором */
+.build-cell--chain .build-cell__frame {
+  outline: 2px solid var(--color-defender);
+  outline-offset: 1px;
+}
+
+/* Галочка «построено» — в левом верхнем углу картинки */
+.build-cell__check {
+  position: absolute;
+  top: 3px;
+  left: calc(50% - 31px - 9px);
+  z-index: 1;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 3px;
+  background-color: var(--color-field);
+  color: transparent;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 18px;
+}
+
+.build-cell__check:hover {
+  border-color: var(--color-computed);
+  color: var(--color-text-meta);
+}
+
+.build-cell--built .build-cell__check {
+  border-color: var(--color-computed);
+  background-color: var(--color-computed);
+  color: var(--color-on-accent);
+}
+
+/* Номер дня плана — в правом верхнем углу картинки */
+.build-cell__day {
+  position: absolute;
+  top: 2px;
+  right: calc(50% - 31px - 11px);
+  z-index: 1;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 5px;
+  border-radius: 11px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 22px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.build-cell--target .build-cell__day {
+  background-color: var(--color-attacker);
+  color: var(--color-on-accent);
+}
+
+.build-cell--required .build-cell__day {
+  border: 2px solid var(--color-attacker);
+  background-color: var(--color-field);
+  color: var(--color-attacker);
+  line-height: 18px;
+}
+
+/* день уже на следующей неделе — золотым */
+.build-cell .build-cell__day--late {
+  border-color: var(--color-power);
+  background-color: var(--color-power);
+  color: var(--color-on-accent);
+}
+
+.build-cell--required .build-cell__day--late {
+  background-color: var(--color-field);
+  color: var(--color-power);
+}
+
+/* Кнопка «i» — описание там, где нет наведения: на сенсорных экранах
+   и в списке на узком. В сетке — в правом нижнем углу картинки */
+.build-cell__info {
+  display: none;
+  position: absolute;
+  top: 53px;
+  right: calc(50% - 31px - 9px);
+  z-index: 1;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 50%;
+  background-color: var(--color-field);
+  color: var(--color-text-muted);
+  font-size: 14px;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 22px;
+}
+
+@media (hover: none), (max-width: 900px) {
+  .build-cell__info {
+    display: block;
+  }
+}
+
+/* ─────────────  Обозначения под деревом  ───────────── */
+
+.build-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin: 22px 0 0;
+  padding: 12px 0 0;
+  border-top: 1px dotted var(--color-divider-dot);
+  list-style: none;
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.build-legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.build-legend__cell {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--color-border);
+  border-radius: 4px;
+  background-color: var(--color-panel);
+}
+
+.build-legend__check {
+  position: absolute;
+  inset: 2px;
+  border-radius: 2px;
+  background-color: var(--color-computed);
+  color: var(--color-on-accent);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 14px;
+  text-align: center;
+}
+
+.build-legend__cell--target {
+  border-color: var(--color-attacker);
+  background-color: #f7ebe3;
+}
+
+.build-legend__cell--required {
+  border-color: var(--color-attacker);
+  border-style: dashed;
+}
+
+.build-legend__day {
+  min-width: 22px;
+  height: 22px;
+  padding: 0 5px;
+  border-radius: 11px;
+  background-color: var(--color-attacker);
+  color: var(--color-on-accent);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 22px;
+  text-align: center;
+}
+
+.build-legend__day--late {
+  background-color: var(--color-power);
+}
+
+/* ─────────────  Ресурсы: значок и число  ───────────── */
+
+.build-res-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.build-res {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.build-res__icon {
+  width: 24px;
+  height: 24px;
+}
+
+.build-res-list--small {
+  gap: 2px 10px;
+}
+
+.build-res-list--small .build-res {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+.build-res-list--small .build-res__icon {
+  width: 18px;
+  height: 18px;
+}
+
+/* ─────────────  Панель плана справа  ───────────── */
+
+.build-plan {
+  position: sticky;
+  top: 12px;
+  max-height: calc(100vh - 24px);
+  overflow-y: auto;
+}
+
+.build-plan__section {
+  padding: 12px var(--panel-padding-x);
+}
+
+.build-plan__section + .build-plan__section {
+  border-top: 1px dotted var(--color-divider-dot);
+}
+
+.build-plan__label {
+  display: block;
+  margin-bottom: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-text-meta);
+}
+
+.build-plan__week {
+  display: flex;
+  gap: 4px;
+}
+
+.build-plan__week .button--small {
+  min-width: 0;
+  padding: 0 7px;
+}
+
+.build-plan__verdict {
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.build-plan__verdict--ok {
+  color: var(--color-computed);
+}
+
+.build-plan__verdict--late {
+  color: var(--color-attacker);
+}
+
+.build-plan__count {
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-text-meta);
+}
+
+.build-plan__empty {
+  font-size: 15px;
+  color: var(--color-text-muted);
+  text-wrap: pretty;
+}
+
+/* Расписание: день — заголовок, под ним постройки городов и ресурсы дня */
+.build-days {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.build-day {
+  padding: 8px 0;
+}
+
+.build-day + .build-day {
+  border-top: 1px dotted var(--color-divider-dot);
+}
+
+.build-day__head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.build-day__weekday {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.build-day--late .build-day__weekday {
+  color: var(--color-power);
+}
+
+.build-day__note {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-text-meta);
+}
+
+.build-day__builds {
+  margin: 4px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.build-day__build {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: calc(100% + 8px);
+  margin: 0 -4px;
+  padding: 2px 4px;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  font-size: 15px;
+  line-height: 1.2;
+  text-align: left;
+}
+
+.build-day__build:hover {
+  background-color: var(--color-row-hover);
+}
+
+.build-day__icon {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 3px;
+  background-color: var(--color-field);
+  object-fit: contain;
+}
+
+.build-day__town {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-text-meta);
+}
+
+/* Черта «конец недели» перед первым днём новой недели */
+.build-days__week-end {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: -4px 0 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-power);
+}
+
+.build-days__week-end::before,
+.build-days__week-end::after {
+  content: '';
+  flex: 1;
+  border-top: 2px solid var(--color-power);
+}
+
+/* ─────────────  Описание постройки: подсказка и окно «i»  ───────────── */
+
+.build-tip {
+  position: absolute;
+  z-index: 20;
+  width: 320px;
+  padding: 12px 14px;
+  border: 1px solid var(--color-border-strong);
+  background-color: var(--color-panel);
+  box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--color-shadow);
+  font-size: 14px;
+  line-height: 1.4;
+  pointer-events: none;
+}
+
+.build-info__name {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.build-info__text {
+  margin-top: 6px;
+  text-wrap: pretty;
+}
+
+/* нанимаемые существа: маленькие портреты в ряд, имена — в описании */
+.build-info__units {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.build-info__unit {
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--color-border);
+  border-radius: 3px;
+  background-color: var(--color-field);
+}
+
+.build-info__label {
+  display: block;
+  margin-top: 10px;
+  margin-bottom: 3px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-text-meta);
+}
+
+.build-info__upgrades {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.build-info__upgrades li + li {
+  margin-top: 2px;
+}
+
+.build-info__note {
+  font-style: italic;
+  color: var(--color-text-muted);
+}
+
+.build-info__done {
+  color: var(--color-computed);
+}
+
+.build-info__todo {
+  color: var(--color-attacker);
+}
+
+.build-info__hint {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dotted var(--color-divider-dot);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-text-meta);
+}
+
+.build-dialog {
+  width: min(420px, calc(100vw - 24px));
+  max-height: calc(100dvh - 48px);
+  padding: 0;
+  border: 1px solid var(--color-border-strong);
+  background-color: var(--color-panel);
+  box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--color-shadow);
+  color: var(--color-text);
+}
+
+.build-dialog::backdrop {
+  background-color: rgba(32, 29, 24, 0.5);
+}
+
+.build-dialog__body {
+  padding: 16px 44px 4px 18px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.build-dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 12px 18px 16px;
+  border-top: 1px dotted var(--color-divider-dot);
+}
+
+.build-dialog__close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--color-text-meta);
+  font-size: 22px;
+  line-height: 1;
+}
+
+.build-dialog__close:hover {
+  background-color: var(--color-control-hover);
+  color: var(--color-text);
+}
+
+/* ─────────────  Узкие экраны  ───────────── */
+
+/* план уходит под полотна */
+@media (max-width: 1180px) {
+  .build-planner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .build-plan {
+    position: static;
+    max-height: none;
+  }
+}
+
+/* на телефоне вместо сетки — список столбцами дерева, без линий */
+@media (max-width: 900px) {
+  .build-tree__lines {
+    display: none;
+  }
+
+  .build-tree__grid {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .build-cell__body {
+    flex-direction: row;
+    gap: 12px;
+    padding: 6px 76px 6px 34px;
+    text-align: left;
+  }
+
+  .build-cell__frame {
+    width: 44px;
+    height: 44px;
+  }
+
+  .build-cell__name {
+    font-size: 15px;
+  }
+
+  .build-cell__check {
+    top: calc(50% - 10px);
+    left: 8px;
+  }
+
+  /* справа налево: «i», перед ней номер дня */
+  .build-cell__info {
+    top: calc(50% - 14px);
+    right: 8px;
+    width: 28px;
+    height: 28px;
+    line-height: 26px;
+  }
+
+  .build-cell__day {
+    top: calc(50% - 11px);
+    right: 44px;
+  }
+
+  .build-cell--column-start {
+    margin-top: 10px;
+  }
+}

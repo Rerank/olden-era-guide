@@ -41,11 +41,16 @@ export function App() {
   }, [screen])
 
   // Ширина страницы — по экрану: инструменты сверстаны под прежние 1024px,
-  // а справочнику нужна ширина — список и карточка стоят рядом
-  const wide = ROUTES[screen].group !== 'tools'
+  // справочнику нужна ширина — список и карточка стоят рядом, а планировщику
+  // построек ещё больше — сетка в 9 столбцов, как в игре, и план рядом
+  const width = ROUTES[screen].full
+    ? ' page__inner--full'
+    : ROUTES[screen].group !== 'tools'
+      ? ' page__inner--wide'
+      : ''
 
   return (
-    <div className={'page__inner' + (wide ? ' page__inner--wide' : '')}>
+    <div className={'page__inner' + width}>
       <SiteHeader screen={screen} />
 
       {SCREENS.filter((target) => opened.includes(target)).map((target) => {
