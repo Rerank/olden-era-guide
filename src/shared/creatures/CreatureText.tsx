@@ -1,5 +1,12 @@
+import type { CreatureProperty } from '../../data/types'
 import { RichText } from '../wiki/RichText'
 import { CREATURE_CANDIDATES, parseMarkup } from './creatureMarkup'
+import { PropMention } from './PropMention'
+
+/** Упоминание свойства — фильтр «у кого ещё»: его умеет только раздел существ. */
+const renderProp = (prop: CreatureProperty, text: string) => (
+  <PropMention prop={prop}>{text}</PropMention>
+)
 
 /**
  * Текст игры о существе абзацами: выделение — жирным, формула урона —
@@ -13,7 +20,9 @@ export function CreatureText({ text }: { text: string }) {
         <span key={l}>
           {l > 0 && <br />}
           {line.map((part, i) => {
-            const rich = <RichText text={part.text} candidates={CREATURE_CANDIDATES} />
+            const rich = (
+              <RichText text={part.text} candidates={CREATURE_CANDIDATES} renderProp={renderProp} />
+            )
             if (part.kind === 'bold') return <b key={i}>{rich}</b>
             if (part.kind === 'formula') {
               return (
