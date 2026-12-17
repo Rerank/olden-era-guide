@@ -21,6 +21,17 @@
   letter-spacing: -0.01em;
 }
 
+/* Название игры — второй строкой заголовка, мельче и тише: главное — что это
+   справочник, а по какой игре — уточнение */
+.home-hero__game {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.6em;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--color-text-muted);
+}
+
 /* ─────────────  home-group: «Справочник» и «Инструменты»  ───────────── */
 
 .home-group {

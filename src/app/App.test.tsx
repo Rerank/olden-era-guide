@@ -23,6 +23,8 @@ const BASE = import.meta.env.BASE_URL
 // код экрана в тестах при первой загрузке собирается дольше секунды по умолчанию
 const shown = (name: string) => screen.findByRole('heading', { level: 1, name }, { timeout: 5000 })
 const heading = (name: string) => screen.queryByRole('heading', { level: 1, name })
+/** заголовок главной: «Справочник по игре» и второй строкой — название игры */
+const homeTitle = `${t.home.title} ${t.gameTitle}`
 const navLink = (name: string | RegExp) => screen.getByRole('link', { name })
 
 // большинство тестов начинают с калькулятора: у него свой адрес, корень — главная
@@ -34,7 +36,7 @@ describe('оболочка', () => {
     history.replaceState(null, '', BASE)
     render(<App />)
 
-    expect(await shown(t.home.title)).toBeTruthy()
+    expect(await shown(homeTitle)).toBeTruthy()
     expect(document.title).toBe(t.screens.home.documentTitle)
     expect(screen.queryByRole('link', { name: t.gameTitle })).toBeNull()
   })
@@ -47,7 +49,7 @@ describe('оболочка', () => {
 
     await user.click(navLink(t.gameTitle))
 
-    expect(await shown(t.home.title)).toBeTruthy()
+    expect(await shown(homeTitle)).toBeTruthy()
     expect(location.pathname).toBe(BASE)
   })
 
@@ -55,7 +57,7 @@ describe('оболочка', () => {
     history.replaceState(null, '', BASE)
     const user = userEvent.setup()
     render(<App />)
-    await shown(t.home.title)
+    await shown(homeTitle)
 
     await user.click(navLink(new RegExp(t.home.tiles.rating.name)))
 
@@ -67,7 +69,7 @@ describe('оболочка', () => {
     history.replaceState(null, '', BASE)
     const user = userEvent.setup()
     render(<App />)
-    await shown(t.home.title)
+    await shown(homeTitle)
 
     await user.click(screen.getByRole('button', { name: 'EN' }))
     expect(screen.getByRole('status').textContent).toBe(t.languageSoon)
@@ -182,7 +184,7 @@ describe('оболочка', () => {
     history.replaceState(null, '', BASE)
     const user = userEvent.setup()
     render(<App />)
-    await shown(t.home.title)
+    await shown(homeTitle)
 
     const fields = screen.getAllByRole('combobox', { name: t.search.label })
     expect(fields).toHaveLength(1)

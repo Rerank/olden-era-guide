@@ -24,8 +24,9 @@ export function HomeScreen() {
   return (
     <>
       <section className="home-hero" aria-labelledby="home-title">
+        {/* игра — второй строкой заголовка: справочник открывают и по прямой ссылке */}
         <h1 className="home-hero__title" id="home-title">
-          {t.home.title}
+          {t.home.title} <span className="home-hero__game">{t.gameTitle}</span>
         </h1>
         <SiteSearch variant="hero" />
       </section>
