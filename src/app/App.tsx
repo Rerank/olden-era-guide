@@ -3,7 +3,7 @@ import { t } from '../i18n'
 import { Toast } from '../shared/ui/Toast'
 import { useScreen } from './router'
 import { ROUTES, SCREENS, type Screen } from './routes'
-import { screenComponent } from './screenComponents'
+import { preloadInBackground, screenComponent } from './screenComponents'
 import { SiteHeader } from './SiteHeader'
 
 /**
@@ -21,6 +21,18 @@ export function App() {
   // а не в эффекте: новый экран появляется в том же кадре, без лишнего прохода
   const [opened, setOpened] = useState<Screen[]>([screen])
   if (!opened.includes(screen)) setOpened([...opened, screen])
+
+  // С главной и из справочника переходят по разделам — их код скачивается
+  // заранее, в фоне, чтобы первый щелчок не ждал. Кто пришёл прямо
+  // в калькулятор, армии или рейтинг, справочник не качает: может, он ему
+  // и не понадобится. Порядок — как в шапке: разделы, потом инструменты
+  useEffect(() => {
+    if (ROUTES[screen].group === 'tools') return
+    void preloadInBackground(
+      screen,
+      SCREENS.filter((other) => other !== screen && other !== 'home'),
+    )
+  }, [screen])
 
   // Заголовок вкладки браузера — по экрану. До запуска скриптов его задаёт
   // сам HTML: index.html у корня сайта, копия с подставленным заголовком у остальных

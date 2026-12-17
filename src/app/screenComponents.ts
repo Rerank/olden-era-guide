@@ -6,10 +6,9 @@ import type { Screen } from './routes'
  * скачивается, когда экран открывают впервые. Калькулятор не тянет за собой
  * рейтинг и справочник. В сборке каждый экран — отдельный файл.
  *
- * Загрузчики вынесены сюда, а не в App.tsx, чтобы их могла позвать и ссылка
- * (Link): при наведении на неё код экрана начинает грузиться заранее,
- * и к щелчку он уже на месте. Повторный вызов загрузчика ничего не качает —
- * модуль браузер уже помнит.
+ * Чтобы первый щелчок по разделу не ждал загрузки, код экранов можно
+ * скачать заранее, в фоне, — preloadInBackground. Повторный вызов загрузчика
+ * ничего не качает: модуль браузер уже помнит.
  */
 const LOADERS: Record<Screen, () => Promise<{ default: ComponentType }>> = {
   home: () => import('../screens/home/HomeScreen').then((m) => ({ default: m.HomeScreen })),
@@ -47,7 +46,7 @@ const LAZY = Object.fromEntries(
 const chosen = new Map<Screen, ComponentType>()
 
 /**
- * Компонент экрана для App. Код уже скачан (навели на ссылку) — сам экран:
+ * Компонент экрана для App. Код уже скачан (в фоне) — сам экран:
  * рисуется в том же кадре. Нет — ленивая обёртка: она приостанавливает
  * отрисовку, пока код грузится, и React потом показывает экран не раньше
  * чем через 300 мс после заглушки (чтобы не мигать) — даже если код пришёл
@@ -66,9 +65,49 @@ export function screenComponent(screen: Screen) {
   return component
 }
 
-/** Начать загрузку кода экрана заранее — до щелчка по ссылке на него. */
-export function preloadScreen(screen: Screen) {
-  // ошибку сети покажет сам переход, если до него дойдёт: здесь её глушим,
-  // иначе в консоли висело бы необработанное отклонение промиса
-  load(screen).catch(() => {})
+/** Свободная минута браузера: когда он не занят отрисовкой и ответом пользователю. */
+const whenIdle = (callback: () => void) =>
+  typeof requestIdleCallback === 'function'
+    ? requestIdleCallback(callback, { timeout: 2000 })
+    : setTimeout(callback, 200)
+
+/** Пользователь попросил браузер экономить трафик — тогда фоном ничего не качаем. */
+const saveData = () =>
+  (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true
+
+let preloading = false
+
+/**
+ * Скачать код экранов заранее, в фоне: по одному, в свободные минуты
+ * браузера, — чтобы не спорить с картинками открытого экрана. Данные
+ * справочника главная уже скачала сама (числа на плитках), поэтому остаётся
+ * немного: код всех экранов — около 115 КБ в gzip, меньше основного файла.
+ * Зато первый щелчок по разделу мгновенный: код на месте, и экран рисуется
+ * сразу, без ленивой обёртки (см. screenComponent).
+ *
+ * Начинает, когда скачан открытый экран (current): сначала — то, что
+ * человек видит. Срабатывает один раз за сессию. Возвращает обещание,
+ * которое выполнится, когда скачается всё (или если качать не нужно), —
+ * для тестов.
+ */
+export function preloadInBackground(current: Screen, screens: Screen[]): Promise<void> {
+  if (preloading || saveData()) return Promise.resolve()
+  preloading = true
+
+  const queue = screens.filter((screen) => !loaded.has(screen))
+  return new Promise((resolve) => {
+    const next = () => {
+      const screen = queue.shift()
+      if (!screen) return resolve()
+      // ошибка сети — не повод бросать остальное: экран догрузится при открытии
+      load(screen)
+        .catch(() => {})
+        .finally(() => whenIdle(next))
+    }
+    // открытый экран уже грузит ленивая обёртка: второй вызов ничего не качает,
+    // только дожидается его
+    load(current)
+      .catch(() => {})
+      .finally(() => whenIdle(next))
+  })
 }
