@@ -12,7 +12,7 @@ import { ArtifactList } from './ArtifactList'
 import './artifacts.css'
 
 type Rarity = Artifact['rarity']
-const RARITIES: Rarity[] = [1, 2, 3, 4]
+const RARITIES: Rarity[] = [1, 2, 3, 4, 5]
 
 /**
  * Раздел «Артефакты»: фильтры по слоту и редкости (по одному), список

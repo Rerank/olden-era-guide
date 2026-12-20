@@ -5,7 +5,8 @@
  * Красный дракон — по патчу 0.82.09. В декабре 2026 года всё сверено с данными
  * официальной вики, а расхождения — в игре: поправлены семь существ и флаги
  * ответного удара, убран нейтральный «Дракон» — в игре его нет. Патч 0.82.24:
- * атака Разорителей, цена их улучшений и урон Аватара.
+ * атака Разорителей, цена их улучшений, урон Аватара и четыре дракона VIII ранга
+ * по данным игры (oldenera.gg).
  *
  * Здесь то, что влияет на урон, — параметры и два флага, — недельный прирост,
  * признак улучшения и цена в золоте для сравнения армий. Инициатива, скорость,
@@ -1567,6 +1568,38 @@ export const CREATURE_TEMPLATES: CreatureTemplate[] = [
     tier: 8,
     gold: 30000,
     hp: 999, attack: 66, defense: 66, damageMin: 99, damageMax: 99,
+  },
+  {
+    id: 'frostdragon',
+    name: { ru: 'Дракон ледяной ярости', en: 'Frost Dragon' },
+    faction: 'neutral',
+    tier: 8,
+    gold: 30000,
+    hp: 1200, attack: 65, defense: 40, damageMin: 150, damageMax: 150,
+  },
+  {
+    id: 'fatamorgana',
+    name: { ru: 'Фата-моргана', en: 'Fata Morgana' },
+    faction: 'neutral',
+    tier: 8,
+    gold: 30000,
+    hp: 950, attack: 50, defense: 70, damageMin: 100, damageMax: 125,
+  },
+  {
+    id: 'temporaldragon',
+    name: { ru: 'Хроно-дракон', en: 'Temporal Dragon' },
+    faction: 'neutral',
+    tier: 8,
+    gold: 30000,
+    hp: 1100, attack: 55, defense: 55, damageMin: 90, damageMax: 90,
+  },
+  {
+    id: 'mysticdragon',
+    name: { ru: 'Мистический дракон', en: 'Mystic Dragon' },
+    faction: 'neutral',
+    tier: 8,
+    gold: 30000,
+    hp: 875, attack: 40, defense: 40, damageMin: 60, damageMax: 180,
   },
 ]
 

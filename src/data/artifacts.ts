@@ -507,6 +507,23 @@ export const ARTIFACT_SETS: ArtifactSet[] = [
         "text": "Каждое очко боевого духа или удачи повышает шанс срабатывания соответствующего эффекта на 3%."
       }
     ]
+  },
+  {
+    "id": "divinechosenone",
+    "ru": "Избранник божеств",
+    "en": "Divine Chosen One",
+    "members": [
+      "bladeofdivinity",
+      "shieldofdivinity",
+      "armorofdivinity",
+      "bootsofdivinity"
+    ],
+    "bonuses": [
+      {
+        "count": 4,
+        "text": "Атака дружественных существ растёт на 100% атаки и силы магии героя, защита — на 100% его защиты и знаний."
+      }
+    ]
   }
 ]
 
@@ -1512,7 +1529,7 @@ export const ARTIFACTS: Artifact[] = [
     "ru": "Маска двуликого",
     "en": "Two-faced Mask",
     "slot": "head",
-    "rarity": 4,
+    "rarity": 5,
     "effect": "В каждом раунде боя герой может применить книгу магии ещё 1 раз",
     "upgrade": null,
     "dust": null,
@@ -3239,7 +3256,7 @@ export const ARTIFACTS: Artifact[] = [
     "ru": "Демоническое сердце",
     "en": "Demonic Heart",
     "slot": "item",
-    "rarity": 4,
+    "rarity": 5,
     "effect": "Герой применяет искусную версию каждого заклинания, для которого она существует",
     "upgrade": null,
     "dust": null,
@@ -3415,5 +3432,173 @@ export const ARTIFACTS: Artifact[] = [
     "levels": null,
     "scrolls": null,
     "icon": "Relic/Holy_Sigil_of_Uurdt.webp"
+  },
+  {
+    "id": "celestialtome",
+    "ru": "Звёздный фолиант",
+    "en": "Celestial Tome",
+    "slot": "item",
+    "rarity": 5,
+    "effect": "Герой может использовать все высшие нейтральные заклинания",
+    "upgrade": null,
+    "dust": null,
+    "set": null,
+    "levels": null,
+    "scrolls": null,
+    "icon": "Item/Celestial_Tome.webp"
+  },
+  {
+    "id": "greatoldblood",
+    "ru": "Кровь древнего",
+    "en": "Great Old Blood",
+    "slot": "item",
+    "rarity": 5,
+    "effect": "Каждый отряд героя один раз за бой избегает гибели: в нём остаётся столько существ, сколько было до смертельного удара",
+    "upgrade": null,
+    "dust": null,
+    "set": null,
+    "levels": null,
+    "scrolls": null,
+    "icon": "Item/Great_Old_Blood.webp"
+  },
+  {
+    "id": "otherworldlyartifact",
+    "ru": "Потусторонний артефакт",
+    "en": "Otherworldly Artifact",
+    "slot": "item",
+    "rarity": 5,
+    "effect": "Инициатива всех существ в бою равна нулю, порядок ходов определяет скорость",
+    "upgrade": null,
+    "dust": null,
+    "set": null,
+    "levels": null,
+    "scrolls": null,
+    "icon": "Item/Otherworldly_Artifact.webp"
+  },
+  {
+    "id": "ringofpower",
+    "ru": "Кольцо власти",
+    "en": "Ring of Power",
+    "slot": "ring",
+    "rarity": 5,
+    "effect": "Все характеристики обоих героев в бою равны нулю",
+    "upgrade": null,
+    "dust": null,
+    "set": null,
+    "levels": null,
+    "scrolls": null,
+    "icon": "Rings/Ring_of_Power.webp"
+  },
+  {
+    "id": "illusionistsring",
+    "ru": "Перстень иллюзиониста",
+    "en": "Illusionist’s Ring",
+    "slot": "ring",
+    "rarity": 5,
+    "effect": "В начале боя каждый отряд героя получает +20% временных существ",
+    "upgrade": null,
+    "dust": null,
+    "set": null,
+    "levels": null,
+    "scrolls": null,
+    "icon": "Rings/Illusionists_Ring.webp"
+  },
+  {
+    "id": "cloakofinvisibility",
+    "ru": "Мантия невидимости",
+    "en": "Cloak of Invisibility",
+    "slot": "back",
+    "rarity": 5,
+    "effect": "В бою противник не видит текущее здоровье и численность дружественных отрядов",
+    "upgrade": null,
+    "dust": null,
+    "set": null,
+    "levels": null,
+    "scrolls": null,
+    "icon": "Back/Cloak_of_Invisibility.webp"
+  },
+  {
+    "id": "scrollsofsecretmagic",
+    "ru": "Свитки тайной магии",
+    "en": "Scrolls of Secret Magic",
+    "slot": "belt",
+    "rarity": 5,
+    "effect": "Походные заклинания можно применять на 1 раз в день больше",
+    "upgrade": null,
+    "dust": null,
+    "set": null,
+    "levels": null,
+    "scrolls": null,
+    "icon": "Belt/Scrolls_of_Secret_Magic.webp"
+  },
+  {
+    "id": "holysigilofbeelzebub",
+    "ru": "Святой знак Вельзевула",
+    "en": "Holy Sigil of Beelzebub",
+    "slot": "relic",
+    "rarity": 5,
+    "effect": "Активирует все неизученные поднавыки всех изученных навыков героя",
+    "upgrade": null,
+    "dust": null,
+    "set": null,
+    "levels": null,
+    "scrolls": null,
+    "icon": "Relic/Holy_Sigil_of_Beelzebub.webp"
+  },
+  {
+    "id": "bladeofdivinity",
+    "ru": "Клинок божественности",
+    "en": "Blade of Divinity",
+    "slot": "mainhand",
+    "rarity": 5,
+    "effect": "+6 к атаке, защите, силе магии и знаниям",
+    "upgrade": "Ещё +2 к атаке, защите, силе магии и знаниям",
+    "dust": 200,
+    "set": "divinechosenone",
+    "levels": null,
+    "scrolls": null,
+    "icon": "Main_Hand/Blade_of_Divinity.webp"
+  },
+  {
+    "id": "shieldofdivinity",
+    "ru": "Щит божественности",
+    "en": "Shield of Divinity",
+    "slot": "offhand",
+    "rarity": 5,
+    "effect": "+6 к атаке, защите, силе магии и знаниям",
+    "upgrade": "Ещё +2 к атаке, защите, силе магии и знаниям",
+    "dust": 200,
+    "set": "divinechosenone",
+    "levels": null,
+    "scrolls": null,
+    "icon": "Off_Hand/Shield_of_Divinity.webp"
+  },
+  {
+    "id": "armorofdivinity",
+    "ru": "Доспехи божественности",
+    "en": "Armor of Divinity",
+    "slot": "armor",
+    "rarity": 5,
+    "effect": "+6 к атаке, защите, силе магии и знаниям",
+    "upgrade": "Ещё +2 к атаке, защите, силе магии и знаниям",
+    "dust": 200,
+    "set": "divinechosenone",
+    "levels": null,
+    "scrolls": null,
+    "icon": "Armor/Armor_of_Divinity.webp"
+  },
+  {
+    "id": "bootsofdivinity",
+    "ru": "Сапоги божественности",
+    "en": "Boots of Divinity",
+    "slot": "boots",
+    "rarity": 5,
+    "effect": "+6 к атаке, защите, силе магии и знаниям",
+    "upgrade": "Ещё +2 к атаке, защите, силе магии и знаниям",
+    "dust": 200,
+    "set": "divinechosenone",
+    "levels": null,
+    "scrolls": null,
+    "icon": "Boots/Boots_of_Divinity.webp"
   }
 ]

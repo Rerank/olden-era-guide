@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { SPELLS } from '../../data/spells'
 import type { Skill, SkillLevelInfo, Subskill } from '../../data/types'
 import { fill, t } from '../../i18n'
+import { count } from '../../shared/plural'
 import { SkillMention, SubskillMention } from '../../shared/skills/SkillMention'
 import {
   accessText,
@@ -93,6 +94,32 @@ export function SkillCard({ skill, highlight, index, total, onStep, onClose }: P
           ))}
         </ol>
       </section>
+
+      {skill.actions && (
+        <section className="wiki-card__section">
+          <h3 className="wiki-card__subtitle">
+            {t.skills.actions}
+            <span className="wiki-card__subtitle-note">{t.skills.actionsNote}</span>
+          </h3>
+          <ul className="skill-actions">
+            {skill.actions.map((action) => (
+              <li key={action.en} className="skill-actions__item">
+                <h4 className="skill-actions__name">
+                  {action.ru}
+                  {action.energy !== null && (
+                    <span className="skill-actions__cost">
+                      {count(action.energy, t.skills.energy)}
+                    </span>
+                  )}
+                </h4>
+                <p className="skill-actions__text">
+                  <RichText text={action.text} skip={skipSelf} />
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {skill.mechanic && (
         <section className="wiki-card__section skill-mechanic">

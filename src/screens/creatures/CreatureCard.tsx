@@ -128,6 +128,10 @@ function Section({
   )
 }
 
+/** Урон: «10–40»; постоянный — одним числом, как в игре: «150», а не «150–150». */
+const damageText = (c: CreatureTemplate) =>
+  c.damageMin === c.damageMax ? String(c.damageMin) : `${c.damageMin}–${c.damageMax}`
+
 /** Шесть характеристик, под ними боевой дух и удача с диапазоном. */
 function Stats({ creature }: { creature: CreatureTemplate }) {
   const details = detailsOf(creature)
@@ -135,7 +139,7 @@ function Stats({ creature }: { creature: CreatureTemplate }) {
   const cells: Array<[string, string | number]> = [
     [s.attack, creature.attack],
     [s.defense, creature.defense],
-    [s.damage, `${creature.damageMin}–${creature.damageMax}`],
+    [s.damage, damageText(creature)],
     [s.hp, creature.hp],
     [s.initiative, details.initiative],
     [s.speed, details.speed],
@@ -157,7 +161,15 @@ function Stats({ creature }: { creature: CreatureTemplate }) {
         {cells.map(([label, value]) => (
           <div key={label} className="hero-stats__cell">
             <dt className="hero-stats__label">{label}</dt>
-            <dd className="hero-stats__value">{value}</dd>
+            <dd
+              className={
+                'hero-stats__value' +
+                // «100–125» в 26 px не помещается в шестую часть карточки
+                (String(value).length > 5 ? ' creature-stats__value--long' : '')
+              }
+            >
+              {value}
+            </dd>
           </div>
         ))}
       </dl>
@@ -317,7 +329,7 @@ const LINE_COLUMNS: Array<{
   {
     key: 'damage',
     value: (c) => (c.damageMin + c.damageMax) / 2,
-    show: (c) => `${c.damageMin}–${c.damageMax}`,
+    show: damageText,
   },
   { key: 'hp', value: (c) => c.hp },
   { key: 'initiative', value: (c) => detailsOf(c).initiative },
@@ -404,7 +416,7 @@ function Line({ creature }: { creature: CreatureTemplate }) {
 /** Найм: цена и недельный прирост; нейтралов в городе не нанимают. */
 function Hire({ creature }: { creature: CreatureTemplate }) {
   const resources = t.creatures.resources
-  const cost = detailsOf(creature).cost
+  const { cost, hire } = detailsOf(creature)
 
   return (
     <Section title={t.creatures.hire}>
@@ -423,7 +435,7 @@ function Hire({ creature }: { creature: CreatureTemplate }) {
             {t.creatures.hireGrowth.after}
           </>
         ) : (
-          t.creatures.notHired
+          (hire ?? t.creatures.notHired)
         )}
       </p>
     </Section>

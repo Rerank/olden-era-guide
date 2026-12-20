@@ -197,6 +197,18 @@
   grid-template-columns: repeat(6, minmax(0, 1fr));
 }
 
+/* Число не переносится: «90–90» в две строки читалось как два значения */
+.creature-stats .hero-stats__value {
+  white-space: nowrap;
+}
+
+/* Длинный урон драконов VIII ранга («100–125») — мельче, но той же высоты,
+   чтобы подписи ячеек остались на одной линии */
+.creature-stats .creature-stats__value--long {
+  font-size: 20px;
+  line-height: 26px;
+}
+
 /* Боевой дух и удача — строкой ниже: обычно 0, важен диапазон */
 .creature-stats__more {
   display: flex;

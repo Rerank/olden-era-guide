@@ -3217,6 +3217,169 @@ export const CREATURE_ABILITIES: CreatureAbility[] = [
     "text": "Всегда находится в состоянии наблюдения, атакуя отряды противника, выходящие или улетающие с гекса в его радиусе ближнего боя. Эта атака аналогична контратаке существа, но не расходует её заряд.",
     "except": null,
     "id": "qilin_upg_alt_passive_4"
+  },
+  {
+    "ru": "Абсолютный нуль",
+    "en": "Absolute Zero",
+    "kind": "active",
+    "text": "Следующая атака этого существа мгновенно уничтожает цель.",
+    "energy": 3,
+    "cd": 3,
+    "flags": null,
+    "except": null,
+    "id": "rage_dragon_1"
+  },
+  {
+    "ru": "Цепь насилия",
+    "en": "Chain of Violence",
+    "kind": "passive",
+    "text": "Убив отряд, это существо получает «Берсерка» и сразу же атакует ближайшую цель в радиусе атаки, будь то дружественный отряд или противник.",
+    "except": null,
+    "id": "rage_dragon_passive_1"
+  },
+  {
+    "ru": "Кровавое пиршество",
+    "en": "Blood Feast",
+    "kind": "passive",
+    "text": "Каждый раз, когда другой отряд нападает на отряд рядом с драконом ледяной ярости, сам дракон также атакует жертву.",
+    "except": null,
+    "id": "rage_dragon_passive_2"
+  },
+  {
+    "ru": "Шоковая заморозка",
+    "en": "Shock Freezing",
+    "kind": "passive",
+    "text": "Получив урон от атаки другого отряда, наносит атакующему [ 50 × численность отряда ] магического урона и снижает его инициативу до нуля до конца следующего раунда.",
+    "except": null,
+    "id": "rage_dragon_passive_3"
+  },
+  {
+    "ru": "Ассистирование",
+    "en": "Scenic Assistance",
+    "kind": "active",
+    "text": "Призывает свой мираж на выбранный гекс.",
+    "energy": 2,
+    "cd": 2,
+    "flags": null,
+    "except": null,
+    "id": "mirage_dragon_1"
+  },
+  {
+    "ru": "Отвод глаз",
+    "en": "Misdirection",
+    "kind": "active",
+    "text": "Призывает копию выбранного отряда на выбранный гекс.",
+    "energy": 3,
+    "cd": 3,
+    "flags": null,
+    "except": null,
+    "id": "mirage_dragon_2"
+  },
+  {
+    "ru": "Трюк с исчезновением",
+    "en": "Vanishing Trick",
+    "kind": "passive",
+    "text": "Не оставляет труп при смерти. После своей гибели создаёт на том же гексе свой мираж с такой же численностью отряда, как у него была на начало боя.",
+    "except": null,
+    "id": "mirage_dragon_passive_1"
+  },
+  {
+    "ru": "Яд заблуждений",
+    "en": "Poison of Deception",
+    "kind": "passive",
+    "text": "Атаки этого существа отравляют противника на 2 раунда. Отравленный отряд получает [ 24 × численность отряда ] магического урона в начале своего хода. Эффект суммируется.",
+    "except": null,
+    "id": "mirage_dragon_passive_2"
+  },
+  {
+    "ru": "Горизонт событий",
+    "en": "Event Horizon",
+    "kind": "active",
+    "text": "Мгновенно завершает текущий раунд.",
+    "energy": 2,
+    "cd": 2,
+    "flags": null,
+    "except": null,
+    "id": "time_dragon_1"
+  },
+  {
+    "ru": "Нарушение континуума",
+    "en": "Violation of the Continuum",
+    "kind": "active",
+    "text": "Если в начале прошлого хода этого существа численность его отряда была выше текущей, оно восстанавливает своё здоровье до этого значения.",
+    "energy": 2,
+    "cd": 2,
+    "flags": "Не завершает ход.",
+    "except": null,
+    "id": "time_dragon_2"
+  },
+  {
+    "ru": "Слом хронологии",
+    "en": "Chronology Disruption",
+    "kind": "passive",
+    "text": "Это существо получает весь урон, который оно должно получить за раунд, в начале следующего раунда.",
+    "except": null,
+    "id": "time_dragon_passive_1"
+  },
+  {
+    "ru": "Геенна",
+    "en": "Gehenna",
+    "kind": "active",
+    "text": "Наносит [ 300 + 30 × численность отряда ] магического урона выбранному отряду противника и всем отрядам на соседних с ним гексах и поджигает все цели на 2 раунда. Горящий отряд получает [ 150 + 15 × численность отряда ] магического урона в начале своего хода. Эффект суммируется.",
+    "energy": 1,
+    "cd": 1,
+    "flags": null,
+    "except": null,
+    "id": "magic_dragon_1"
+  },
+  {
+    "ru": "Камнепад",
+    "en": "Rockfall",
+    "kind": "active",
+    "text": "Наносит [ 300 + 40 × численность отряда ] магического урона выбранному отряду противника и всем отрядам в пределах двух гексов от него.",
+    "energy": 1,
+    "cd": 1,
+    "flags": null,
+    "except": null,
+    "id": "magic_dragon_2"
+  },
+  {
+    "ru": "Гнев ледника",
+    "en": "Glacial Wrath",
+    "kind": "active",
+    "text": "Наносит [ 600 + 60 × численность отряда ] магического урона выбранному отряду противника и замораживает его: отряд пропускает свой следующий ход.",
+    "energy": 1,
+    "cd": 1,
+    "flags": null,
+    "except": null,
+    "id": "magic_dragon_3"
+  },
+  {
+    "ru": "Средоточие разрядов",
+    "en": "Lightning Nexus",
+    "kind": "active",
+    "text": "Бьёт молнией выбранный отряд противника, затем молния 4 раза перескакивает на случайный отряд в пределах 3 гексов. Каждый удар наносит [ 250 + 50 × численность отряда ] магического урона.",
+    "energy": 1,
+    "cd": 1,
+    "flags": null,
+    "except": null,
+    "id": "magic_dragon_4"
+  },
+  {
+    "ru": "Синергия стихий",
+    "en": "Elemental Synergy",
+    "kind": "passive",
+    "text": "Способности этого существа могут нанести удачный удар.",
+    "except": null,
+    "id": "magic_dragon_passive_1"
+  },
+  {
+    "ru": "Благодать иных миров",
+    "en": "Grace of Other Worlds",
+    "kind": "passive",
+    "text": "Удачные удары этого существа наносят +300% урона.",
+    "except": null,
+    "id": "magic_dragon_passive_2"
   }
 ]
 
@@ -8319,5 +8482,157 @@ export const CREATURE_DETAILS: Record<string, CreatureDetails> = {
       "lich_dragon_2",
       "lich_dragon_passive_1"
     ]
+  },
+  "frostdragon": {
+    "initiative": 12,
+    "speed": 10,
+    "morale": [
+      0,
+      0,
+      0
+    ],
+    "luck": [
+      0,
+      -5,
+      5
+    ],
+    "cost": [
+      [
+        "gold",
+        30000
+      ]
+    ],
+    "attack": "melee_attack",
+    "counter": [
+      "melee_attack",
+      1.0
+    ],
+    "type": "dragon",
+    "move": null,
+    "props": [
+      "immunity_magic_4"
+    ],
+    "abilities": [
+      "rage_dragon_1",
+      "rage_dragon_passive_1",
+      "rage_dragon_passive_2",
+      "rage_dragon_passive_3"
+    ],
+    "hire": "нанимается в логове «Долина гнева» после победы над охраной — двумя такими же драконами; охрана возвращается каждую неделю и становится сильнее после каждой победы над ней"
+  },
+  "fatamorgana": {
+    "initiative": 14,
+    "speed": 9,
+    "morale": [
+      0,
+      0,
+      0
+    ],
+    "luck": [
+      0,
+      -5,
+      5
+    ],
+    "cost": [
+      [
+        "gold",
+        30000
+      ]
+    ],
+    "attack": "melee_attack",
+    "counter": [
+      "melee_attack",
+      1.0
+    ],
+    "type": "dragon",
+    "move": "fly",
+    "props": [
+      "strike_reach_1",
+      "immunity_magic_5"
+    ],
+    "abilities": [
+      "mirage_dragon_1",
+      "mirage_dragon_2",
+      "mirage_dragon_passive_1",
+      "mirage_dragon_passive_2"
+    ],
+    "hire": "нанимается в логове «Каверна иллюзий» после победы над охраной — двумя такими же драконами; охрана возвращается каждую неделю и становится сильнее после каждой победы над ней"
+  },
+  "temporaldragon": {
+    "initiative": 18,
+    "speed": 12,
+    "morale": [
+      0,
+      0,
+      0
+    ],
+    "luck": [
+      0,
+      -5,
+      5
+    ],
+    "cost": [
+      [
+        "gold",
+        30000
+      ]
+    ],
+    "attack": "melee_attack",
+    "counter": [
+      "melee_attack",
+      1.0
+    ],
+    "type": "dragon",
+    "move": "fly",
+    "props": [
+      "strike_reach_1",
+      "immunity_magic_5",
+      "aware_2"
+    ],
+    "abilities": [
+      "time_dragon_1",
+      "time_dragon_2",
+      "time_dragon_passive_1"
+    ],
+    "hire": "нанимается в логове «Временной разлом» после победы над охраной — двумя такими же драконами; охрана возвращается каждую неделю и становится сильнее после каждой победы над ней"
+  },
+  "mysticdragon": {
+    "initiative": 16,
+    "speed": 8,
+    "morale": [
+      0,
+      0,
+      0
+    ],
+    "luck": [
+      5,
+      -5,
+      5
+    ],
+    "cost": [
+      [
+        "gold",
+        30000
+      ]
+    ],
+    "attack": "melee_attack",
+    "counter": [
+      "melee_attack",
+      1.0
+    ],
+    "type": "dragon",
+    "move": "fly",
+    "props": [
+      "absolute_resistance"
+    ],
+    "abilities": [
+      "magic_dragon_1",
+      "magic_dragon_2",
+      "magic_dragon_3",
+      "magic_dragon_4",
+      "magic_dragon_passive_1",
+      "magic_dragon_passive_2"
+    ],
+    "hire": "нанимается в логове «Элементальная пещера» после победы над охраной — двумя такими же драконами; охрана возвращается каждую неделю и становится сильнее после каждой победы над ней"
   }
 }
