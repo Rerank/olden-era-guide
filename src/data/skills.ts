@@ -1,5 +1,4 @@
-// Сгенерировано scripts/import/skills.py из Olden_Era_Навыки.xlsx.
-// Правки руками перезапишет следующий импорт — исправлять в генераторе.
+// Навыки и поднавыки. Ведутся вручную; первая версия выгружена из таблицы игровых данных.
 import type { Group, Skill, SkillCategoryId } from './types'
 
 export const SKILL_CATEGORIES: Group<SkillCategoryId>[] = [
@@ -418,7 +417,7 @@ export const SKILLS: Skill[] = [
         "ru": "Подавление магии",
         "en": "Magic Suppression",
         "level": "expert",
-        "effect": "Новая способность наносит призванному существу большой магический урон, зависящий от уровня героя.",
+        "effect": "Новая способность наносит призванному существу магический урон: 300 + 50% за каждый уровень героя.",
         "icon": "Might/Resistance/Magic_Suppression.webp",
         "doubledBy": null
       },
@@ -475,7 +474,7 @@ export const SKILLS: Skill[] = [
         "ru": "Один за всех",
         "en": "One for All",
         "level": "advanced",
-        "effect": "Каждый соседний отряд врага даёт вашему отряду +2 к атаке.",
+        "effect": "Каждый соседний отряд врага даёт вашему отряду +1 к атаке.",
         "icon": "Might/Tactics/One_for_All.webp",
         "doubledBy": "offense"
       },
@@ -502,7 +501,7 @@ export const SKILLS: Skill[] = [
         "ru": "Все за одного",
         "en": "All for One",
         "level": "expert",
-        "effect": "Каждый соседний союзный отряд даёт вашему отряду +2 к защите.",
+        "effect": "Каждый соседний союзный отряд даёт вашему отряду +1 к защите.",
         "icon": "Might/Tactics/All_for_One.webp",
         "doubledBy": "defense"
       },
@@ -789,19 +788,19 @@ export const SKILLS: Skill[] = [
       {
         "level": "basic",
         "name": "Основы ратного дела",
-        "effect": "Базовый урон от удара героя +10.",
+        "effect": "Базовый урон от удара героя +20.",
         "icon": "Might/Combat/Basic_Combat.webp"
       },
       {
         "level": "advanced",
         "name": "Продвинутое ратное дело",
-        "effect": "Базовый урон от удара героя +15.",
+        "effect": "Базовый урон от удара героя +25.",
         "icon": "Might/Combat/Advanced_Combat.webp"
       },
       {
         "level": "expert",
         "name": "Экспертное ратное дело",
-        "effect": "Базовый урон от удара героя +20.",
+        "effect": "Базовый урон от удара героя +30.",
         "icon": "Might/Combat/Expert_Combat.webp"
       }
     ],
@@ -811,7 +810,7 @@ export const SKILLS: Skill[] = [
         "ru": "Фехтование на мечах",
         "en": "Swordcraft",
         "level": "advanced",
-        "effect": "Атака и защита героя +2.",
+        "effect": "Атака и защита героя +1.",
         "icon": "Might/Combat/Swordcraft.webp",
         "doubledBy": null
       },
@@ -825,21 +824,21 @@ export const SKILLS: Skill[] = [
         "doubledBy": null
       },
       {
-        "id": "mightystrike",
-        "ru": "Мощный удар",
-        "en": "Mighty Strike",
+        "id": "confusingstrike",
+        "ru": "Дезориентирующий удар",
+        "en": "Confusing Strike",
         "level": "advanced",
-        "effect": "Урон от удара героя +10%. Эффект зависит от уровня героя.",
-        "icon": "Might/Combat/Mighty_Strike.webp",
+        "effect": "После удара героя у цели остаётся на 1 контратаку меньше.",
+        "icon": "Might/Combat/Confusing_Strike.webp",
         "doubledBy": null
       },
       {
-        "id": "effortlessstrike",
-        "ru": "Лёгкий удар",
-        "en": "Effortless Strike",
+        "id": "execution",
+        "ru": "Казнь",
+        "en": "Execution",
         "level": "expert",
-        "effect": "Герой тратит на удар на 1 заряд концентрации меньше.",
-        "icon": "Might/Combat/Effortless_Strike.webp",
+        "effect": "Если после удара героя в отряде-цели осталось не больше 15% от численности на начало боя, отряд погибает.",
+        "icon": "Might/Combat/Execution.webp",
         "doubledBy": null
       },
       {
@@ -852,15 +851,25 @@ export const SKILLS: Skill[] = [
         "doubledBy": null
       },
       {
-        "id": "confusingstrike",
-        "ru": "Дезориентирующий удар",
-        "en": "Confusing Strike",
+        "id": "mightystrike",
+        "ru": "Мощный удар",
+        "en": "Mighty Strike",
         "level": "expert",
-        "effect": "После удара героя у цели остаётся на 1 контратаку меньше.",
-        "icon": "Might/Combat/Confusing_Strike.webp",
+        "effect": "Урон от удара героя +10%. Эффект зависит от уровня героя.",
+        "icon": "Might/Combat/Mighty_Strike.webp",
         "doubledBy": null
       }
-    ]
+    ],
+    "mechanic": {
+      "title": "Удар героя",
+      "formula": "Урон = база × (1 + 20% × (уровень героя − 1))",
+      "notes": [
+        "База — 30 и все прибавки к базовому урону удара героя: «Ратное дело» (+20/25/30), артефакт «Сфера разрушения», закон Рощи «Сила природы», специализации героев.",
+        "С поднавыком «Мощный удар» урон растёт на 30% базы за уровень героя вместо 20%.",
+        "Атака героя и защита цели не учитываются, ответного удара нет. Удар стоит 1 заряд концентрации.",
+        "Пример: экспертное «Ратное дело», герой 20-го уровня — (30 + 30) × (1 + 20% × 19) = 288."
+      ]
+    }
   },
   {
     "id": "battlemagic",
@@ -1041,19 +1050,19 @@ export const SKILLS: Skill[] = [
       {
         "level": "basic",
         "name": "Основы призыва аватара",
-        "effect": "Заклинание призывает аватара на три попадания. Вместо бонусов атаки и защиты героя он получает +1 к атаке и +6 к урону за очко силы магии.",
+        "effect": "Заклинание призывает аватара на три попадания. Вместо бонусов атаки и защиты героя он получает +1 к атаке и +8 к урону за очко силы магии.",
         "icon": "Magic/Summon_Avatar/Basic_Summon_Avatar.webp"
       },
       {
         "level": "advanced",
         "name": "Продвинутый призыв аватара",
-        "effect": "Заклинание призывает аватара на три попадания. Вместо бонусов атаки и защиты героя он получает +1 к атаке и +8 к урону за очко силы магии.",
+        "effect": "Заклинание призывает аватара на три попадания. Вместо бонусов атаки и защиты героя он получает +1 к атаке и +10 к урону за очко силы магии.",
         "icon": "Magic/Summon_Avatar/Advanced_Summon_Avatar.webp"
       },
       {
         "level": "expert",
         "name": "Экспертный призыв аватара",
-        "effect": "Заклинание призывает аватара на три попадания. Вместо бонусов атаки и защиты героя он получает +1 к атаке и +10 к урону за очко силы магии.",
+        "effect": "Заклинание призывает аватара на три попадания. Вместо бонусов атаки и защиты героя он получает +1 к атаке и +12 к урону за очко силы магии.",
         "icon": "Magic/Summon_Avatar/Expert_Summon_Avatar.webp"
       }
     ],
@@ -1576,7 +1585,7 @@ export const SKILLS: Skill[] = [
         "ru": "Чародейская премудрость",
         "en": "Thaumaturge Brilliance",
         "level": "advanced",
-        "effect": "Сила магии и знания героя +2.",
+        "effect": "Сила магии и знания героя +1.",
         "icon": "Magic/Thaumaturgy/Thaumaturge_Brilliance.webp",
         "doubledBy": null
       },
@@ -1687,7 +1696,7 @@ export const SKILLS: Skill[] = [
         "ru": "Бродячая армия",
         "en": "Vagrant Army",
         "level": "expert",
-        "effect": "Войска без фракции дополнительно получают 100% атаки и защиты героя к соответствующим характеристикам.",
+        "effect": "Войска без фракции дополнительно получают 40% атаки и защиты героя к соответствующим характеристикам.",
         "icon": "General/Diplomacy/Vagrant_Army.webp",
         "doubledBy": null
       },
@@ -2359,7 +2368,7 @@ export const SKILLS: Skill[] = [
         "ru": "Прилив сил",
         "en": "Burst of Energy",
         "level": "expert",
-        "effect": "За каждый заряд концентрации, потраченный героем или его армией, урон удара героя растёт на 10% за уровень героя до конца раунда.",
+        "effect": "За каждый заряд концентрации, потраченный героем или его армией, урон удара героя растёт на 5% за уровень героя до конца раунда.",
         "icon": "Faction/Murmuring/Burst_of_Energy.webp",
         "doubledBy": null
       },

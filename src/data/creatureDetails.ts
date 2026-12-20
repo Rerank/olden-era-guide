@@ -1,5 +1,4 @@
-// Сгенерировано scripts/import/creatures.py из выгрузки таблиц официальной вики.
-// Правки руками перезапишет следующий импорт — исправлять в генераторе.
+// Подробности о существах. Ведутся вручную; первая версия выгружена из таблиц Cargo официальной вики.
 import type { AttackType, CreatureAbility, CreatureDetails, CreatureProperty, CreatureType, Movement } from './types'
 
 export const ATTACK_TYPES: AttackType[] = [
@@ -1453,8 +1452,8 @@ export const CREATURE_ABILITIES: CreatureAbility[] = [
     "kind": "active",
     "text": "До конца раунда не может быть целью никаких воздействий.",
     "type": "Положительный эффект",
-    "energy": 2,
-    "cd": 2,
+    "energy": 3,
+    "cd": 3,
     "flags": null,
     "except": null,
     "id": "assassin_upg_alt_2"
@@ -5803,7 +5802,7 @@ export const CREATURE_DETAILS: Record<string, CreatureDetails> = {
     ]
   },
   "reaver": {
-    "initiative": 11,
+    "initiative": 12,
     "speed": 7,
     "morale": [
       0,
@@ -5835,7 +5834,7 @@ export const CREATURE_DETAILS: Record<string, CreatureDetails> = {
     ]
   },
   "menacingreaver": {
-    "initiative": 12,
+    "initiative": 13,
     "speed": 8,
     "morale": [
       0,
@@ -5850,7 +5849,7 @@ export const CREATURE_DETAILS: Record<string, CreatureDetails> = {
     "cost": [
       [
         "gold",
-        1050
+        1060
       ]
     ],
     "attack": "melee_attack",
@@ -5871,7 +5870,7 @@ export const CREATURE_DETAILS: Record<string, CreatureDetails> = {
     ]
   },
   "maniacalreaver": {
-    "initiative": 11,
+    "initiative": 12,
     "speed": 7,
     "morale": [
       0,
@@ -5886,7 +5885,7 @@ export const CREATURE_DETAILS: Record<string, CreatureDetails> = {
     "cost": [
       [
         "gold",
-        1050
+        1060
       ]
     ],
     "attack": "melee_attack",

@@ -94,6 +94,22 @@ export function SkillCard({ skill, highlight, index, total, onStep, onClose }: P
         </ol>
       </section>
 
+      {skill.mechanic && (
+        <section className="wiki-card__section skill-mechanic">
+          <h3 className="wiki-card__subtitle">{skill.mechanic.title}</h3>
+          <p className="skill-mechanic__formula">
+            <RichText text={skill.mechanic.formula} skip={skipSelf} />
+          </p>
+          <ul className="skill-mechanic__notes">
+            {skill.mechanic.notes.map((note) => (
+              <li key={note}>
+                <RichText text={note} skip={skipSelf} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       {boosted.length > 0 && (
         <section className="wiki-card__section">
           <h3 className="wiki-card__subtitle">

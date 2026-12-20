@@ -169,6 +169,33 @@
   }
 }
 
+/* ─────────────  Правило игры рядом с навыком: формула удара героя  ─────────────
+   Справка, а не эффект навыка — отдельной плашкой, как набор у артефакта */
+
+.skill-mechanic {
+  padding: 14px 16px 16px;
+  background-color: var(--color-row-hover);
+  border: 1px solid var(--color-divider);
+}
+
+.skill-mechanic__formula {
+  margin: 0 0 10px;
+  font-size: 18px;
+  line-height: 1.4;
+  text-wrap: balance; /* на узком экране — две ровные строки, а не «1))» отдельно */
+}
+
+.skill-mechanic__notes {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 62ch;
+  margin: 0;
+  padding-left: 18px;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
 /* ─────────────  Чужие поднавыки, которые этот навык усиливает  ───────────── */
 
 .synergy {

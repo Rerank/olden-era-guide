@@ -1,5 +1,4 @@
-// Сгенерировано scripts/import/buildings.py из выгрузки вики (Cargo: Building).
-// Правки руками перезапишет следующий импорт — исправлять в генераторе.
+// Постройки городов. Ведутся вручную; первая версия выгружена из таблицы Cargo «Building» официальной вики.
 import type { Building } from './types'
 
 export const BUILDINGS: Record<string, Building[]> = {

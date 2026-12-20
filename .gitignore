@@ -26,8 +26,3 @@ dist-ssr
 
 # Other
 temp/
-
-
-
-# Python: кеш байткода генераторов данных (scripts/import)
-__pycache__/

@@ -1,5 +1,4 @@
-// Сгенерировано scripts/import/laws.py из Olden_Era_Законы.xlsx.
-// Правки руками перезапишет следующий импорт — исправлять в генераторе.
+// Законы фракций. Ведутся вручную; первая версия выгружена из таблицы игровых данных.
 import type { Law } from './types'
 
 export const LAW_RANK_THRESHOLDS: number[] = [
@@ -140,7 +139,7 @@ export const LAWS: Law[] = [
     "en": "Elite Griffins",
     "rank": 2,
     "category": "army",
-    "effect": "Прирост грифонов в городах +2. Здоровье +3/6.",
+    "effect": "Прирост грифонов в городах +2. Атака и защита +3/6.",
     "costs": [
       3,
       2

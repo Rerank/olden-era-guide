@@ -17,7 +17,7 @@ import type { Building, ResourceId } from '../../data/types'
 
 export const WEEK = 7
 
-/** Фракции с городами — в порядке калькулятора, как их пишет генератор данных. */
+/** Фракции с городами — в порядке калькулятора, как они записаны в данных. */
 export const TOWN_FACTIONS = Object.keys(BUILDINGS)
 
 export type Town = {
