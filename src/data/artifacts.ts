@@ -3464,7 +3464,7 @@ export const ARTIFACTS: Artifact[] = [
   {
     "id": "otherworldlyartifact",
     "ru": "Потусторонний артефакт",
-    "en": "Otherworldly Artifact",
+    "en": "Otherwordly Artifact",
     "slot": "item",
     "rarity": 5,
     "effect": "Инициатива всех существ в бою всегда равна нулю. Порядок их хода определяется скоростью.",

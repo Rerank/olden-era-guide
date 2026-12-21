@@ -256,7 +256,7 @@ export const SKILLS: Skill[] = [
       {
         "id": "march",
         "ru": "Шагом марш!",
-        "en": "March",
+        "en": "March!",
         "level": "expert",
         "effect": "Дружественные существа получают +1 к инициативе.",
         "icon": "Might/Leadership/March.webp",
@@ -322,7 +322,7 @@ export const SKILLS: Skill[] = [
       {
         "id": "meareaschosen",
         "ru": "Избранник Меарии",
-        "en": "Meareas Chosen",
+        "en": "Mearea's Chosen",
         "level": "advanced",
         "effect": "В бою удача существ противника снижается на -1.",
         "icon": "Might/Luck/Meareas_Chosen.webp",
@@ -929,7 +929,7 @@ export const SKILLS: Skill[] = [
       {
         "id": "battlemagesauthority",
         "ru": "Авторитет боевого мага",
-        "en": "Battle Mages Authority",
+        "en": "Battle Mage's Authority",
         "level": "expert",
         "effect": "Атака дружественных существ повышается на 10% от силы магии героя. Бонус удваивается, если герой владеет «Волшебством».",
         "icon": "Magic/Battle_Magic/Battle_Mages_Authority.webp",
@@ -938,7 +938,7 @@ export const SKILLS: Skill[] = [
       {
         "id": "mageprotectorsauthority",
         "ru": "Авторитет волшебника",
-        "en": "Mage Protectors Authority",
+        "en": "Mage Protector's Authority",
         "level": "expert",
         "effect": "Защита дружественных существ повышается на 10% от знаний героя. Бонус удваивается, если герой владеет «Сопротивлением».",
         "icon": "Magic/Battle_Magic/Mage_Protectors_Authority.webp",
@@ -1283,7 +1283,7 @@ export const SKILLS: Skill[] = [
       {
         "id": "scholarsynergyarina",
         "ru": "Синергия магов. Арина",
-        "en": "Scholar Synergy Arina",
+        "en": "Scholar Synergy: Arina",
         "level": "expert",
         "effect": "На время использования заклинаний дня герой получает +6 к силе магии. Бонус повышается на 3 за навык каждой другой школы магии, которым владеет герой.",
         "icon": "Magic/Daylight_Magic/Scholar_Synergy_Arina.webp",
@@ -1367,7 +1367,7 @@ export const SKILLS: Skill[] = [
       {
         "id": "scholarsynergynaira",
         "ru": "Синергия магов. Наира",
-        "en": "Scholar Synergy Naira",
+        "en": "Scholar Synergy: Naira",
         "level": "expert",
         "effect": "На время использования заклинаний ночи герой получает +6 к силе магии. Бонус увеличивается на 3 за навык каждой другой школы магии, которым владеет герой.",
         "icon": "Magic/Nightshade_Magic/Scholar_Synergy_Naira.webp",
@@ -1451,7 +1451,7 @@ export const SKILLS: Skill[] = [
       {
         "id": "scholarsynergydoreath",
         "ru": "Синергия магов. Дореат",
-        "en": "Scholar Synergy Doreath",
+        "en": "Scholar Synergy: Doreath",
         "level": "expert",
         "effect": "На время использования арканных заклинаний герой получает +6 к силе магии. Бонус повышается на 3 за навык каждой другой школы магии, которым владеет герой.",
         "icon": "Magic/Arcane_Magic/Scholar_Synergy_Doreath.webp",
@@ -1535,7 +1535,7 @@ export const SKILLS: Skill[] = [
       {
         "id": "scholarsynergyhksmilla",
         "ru": "Синергия магов. Кшмилья",
-        "en": "Scholar Synergy Hksmilla",
+        "en": "Scholar Synergy: Hksmilla",
         "level": "expert",
         "effect": "На время использования первородных заклинаний герой получает +6 к силе магии. Бонус повышается на 3 за навык каждой другой школы магии, которым владеет герой.",
         "icon": "Magic/Primal_Magic/Scholar_Synergy_Hksmilla.webp",
@@ -1778,7 +1778,7 @@ export const SKILLS: Skill[] = [
       {
         "id": "backtotown",
         "ru": "Назад, в город!",
-        "en": "Back to Town",
+        "en": "Back to Town!",
         "level": "expert",
         "effect": "Новое походное заклинание: переносит героя в ближайший (в пределах 16 клеток вокруг героя) город под вашим контролем. Все оставшиеся очки движения теряются.",
         "icon": "General/Logistics/Back_to_Town.webp",
@@ -1826,7 +1826,7 @@ export const SKILLS: Skill[] = [
       {
         "id": "longsight",
         "ru": "Дальнозоркость",
-        "en": "Long Sight",
+        "en": "Long-Sight",
         "level": "advanced",
         "effect": "Ещё +1 к радиусу обзора. Бонус удваивается, если герой владеет «Удачей».",
         "icon": "General/Scouting/Long_Sight.webp",
