@@ -32,19 +32,19 @@ export const SKILLS: Skill[] = [
       {
         "level": "basic",
         "name": "Основы нападения",
-        "effect": "Обычные атаки ваших войск наносят на 10% больше урона.",
+        "effect": "Дружественные существа наносят +10% урона обычными атаками.",
         "icon": "Might/Offense/Basic_Offense.webp"
       },
       {
         "level": "advanced",
         "name": "Продвинутое нападение",
-        "effect": "Обычные атаки ваших войск наносят на 15% больше урона.",
+        "effect": "Дружественные существа наносят +15% урона обычными атаками.",
         "icon": "Might/Offense/Advanced_Offense.webp"
       },
       {
         "level": "expert",
         "name": "Экспертное нападение",
-        "effect": "Обычные атаки ваших войск наносят на 20% больше урона.",
+        "effect": "Дружественные существа наносят +20% урона обычными атаками.",
         "icon": "Might/Offense/Expert_Offense.webp"
       }
     ],
@@ -54,7 +54,7 @@ export const SKILLS: Skill[] = [
         "ru": "Стрельба",
         "en": "Archery",
         "level": "advanced",
-        "effect": "Урон от выстрелов и ударов на расстоянии +15%.",
+        "effect": "Дружественные существа наносят +15% урона выстрелами и атаками на расстоянии.",
         "icon": "Might/Offense/Archery.webp",
         "doubledBy": null
       },
@@ -63,7 +63,7 @@ export const SKILLS: Skill[] = [
         "ru": "Боевой марш",
         "en": "Battle March",
         "level": "advanced",
-        "effect": "За каждую атаку отряд приносит ещё 1 очко концентрации.",
+        "effect": "При атаке дружественные существа генерируют дополнительные очки концентрации: +1. Бонус удваивается, если герой владеет «Удачей».",
         "icon": "Might/Offense/Battle_March.webp",
         "doubledBy": "luck"
       },
@@ -72,7 +72,7 @@ export const SKILLS: Skill[] = [
         "ru": "Боевой раж",
         "en": "Battle Frenzy",
         "level": "advanced",
-        "effect": "Атака отряда растёт на 1 за каждое очко его боевого духа.",
+        "effect": "Дружественные существа получают +1 к атаке за каждую единицу боевого духа.",
         "icon": "Might/Offense/Battle_Frenzy.webp",
         "doubledBy": null
       },
@@ -81,7 +81,7 @@ export const SKILLS: Skill[] = [
         "ru": "Теневые клинки",
         "en": "Shadow Blades",
         "level": "expert",
-        "effect": "Урон ваших существ +1.",
+        "effect": "Дружественные существа наносят +1 урона.",
         "icon": "Might/Offense/Shadow_Blades.webp",
         "doubledBy": null
       },
@@ -90,7 +90,7 @@ export const SKILLS: Skill[] = [
         "ru": "Защитники реальности",
         "en": "Reality Wardens",
         "level": "expert",
-        "effect": "Сила магии вражеского героя снижается на 10%.",
+        "effect": "–10% к силе магии героя противника. Бонус удваивается, если герой владеет «Магией ночи».",
         "icon": "Might/Offense/Reality_Wardens.webp",
         "doubledBy": "nightshademagic"
       },
@@ -99,7 +99,7 @@ export const SKILLS: Skill[] = [
         "ru": "Неостановимая сила",
         "en": "Unstoppable Force",
         "level": "expert",
-        "effect": "Защита вражеских отрядов снижается на 10%.",
+        "effect": "–10% к защите существ противника.",
         "icon": "Might/Offense/Unstoppable_Force.webp",
         "doubledBy": null
       }
@@ -116,19 +116,19 @@ export const SKILLS: Skill[] = [
       {
         "level": "basic",
         "name": "Основы обороны",
-        "effect": "Ваши войска получают на 10% меньше урона от обычных атак.",
+        "effect": "Дружественные существа получают –10% урона от обычных атак.",
         "icon": "Might/Defense/Basic_Defense.webp"
       },
       {
         "level": "advanced",
         "name": "Продвинутая оборона",
-        "effect": "Ваши войска получают на 15% меньше урона от обычных атак.",
+        "effect": "Дружественные существа получают –15% урона от обычных атак.",
         "icon": "Might/Defense/Advanced_Defense.webp"
       },
       {
         "level": "expert",
         "name": "Экспертная оборона",
-        "effect": "Ваши войска получают на 20% меньше урона от обычных атак.",
+        "effect": "Дружественные существа получают –20% урона от обычных атак.",
         "icon": "Might/Defense/Expert_Defense.webp"
       }
     ],
@@ -138,7 +138,7 @@ export const SKILLS: Skill[] = [
         "ru": "Укрытие",
         "en": "Cover",
         "level": "advanced",
-        "effect": "Урон по вашим отрядам от выстрелов и ударов на расстоянии снижается на 20%.",
+        "effect": "Дружественные существа получают –20% урона от выстрелов и атак на расстоянии.",
         "icon": "Might/Defense/Cover.webp",
         "doubledBy": null
       },
@@ -147,7 +147,7 @@ export const SKILLS: Skill[] = [
         "ru": "Гимн мученикам",
         "en": "Hymn to the Martyrs",
         "level": "advanced",
-        "effect": "Получив урон, отряд приносит ещё 1 очко концентрации.",
+        "effect": "При получении урона дружественные существа генерируют дополнительные очки концентрации: +1. Бонус удваивается, если герой владеет «Вербовкой».",
         "icon": "Might/Defense/Hymn_to_the_Martyrs.webp",
         "doubledBy": "recruitment"
       },
@@ -156,7 +156,7 @@ export const SKILLS: Skill[] = [
         "ru": "Волею судеб",
         "en": "As Luck Would Have It",
         "level": "advanced",
-        "effect": "За каждое очко удачи отряд получает +1 к защите.",
+        "effect": "Дружественные существа получают +1 к защите за каждую единицу удачи.",
         "icon": "Might/Defense/As_Luck_Would_Have_It.webp",
         "doubledBy": null
       },
@@ -165,7 +165,7 @@ export const SKILLS: Skill[] = [
         "ru": "Щиты и панцири",
         "en": "Shields and Shells",
         "level": "expert",
-        "effect": "Урон вражеских отрядов снижается на 1.",
+        "effect": "Существа противника наносят –1 урона.",
         "icon": "Might/Defense/Shields_and_Shells.webp",
         "doubledBy": null
       },
@@ -174,7 +174,7 @@ export const SKILLS: Skill[] = [
         "ru": "Договор с волшебниками",
         "en": "Wizard Contract",
         "level": "expert",
-        "effect": "Ваши отряды получают на 10% меньше урона от магии.",
+        "effect": "Дружественные существа получают –10% магического урона. Бонус удваивается, если герой владеет «Дипломатией».",
         "icon": "Might/Defense/Wizard_Contract.webp",
         "doubledBy": "diplomacy"
       },
@@ -183,7 +183,7 @@ export const SKILLS: Skill[] = [
         "ru": "Непоколебимость",
         "en": "Firmness",
         "level": "expert",
-        "effect": "Атака вражеских отрядов снижается на 10%.",
+        "effect": "–10% к атаке существ противника.",
         "icon": "Might/Defense/Firmness.webp",
         "doubledBy": null
       }
@@ -200,19 +200,19 @@ export const SKILLS: Skill[] = [
       {
         "level": "basic",
         "name": "Основы лидерства",
-        "effect": "Боевой дух героя +1.",
+        "effect": "Герой получает +1 к боевому духу.",
         "icon": "Might/Leadership/Basic_Leadership.webp"
       },
       {
         "level": "advanced",
         "name": "Продвинутое лидерство",
-        "effect": "Боевой дух героя +2.",
+        "effect": "Герой получает +2 к боевому духу.",
         "icon": "Might/Leadership/Advanced_Leadership.webp"
       },
       {
         "level": "expert",
         "name": "Экспертное лидерство",
-        "effect": "Боевой дух героя +3.",
+        "effect": "Герой получает +3 к боевому духу.",
         "icon": "Might/Leadership/Expert_Leadership.webp"
       }
     ],
@@ -222,7 +222,7 @@ export const SKILLS: Skill[] = [
         "ru": "Решимость",
         "en": "Resolve",
         "level": "advanced",
-        "effect": "За очко боевого духа отряд получает ещё 1% к шансу дополнительного хода.",
+        "effect": "Дружественные существа получают +1% к шансу сделать дополнительный ход за каждую единицу боевого духа. Бонус удваивается, если герой владеет «Боевым порядком».",
         "icon": "Might/Leadership/Resolve.webp",
         "doubledBy": "battlecraft"
       },
@@ -231,7 +231,7 @@ export const SKILLS: Skill[] = [
         "ru": "Где не садится солнце",
         "en": "Where the Sun Never Sets",
         "level": "advanced",
-        "effect": "Вне ваших земель герой получает +2 к атаке, защите, силе магии и радиусу обзора.",
+        "effect": "Атака, защита, сила магии и радиус обзора героя повышаются на 2, пока он на территории не под вашим контролем. Бонус удваивается, если герой владеет «Магией дня».",
         "icon": "Might/Leadership/Where_the_Sun_Never_Sets.webp",
         "doubledBy": "daylightmagic"
       },
@@ -240,7 +240,7 @@ export const SKILLS: Skill[] = [
         "ru": "Легендарный герой",
         "en": "Hero of Legends",
         "level": "advanced",
-        "effect": "В бою боевой дух вражеских отрядов падает на 1.",
+        "effect": "В бою боевой дух существ противника снижается на -1.",
         "icon": "Might/Leadership/Hero_of_Legends.webp",
         "doubledBy": null
       },
@@ -249,7 +249,7 @@ export const SKILLS: Skill[] = [
         "ru": "Вдохновляющий удар",
         "en": "Inspiring Strike",
         "level": "expert",
-        "effect": "При ударе героя каждое очко его боевого духа даёт 5% шанса сразу восстановить удар.",
+        "effect": "Герой получает шанс сбросить время восстановления удара героя при его использовании: 5% за каждую его единицу боевого духа.",
         "icon": "Might/Leadership/Inspiring_Strike.webp",
         "doubledBy": null
       },
@@ -258,7 +258,7 @@ export const SKILLS: Skill[] = [
         "ru": "Шагом марш!",
         "en": "March",
         "level": "expert",
-        "effect": "Инициатива ваших отрядов +1.",
+        "effect": "Дружественные существа получают +1 к инициативе.",
         "icon": "Might/Leadership/March.webp",
         "doubledBy": null
       },
@@ -267,7 +267,7 @@ export const SKILLS: Skill[] = [
         "ru": "Воодушевление",
         "en": "Enthusiasm",
         "level": "expert",
-        "effect": "Когда у вашего отряда срабатывает высокий боевой дух, вся армия получает +1 к боевому духу до конца следующего раунда.",
+        "effect": "Каждый раз, когда срабатывает высокий боевой дух дружественного отряда, все дружественные существа получают +1 к боевому духу до конца следующего раунда.",
         "icon": "Might/Leadership/Enthusiasm.webp",
         "doubledBy": null
       }
@@ -284,19 +284,19 @@ export const SKILLS: Skill[] = [
       {
         "level": "basic",
         "name": "Основы удачи",
-        "effect": "Удача героя +1.",
+        "effect": "Герой получает +1 к удаче.",
         "icon": "Might/Luck/Basic_Luck.webp"
       },
       {
         "level": "advanced",
         "name": "Продвинутая удача",
-        "effect": "Удача героя +2.",
+        "effect": "Герой получает +2 к удаче.",
         "icon": "Might/Luck/Advanced_Luck.webp"
       },
       {
         "level": "expert",
         "name": "Экспертная удача",
-        "effect": "Удача героя +3.",
+        "effect": "Герой получает +3 к удаче.",
         "icon": "Might/Luck/Expert_Luck.webp"
       }
     ],
@@ -306,7 +306,7 @@ export const SKILLS: Skill[] = [
         "ru": "Животная уверенность",
         "en": "Beastly Confidence",
         "level": "advanced",
-        "effect": "Каждое очко удачи даёт отряду ещё 1% к шансу удачного удара.",
+        "effect": "Дружественные существа получают +1% к шансу нанести удачный удар за каждую единицу удачи. Бонус удваивается, если герой владеет «Первородной магией».",
         "icon": "Might/Luck/Beastly_Confidence.webp",
         "doubledBy": "primalmagic"
       },
@@ -315,7 +315,7 @@ export const SKILLS: Skill[] = [
         "ru": "Всегда аверс",
         "en": "Always Heads",
         "level": "advanced",
-        "effect": "На карте герой собирает на 10% больше золота и других ресурсов.",
+        "effect": "Герой находит +10% золота и ресурсов на карте приключений. Бонус удваивается, если герой владеет «Экономикой».",
         "icon": "Might/Luck/Always_Heads.webp",
         "doubledBy": "economy"
       },
@@ -324,7 +324,7 @@ export const SKILLS: Skill[] = [
         "ru": "Избранник Меарии",
         "en": "Meareas Chosen",
         "level": "advanced",
-        "effect": "Удача вражеских отрядов в бою снижается на 1.",
+        "effect": "В бою удача существ противника снижается на -1.",
         "icon": "Might/Luck/Meareas_Chosen.webp",
         "doubledBy": null
       },
@@ -333,7 +333,7 @@ export const SKILLS: Skill[] = [
         "ru": "Безупречный удар",
         "en": "Lucky Hit",
         "level": "expert",
-        "effect": "После удачного удара вашего отряда враг не может ответить.",
+        "effect": "Если дружественное существо наносит удачный удар, существа противника не контратакуют.",
         "icon": "Might/Luck/Lucky_Hit.webp",
         "doubledBy": null
       },
@@ -342,7 +342,7 @@ export const SKILLS: Skill[] = [
         "ru": "Молния попадает дважды",
         "en": "Lightning Strikes Twice",
         "level": "expert",
-        "effect": "Заклинания могут нанести 200% базового урона. Каждое очко удачи прибавляет 5% к шансу срабатывания.",
+        "effect": "Заклинания могут наносить удачный удар, нанося 200% от базового урона. Шанс срабатывания эффекта: +5% за каждую единицу удачи.",
         "icon": "Might/Luck/Lightning_Strikes_Twice.webp",
         "doubledBy": null
       },
@@ -351,7 +351,7 @@ export const SKILLS: Skill[] = [
         "ru": "Счастливый день",
         "en": "Lucky Day",
         "level": "expert",
-        "effect": "Удачный удар вашего отряда даёт всей армии +1 к удаче до конца следующего раунда.",
+        "effect": "Каждый раз, когда дружественный отряд наносит удачный удар, все дружественные существа получают +1 к удаче до конца следующего раунда.",
         "icon": "Might/Luck/Lucky_Day.webp",
         "doubledBy": null
       }
@@ -368,19 +368,19 @@ export const SKILLS: Skill[] = [
       {
         "level": "basic",
         "name": "Основы сопротивления",
-        "effect": "Урон от магии по вашим отрядам снижается на 15%.",
+        "effect": "Дружественные существа получают –15% магического урона.",
         "icon": "Might/Resistance/Basic_Resistance.webp"
       },
       {
         "level": "advanced",
         "name": "Продвинутое сопротивление",
-        "effect": "Урон от магии по вашим отрядам снижается на 25%.",
+        "effect": "Дружественные существа получают –25% магического урона.",
         "icon": "Might/Resistance/Advanced_Resistance.webp"
       },
       {
         "level": "expert",
         "name": "Экспертное сопротивление",
-        "effect": "Урон от магии по вашим отрядам снижается на 35%.",
+        "effect": "Дружественные существа получают –35% магического урона.",
         "icon": "Might/Resistance/Expert_Resistance.webp"
       }
     ],
@@ -390,7 +390,7 @@ export const SKILLS: Skill[] = [
         "ru": "Закупорка",
         "en": "Obstruction",
         "level": "advanced",
-        "effect": "Враг тратит на заклинания на 20% больше маны. Для школ, которыми владеет ваш герой, надбавка растёт ещё на 20%.",
+        "effect": "Заклинания противника стоят +20% маны. Если герой владеет навыками магических школ, стоимость заклинаний этих школ повышается ещё на 20%.",
         "icon": "Might/Resistance/Obstruction.webp",
         "doubledBy": null
       },
@@ -399,7 +399,7 @@ export const SKILLS: Skill[] = [
         "ru": "Защитное волшебство",
         "en": "Protective Sorcery",
         "level": "advanced",
-        "effect": "Ваши войска получают на 20% меньше урона от удара героя.",
+        "effect": "Снижает урон, который дружественные существа получают от удара героя, на 20%. Бонус удваивается, если герой владеет «Первой помощью».",
         "icon": "Might/Resistance/Protective_Sorcery.webp",
         "doubledBy": "firstaid"
       },
@@ -408,7 +408,7 @@ export const SKILLS: Skill[] = [
         "ru": "Сдвиг времени",
         "en": "Time Shift",
         "level": "advanced",
-        "effect": "Заклинания вражеского героя восстанавливаются на 1 раунд дольше.",
+        "effect": "Повышает время восстановления всех заклинаний героя противника на несколько раундов: 1.",
         "icon": "Might/Resistance/Time_Shift.webp",
         "doubledBy": null
       },
@@ -426,7 +426,7 @@ export const SKILLS: Skill[] = [
         "ru": "Быстрый метаболизм",
         "en": "Fast Metabolism",
         "level": "expert",
-        "effect": "Вредные эффекты на ваших войсках заканчиваются на 2 раунда раньше. Минимальная длительность — 1 раунд.",
+        "effect": "Отрицательные эффекты, наложенные на дружественных существ, длятся на несколько раундов меньше: –2 (но не менее 1).",
         "icon": "Might/Resistance/Fast_Metabolism.webp",
         "doubledBy": null
       },
@@ -435,7 +435,7 @@ export const SKILLS: Skill[] = [
         "ru": "Иссушение",
         "en": "Draining",
         "level": "expert",
-        "effect": "Заклинания врага из всех школ магии теряют 1 уровень.",
+        "effect": "–1 к уровню всех заклинаний противника, принадлежащих к школам магии.",
         "icon": "Might/Resistance/Draining.webp",
         "doubledBy": null
       }
@@ -452,19 +452,19 @@ export const SKILLS: Skill[] = [
       {
         "level": "basic",
         "name": "Основы тактики",
-        "effect": "Для расстановки доступно 3 ряда. Если враг тоже знает «Тактику», его зона сокращается на 1 ряд.",
+        "effect": "Увеличивает область расстановки в тактической фазе до 3 рядов. Если противник тоже владеет «Тактикой», его область уменьшается на 1 ряд.",
         "icon": "Might/Tactics/Basic_Tactics.webp"
       },
       {
         "level": "advanced",
         "name": "Продвинутая тактика",
-        "effect": "Для расстановки доступно 4 ряда. Если враг тоже знает «Тактику», его зона сокращается на 2 ряда.",
+        "effect": "Увеличивает область расстановки в тактической фазе до 4 рядов. Если противник тоже владеет «Тактикой», его область уменьшается на 2 ряда.",
         "icon": "Might/Tactics/Advanced_Tactics.webp"
       },
       {
         "level": "expert",
         "name": "Экспертная тактика",
-        "effect": "Для расстановки доступно 5 рядов. Если враг тоже знает «Тактику», его зона сокращается на 3 ряда.",
+        "effect": "Увеличивает область расстановки в тактической фазе до 5 рядов. Если противник тоже владеет «Тактикой», его область уменьшается на 3 ряда.",
         "icon": "Might/Tactics/Expert_Tactics.webp"
       }
     ],
@@ -474,7 +474,7 @@ export const SKILLS: Skill[] = [
         "ru": "Один за всех",
         "en": "One for All",
         "level": "advanced",
-        "effect": "Каждый соседний отряд врага даёт вашему отряду +1 к атаке.",
+        "effect": "Дружественные существа получают +1 к атаке за каждый соседний отряд противника. Бонус удваивается, если герой владеет «Нападением».",
         "icon": "Might/Tactics/One_for_All.webp",
         "doubledBy": "offense"
       },
@@ -483,7 +483,7 @@ export const SKILLS: Skill[] = [
         "ru": "Лёгкая добыча",
         "en": "Easy Prey",
         "level": "advanced",
-        "effect": "Когда враг выбирает ожидание, ваши войска получают +2 к инициативе до конца раунда. Срабатывает раз за раунд и не складывается.",
+        "effect": "Раз за раунд, когда отряд противника ожидает, дружественные существа получают +2 к инициативе до конца раунда. Эффект не суммируется.",
         "icon": "Might/Tactics/Easy_Prey.webp",
         "doubledBy": null
       },
@@ -492,7 +492,7 @@ export const SKILLS: Skill[] = [
         "ru": "Бодрящая мана",
         "en": "Energizing Mana",
         "level": "advanced",
-        "effect": "За каждое заклинание противника вы получаете 1 заряд концентрации.",
+        "effect": "Генерирует заряды концентрации каждый раз, когда противник использует заклинание: +1.",
         "icon": "Might/Tactics/Energizing_Mana.webp",
         "doubledBy": null
       },
@@ -501,7 +501,7 @@ export const SKILLS: Skill[] = [
         "ru": "Все за одного",
         "en": "All for One",
         "level": "expert",
-        "effect": "Каждый соседний союзный отряд даёт вашему отряду +1 к защите.",
+        "effect": "Дружественные существа получают +1 к защите за каждый соседний отряд героя. Бонус удваивается, если герой владеет «Обороной».",
         "icon": "Might/Tactics/All_for_One.webp",
         "doubledBy": "defense"
       },
@@ -510,7 +510,7 @@ export const SKILLS: Skill[] = [
         "ru": "Мастерство ответного удара",
         "en": "Riposte Mastery",
         "level": "expert",
-        "effect": "Уничтожив врага контратакой, отряд восстанавливает все контратаки текущего раунда.",
+        "effect": "Каждый раз, когда дружественный отряд убивает отряд противника контратакой, его заряды контратак обновляются на этот раунд.",
         "icon": "Might/Tactics/Riposte_Mastery.webp",
         "doubledBy": null
       },
@@ -519,7 +519,7 @@ export const SKILLS: Skill[] = [
         "ru": "Тактика заклинателей",
         "en": "Spellcaster Tactics",
         "level": "expert",
-        "effect": "Когда герой или его войска расходуют концентрацию, герой получает 4 единицы временной маны.",
+        "effect": "Каждый раз, когда дружественные существа или герой тратит в бою концентрацию, он получает 4 временной маны.",
         "icon": "Might/Tactics/Spellcaster_Tactics.webp",
         "doubledBy": null
       }
@@ -536,19 +536,19 @@ export const SKILLS: Skill[] = [
       {
         "level": "basic",
         "name": "Основы боевого порядка",
-        "effect": "До конца раунда ожидание даёт отряду +10% к атаке, а пропуск хода — +10% к защите.",
+        "effect": "Ожидая в бою, дружественные существа получают +10% к атаке до конца раунда, а пропуская ход — +10% к защите.",
         "icon": "Might/Battlecraft/Basic_Battlecraft.webp"
       },
       {
         "level": "advanced",
         "name": "Продвинутый боевой порядок",
-        "effect": "До конца раунда ожидание даёт отряду +15% к атаке, а пропуск хода — +15% к защите.",
+        "effect": "Ожидая в бою, дружественные существа получают +15% к атаке до конца раунда, а пропуская ход — +15% к защите.",
         "icon": "Might/Battlecraft/Advanced_Battlecraft.webp"
       },
       {
         "level": "expert",
         "name": "Экспертный боевой порядок",
-        "effect": "До конца раунда ожидание даёт отряду +20% к атаке, а пропуск хода — +20% к защите.",
+        "effect": "Ожидая в бою, дружественные существа получают +20% к атаке до конца раунда, а пропуская ход — +20% к защите.",
         "icon": "Might/Battlecraft/Expert_Battlecraft.webp"
       }
     ],
@@ -558,7 +558,7 @@ export const SKILLS: Skill[] = [
         "ru": "Магический порядок",
         "en": "Manacraft",
         "level": "advanced",
-        "effect": "Каждое очко атаки и защиты героя увеличивает его запас маны на 2.",
+        "effect": "Максимальный запас маны героя повышается на 2 за каждую единицу его атаки и защиты. Бонус удваивается, если герой владеет «Вербовкой».",
         "icon": "Might/Battlecraft/Manacraft.webp",
         "doubledBy": "recruitment"
       },
@@ -567,7 +567,7 @@ export const SKILLS: Skill[] = [
         "ru": "Укрепление",
         "en": "Fortifying",
         "level": "advanced",
-        "effect": "Пропуск хода даёт отряду +20% к защите до конца раунда.",
+        "effect": "Пропуская ход в бою, дружественный отряд получает +20% к защите до конца раунда.",
         "icon": "Might/Battlecraft/Fortifying.webp",
         "doubledBy": null
       },
@@ -576,7 +576,7 @@ export const SKILLS: Skill[] = [
         "ru": "Наблюдение",
         "en": "Overwatch",
         "level": "advanced",
-        "effect": "Ожидающий отряд бьёт противника, который уходит или улетает с клетки в пределах досягаемости ближней атаки.",
+        "effect": "Ожидая в бою, дружественный отряд переходит в состояние наблюдения. В этом состоянии он атакует отряды противника, выходящие или улетающие с гекса в его радиусе ближнего боя.",
         "icon": "Might/Battlecraft/Overwatch.webp",
         "doubledBy": null
       },
@@ -585,7 +585,7 @@ export const SKILLS: Skill[] = [
         "ru": "Боевая концентрация",
         "en": "Battle Focus",
         "level": "expert",
-        "effect": "Со второго раунда вы получаете 1 заряд концентрации в начале каждого раунда.",
+        "effect": "В начале каждого раунда, кроме первого, генерирует заряды концентрации: +1. Бонус удваивается, если герой владеет «Боевой магией».",
         "icon": "Might/Battlecraft/Battle_Focus.webp",
         "doubledBy": "battlemagic"
       },
@@ -594,7 +594,7 @@ export const SKILLS: Skill[] = [
         "ru": "Упреждающий удар",
         "en": "Preemptive Strike",
         "level": "expert",
-        "effect": "Пропустив ход, отряд проводит контратаку до первого удара нападающего.",
+        "effect": "Пропуская ход, дружественный отряд готовится нанести упреждающий удар. Благодаря этому он контратакует противника перед его атакой.",
         "icon": "Might/Battlecraft/Preemptive_Strike.webp",
         "doubledBy": null
       },
@@ -603,7 +603,7 @@ export const SKILLS: Skill[] = [
         "ru": "На изготовку",
         "en": "At the ready",
         "level": "expert",
-        "effect": "Ожидание даёт отряду +1 к скорости до конца раунда.",
+        "effect": "Ожидая в бою, дружественный отряд получает +1 к скорости до конца раунда.",
         "icon": "Might/Battlecraft/At_the_ready.webp",
         "doubledBy": null
       }
@@ -620,19 +620,19 @@ export const SKILLS: Skill[] = [
       {
         "level": "basic",
         "name": "Основы осадного дела",
-        "effect": "Урон залпа катапульты +50.",
+        "effect": "Залп катапульты наносит +50 урона.",
         "icon": "Might/Siegecraft/Basic_Siegecraft.webp"
       },
       {
         "level": "advanced",
         "name": "Продвинутое осадное дело",
-        "effect": "Урон залпа катапульты +100.",
+        "effect": "Залп катапульты наносит +100 урона.",
         "icon": "Might/Siegecraft/Advanced_Siegecraft.webp"
       },
       {
         "level": "expert",
         "name": "Экспертное осадное дело",
-        "effect": "Урон залпа катапульты +150.",
+        "effect": "Залп катапульты наносит +150 урона.",
         "icon": "Might/Siegecraft/Expert_Siegecraft.webp"
       }
     ],
@@ -642,7 +642,7 @@ export const SKILLS: Skill[] = [
         "ru": "Взять в клещи",
         "en": "Relentless Assault",
         "level": "advanced",
-        "effect": "При штурме города скорость и инициатива ваших отрядов растут на 1.",
+        "effect": "Осаждая город, дружественные существа получают +1 к скорости и инициативе.",
         "icon": "Might/Siegecraft/Relentless_Assault.webp",
         "doubledBy": null
       },
@@ -651,7 +651,7 @@ export const SKILLS: Skill[] = [
         "ru": "Наводчики",
         "en": "Forward Observers",
         "level": "advanced",
-        "effect": "Ваши стрелки игнорируют штраф к урону за крепостные стены.",
+        "effect": "Крепостные стены не снижают урон от выстрелов дружественных существ.",
         "icon": "Might/Siegecraft/Forward_Observers.webp",
         "doubledBy": null
       },
@@ -660,7 +660,7 @@ export const SKILLS: Skill[] = [
         "ru": "Заградительный огонь",
         "en": "Barrage",
         "level": "advanced",
-        "effect": "Раз за раунд осады можно нанести урон всем существам на выбранной клетке и вокруг неё.",
+        "effect": "Новая способность при осаде: наносит урон всем существам на выбранном гексе и соседних с ним. Один раз за раунд.",
         "icon": "Might/Siegecraft/Barrage.webp",
         "doubledBy": null
       },
@@ -669,7 +669,7 @@ export const SKILLS: Skill[] = [
         "ru": "Фаланга",
         "en": "Phalanx",
         "level": "expert",
-        "effect": "При штурме города башни наносят вашим войскам на 50% меньше урона.",
+        "effect": "Осаждая город, дружественные существа получают –50% урона от защитных башен.",
         "icon": "Might/Siegecraft/Phalanx.webp",
         "doubledBy": null
       },
@@ -678,7 +678,7 @@ export const SKILLS: Skill[] = [
         "ru": "Подкоп",
         "en": "Tunnelling",
         "level": "expert",
-        "effect": "Раз за раунд осады можно перенести свой отряд на расстояние до 3 клеток.",
+        "effect": "Новая способность при осаде: переносит выбранный дружественный отряд на несколько гексов — до 3. Один раз за раунд.",
         "icon": "Might/Siegecraft/Tunnelling.webp",
         "doubledBy": null
       },
@@ -687,7 +687,7 @@ export const SKILLS: Skill[] = [
         "ru": "Диверсия",
         "en": "Sabotage",
         "level": "expert",
-        "effect": "Во время штурма вражеские ворота остаются открытыми.",
+        "effect": "При осаде ворота противника всегда открыты.",
         "icon": "Might/Siegecraft/Sabotage.webp",
         "doubledBy": null
       }
@@ -704,19 +704,19 @@ export const SKILLS: Skill[] = [
       {
         "level": "basic",
         "name": "Основы вербовки",
-        "effect": "Прирост во всех городах — +4 существа 1-го ранга.",
+        "effect": "+4 к приросту существ 1-го ранга во всех ваших городах.",
         "icon": "Might/Recruitment/Basic_Recruitment.webp"
       },
       {
         "level": "advanced",
         "name": "Продвинутая вербовка",
-        "effect": "Прирост во всех городах — +4 существа 1-го и +3 существа 2-го ранга.",
+        "effect": "Прирост существ во всех ваших городах повышается: +4 для 1-го ранга и +3 — для 2-го.",
         "icon": "Might/Recruitment/Advanced_Recruitment.webp"
       },
       {
         "level": "expert",
         "name": "Экспертная вербовка",
-        "effect": "Прирост во всех городах — +4 существа 1-го, +3 существа 2-го и +2 существа 3-го ранга.",
+        "effect": "Прирост существ во всех ваших городах повышается: +4 для 1-го ранга, +3 — для 2-го и +2 — для 3-го.",
         "icon": "Might/Recruitment/Expert_Recruitment.webp"
       }
     ],
@@ -726,7 +726,7 @@ export const SKILLS: Skill[] = [
         "ru": "Личный надзор",
         "en": "Direct Supervision",
         "level": "advanced",
-        "effect": "Если герой встречает начало недели в городе, прирост всех войск в нём увеличивается ещё на 50%.",
+        "effect": "Если герой находится в городе в начале недели, прирост всех существ в этом городе повышается ещё на 50%.",
         "icon": "Might/Recruitment/Direct_Supervision.webp",
         "doubledBy": null
       },
@@ -735,7 +735,7 @@ export const SKILLS: Skill[] = [
         "ru": "Изнурительные тренировки",
         "en": "Strenuous Training",
         "level": "advanced",
-        "effect": "Способности ваших войск восстанавливаются на 1 раунд быстрее.",
+        "effect": "Снижает время восстановления способностей дружественных существ на несколько раундов: -1.",
         "icon": "Might/Recruitment/Strenuous_Training.webp",
         "doubledBy": null
       },
@@ -744,7 +744,7 @@ export const SKILLS: Skill[] = [
         "ru": "Ветераны",
         "en": "Veterans",
         "level": "advanced",
-        "effect": "Прирост существ 4-го ранга во всех ваших городах +2.",
+        "effect": "Повышает прирост существ 4-го ранга в ваших городах на +2. Бонус удваивается, если герой владеет «Дипломатией».",
         "icon": "Might/Recruitment/Veterans.webp",
         "doubledBy": "diplomacy"
       },
@@ -753,7 +753,7 @@ export const SKILLS: Skill[] = [
         "ru": "Переброска сил",
         "en": "Relocation",
         "level": "expert",
-        "effect": "Раз в день походное заклинание позволяет обменяться войсками с любым своим городом.",
+        "effect": "Новое походное заклинание: позволяет герою провзаимодействовать с любым вашим городом и переместить туда или оттуда войска. Один раз в день.",
         "icon": "Might/Recruitment/Relocation.webp",
         "doubledBy": null
       },
@@ -762,7 +762,7 @@ export const SKILLS: Skill[] = [
         "ru": "Ополчение",
         "en": "Militia",
         "level": "expert",
-        "effect": "В начале сражения отряды 1–3-го рангов получают 5% временных существ.",
+        "effect": "В начале боя дружественные отряды 1—3-го рангов получают 5% временных существ. Бонус удваивается, если герой владеет «Тактикой».",
         "icon": "Might/Recruitment/Militia.webp",
         "doubledBy": "tactics"
       },
@@ -771,7 +771,7 @@ export const SKILLS: Skill[] = [
         "ru": "Элитная гвардия",
         "en": "Elite Guards",
         "level": "expert",
-        "effect": "Герой может менять ветку улучшения своих существ в пути, без города или специального объекта.",
+        "effect": "Позволяет менять улучшение существ в армии героя вне городов и специальных объектов.",
         "icon": "Might/Recruitment/Elite_Guards.webp",
         "doubledBy": null
       }
@@ -788,19 +788,19 @@ export const SKILLS: Skill[] = [
       {
         "level": "basic",
         "name": "Основы ратного дела",
-        "effect": "Базовый урон от удара героя +20.",
+        "effect": "Удар героя наносит +20 базового урона.",
         "icon": "Might/Combat/Basic_Combat.webp"
       },
       {
         "level": "advanced",
         "name": "Продвинутое ратное дело",
-        "effect": "Базовый урон от удара героя +25.",
+        "effect": "Удар героя наносит +25 базового урона.",
         "icon": "Might/Combat/Advanced_Combat.webp"
       },
       {
         "level": "expert",
         "name": "Экспертное ратное дело",
-        "effect": "Базовый урон от удара героя +30.",
+        "effect": "Удар героя наносит +30 базового урона.",
         "icon": "Might/Combat/Expert_Combat.webp"
       }
     ],
@@ -810,7 +810,7 @@ export const SKILLS: Skill[] = [
         "ru": "Фехтование на мечах",
         "en": "Swordcraft",
         "level": "advanced",
-        "effect": "Атака и защита героя +1.",
+        "effect": "+1 к атаке и защите.",
         "icon": "Might/Combat/Swordcraft.webp",
         "doubledBy": null
       },
@@ -819,7 +819,7 @@ export const SKILLS: Skill[] = [
         "ru": "Месть",
         "en": "Revenge",
         "level": "advanced",
-        "effect": "Раз за раунд после первой гибели своего отряда герой может ударить повторно.",
+        "effect": "Один раз за раунд, после первой гибели дружественного отряда, позволяет использовать удар героя ещё раз.",
         "icon": "Might/Combat/Revenge.webp",
         "doubledBy": null
       },
@@ -828,7 +828,7 @@ export const SKILLS: Skill[] = [
         "ru": "Дезориентирующий удар",
         "en": "Confusing Strike",
         "level": "advanced",
-        "effect": "После удара героя у цели остаётся на 1 контратаку меньше.",
+        "effect": "Удар героя снижает количество контратак цели на 1.",
         "icon": "Might/Combat/Confusing_Strike.webp",
         "doubledBy": null
       },
@@ -837,7 +837,7 @@ export const SKILLS: Skill[] = [
         "ru": "Казнь",
         "en": "Execution",
         "level": "expert",
-        "effect": "Если после удара героя в отряде-цели осталось не больше 15% от численности на начало боя, отряд погибает.",
+        "effect": "Если после атаки ударом героя численность цели не превышает 15% от численности на начало боя, она погибает.",
         "icon": "Might/Combat/Execution.webp",
         "doubledBy": null
       },
@@ -846,7 +846,7 @@ export const SKILLS: Skill[] = [
         "ru": "Боевой азарт",
         "en": "Battle Thrill",
         "level": "expert",
-        "effect": "Раз за раунд герой может ударить снова, если предыдущим ударом уничтожил отряд врага.",
+        "effect": "Один раз за раунд, убив отряд противника ударом героя, герой может использовать его ещё раз.",
         "icon": "Might/Combat/Battle_Thrill.webp",
         "doubledBy": null
       },
@@ -855,7 +855,7 @@ export const SKILLS: Skill[] = [
         "ru": "Мощный удар",
         "en": "Mighty Strike",
         "level": "expert",
-        "effect": "Урон от удара героя +10%. Эффект зависит от уровня героя.",
+        "effect": "Удар героя наносит +10% урона (зависит от уровня героя).",
         "icon": "Might/Combat/Mighty_Strike.webp",
         "doubledBy": null
       }
@@ -882,19 +882,19 @@ export const SKILLS: Skill[] = [
       {
         "level": "basic",
         "name": "Основы боевой магии",
-        "effect": "К атаке войск прибавляется 20% разницы между силой магии и атакой героя. К защите — 20% разницы между знаниями и защитой героя.",
+        "effect": "Атака и защита дружественных существ повышаются на 20% от силы магии и знаний героя соответственно, но при этом уменьшаются на 20% от его атаки и защиты.",
         "icon": "Magic/Battle_Magic/Basic_Battle_Magic.webp"
       },
       {
         "level": "advanced",
         "name": "Продвинутая боевая магия",
-        "effect": "К атаке войск прибавляется 30% разницы между силой магии и атакой героя. К защите — 30% разницы между знаниями и защитой героя.",
+        "effect": "Атака и защита дружественных существ повышаются на 30% от силы магии и знаний героя соответственно, но при этом уменьшаются на 30% от его атаки и защиты.",
         "icon": "Magic/Battle_Magic/Advanced_Battle_Magic.webp"
       },
       {
         "level": "expert",
         "name": "Экспертная боевая магия",
-        "effect": "К атаке войск прибавляется 40% разницы между силой магии и атакой героя. К защите — 40% разницы между знаниями и защитой героя.",
+        "effect": "Атака и защита дружественных существ повышаются на 40% от силы магии и знаний героя соответственно, но при этом уменьшаются на 40% от его атаки и защиты.",
         "icon": "Magic/Battle_Magic/Expert_Battle_Magic.webp"
       }
     ],
@@ -904,7 +904,7 @@ export const SKILLS: Skill[] = [
         "ru": "Пронзающие заклинания",
         "en": "Piercing Spells",
         "level": "advanced",
-        "effect": "Заклинания обходят 25% сопротивления цели магии.",
+        "effect": "Заклинания игнорируют -25% магического сопротивления цели.",
         "icon": "Magic/Battle_Magic/Piercing_Spells.webp",
         "doubledBy": null
       },
@@ -913,7 +913,7 @@ export const SKILLS: Skill[] = [
         "ru": "Возврат маны",
         "en": "Mana Return",
         "level": "advanced",
-        "effect": "За каждое боевое заклинание герой получает 2 единицы временной маны.",
+        "effect": "После каждого использования заклинания в бою герой получает 2 временной маны.",
         "icon": "Magic/Battle_Magic/Mana_Return.webp",
         "doubledBy": null
       },
@@ -922,7 +922,7 @@ export const SKILLS: Skill[] = [
         "ru": "Время магии",
         "en": "Magic Time",
         "level": "advanced",
-        "effect": "Боевые заклинания героя восстанавливаются на 1 раунд быстрее.",
+        "effect": "Снижает время восстановления всех боевых заклинаний героя на несколько раундов: –1.",
         "icon": "Magic/Battle_Magic/Magic_Time.webp",
         "doubledBy": null
       },
@@ -931,7 +931,7 @@ export const SKILLS: Skill[] = [
         "ru": "Авторитет боевого мага",
         "en": "Battle Mages Authority",
         "level": "expert",
-        "effect": "Атака войск растёт на 10% от силы магии героя.",
+        "effect": "Атака дружественных существ повышается на 10% от силы магии героя. Бонус удваивается, если герой владеет «Волшебством».",
         "icon": "Magic/Battle_Magic/Battle_Mages_Authority.webp",
         "doubledBy": "sorcery"
       },
@@ -940,7 +940,7 @@ export const SKILLS: Skill[] = [
         "ru": "Авторитет волшебника",
         "en": "Mage Protectors Authority",
         "level": "expert",
-        "effect": "Защита войск растёт на 10% от знаний героя.",
+        "effect": "Защита дружественных существ повышается на 10% от знаний героя. Бонус удваивается, если герой владеет «Сопротивлением».",
         "icon": "Magic/Battle_Magic/Mage_Protectors_Authority.webp",
         "doubledBy": "resistance"
       },
@@ -949,7 +949,7 @@ export const SKILLS: Skill[] = [
         "ru": "Мистическая аура",
         "en": "Aura of Wizardry",
         "level": "expert",
-        "effect": "Каждое заклинание в бою даёт герою +1 к силе магии и знаниям до конца сражения.",
+        "effect": "После каждого использования заклинания в бою герой получает +1 к силе магии и знаниям до конца боя.",
         "icon": "Magic/Battle_Magic/Aura_of_Wizardry.webp",
         "doubledBy": null
       }
@@ -966,19 +966,19 @@ export const SKILLS: Skill[] = [
       {
         "level": "basic",
         "name": "Основы волшебства",
-        "effect": "Урон от магии растёт на 20%.",
+        "effect": "Герой наносит +20% магического урона.",
         "icon": "Magic/Sorcery/Basic_Sorcery.webp"
       },
       {
         "level": "advanced",
         "name": "Продвинутое волшебство",
-        "effect": "Урон от магии растёт на 25%.",
+        "effect": "Герой наносит +25% магического урона.",
         "icon": "Magic/Sorcery/Advanced_Sorcery.webp"
       },
       {
         "level": "expert",
         "name": "Экспертное волшебство",
-        "effect": "Урон от магии растёт на 30%.",
+        "effect": "Герой наносит +30% магического урона.",
         "icon": "Magic/Sorcery/Expert_Sorcery.webp"
       }
     ],
@@ -988,7 +988,7 @@ export const SKILLS: Skill[] = [
         "ru": "Волшебное влияние",
         "en": "Magical Influence",
         "level": "advanced",
-        "effect": "Враг тратит на каждое заклинание на 4 маны больше.",
+        "effect": "Заклинания противника стоят +4 маны.",
         "icon": "Magic/Sorcery/Magical_Influence.webp",
         "doubledBy": null
       },
@@ -997,7 +997,7 @@ export const SKILLS: Skill[] = [
         "ru": "Волшебная стрела",
         "en": "Magic Arrow",
         "level": "advanced",
-        "effect": "Новое боевое заклинание поражает одну цель магией. Стоимость — 0 маны, время восстановления отсутствует.",
+        "effect": "Новое боевое заклинание: наносит цели магический урон, не требует восстановления и стоит 0 маны.",
         "icon": "Magic/Sorcery/Magic_Arrow.webp",
         "doubledBy": null
       },
@@ -1006,7 +1006,7 @@ export const SKILLS: Skill[] = [
         "ru": "Первозданная сила",
         "en": "Raw Energy",
         "level": "advanced",
-        "effect": "Дополнительный урон от магии +10%.",
+        "effect": "Ещё +10% магического урона. Бонус удваивается, если герой владеет «Нападением».",
         "icon": "Magic/Sorcery/Raw_Energy.webp",
         "doubledBy": "offense"
       },
@@ -1015,7 +1015,7 @@ export const SKILLS: Skill[] = [
         "ru": "Волшебство призыва",
         "en": "Summoning Sorcery",
         "level": "expert",
-        "effect": "У всех призванных существ в бою здоровье +25% и урон +25%.",
+        "effect": "Все призванные существа в бою получают +25% здоровья и наносят +25% урона.",
         "icon": "Magic/Sorcery/Summoning_Sorcery.webp",
         "doubledBy": null
       },
@@ -1024,7 +1024,7 @@ export const SKILLS: Skill[] = [
         "ru": "Великий колдун",
         "en": "High Mage",
         "level": "expert",
-        "effect": "Уровень изученных заклинаний всех школ магии повышается на 1.",
+        "effect": "Все изученные героем заклинания, принадлежащие к школам магии, получают +1 к уровню.",
         "icon": "Magic/Sorcery/High_Mage.webp",
         "doubledBy": null
       },
@@ -1033,7 +1033,7 @@ export const SKILLS: Skill[] = [
         "ru": "Прилипучая магия",
         "en": "Sticky Magic",
         "level": "expert",
-        "effect": "Эффекты, которые накладывает герой, сохраняются на 2 раунда дольше.",
+        "effect": "Накладываемые героем эффекты длятся больше раундов: +2. Бонус удваивается, если герой владеет «Мудростью».",
         "icon": "Magic/Sorcery/Sticky_Magic.webp",
         "doubledBy": "wisdom"
       }
@@ -1050,19 +1050,19 @@ export const SKILLS: Skill[] = [
       {
         "level": "basic",
         "name": "Основы призыва аватара",
-        "effect": "Заклинание призывает аватара на три попадания. Вместо бонусов атаки и защиты героя он получает +1 к атаке и +8 к урону за очко силы магии.",
+        "effect": "Новое боевое заклинание: призывает на поле боя аватара, способного пережить любой урон три раза. Он не получает бонусов от атаки и защиты героя, но получает +1 к атаке и +8 к урону за каждую единицу силы магии героя.",
         "icon": "Magic/Summon_Avatar/Basic_Summon_Avatar.webp"
       },
       {
         "level": "advanced",
         "name": "Продвинутый призыв аватара",
-        "effect": "Заклинание призывает аватара на три попадания. Вместо бонусов атаки и защиты героя он получает +1 к атаке и +10 к урону за очко силы магии.",
+        "effect": "Новое боевое заклинание: призывает на поле боя аватара, способного пережить любой урон три раза. Он не получает бонусов от атаки и защиты героя, но получает +1 к атаке и +10 к урону за каждую единицу силы магии героя.",
         "icon": "Magic/Summon_Avatar/Advanced_Summon_Avatar.webp"
       },
       {
         "level": "expert",
         "name": "Экспертный призыв аватара",
-        "effect": "Заклинание призывает аватара на три попадания. Вместо бонусов атаки и защиты героя он получает +1 к атаке и +12 к урону за очко силы магии.",
+        "effect": "Новое боевое заклинание: призывает на поле боя аватара, способного пережить любой урон три раза. Он не получает бонусов от атаки и защиты героя, но получает +1 к атаке и +12 к урону за каждую единицу силы магии героя.",
         "icon": "Magic/Summon_Avatar/Expert_Summon_Avatar.webp"
       }
     ],
@@ -1072,7 +1072,7 @@ export const SKILLS: Skill[] = [
         "ru": "Аватар ярости",
         "en": "Avatar of Fury",
         "level": "advanced",
-        "effect": "Урон аватара +40%.",
+        "effect": "Аватар наносит +40% урона. Бонус удваивается, если герой владеет «Лидерством».",
         "icon": "Magic/Summon_Avatar/Avatar_of_Fury.webp",
         "doubledBy": "leadership"
       },
@@ -1081,7 +1081,7 @@ export const SKILLS: Skill[] = [
         "ru": "Аватар стойкости",
         "en": "Avatar of Toughness",
         "level": "advanced",
-        "effect": "Для уничтожения аватара нужно ещё одно попадание.",
+        "effect": "Для убийства аватара нужно нанести урон один дополнительный раз. Бонус удваивается, если герой владеет «Обороной».",
         "icon": "Magic/Summon_Avatar/Avatar_of_Toughness.webp",
         "doubledBy": "defense"
       },
@@ -1090,7 +1090,7 @@ export const SKILLS: Skill[] = [
         "ru": "Аватар стремительности",
         "en": "Avatar of Celerity",
         "level": "advanced",
-        "effect": "Скорость и инициатива аватара растут на 2.",
+        "effect": "Скорость и инициатива аватара повышаются на 2. Бонус удваивается, если герой владеет «Проницательностью».",
         "icon": "Magic/Summon_Avatar/Avatar_of_Celerity.webp",
         "doubledBy": "insight"
       },
@@ -1099,7 +1099,7 @@ export const SKILLS: Skill[] = [
         "ru": "Стабилизация",
         "en": "Stabilization",
         "level": "expert",
-        "effect": "На ваших призванных существ не действуют эффекты уничтожения призванных войск.",
+        "effect": "Призванные дружественные существа становятся неуязвимы для эффектов, уничтожающих призванных существ.",
         "icon": "Magic/Summon_Avatar/Stabilization.webp",
         "doubledBy": null
       },
@@ -1108,7 +1108,7 @@ export const SKILLS: Skill[] = [
         "ru": "Имя им — Легион",
         "en": "Their Name is Legion",
         "level": "expert",
-        "effect": "Герой и его отряды призывают на 30% больше существ.",
+        "effect": "Герой и дружественные существа призывают +30% существ.",
         "icon": "Magic/Summon_Avatar/Their_Name_is_Legion.webp",
         "doubledBy": null
       },
@@ -1117,7 +1117,7 @@ export const SKILLS: Skill[] = [
         "ru": "Паразитарный призыв",
         "en": "Parasitic Summon",
         "level": "expert",
-        "effect": "Когда аватар наносит или получает урон, герой получает 3 единицы временной маны.",
+        "effect": "Каждый раз, когда призванный аватар получает или наносит урон, герой получает 3 временной маны.",
         "icon": "Magic/Summon_Avatar/Parasitic_Summon.webp",
         "doubledBy": null
       }
@@ -1134,19 +1134,19 @@ export const SKILLS: Skill[] = [
       {
         "level": "basic",
         "name": "Основы мудрости",
-        "effect": "Без навыка нужной школы можно учить заклинания до 3-го ранга включительно.",
+        "effect": "Герой может изучать заклинания до 3-го ранга, даже не владея навыком соответствующей школы магии.",
         "icon": "Magic/Wisdom/Basic_Wisdom.webp"
       },
       {
         "level": "advanced",
         "name": "Продвинутая мудрость",
-        "effect": "Без навыка нужной школы можно учить заклинания до 4-го ранга включительно.",
+        "effect": "Герой может изучать заклинания до 4-го ранга, даже не владея навыком соответствующей школы магии.",
         "icon": "Magic/Wisdom/Advanced_Wisdom.webp"
       },
       {
         "level": "expert",
         "name": "Экспертная мудрость",
-        "effect": "Без навыка нужной школы можно учить заклинания до 5-го ранга включительно.",
+        "effect": "Герой может изучать заклинания до 5-го ранга, даже не владея навыком соответствующей школы магии.",
         "icon": "Magic/Wisdom/Expert_Wisdom.webp"
       }
     ],
@@ -1156,7 +1156,7 @@ export const SKILLS: Skill[] = [
         "ru": "Магический ритуал",
         "en": "Rite of Magic",
         "level": "advanced",
-        "effect": "Походное заклинание обменивает все оставшиеся очки передвижения на полное восстановление маны.",
+        "effect": "Новое походное заклинание: позволяет герою обменять все свои очки движения на ману.",
         "icon": "Magic/Wisdom/Rite_of_Magic.webp",
         "doubledBy": null
       },
@@ -1165,7 +1165,7 @@ export const SKILLS: Skill[] = [
         "ru": "Между строк",
         "en": "Between the Lines",
         "level": "advanced",
-        "effect": "Изучение высшей нейтральной магии доступно независимо от уровня героя.",
+        "effect": "Герой может изучать высшую нейтральную магию на любом уровне.",
         "icon": "Magic/Wisdom/Between_the_Lines.webp",
         "doubledBy": null
       },
@@ -1174,7 +1174,7 @@ export const SKILLS: Skill[] = [
         "ru": "Взгляд насквозь",
         "en": "Seeing Through",
         "level": "advanced",
-        "effect": "После удара героя в отряде цели погибают все временные существа.",
+        "effect": "Удар героя уничтожает всех временных существ в атакованном отряде.",
         "icon": "Magic/Wisdom/Seeing_Through.webp",
         "doubledBy": null
       },
@@ -1183,7 +1183,7 @@ export const SKILLS: Skill[] = [
         "ru": "Ритмичная каденция",
         "en": "Rhythmic Cadence",
         "level": "expert",
-        "effect": "Максимальный запас маны +40%.",
+        "effect": "+40% к максимальной мане. Бонус удваивается, если герой владеет «Волшебством».",
         "icon": "Magic/Wisdom/Rhythmic_Cadence.webp",
         "doubledBy": "sorcery"
       },
@@ -1192,7 +1192,7 @@ export const SKILLS: Skill[] = [
         "ru": "Орлиный глаз",
         "en": "Eagle Eye",
         "level": "expert",
-        "effect": "При вступлении в бой герой перенимает у противника все доступные ему для изучения заклинания.",
+        "effect": "В начале боя герой изучает все заклинания противника, которые может выучить.",
         "icon": "Magic/Wisdom/Eagle_Eye.webp",
         "doubledBy": null
       },
@@ -1201,7 +1201,7 @@ export const SKILLS: Skill[] = [
         "ru": "Звездочёт",
         "en": "Stargazer",
         "level": "expert",
-        "effect": "Ежедневный доход +500 очков астрологии.",
+        "effect": "+500 очков астрологии в день. Бонус удваивается, если герой владеет «Разведкой».",
         "icon": "Magic/Wisdom/Stargazer.webp",
         "doubledBy": "scouting"
       }
@@ -1218,19 +1218,19 @@ export const SKILLS: Skill[] = [
       {
         "level": "basic",
         "name": "Основы магии дня",
-        "effect": "Доступны заклинания дня до 5-го ранга включительно.",
+        "effect": "Герой может изучать заклинания дня 5-го ранга и ниже.",
         "icon": "Magic/Daylight_Magic/Basic_Daylight_Magic.webp"
       },
       {
         "level": "advanced",
         "name": "Продвинутая магия дня",
-        "effect": "Доступны заклинания дня до 5-го ранга включительно. Их уровень +1.",
+        "effect": "Герой может изучать заклинания дня 5-го ранга и ниже. Его заклинания дня получают +1 к уровню.",
         "icon": "Magic/Daylight_Magic/Advanced_Daylight_Magic.webp"
       },
       {
         "level": "expert",
         "name": "Экспертная магия дня",
-        "effect": "Доступны заклинания дня до 5-го ранга включительно. Их уровень +1. Открытые в обсерватории заклинания дня можно учить без посещения гильдии магов.",
+        "effect": "Герой может изучать заклинания дня 5-го ранга и ниже, не посещая гильдию магов, если они открыты в обсерватории. Его заклинания дня получают +1 к уровню.",
         "icon": "Magic/Daylight_Magic/Expert_Daylight_Magic.webp"
       }
     ],
@@ -1240,7 +1240,7 @@ export const SKILLS: Skill[] = [
         "ru": "Время света",
         "en": "Daylight Time",
         "level": "advanced",
-        "effect": "Заклинания дня восстанавливаются на 1 раунд быстрее.",
+        "effect": "Снижает время восстановления всех заклинаний дня на несколько раундов: –1.",
         "icon": "Magic/Daylight_Magic/Daylight_Time.webp",
         "doubledBy": null
       },
@@ -1249,7 +1249,7 @@ export const SKILLS: Skill[] = [
         "ru": "Концентрация света",
         "en": "Luminous Focus",
         "level": "advanced",
-        "effect": "В начале сражения вы получаете 1 заряд концентрации.",
+        "effect": "Генерирует заряды концентрации в начале боя: 1.",
         "icon": "Magic/Daylight_Magic/Luminous_Focus.webp",
         "doubledBy": null
       },
@@ -1258,7 +1258,7 @@ export const SKILLS: Skill[] = [
         "ru": "Ярчайшее солнце",
         "en": "Brightest Sun",
         "level": "advanced",
-        "effect": "Вражеские заклинания дня теряют 1 уровень.",
+        "effect": "–1 к уровню всех заклинаний дня противника.",
         "icon": "Magic/Daylight_Magic/Brightest_Sun.webp",
         "doubledBy": null
       },
@@ -1267,7 +1267,7 @@ export const SKILLS: Skill[] = [
         "ru": "Учение дня",
         "en": "Daylight Teachings",
         "level": "expert",
-        "effect": "Уровень заклинаний дня героя повышается на 1.",
+        "effect": "+1 к уровню всех заклинаний дня героя.",
         "icon": "Magic/Daylight_Magic/Daylight_Teachings.webp",
         "doubledBy": null
       },
@@ -1276,7 +1276,7 @@ export const SKILLS: Skill[] = [
         "ru": "Скорость света",
         "en": "Speed of Light",
         "level": "expert",
-        "effect": "Запас очков передвижения +10.",
+        "effect": "+10 к очкам движения. Бонус удваивается, если герой владеет «Логистикой».",
         "icon": "Magic/Daylight_Magic/Speed_of_Light.webp",
         "doubledBy": "logistics"
       },
@@ -1285,7 +1285,7 @@ export const SKILLS: Skill[] = [
         "ru": "Синергия магов. Арина",
         "en": "Scholar Synergy Arina",
         "level": "expert",
-        "effect": "При применении магии дня герой получает +6 к силе магии и ещё +3 за каждую другую освоенную школу.",
+        "effect": "На время использования заклинаний дня герой получает +6 к силе магии. Бонус повышается на 3 за навык каждой другой школы магии, которым владеет герой.",
         "icon": "Magic/Daylight_Magic/Scholar_Synergy_Arina.webp",
         "doubledBy": null
       }
@@ -1302,19 +1302,19 @@ export const SKILLS: Skill[] = [
       {
         "level": "basic",
         "name": "Основы магии ночи",
-        "effect": "Доступны заклинания ночи до 5-го ранга включительно.",
+        "effect": "Герой может изучать заклинания ночи 5-го ранга и ниже.",
         "icon": "Magic/Nightshade_Magic/Basic_Nightshade_Magic.webp"
       },
       {
         "level": "advanced",
         "name": "Продвинутая магия ночи",
-        "effect": "Доступны заклинания ночи до 5-го ранга включительно. Их уровень +1.",
+        "effect": "Герой может изучать заклинания ночи 5-го ранга и ниже. Его заклинания ночи получают +1 к уровню.",
         "icon": "Magic/Nightshade_Magic/Advanced_Nightshade_Magic.webp"
       },
       {
         "level": "expert",
         "name": "Экспертная магия ночи",
-        "effect": "Доступны заклинания ночи до 5-го ранга включительно. Их уровень +1. Открытые в обсерватории заклинания ночи можно учить без посещения гильдии магов.",
+        "effect": "Герой может изучать заклинания ночи 5-го ранга и ниже, не посещая гильдию магов, если они открыты в обсерватории. Его заклинания ночи получают +1 к уровню.",
         "icon": "Magic/Nightshade_Magic/Expert_Nightshade_Magic.webp"
       }
     ],
@@ -1324,7 +1324,7 @@ export const SKILLS: Skill[] = [
         "ru": "Время тьмы",
         "en": "Nightshade Time",
         "level": "advanced",
-        "effect": "Заклинания ночи восстанавливаются на 1 раунд быстрее.",
+        "effect": "Снижает время восстановления всех заклинаний ночи на несколько раундов: –1.",
         "icon": "Magic/Nightshade_Magic/Nightshade_Time.webp",
         "doubledBy": null
       },
@@ -1333,7 +1333,7 @@ export const SKILLS: Skill[] = [
         "ru": "Хроническая слабость",
         "en": "Chronic Weakness",
         "level": "advanced",
-        "effect": "Максимальное здоровье вражеских существ уменьшается на 1.",
+        "effect": "Снижает максимальное здоровье существ противника на -1. Эффект удваивается, если герой владеет «Сопротивлением».",
         "icon": "Magic/Nightshade_Magic/Chronic_Weakness.webp",
         "doubledBy": "resistance"
       },
@@ -1342,7 +1342,7 @@ export const SKILLS: Skill[] = [
         "ru": "Темнейшая ночь",
         "en": "Darkest Night",
         "level": "advanced",
-        "effect": "Вражеские заклинания ночи теряют 1 уровень.",
+        "effect": "–1 к уровню всех заклинаний ночи противника.",
         "icon": "Magic/Nightshade_Magic/Darkest_Night.webp",
         "doubledBy": null
       },
@@ -1351,7 +1351,7 @@ export const SKILLS: Skill[] = [
         "ru": "Учение ночи",
         "en": "Nightshade Teachings",
         "level": "expert",
-        "effect": "Уровень заклинаний ночи героя повышается на 1.",
+        "effect": "+1 к уровню всех заклинаний ночи героя.",
         "icon": "Magic/Nightshade_Magic/Nightshade_Teachings.webp",
         "doubledBy": null
       },
@@ -1360,7 +1360,7 @@ export const SKILLS: Skill[] = [
         "ru": "Аура медлительности",
         "en": "Hindrance Aura",
         "level": "expert",
-        "effect": "Со второго раунда противник в начале каждого раунда теряет 1 заряд концентрации.",
+        "effect": "В начале каждого раунда, кроме первого, противник теряет заряды концентрации: -1.",
         "icon": "Magic/Nightshade_Magic/Hindrance_Aura.webp",
         "doubledBy": null
       },
@@ -1369,7 +1369,7 @@ export const SKILLS: Skill[] = [
         "ru": "Синергия магов. Наира",
         "en": "Scholar Synergy Naira",
         "level": "expert",
-        "effect": "При применении магии ночи герой получает +6 к силе магии и ещё +3 за каждую другую освоенную школу.",
+        "effect": "На время использования заклинаний ночи герой получает +6 к силе магии. Бонус увеличивается на 3 за навык каждой другой школы магии, которым владеет герой.",
         "icon": "Magic/Nightshade_Magic/Scholar_Synergy_Naira.webp",
         "doubledBy": null
       }
@@ -1386,19 +1386,19 @@ export const SKILLS: Skill[] = [
       {
         "level": "basic",
         "name": "Основы арканной магии",
-        "effect": "Доступны арканные заклинания до 5-го ранга включительно.",
+        "effect": "Герой может изучать арканные заклинания 5-го ранга и ниже.",
         "icon": "Magic/Arcane_Magic/Basic_Arcane_Magic.webp"
       },
       {
         "level": "advanced",
         "name": "Продвинутая арканная магия",
-        "effect": "Доступны арканные заклинания до 5-го ранга включительно. Их уровень +1.",
+        "effect": "Герой может изучать арканные заклинания 5-го ранга и ниже. Его арканные заклинания получают +1 к уровню.",
         "icon": "Magic/Arcane_Magic/Advanced_Arcane_Magic.webp"
       },
       {
         "level": "expert",
         "name": "Экспертная арканная магия",
-        "effect": "Доступны арканные заклинания до 5-го ранга включительно. Их уровень +1. Открытые в обсерватории арканные заклинания можно учить без посещения гильдии магов.",
+        "effect": "Герой может изучать арканные заклинания 5-го ранга и ниже, не посещая гильдию магов, если они открыты в обсерватории. Его арканные заклинания получают +1 к уровню.",
         "icon": "Magic/Arcane_Magic/Expert_Arcane_Magic.webp"
       }
     ],
@@ -1408,7 +1408,7 @@ export const SKILLS: Skill[] = [
         "ru": "Время тайн",
         "en": "Arcane Time",
         "level": "advanced",
-        "effect": "Арканные заклинания восстанавливаются на 1 раунд быстрее.",
+        "effect": "Снижает время восстановления всех арканных заклинаний на несколько раундов: –1.",
         "icon": "Magic/Arcane_Magic/Arcane_Time.webp",
         "doubledBy": null
       },
@@ -1417,7 +1417,7 @@ export const SKILLS: Skill[] = [
         "ru": "Всякая жизнь бесконечна",
         "en": "All Life is Endless",
         "level": "advanced",
-        "effect": "Способности ваших войск и заклинания героя в бою восстанавливают на 30% больше здоровья, включая воскрешение.",
+        "effect": "В бою способности дружественных существ и заклинания героя восстанавливают +30% здоровья (в том числе при воскрешении). Бонус удваивается, если герой владеет «Призывом аватара».",
         "icon": "Magic/Arcane_Magic/All_Life_is_Endless.webp",
         "doubledBy": "summonavatar"
       },
@@ -1426,7 +1426,7 @@ export const SKILLS: Skill[] = [
         "ru": "Чистейшая мысль",
         "en": "Purest Thought",
         "level": "advanced",
-        "effect": "Арканные заклинания противника теряют 1 уровень.",
+        "effect": "–1 к уровню всех арканных заклинаний противника.",
         "icon": "Magic/Arcane_Magic/Purest_Thought.webp",
         "doubledBy": null
       },
@@ -1435,7 +1435,7 @@ export const SKILLS: Skill[] = [
         "ru": "Арканное учение",
         "en": "Arcane Teachings",
         "level": "expert",
-        "effect": "Уровень арканных заклинаний героя повышается на 1.",
+        "effect": "+1 к уровню всех арканных заклинаний героя.",
         "icon": "Magic/Arcane_Magic/Arcane_Teachings.webp",
         "doubledBy": null
       },
@@ -1444,7 +1444,7 @@ export const SKILLS: Skill[] = [
         "ru": "Ловкость рук",
         "en": "Mana Flex",
         "level": "expert",
-        "effect": "Расход маны на каждое заклинание снижается на 2.",
+        "effect": "Заклинания героя стоят –2 маны.",
         "icon": "Magic/Arcane_Magic/Mana_Flex.webp",
         "doubledBy": null
       },
@@ -1453,7 +1453,7 @@ export const SKILLS: Skill[] = [
         "ru": "Синергия магов. Дореат",
         "en": "Scholar Synergy Doreath",
         "level": "expert",
-        "effect": "При применении арканной магии герой получает +6 к силе магии и ещё +3 за каждую другую освоенную школу.",
+        "effect": "На время использования арканных заклинаний герой получает +6 к силе магии. Бонус повышается на 3 за навык каждой другой школы магии, которым владеет герой.",
         "icon": "Magic/Arcane_Magic/Scholar_Synergy_Doreath.webp",
         "doubledBy": null
       }
@@ -1470,19 +1470,19 @@ export const SKILLS: Skill[] = [
       {
         "level": "basic",
         "name": "Основы первородной магии",
-        "effect": "Доступны первородные заклинания до 5-го ранга включительно.",
+        "effect": "Герой может изучать первородные заклинания 5-го ранга и ниже.",
         "icon": "Magic/Primal_Magic/Basic_Primal_Magic.webp"
       },
       {
         "level": "advanced",
         "name": "Продвинутая первородная магия",
-        "effect": "Доступны первородные заклинания до 5-го ранга включительно. Их уровень +1.",
+        "effect": "Герой может изучать первородные заклинания 5-го ранга и ниже. Его первородные заклинания получают +1 к уровню.",
         "icon": "Magic/Primal_Magic/Advanced_Primal_Magic.webp"
       },
       {
         "level": "expert",
         "name": "Экспертная первородная магия",
-        "effect": "Доступны первородные заклинания до 5-го ранга включительно. Их уровень +1. Открытые в обсерватории первородные заклинания можно учить без посещения гильдии магов.",
+        "effect": "Герой может изучать первородные заклинания 5-го ранга и ниже, не посещая гильдию магов, если они открыты в обсерватории. Его первородные заклинания получают +1 к уровню.",
         "icon": "Magic/Primal_Magic/Expert_Primal_Magic.webp"
       }
     ],
@@ -1492,7 +1492,7 @@ export const SKILLS: Skill[] = [
         "ru": "Первородное время",
         "en": "Primal Time",
         "level": "advanced",
-        "effect": "Первородные заклинания восстанавливаются на 1 раунд быстрее.",
+        "effect": "Снижает время восстановления всех первородных заклинаний на несколько раундов: –1.",
         "icon": "Magic/Primal_Magic/Primal_Time.webp",
         "doubledBy": null
       },
@@ -1501,7 +1501,7 @@ export const SKILLS: Skill[] = [
         "ru": "Первородная сила",
         "en": "Primal Force",
         "level": "advanced",
-        "effect": "Эффекты от героя и его войск сохраняются на 1 раунд дольше.",
+        "effect": "Все эффекты, накладываемые героем и дружественными существами, длятся на несколько раундов дольше: +1.",
         "icon": "Magic/Primal_Magic/Primal_Force.webp",
         "doubledBy": null
       },
@@ -1510,7 +1510,7 @@ export const SKILLS: Skill[] = [
         "ru": "Острейшие зубы",
         "en": "Sharpest Teeth",
         "level": "advanced",
-        "effect": "Первородные заклинания противника теряют 1 уровень.",
+        "effect": "–1 к уровню всех первородных заклинаний противника.",
         "icon": "Magic/Primal_Magic/Sharpest_Teeth.webp",
         "doubledBy": null
       },
@@ -1519,7 +1519,7 @@ export const SKILLS: Skill[] = [
         "ru": "Первородное учение",
         "en": "Primal Teachings",
         "level": "expert",
-        "effect": "Уровень первородных заклинаний героя повышается на 1.",
+        "effect": "+1 к уровню всех первородных заклинаний героя.",
         "icon": "Magic/Primal_Magic/Primal_Teachings.webp",
         "doubledBy": null
       },
@@ -1528,7 +1528,7 @@ export const SKILLS: Skill[] = [
         "ru": "Правление хаоса",
         "en": "Chaos Reigns",
         "level": "expert",
-        "effect": "Удачные удары героя и его отрядов наносят на 50% больше урона.",
+        "effect": "Герой и дружественные существа наносят +50% урона удачными ударами. Бонус удваивается, если герой владеет «Боевой магией».",
         "icon": "Magic/Primal_Magic/Chaos_Reigns.webp",
         "doubledBy": "battlemagic"
       },
@@ -1537,7 +1537,7 @@ export const SKILLS: Skill[] = [
         "ru": "Синергия магов. Кшмилья",
         "en": "Scholar Synergy Hksmilla",
         "level": "expert",
-        "effect": "При применении первородной магии герой получает +6 к силе магии и ещё +3 за каждую другую освоенную школу.",
+        "effect": "На время использования первородных заклинаний герой получает +6 к силе магии. Бонус повышается на 3 за навык каждой другой школы магии, которым владеет герой.",
         "icon": "Magic/Primal_Magic/Scholar_Synergy_Hksmilla.webp",
         "doubledBy": null
       }
@@ -1554,19 +1554,19 @@ export const SKILLS: Skill[] = [
       {
         "level": "basic",
         "name": "Основы чародейства",
-        "effect": "Книгу магии можно применить ещё раз за раунд для школы, которую в этом раунде ещё не использовали. После первого применения цена растёт на 100% за каждое следующее.",
+        "effect": "Герой может использовать книгу магии в бою ещё один раз, применяя при этом заклинание ещё неиспользованной школы магии. При каждом использовании стоимость заклинания повышается на 100%.",
         "icon": "Magic/Thaumaturgy/Basic_Thaumaturgy.webp"
       },
       {
         "level": "advanced",
         "name": "Продвинутое чародейство",
-        "effect": "Книгу магии можно применить ещё раз за раунд для школы, которую в этом раунде ещё не использовали. После первого применения цена растёт на 75% за каждое следующее.",
+        "effect": "Герой может использовать книгу магии в бою ещё один раз, применяя при этом заклинание ещё неиспользованной школы магии. При каждом использовании стоимость заклинания повышается на 75%.",
         "icon": "Magic/Thaumaturgy/Advanced_Thaumaturgy.webp"
       },
       {
         "level": "expert",
         "name": "Экспертное чародейство",
-        "effect": "Книгу магии можно применить ещё раз за раунд для школы, которую в этом раунде ещё не использовали. После первого применения цена растёт на 50% за каждое следующее.",
+        "effect": "Герой может использовать книгу магии в бою ещё один раз, применяя при этом заклинание ещё неиспользованной школы магии. При каждом использовании стоимость заклинания повышается на 50%.",
         "icon": "Magic/Thaumaturgy/Expert_Thaumaturgy.webp"
       }
     ],
@@ -1576,7 +1576,7 @@ export const SKILLS: Skill[] = [
         "ru": "Необъятная душа",
         "en": "Vast Soul",
         "level": "advanced",
-        "effect": "Боевые заклинания героя восстанавливаются на 1 раунд быстрее.",
+        "effect": "Снижает время восстановления всех боевых заклинаний героя на несколько раундов: –1.",
         "icon": "Magic/Thaumaturgy/Vast_Soul.webp",
         "doubledBy": null
       },
@@ -1585,7 +1585,7 @@ export const SKILLS: Skill[] = [
         "ru": "Чародейская премудрость",
         "en": "Thaumaturge Brilliance",
         "level": "advanced",
-        "effect": "Сила магии и знания героя +1.",
+        "effect": "+1 к силе магии и знаниям.",
         "icon": "Magic/Thaumaturgy/Thaumaturge_Brilliance.webp",
         "doubledBy": null
       },
@@ -1594,7 +1594,7 @@ export const SKILLS: Skill[] = [
         "ru": "Практика заклинаний",
         "en": "Practical Incantations",
         "level": "advanced",
-        "effect": "Урон от удара героя +10.",
+        "effect": "Удар героя наносит +10 урона.",
         "icon": "Magic/Thaumaturgy/Practical_Incantations.webp",
         "doubledBy": null
       },
@@ -1603,7 +1603,7 @@ export const SKILLS: Skill[] = [
         "ru": "Древние свитки",
         "en": "Ancient Scrolls",
         "level": "expert",
-        "effect": "Герой получает в книгу все заклинания 1-го ранга.",
+        "effect": "Добавляет в книгу магии героя все заклинания 1-го ранга.",
         "icon": "Magic/Thaumaturgy/Ancient_Scrolls.webp",
         "doubledBy": null
       },
@@ -1612,7 +1612,7 @@ export const SKILLS: Skill[] = [
         "ru": "Поля маны",
         "en": "Fields of Mana",
         "level": "expert",
-        "effect": "Дополнительное восстановление маны по утрам +10%.",
+        "effect": "Каждое утро герой восстанавливает +10% маны.",
         "icon": "Magic/Thaumaturgy/Fields_of_Mana.webp",
         "doubledBy": null
       },
@@ -1621,7 +1621,7 @@ export const SKILLS: Skill[] = [
         "ru": "Архимаг",
         "en": "Archmage",
         "level": "expert",
-        "effect": "Уровень изученных заклинаний всех школ магии повышается на 1.",
+        "effect": "Все изученные героем заклинания школ магии получают +1 к уровню.",
         "icon": "Magic/Thaumaturgy/Archmage.webp",
         "doubledBy": null
       }
@@ -1638,19 +1638,19 @@ export const SKILLS: Skill[] = [
       {
         "level": "basic",
         "name": "Основы дипломатии",
-        "effect": "Нейтральные войска могут согласиться за золото перейти к герою без боя.",
+        "effect": "Герой получает шанс убедить нейтральную армию присоединиться к нему за золото (не сражаясь с ней).",
         "icon": "General/Diplomacy/Basic_Diplomacy.webp"
       },
       {
         "level": "advanced",
         "name": "Продвинутая дипломатия",
-        "effect": "Нейтральные войска могут согласиться за золото перейти к герою без боя. Сила убеждения +25%.",
+        "effect": "Герой получает шанс убедить нейтральную армию присоединиться к нему за золото (не сражаясь с ней). +25% к силе убеждения героя.",
         "icon": "General/Diplomacy/Advanced_Diplomacy.webp"
       },
       {
         "level": "expert",
         "name": "Экспертная дипломатия",
-        "effect": "Нейтральные войска могут согласиться за золото перейти к герою без боя. Сила убеждения +50%.",
+        "effect": "Герой получает шанс убедить нейтральную армию присоединиться к нему за золото (не сражаясь с ней). +50% к силе убеждения героя.",
         "icon": "General/Diplomacy/Expert_Diplomacy.webp"
       }
     ],
@@ -1660,7 +1660,7 @@ export const SKILLS: Skill[] = [
         "ru": "Краснобай",
         "en": "Larger Than Life",
         "level": "advanced",
-        "effect": "Нейтралы оценивают армию героя на 25% выше и чаще бегут или присоединяются.",
+        "effect": "+25% к мощи армии героя в глазах нейтральных армий — это повышает шанс их бегства или присоединения. Бонус удваивается, если герой владеет «Боевым порядком».",
         "icon": "General/Diplomacy/Larger_Than_Life.webp",
         "doubledBy": "battlecraft"
       },
@@ -1669,7 +1669,7 @@ export const SKILLS: Skill[] = [
         "ru": "Красноречие",
         "en": "Eloquence",
         "level": "advanced",
-        "effect": "Капитуляция обходится на 75% дешевле.",
+        "effect": "–75% к стоимости капитуляции.",
         "icon": "General/Diplomacy/Eloquence.webp",
         "doubledBy": null
       },
@@ -1678,7 +1678,7 @@ export const SKILLS: Skill[] = [
         "ru": "Народный герой",
         "en": "Folk Hero",
         "level": "advanced",
-        "effect": "Против нейтралов своей фракции сила убеждения героя растёт на 50%.",
+        "effect": "+-50% к силе убеждения нейтральных армий из фракции героя.",
         "icon": "General/Diplomacy/Folk_Hero.webp",
         "doubledBy": null
       },
@@ -1687,7 +1687,7 @@ export const SKILLS: Skill[] = [
         "ru": "Искусство переговоров",
         "en": "Art of the Deal",
         "level": "expert",
-        "effect": "Цена присоединения нейтральной армии снижается на 15%.",
+        "effect": "–15% к стоимости присоединения нейтральных армий. Бонус удваивается, если герой владеет «Экономикой».",
         "icon": "General/Diplomacy/Art_of_the_Deal.webp",
         "doubledBy": "economy"
       },
@@ -1696,7 +1696,7 @@ export const SKILLS: Skill[] = [
         "ru": "Бродячая армия",
         "en": "Vagrant Army",
         "level": "expert",
-        "effect": "Войска без фракции дополнительно получают 40% атаки и защиты героя к соответствующим характеристикам.",
+        "effect": "Существа, не принадлежащие ни одной из фракций, получают в армии героя бонус к атаке и защите: +40% от его атаки и защиты.",
         "icon": "General/Diplomacy/Vagrant_Army.webp",
         "doubledBy": null
       },
@@ -1705,7 +1705,7 @@ export const SKILLS: Skill[] = [
         "ru": "Переговорщик",
         "en": "Negotiator",
         "level": "expert",
-        "effect": "Из нейтральной армии к герою переходит на 20% больше существ.",
+        "effect": "+20% к количеству присоединяемых существ из нейтральных армий.",
         "icon": "General/Diplomacy/Negotiator.webp",
         "doubledBy": null
       }
@@ -1722,19 +1722,19 @@ export const SKILLS: Skill[] = [
       {
         "level": "basic",
         "name": "Основы логистики",
-        "effect": "Запас очков передвижения на карте +10%.",
+        "effect": "+10% очков движения по карте приключений.",
         "icon": "General/Logistics/Basic_Logistics.webp"
       },
       {
         "level": "advanced",
         "name": "Продвинутая логистика",
-        "effect": "Запас очков передвижения на карте +15%.",
+        "effect": "+15% очков движения по карте приключений.",
         "icon": "General/Logistics/Advanced_Logistics.webp"
       },
       {
         "level": "expert",
         "name": "Экспертная логистика",
-        "effect": "Запас очков передвижения на карте +20%.",
+        "effect": "+20% очков движения по карте приключений.",
         "icon": "General/Logistics/Expert_Logistics.webp"
       }
     ],
@@ -1744,7 +1744,7 @@ export const SKILLS: Skill[] = [
         "ru": "Выносливый скакун",
         "en": "Strong Mounts",
         "level": "advanced",
-        "effect": "Дополнительный запас очков передвижения на карте +5%.",
+        "effect": "Ещё +5% очков движения по карте приключений.",
         "icon": "General/Logistics/Strong_Mounts.webp",
         "doubledBy": null
       },
@@ -1753,7 +1753,7 @@ export const SKILLS: Skill[] = [
         "ru": "Путеводная магия",
         "en": "Pathfinding Magic",
         "level": "advanced",
-        "effect": "На нейтральное походное заклинание уходит на 4 маны меньше.",
+        "effect": "Нейтральные походные заклинания стоят –4 маны. Бонус удваивается, если герой владеет «Разведкой».",
         "icon": "General/Logistics/Pathfinding_Magic.webp",
         "doubledBy": "scouting"
       },
@@ -1762,7 +1762,7 @@ export const SKILLS: Skill[] = [
         "ru": "Тщательное планирование",
         "en": "Careful Planning",
         "level": "advanced",
-        "effect": "Герой переносит до 30 неиспользованных очков передвижения на следующий день.",
+        "effect": "Каждый день герой сохраняет очки движения на следующий день: не более 30. Бонус удваивается, если герой владеет «Арканной магией».",
         "icon": "General/Logistics/Careful_Planning.webp",
         "doubledBy": "arcanemagic"
       },
@@ -1771,7 +1771,7 @@ export const SKILLS: Skill[] = [
         "ru": "Тайные тропы",
         "en": "Secret Passages",
         "level": "expert",
-        "effect": "Штраф за движение по пересечённой местности уменьшается на 50%.",
+        "effect": "Снижает штраф при передвижении по пересечённой местности на -50%.",
         "icon": "General/Logistics/Secret_Passages.webp",
         "doubledBy": null
       },
@@ -1780,7 +1780,7 @@ export const SKILLS: Skill[] = [
         "ru": "Назад, в город!",
         "en": "Back to Town",
         "level": "expert",
-        "effect": "Походное заклинание переносит героя в ближайший свой город в радиусе 16 клеток. Герой теряет остаток очков передвижения.",
+        "effect": "Новое походное заклинание: переносит героя в ближайший (в пределах 16 клеток вокруг героя) город под вашим контролем. Все оставшиеся очки движения теряются.",
         "icon": "General/Logistics/Back_to_Town.webp",
         "doubledBy": null
       },
@@ -1789,7 +1789,7 @@ export const SKILLS: Skill[] = [
         "ru": "Боевая логистика",
         "en": "Battle Logistics",
         "level": "expert",
-        "effect": "На родной земле скорость ваших войск +1.",
+        "effect": "Дружественные существа получают +1 к скорости на родной земле.",
         "icon": "General/Logistics/Battle_Logistics.webp",
         "doubledBy": null
       }
@@ -1806,19 +1806,19 @@ export const SKILLS: Skill[] = [
       {
         "level": "basic",
         "name": "Основы разведки",
-        "effect": "Радиус обзора героя +1.",
+        "effect": "Герой получает +1 к радиусу обзора.",
         "icon": "General/Scouting/Basic_Scouting.webp"
       },
       {
         "level": "advanced",
         "name": "Продвинутая разведка",
-        "effect": "Радиус обзора героя +2.",
+        "effect": "Герой получает +2 к радиусу обзора.",
         "icon": "General/Scouting/Advanced_Scouting.webp"
       },
       {
         "level": "expert",
         "name": "Экспертная разведка",
-        "effect": "Радиус обзора героя +3.",
+        "effect": "Герой получает +3 к радиусу обзора.",
         "icon": "General/Scouting/Expert_Scouting.webp"
       }
     ],
@@ -1828,7 +1828,7 @@ export const SKILLS: Skill[] = [
         "ru": "Дальнозоркость",
         "en": "Long Sight",
         "level": "advanced",
-        "effect": "Дополнительный радиус обзора +1.",
+        "effect": "Ещё +1 к радиусу обзора. Бонус удваивается, если герой владеет «Удачей».",
         "icon": "General/Scouting/Long_Sight.webp",
         "doubledBy": "luck"
       },
@@ -1837,7 +1837,7 @@ export const SKILLS: Skill[] = [
         "ru": "Контрразведка",
         "en": "Counterespionage",
         "level": "advanced",
-        "effect": "Враги видят случайные отряды фракции героя вместо точного состава его армии.",
+        "effect": "Противники не могут узнать детальную информации об армии героя. (При её просмотре дружественные отряды будут выглядеть как случайные отряды из его фракции.).",
         "icon": "General/Scouting/Counterespionage.webp",
         "doubledBy": null
       },
@@ -1846,7 +1846,7 @@ export const SKILLS: Skill[] = [
         "ru": "Поиск пути",
         "en": "Pathfinding",
         "level": "advanced",
-        "effect": "Штраф за движение по пересечённой местности уменьшается на 50%.",
+        "effect": "Снижает штраф при передвижении по пересечённой местности на -50%.",
         "icon": "General/Scouting/Pathfinding.webp",
         "doubledBy": null
       },
@@ -1855,7 +1855,7 @@ export const SKILLS: Skill[] = [
         "ru": "Разведотряды",
         "en": "Reconnaissance",
         "level": "expert",
-        "effect": "Утром герой рассеивает туман войны на расстоянии до 150% своего радиуса обзора.",
+        "effect": "Каждое утро развеивает туман войны в пределах нескольких клеток вокруг героя: 150% × радиус обзора героя.",
         "icon": "General/Scouting/Reconnaissance.webp",
         "doubledBy": null
       },
@@ -1864,7 +1864,7 @@ export const SKILLS: Skill[] = [
         "ru": "Видения",
         "en": "Visions",
         "level": "expert",
-        "effect": "В пределах 300% радиуса обзора герой видит точный состав вражеских армий.",
+        "effect": "Показывает точный состав армии противника в пределах нескольких клеток вокруг героя: 300% × радиус обзора героя.",
         "icon": "General/Scouting/Visions.webp",
         "doubledBy": null
       },
@@ -1873,7 +1873,7 @@ export const SKILLS: Skill[] = [
         "ru": "Поступь войны",
         "en": "Leaps and Bounds",
         "level": "expert",
-        "effect": "Каждая победа возвращает герою 5 очков передвижения.",
+        "effect": "Герой восстанавливает очки движения после каждого выигранного боя: 5.",
         "icon": "General/Scouting/Leaps_and_Bounds.webp",
         "doubledBy": null
       }
@@ -1890,19 +1890,19 @@ export const SKILLS: Skill[] = [
       {
         "level": "basic",
         "name": "Основы проницательности",
-        "effect": "Прирост опыта героя +20%.",
+        "effect": "Герой получает +20% опыта.",
         "icon": "General/Insight/Basic_Insight.webp"
       },
       {
         "level": "advanced",
         "name": "Продвинутая проницательность",
-        "effect": "Прирост опыта героя +30%.",
+        "effect": "Герой получает +30% опыта.",
         "icon": "General/Insight/Advanced_Insight.webp"
       },
       {
         "level": "expert",
         "name": "Экспертная проницательность",
-        "effect": "Прирост опыта героя +40%.",
+        "effect": "Герой получает +40% опыта.",
         "icon": "General/Insight/Expert_Insight.webp"
       }
     ],
@@ -1912,7 +1912,7 @@ export const SKILLS: Skill[] = [
         "ru": "Понимание эфемерного",
         "en": "Understanding the Ephemeral",
         "level": "advanced",
-        "effect": "Герой и его войска наносят на 50% больше урона призванным существам.",
+        "effect": "Герой и дружественные существа наносят +50% урона призванным существам.",
         "icon": "General/Insight/Understanding_the_Ephemeral.webp",
         "doubledBy": null
       },
@@ -1921,7 +1921,7 @@ export const SKILLS: Skill[] = [
         "ru": "Гражданские инновации",
         "en": "Civic Innovation",
         "level": "advanced",
-        "effect": "Герой приносит на 30% больше очков закона.",
+        "effect": "Герой получает +30% очков законов. Бонус удваивается, если герой владеет «Лидерством».",
         "icon": "General/Insight/Civic_Innovation.webp",
         "doubledBy": "leadership"
       },
@@ -1930,7 +1930,7 @@ export const SKILLS: Skill[] = [
         "ru": "Прозорливость",
         "en": "Sagacity",
         "level": "advanced",
-        "effect": "Герой видит намерения нейтральных армий на расстоянии до 300% своего радиуса обзора.",
+        "effect": "Показывает намерения нейтральных армий в пределах нескольких клеток вокруг героя: 300% × радиус обзора героя.",
         "icon": "General/Insight/Sagacity.webp",
         "doubledBy": null
       },
@@ -1939,7 +1939,7 @@ export const SKILLS: Skill[] = [
         "ru": "Учёный маг",
         "en": "Scholar of Magic",
         "level": "expert",
-        "effect": "При встрече на карте герои обмениваются заклинаниями в пределах возможностей каждого.",
+        "effect": "Позволяет героям учить друг друга заклинаниям, когда они взаимодействуют на карте приключений. Каждый учит те заклинания, которые ему доступны.",
         "icon": "General/Insight/Scholar_of_Magic.webp",
         "doubledBy": null
       },
@@ -1948,7 +1948,7 @@ export const SKILLS: Skill[] = [
         "ru": "Бесконечная харизма",
         "en": "Endless Charisma",
         "level": "expert",
-        "effect": "Герой получает +1 к атаке, защите, силе магии и знаниям.",
+        "effect": "+1 к атаке, защите, силе магии и знаниям. Бонус удваивается, если герой владеет «Тактикой».",
         "icon": "General/Insight/Endless_Charisma.webp",
         "doubledBy": "tactics"
       },
@@ -1957,7 +1957,7 @@ export const SKILLS: Skill[] = [
         "ru": "Видение",
         "en": "Perception",
         "level": "expert",
-        "effect": "В бою можно посмотреть подробные сведения о вражеском герое.",
+        "effect": "Позволяет просматривать подробную информацию о герое противника в бою.",
         "icon": "General/Insight/Perception.webp",
         "doubledBy": null
       }
@@ -1974,19 +1974,19 @@ export const SKILLS: Skill[] = [
       {
         "level": "basic",
         "name": "Основы экономики",
-        "effect": "Доход в день +500 золота.",
+        "effect": "Ежедневно приносит +500 золота.",
         "icon": "General/Economy/Basic_Economy.webp"
       },
       {
         "level": "advanced",
         "name": "Продвинутая экономика",
-        "effect": "Доход в день +750 золота.",
+        "effect": "Ежедневно приносит +750 золота.",
         "icon": "General/Economy/Advanced_Economy.webp"
       },
       {
         "level": "expert",
         "name": "Экспертная экономика",
-        "effect": "Доход в день +1000 золота.",
+        "effect": "Ежедневно приносит +1000 золота.",
         "icon": "General/Economy/Expert_Economy.webp"
       }
     ],
@@ -1996,7 +1996,7 @@ export const SKILLS: Skill[] = [
         "ru": "Сборщик податей",
         "en": "Tax Collector",
         "level": "advanced",
-        "effect": "Дополнительный доход +250 золота в день.",
+        "effect": "Ежедневно приносит +250 золота. Бонус удваивается, если герой владеет «Логистикой».",
         "icon": "General/Economy/Tax_Collector.webp",
         "doubledBy": "logistics"
       },
@@ -2005,7 +2005,7 @@ export const SKILLS: Skill[] = [
         "ru": "Контрабандист",
         "en": "Smuggler",
         "level": "advanced",
-        "effect": "Раз в день герой даёт 1 единицу кристаллов, драгоценных камней или ртути. Вид ресурса определяет фракция.",
+        "effect": "Ежедневно приносит +1 кристаллов, драгоценных камней или ртути (ресурс зависит от фракции героя).",
         "icon": "General/Economy/Smuggler.webp",
         "doubledBy": null
       },
@@ -2014,7 +2014,7 @@ export const SKILLS: Skill[] = [
         "ru": "Бригадир",
         "en": "Master Builder",
         "level": "advanced",
-        "effect": "Каждый день герой даёт по 1 единице дерева и руды.",
+        "effect": "Ежедневно приносит +1 дерева и руды.",
         "icon": "General/Economy/Master_Builder.webp",
         "doubledBy": null
       },
@@ -2023,7 +2023,7 @@ export const SKILLS: Skill[] = [
         "ru": "Экспериментатор",
         "en": "Experimenter",
         "level": "expert",
-        "effect": "Дополнительный доход +5 единиц алхимической пыли в день.",
+        "effect": "Ежедневно приносит +5 алхимической пыли. Бонус удваивается, если герой владеет «Проницательностью».",
         "icon": "General/Economy/Experimenter.webp",
         "doubledBy": "insight"
       },
@@ -2032,7 +2032,7 @@ export const SKILLS: Skill[] = [
         "ru": "Торговец",
         "en": "Merchant",
         "level": "expert",
-        "effect": "При расчёте обменного курса герой считается ещё одним рынком.",
+        "effect": "При расчёте курса обмена ресурсов на рынке этот герой учитывается как дополнительный рынок.",
         "icon": "General/Economy/Merchant.webp",
         "doubledBy": null
       },
@@ -2041,7 +2041,7 @@ export const SKILLS: Skill[] = [
         "ru": "Антикварий",
         "en": "Antiquarian",
         "level": "expert",
-        "effect": "Герой получает за проданные артефакты на 25% больше золота и платит за покупку на 25% меньше.",
+        "effect": "Этот герой продаёт артефакты на 25% золота дороже, а покупает — на 25% дешевле.",
         "icon": "General/Economy/Antiquarian.webp",
         "doubledBy": null
       }
@@ -2058,19 +2058,19 @@ export const SKILLS: Skill[] = [
       {
         "level": "basic",
         "name": "Основы первой помощи",
-        "effect": "После победы каждый уцелевший отряд возвращает в строй 20% существ, погибших в этом бою.",
+        "effect": "После победы в бою выжившие дружественные отряды воскрешают 20% погибших в бою существ.",
         "icon": "General/First_Aid/Basic_First_Aid.webp"
       },
       {
         "level": "advanced",
         "name": "Продвинутая первая помощь",
-        "effect": "После победы каждый уцелевший отряд возвращает в строй 30% существ, погибших в этом бою.",
+        "effect": "После победы в бою выжившие дружественные отряды воскрешают 30% погибших в бою существ.",
         "icon": "General/First_Aid/Advanced_First_Aid.webp"
       },
       {
         "level": "expert",
         "name": "Экспертная первая помощь",
-        "effect": "После победы каждый уцелевший отряд возвращает в строй 40% существ, погибших в этом бою.",
+        "effect": "После победы в бою выжившие дружественные отряды воскрешают 40% погибших в бою существ.",
         "icon": "General/First_Aid/Expert_First_Aid.webp"
       }
     ],
@@ -2080,7 +2080,7 @@ export const SKILLS: Skill[] = [
         "ru": "Возврат в строй",
         "en": "Return to Service",
         "level": "advanced",
-        "effect": "После боя оживает ещё 10% павших существ.",
+        "effect": "Воскрешает ещё +10% погибших в бою существ. Бонус удваивается, если герой владеет «Вербовкой».",
         "icon": "General/First_Aid/Return_to_Service.webp",
         "doubledBy": "recruitment"
       },
@@ -2089,7 +2089,7 @@ export const SKILLS: Skill[] = [
         "ru": "Полезные отвары",
         "en": "Healthy Decoctions",
         "level": "advanced",
-        "effect": "Здоровье ваших существ +2.",
+        "effect": "Дружественные существа получают +2 к здоровью.",
         "icon": "General/First_Aid/Healthy_Decoctions.webp",
         "doubledBy": null
       },
@@ -2098,7 +2098,7 @@ export const SKILLS: Skill[] = [
         "ru": "Противоядия",
         "en": "Antidotes",
         "level": "advanced",
-        "effect": "Новая способность очищает выбранный свой отряд от всех отрицательных эффектов.",
+        "effect": "Новая способность: снимает с выбранного дружественного отряда все отрицательные эффекты.",
         "icon": "General/First_Aid/Antidotes.webp",
         "doubledBy": null
       },
@@ -2107,7 +2107,7 @@ export const SKILLS: Skill[] = [
         "ru": "Упоение битвой",
         "en": "Thrill of Battle",
         "level": "expert",
-        "effect": "Уничтожив вражеский отряд, отряд героя полностью исцеляется. Погибшие не воскресают.",
+        "effect": "Каждый раз, когда дружественный отряд убивает отряд противника, он полностью восстанавливает своё здоровье. Не воскрешает павших существ.",
         "icon": "General/First_Aid/Thrill_of_Battle.webp",
         "doubledBy": null
       },
@@ -2116,7 +2116,7 @@ export const SKILLS: Skill[] = [
         "ru": "Адреналин",
         "en": "Adrenaline",
         "level": "expert",
-        "effect": "Пережив удар, ваш отряд до конца следующего раунда наносит на 10% больше урона и получает на 10% меньше.",
+        "effect": "Каждый раз, когда дружественный отряд получает урон и не погибает, он получает +10% к наносимому и –10% к получаемому урону до конца следующего раунда.",
         "icon": "General/First_Aid/Adrenaline.webp",
         "doubledBy": null
       },
@@ -2125,7 +2125,7 @@ export const SKILLS: Skill[] = [
         "ru": "Нашатырь",
         "en": "Ammonia",
         "level": "expert",
-        "effect": "Раз за бой можно восстановить уничтоженный отряд, вернув часть его исходной численности.",
+        "effect": "Новая способность: воскрешает погибший дружественный отряд, оживляя часть его существ от численности на начало боя. Можно использовать один раз за бой.",
         "icon": "General/First_Aid/Ammonia.webp",
         "doubledBy": null
       }
@@ -2142,19 +2142,19 @@ export const SKILLS: Skill[] = [
       {
         "level": "basic",
         "name": "Основы праведности",
-        "effect": "Герой читает одну обычную молитву за раз. В начале своего хода союзный отряд получает дар, который сохраняется до срабатывания.",
+        "effect": "В бою герой может читать одну из обычных молитв. Если при чтении молитвы наступает ход дружественного отряда, тот получает дар, действующий до момента активации. Одновременно можно читать только одну молитву.",
         "icon": "Faction/Righteousness/Basic_Righteousness.webp"
       },
       {
         "level": "advanced",
         "name": "Продвинутая праведность",
-        "effect": "Герой читает одну продвинутую молитву за раз. В начале своего хода союзный отряд получает дар, который сохраняется до срабатывания.",
+        "effect": "В бою герой может читать одну из продвинутых молитв. Если при чтении молитвы наступает ход дружественного отряда, тот получает дар, действующий до момента активации. Одновременно можно читать только одну молитву.",
         "icon": "Faction/Righteousness/Advanced_Righteousness.webp"
       },
       {
         "level": "expert",
         "name": "Экспертная праведность",
-        "effect": "Герой читает одну экспертную молитву за раз. В начале своего хода союзный отряд получает дар, который сохраняется до срабатывания.",
+        "effect": "В бою герой может читать одну из экспертных молитв. Если при чтении молитвы наступает ход дружественного отряда, тот получает дар, действующий до момента активации. Одновременно можно читать только одну молитву.",
         "icon": "Faction/Righteousness/Expert_Righteousness.webp"
       }
     ],
@@ -2164,7 +2164,7 @@ export const SKILLS: Skill[] = [
         "ru": "Поля безмятежности",
         "en": "Fields of Serenity",
         "level": "advanced",
-        "effect": "На родной земле войска Храма наносят на 10% больше урона и получают на 10% меньше.",
+        "effect": "Дружественные существа Храма наносят +10% и получают –10% урона на родной земле.",
         "icon": "Faction/Righteousness/Fields_of_Serenity.webp",
         "doubledBy": null
       },
@@ -2173,7 +2173,7 @@ export const SKILLS: Skill[] = [
         "ru": "Таинство маны",
         "en": "Secret of Mana",
         "level": "advanced",
-        "effect": "После активации молитвы до конца раунда каждый отряд с даром даёт герою 1 временную ману в начале своего хода.",
+        "effect": "При активации любой молитвы одарённые дружественные отряды в начале своего хода дополнительно восстанавливают герою +1 временной маны. Действует до конца раунда.",
         "icon": "Faction/Righteousness/Secret_of_Mana.webp",
         "doubledBy": null
       },
@@ -2182,7 +2182,7 @@ export const SKILLS: Skill[] = [
         "ru": "Набожность",
         "en": "Piety",
         "level": "advanced",
-        "effect": "Прирост опыта героя +10%.",
+        "effect": "Герой получает +10% опыта.",
         "icon": "Faction/Righteousness/Piety.webp",
         "doubledBy": null
       },
@@ -2191,7 +2191,7 @@ export const SKILLS: Skill[] = [
         "ru": "Панихида",
         "en": "Requiem",
         "level": "expert",
-        "effect": "Гибель любого отряда повышает все характеристики героя на 1 до конца раунда.",
+        "effect": "Каждый раз, когда погибает любой отряд, герой получает +1 ко всем характеристикам до конца раунда.",
         "icon": "Faction/Righteousness/Requiem.webp",
         "doubledBy": null
       },
@@ -2200,7 +2200,7 @@ export const SKILLS: Skill[] = [
         "ru": "Забота о ближнем",
         "en": "Care for Others",
         "level": "expert",
-        "effect": "При активации молитвы отряд, который сейчас ходит, сразу получает её дар.",
+        "effect": "Каждый раз, когда герой активирует молитву, активный дружественный отряд мгновенно получает её дар.",
         "icon": "Faction/Righteousness/Care_for_Others.webp",
         "doubledBy": null
       },
@@ -2209,7 +2209,7 @@ export const SKILLS: Skill[] = [
         "ru": "Созерцание",
         "en": "Contemplation",
         "level": "expert",
-        "effect": "Герой может молиться без затрат концентрации.",
+        "effect": "Чтение молитв не тратит концентрацию.",
         "icon": "Faction/Righteousness/Contemplation.webp",
         "doubledBy": null
       }
@@ -2219,19 +2219,19 @@ export const SKILLS: Skill[] = [
         "ru": "Песнь ярости",
         "en": "Song of Wrath",
         "energy": 1,
-        "text": "Пока читается молитва, дружественный отряд в начале своего хода получает дар ярости: его следующая атака наносит больше урона — 8 и ещё 4/8/12 за каждые 2 уровня героя."
+        "text": "Пока читается эта молитва, в начале своего хода дружественный отряд получает дар ярости: следующая атака отряда наносит +8 урона и ещё +4/8/12 за уровни героя: каждые 2."
       },
       {
         "ru": "Прошение исцеления",
         "en": "Plea for Healing",
         "energy": 1,
-        "text": "Пока читается молитва, дружественный отряд в начале своего хода получает дар исцеления: при следующем получении урона он восстанавливает 12 и ещё 6/12/18 здоровья за каждые 4 уровня героя, но не больше полученного урона, и воскрешает павших существ."
+        "text": "Пока читается эта молитва, в начале своего хода дружественный отряд получает дар исцеления. Под его действием отряд восстанавливает +12 здоровья и ещё +6/12/18 за уровни героя: каждые 4 — при следующем получении урона (но не больше величины этого урона). Воскрешает павших существ."
       },
       {
         "ru": "Гимн могуществу",
         "en": "Hymn of Power",
         "energy": 1,
-        "text": "Пока читается молитва, дружественный отряд в начале своего хода получает дар могущества: при следующем использовании способности положительные эффекты на нём продлеваются на 1 раунд и ещё на 1 за каждые 10/8/6 уровней героя."
+        "text": "Пока читается эта молитва, в начале своего хода дружественный отряд получает дар могущества. Под его действием длительность всех положительных эффектов, наложенных на отряд, продлевается на 1 раунд и ещё на 1 за уровни героя: каждые 10/8/6 — при следующем использовании способности."
       }
     ]
   },
@@ -2246,19 +2246,19 @@ export const SKILLS: Skill[] = [
       {
         "level": "basic",
         "name": "Основы некромантии",
-        "effect": "После победы 10% сильнейшего вражеского отряда становятся вашей нежитью того же ранга. Расходуется некротическая энергия. Лимит — 3000, пополнение еженедельно.",
+        "effect": "После победы в бою обращает 10% самого сильного отряда противника в дружественную нежить того же ранга, расходуя некротическую энергию. Она накапливается до 3000 и восполняется каждую неделю.",
         "icon": "Faction/Necromancy/Basic_Necromancy.webp"
       },
       {
         "level": "advanced",
         "name": "Продвинутая некромантия",
-        "effect": "После победы 15% сильнейшего вражеского отряда становятся вашей нежитью того же ранга. Расходуется некротическая энергия. Лимит — 4000, пополнение еженедельно.",
+        "effect": "После победы в бою обращает 15% самого сильного отряда противника в дружественную нежить того же ранга, расходуя некротическую энергию. Она накапливается до 4000 и восполняется каждую неделю.",
         "icon": "Faction/Necromancy/Advanced_Necromancy.webp"
       },
       {
         "level": "expert",
         "name": "Экспертная некромантия",
-        "effect": "После победы 20% сильнейшего вражеского отряда становятся вашей нежитью того же ранга. Расходуется некротическая энергия. Лимит — 5000, пополнение еженедельно.",
+        "effect": "После победы в бою обращает 20% самого сильного отряда противника в дружественную нежить того же ранга, расходуя некротическую энергию. Она накапливается до 5000 и восполняется каждую неделю.",
         "icon": "Faction/Necromancy/Expert_Necromancy.webp"
       }
     ],
@@ -2268,7 +2268,7 @@ export const SKILLS: Skill[] = [
         "ru": "Мёртвая земля",
         "en": "Gravesoil",
         "level": "advanced",
-        "effect": "На родной земле войска Некрополя наносят на 10% больше урона и получают на 10% меньше.",
+        "effect": "Дружественные существа Некрополя наносят +10% и получают –10% урона на родной земле.",
         "icon": "Faction/Necromancy/Gravesoil.webp",
         "doubledBy": null
       },
@@ -2277,7 +2277,7 @@ export const SKILLS: Skill[] = [
         "ru": "Жатва душ",
         "en": "Soul Harvest",
         "level": "advanced",
-        "effect": "Каждая победа возвращает герою 4 маны.",
+        "effect": "После победы в бою герой восстанавливает 4 маны.",
         "icon": "Faction/Necromancy/Soul_Harvest.webp",
         "doubledBy": null
       },
@@ -2286,7 +2286,7 @@ export const SKILLS: Skill[] = [
         "ru": "Вестник смерти",
         "en": "Death Herald",
         "level": "advanced",
-        "effect": "Предел запаса некротической энергии +1000.",
+        "effect": "+1000 к максимальному количеству некротической энергии героя.",
         "icon": "Faction/Necromancy/Death_Herald.webp",
         "doubledBy": null
       },
@@ -2295,7 +2295,7 @@ export const SKILLS: Skill[] = [
         "ru": "Мрачный жнец",
         "en": "Soul Reaper",
         "level": "expert",
-        "effect": "Боевой дух и удача вражеских отрядов снижаются на 1.",
+        "effect": "–1 к боевому духу и удаче существ противника.",
         "icon": "Faction/Necromancy/Soul_Reaper.webp",
         "doubledBy": null
       },
@@ -2304,7 +2304,7 @@ export const SKILLS: Skill[] = [
         "ru": "Вечная служба",
         "en": "Eternal Service",
         "level": "expert",
-        "effect": "Новая способность лечит выбранный отряд вашей нежити и может вернуть погибших существ.",
+        "effect": "Новая способность: восстанавливает здоровье выбранной дружественной нежити. Может воскрешать павших существ.",
         "icon": "Faction/Necromancy/Eternal_Service.webp",
         "doubledBy": null
       },
@@ -2313,7 +2313,7 @@ export const SKILLS: Skill[] = [
         "ru": "Поля мёртвых",
         "en": "Fields of the Dead",
         "level": "expert",
-        "effect": "Объём пополнения некротической энергии растёт на 50%.",
+        "effect": "+50% к количеству восстанавливаемой некротической энергии.",
         "icon": "Faction/Necromancy/Fields_of_the_Dead.webp",
         "doubledBy": null
       }
@@ -2330,19 +2330,19 @@ export const SKILLS: Skill[] = [
       {
         "level": "basic",
         "name": "Основы шёпота стихий",
-        "effect": "В начале боя вы получаете 1 заряд концентрации.",
+        "effect": "Генерирует заряды концентрации в начале боя: 1.",
         "icon": "Faction/Murmuring/Basic_Murmuring.webp"
       },
       {
         "level": "advanced",
         "name": "Продвинутый шёпот стихий",
-        "effect": "В начале боя вы получаете 2 заряда концентрации.",
+        "effect": "Генерирует заряды концентрации в начале боя: 2.",
         "icon": "Faction/Murmuring/Advanced_Murmuring.webp"
       },
       {
         "level": "expert",
         "name": "Экспертный шёпот стихий",
-        "effect": "В начале боя вы получаете 3 заряда концентрации.",
+        "effect": "Генерирует заряды концентрации в начале боя: 3.",
         "icon": "Faction/Murmuring/Expert_Murmuring.webp"
       }
     ],
@@ -2352,7 +2352,7 @@ export const SKILLS: Skill[] = [
         "ru": "Поля мицелия",
         "en": "Mycelium Grounds",
         "level": "advanced",
-        "effect": "На родной земле войска Рощи наносят на 10% больше урона и получают на 10% меньше.",
+        "effect": "Дружественные существа Рощи наносят +10% и получают –10% урона на родной земле.",
         "icon": "Faction/Murmuring/Mycelium_Grounds.webp",
         "doubledBy": null
       },
@@ -2361,7 +2361,7 @@ export const SKILLS: Skill[] = [
         "ru": "Эссенция жизни",
         "en": "Life Essence",
         "level": "advanced",
-        "effect": "Максимум зарядов концентрации +1.",
+        "effect": "+1 к максимальному запасу зарядов концентрации.",
         "icon": "Faction/Murmuring/Life_Essence.webp",
         "doubledBy": null
       },
@@ -2370,7 +2370,7 @@ export const SKILLS: Skill[] = [
         "ru": "Дитя лесов",
         "en": "Child of the Woods",
         "level": "advanced",
-        "effect": "Верхний предел маны героя +20.",
+        "effect": "+20 к максимальной мане.",
         "icon": "Faction/Murmuring/Child_of_the_Woods.webp",
         "doubledBy": null
       },
@@ -2379,7 +2379,7 @@ export const SKILLS: Skill[] = [
         "ru": "Ещё разок",
         "en": "Just One More Time",
         "level": "expert",
-        "effect": "Каждый заряд концентрации, потраченный героем или его армией, ускоряет восстановление всех заклинаний героя на 1 раунд.",
+        "effect": "За каждый заряд концентрации, потраченный дружественными существами или героем, время восстановления всех его заклинаний снижается на несколько раундов: –1.",
         "icon": "Faction/Murmuring/Just_One_More_Time.webp",
         "doubledBy": null
       },
@@ -2388,7 +2388,7 @@ export const SKILLS: Skill[] = [
         "ru": "Прилив сил",
         "en": "Burst of Energy",
         "level": "expert",
-        "effect": "За каждый заряд концентрации, потраченный героем или его армией, урон удара героя растёт на 5% за уровень героя до конца раунда.",
+        "effect": "За каждый заряд концентрации, потраченный дружественными существами или героем, урон, наносимый ударом героя, повышается на 5% за уровень героя до конца раунда.",
         "icon": "Faction/Murmuring/Burst_of_Energy.webp",
         "doubledBy": null
       },
@@ -2397,7 +2397,7 @@ export const SKILLS: Skill[] = [
         "ru": "Крепкая связь",
         "en": "Strong Connection",
         "level": "expert",
-        "effect": "До конца раунда все характеристики героя растут на 2 за каждый заряд концентрации, который расходует герой или его армия.",
+        "effect": "За каждый заряд концентрации, потраченный дружественными существами или героем, все характеристики героя повышаются на 2 до конца раунда.",
         "icon": "Faction/Murmuring/Strong_Connection.webp",
         "doubledBy": null
       }
@@ -2414,19 +2414,19 @@ export const SKILLS: Skill[] = [
       {
         "level": "basic",
         "name": "Основы призыва роя",
-        "effect": "Раз за раунд герой может создать кладку. В начале следующего раунда из неё появляются огненные личинки с 8% суммарного здоровья своих порождений Роя. Сила способностей зависит от уровня героя.",
+        "effect": "Раз за раунд создаёт на поле боя кладку яиц. В начале следующего раунда из неё вылупится отряд огненных личинок. Здоровье отряда составляет 8% от здоровья дружественных порождений Роя, а сила их способностей зависит от уровня героя.",
         "icon": "Faction/Summon_Swarm/Basic_Summon_Swarm.webp"
       },
       {
         "level": "advanced",
         "name": "Продвинутый призыв роя",
-        "effect": "Раз за раунд герой может создать кладку. В начале следующего раунда из неё появляются огненные личинки с 12% суммарного здоровья своих порождений Роя. Сила способностей зависит от уровня героя.",
+        "effect": "Раз за раунд создаёт на поле боя кладку яиц. В начале следующего раунда из неё вылупится отряд огненных личинок. Здоровье отряда составляет 12% от здоровья дружественных порождений Роя, а сила их способностей зависит от уровня героя.",
         "icon": "Faction/Summon_Swarm/Advanced_Summon_Swarm.webp"
       },
       {
         "level": "expert",
         "name": "Экспертный призыв роя",
-        "effect": "Раз за раунд герой может создать кладку. В начале следующего раунда из неё появляются огненные личинки с 16% суммарного здоровья своих порождений Роя. Сила способностей зависит от уровня героя.",
+        "effect": "Раз за раунд создаёт на поле боя кладку яиц. В начале следующего раунда из неё вылупится отряд огненных личинок. Здоровье отряда составляет 16% от здоровья дружественных порождений Роя, а сила их способностей зависит от уровня героя.",
         "icon": "Faction/Summon_Swarm/Expert_Summon_Swarm.webp"
       }
     ],
@@ -2436,7 +2436,7 @@ export const SKILLS: Skill[] = [
         "ru": "Тепло гнезда",
         "en": "Warmth of the Nest",
         "level": "advanced",
-        "effect": "На родной земле войска Роя наносят на 10% больше урона и получают на 10% меньше.",
+        "effect": "Дружественные существа Роя наносят +10% и получают –10% урона на родной земле.",
         "icon": "Faction/Summon_Swarm/Warmth_of_the_Nest.webp",
         "doubledBy": null
       },
@@ -2445,7 +2445,7 @@ export const SKILLS: Skill[] = [
         "ru": "Дети твои",
         "en": "Thy Children",
         "level": "advanced",
-        "effect": "За каждый уровень героя появляется ещё 1 огненная личинка.",
+        "effect": "+1 призываемых огненных личинок за каждый уровень героя.",
         "icon": "Faction/Summon_Swarm/Thy_Children.webp",
         "doubledBy": null
       },
@@ -2454,7 +2454,7 @@ export const SKILLS: Skill[] = [
         "ru": "Сила роя",
         "en": "Hive Power",
         "level": "advanced",
-        "effect": "Цена «Раннего вылупления» снижается на 1.",
+        "effect": "Снижает стоимость способности «Раннее вылупление» на –1.",
         "icon": "Faction/Summon_Swarm/Hive_Power.webp",
         "doubledBy": null
       },
@@ -2463,7 +2463,7 @@ export const SKILLS: Skill[] = [
         "ru": "Опустошители",
         "en": "Ravage",
         "level": "expert",
-        "effect": "Урон огненных личинок +1.",
+        "effect": "Огненные личинки наносят +1 урона.",
         "icon": "Faction/Summon_Swarm/Ravage.webp",
         "doubledBy": null
       },
@@ -2472,7 +2472,7 @@ export const SKILLS: Skill[] = [
         "ru": "Твёрдая скорлупа",
         "en": "Hardened Shells",
         "level": "expert",
-        "effect": "Кладка выдерживает ещё 1 попадание.",
+        "effect": "Кладка может пережить больше ударов: +1.",
         "icon": "Faction/Summon_Swarm/Hardened_Shells.webp",
         "doubledBy": null
       },
@@ -2481,7 +2481,7 @@ export const SKILLS: Skill[] = [
         "ru": "Пламя роя",
         "en": "Hive Flame",
         "level": "expert",
-        "effect": "Призванные личинки остаются в бою на один раунд дольше.",
+        "effect": "Призванные личинки существуют на один раунд дольше.",
         "icon": "Faction/Summon_Swarm/Hive_Flame.webp",
         "doubledBy": null
       }
@@ -2491,7 +2491,7 @@ export const SKILLS: Skill[] = [
         "ru": "Раннее вылупление",
         "en": "Premature Emergence",
         "energy": 2,
-        "text": "Выбранная кладка вылупляется сразу: появляется отряд огненных личинок."
+        "text": "Мгновенно активирует выбранную кладку яиц, из которой вылупляется отряд огненных личинок."
       }
     ]
   },
@@ -2506,19 +2506,19 @@ export const SKILLS: Skill[] = [
       {
         "level": "basic",
         "name": "Основы Причастия к Бездне",
-        "effect": "Победа даёт +1 к Причастию до предела 3. Утром Причастие уменьшается вдвое. Каждый уровень добавляет 2,5% временных существ до конца боя.",
+        "effect": "Герой получает +1 к Причастию при победе в бою (но не более 3). Каждое утро Причастие сокращается вдвое. +2,5% существ до конца боя за уровень Причастия.",
         "icon": "Faction/Abyssal_Communion/Basic_Abyssal_Communion.webp"
       },
       {
         "level": "advanced",
         "name": "Продвинутое Причастие к Бездне",
-        "effect": "Победа даёт +1 к Причастию до предела 4. Утром Причастие уменьшается вдвое. Каждый уровень добавляет 2,5% временных существ до конца боя.",
+        "effect": "Герой получает +1 к Причастию при победе в бою (но не более 4). Каждое утро Причастие сокращается вдвое. +2,5% существ до конца боя за уровень Причастия.",
         "icon": "Faction/Abyssal_Communion/Advanced_Abyssal_Communion.webp"
       },
       {
         "level": "expert",
         "name": "Экспертное Причастие к Бездне",
-        "effect": "Победа даёт +1 к Причастию до предела 5. Утром Причастие уменьшается вдвое. Каждый уровень добавляет 2,5% временных существ до конца боя.",
+        "effect": "Герой получает +1 к Причастию при победе в бою (но не более 5). Каждое утро Причастие сокращается вдвое. +2,5% существ до конца боя за уровень Причастия.",
         "icon": "Faction/Abyssal_Communion/Expert_Abyssal_Communion.webp"
       }
     ],
@@ -2528,7 +2528,7 @@ export const SKILLS: Skill[] = [
         "ru": "Наш настоящий дом",
         "en": "Our True Home",
         "level": "advanced",
-        "effect": "На родной земле войска Раскола наносят на 10% больше урона и получают на 10% меньше.",
+        "effect": "Дружественные существа Раскола наносят +10% и получают –10% урона на родной земле.",
         "icon": "Faction/Abyssal_Communion/Our_True_Home.webp",
         "doubledBy": null
       },
@@ -2537,7 +2537,7 @@ export const SKILLS: Skill[] = [
         "ru": "Постижимые пучины",
         "en": "Comprehensible Depths",
         "level": "advanced",
-        "effect": "Предел Причастия героя +1.",
+        "effect": "Максимальный уровень Причастия героя повышается на 1.",
         "icon": "Faction/Abyssal_Communion/Comprehensible_Depths.webp",
         "doubledBy": null
       },
@@ -2546,7 +2546,7 @@ export const SKILLS: Skill[] = [
         "ru": "Зов пустоты",
         "en": "Call of the Void",
         "level": "advanced",
-        "effect": "Утром, до снижения Причастия, герой восстанавливает по 2 маны за его уровень.",
+        "effect": "Каждое утро, до снижения уровня Причастия, восстанавливает 2 маны за уровень Причастия.",
         "icon": "Faction/Abyssal_Communion/Call_of_the_Void.webp",
         "doubledBy": null
       },
@@ -2555,7 +2555,7 @@ export const SKILLS: Skill[] = [
         "ru": "Чернолёд",
         "en": "Black Ice",
         "level": "expert",
-        "effect": "Враг тратит на заклинание ещё 1 ману за каждый уровень Причастия вашего героя.",
+        "effect": "Заклинания противника стоят +1 маны за уровень Причастия героя.",
         "icon": "Faction/Abyssal_Communion/Black_Ice.webp",
         "doubledBy": null
       },
@@ -2564,7 +2564,7 @@ export const SKILLS: Skill[] = [
         "ru": "Глубины Бездны",
         "en": "Abyssopelagial",
         "level": "expert",
-        "effect": "За победу герой получает ещё 1 уровень Причастия.",
+        "effect": "Уровень Причастия повышается ещё на 1 за каждую победу в бою.",
         "icon": "Faction/Abyssal_Communion/Abyssopelagial.webp",
         "doubledBy": null
       },
@@ -2573,7 +2573,7 @@ export const SKILLS: Skill[] = [
         "ru": "Звёздная Бездна",
         "en": "Celestial Abyss",
         "level": "expert",
-        "effect": "Каждый уровень Причастия добавляет ещё 0,5% временных существ до конца боя.",
+        "effect": "Ещё +0,5% существ до конца боя за уровень Причастия.",
         "icon": "Faction/Abyssal_Communion/Celestial_Abyss.webp",
         "doubledBy": null
       }
@@ -2590,19 +2590,19 @@ export const SKILLS: Skill[] = [
       {
         "level": "basic",
         "name": "Основы силы Триумвирата",
-        "effect": "Раз за раунд герой выбирает одну из трёх стоек и повышает связанную с ней характеристику на 2.",
+        "effect": "Раз за раунд позволяет герою выбрать одну из трёх боевых стоек. Каждая стойка даёт +2 к одной из характеристик героя.",
         "icon": "Faction/Triumvirates_Strength/Basic_Triumvirates_Strength.webp"
       },
       {
         "level": "advanced",
         "name": "Продвинутая сила Триумвирата",
-        "effect": "Раз за раунд герой выбирает одну из трёх стоек и повышает связанную с ней характеристику на 4.",
+        "effect": "Раз за раунд позволяет герою выбрать одну из трёх боевых стоек. Каждая стойка даёт +4 к одной из характеристик героя.",
         "icon": "Faction/Triumvirates_Strength/Advanced_Triumvirates_Strength.webp"
       },
       {
         "level": "expert",
         "name": "Экспертная сила Триумвирата",
-        "effect": "Раз за раунд герой выбирает одну из трёх стоек и повышает связанную с ней характеристику на 6.",
+        "effect": "Раз за раунд позволяет герою выбрать одну из трёх боевых стоек. Каждая стойка даёт +6 к одной из характеристик героя.",
         "icon": "Faction/Triumvirates_Strength/Expert_Triumvirates_Strength.webp"
       }
     ],
@@ -2612,7 +2612,7 @@ export const SKILLS: Skill[] = [
         "ru": "Подземные пути",
         "en": "Underground Passages",
         "level": "advanced",
-        "effect": "На родной земле войска Подземелья наносят на 10% больше урона и получают на 10% меньше.",
+        "effect": "Дружественные существа Подземелья наносят +10% и получают –10% урона на родной земле.",
         "icon": "Faction/Triumvirates_Strength/Underground_Passages.webp",
         "doubledBy": null
       },
@@ -2621,7 +2621,7 @@ export const SKILLS: Skill[] = [
         "ru": "Альварский опыт",
         "en": "Alvarian Expertise",
         "level": "advanced",
-        "effect": "Пока стойка активна, у вражеского героя частично снижается соответствующая характеристика.",
+        "effect": "Когда герой выбирает боевую стойку, он также частично снижает соответствующую характеристику героя противника на время действия стойки.",
         "icon": "Faction/Triumvirates_Strength/Alvarian_Expertise.webp",
         "doubledBy": null
       },
@@ -2630,7 +2630,7 @@ export const SKILLS: Skill[] = [
         "ru": "Подземные источники маны",
         "en": "Underground Mana Pools",
         "level": "advanced",
-        "effect": "При смене или выборе стойки герой получает 3 единицы временной маны.",
+        "effect": "Получает временную ману при выборе боевой стойки: +3.",
         "icon": "Faction/Triumvirates_Strength/Underground_Mana_Pools.webp",
         "doubledBy": null
       },
@@ -2639,7 +2639,7 @@ export const SKILLS: Skill[] = [
         "ru": "Мастер на все руки",
         "en": "Jack of All Trades",
         "level": "expert",
-        "effect": "Выбор стойки повышает связанную с ней характеристику героя на 5% до конца сражения.",
+        "effect": "Когда герой выбирает боевую стойку, он повышает соответствующую характеристику на 5% до конца боя.",
         "icon": "Faction/Triumvirates_Strength/Jack_of_All_Trades.webp",
         "doubledBy": null
       },
@@ -2648,7 +2648,7 @@ export const SKILLS: Skill[] = [
         "ru": "Состояние потока",
         "en": "Flow",
         "level": "expert",
-        "effect": "Каждый выбор стойки приносит 1 заряд концентрации.",
+        "effect": "Генерирует заряды концентрации при выборе боевой стойки: 1.",
         "icon": "Faction/Triumvirates_Strength/Flow.webp",
         "doubledBy": null
       },
@@ -2657,7 +2657,7 @@ export const SKILLS: Skill[] = [
         "ru": "Оппортунисты",
         "en": "Opportunists",
         "level": "expert",
-        "effect": "Инициатива ваших отрядов +1.",
+        "effect": "+1 к инициативе дружественных существ.",
         "icon": "Faction/Triumvirates_Strength/Opportunists.webp",
         "doubledBy": null
       }
@@ -2667,19 +2667,19 @@ export const SKILLS: Skill[] = [
         "ru": "Стойка дракона",
         "en": "Dragon Stance",
         "energy": null,
-        "text": "Сила магии героя +2/4/6, пока стойка активна."
+        "text": "+2/4/6 к силе магии героя. Одновременно может быть активна только одна боевая стойка."
       },
       {
         "ru": "Стойка эльфа",
         "en": "Dark Elf Stance",
         "energy": null,
-        "text": "Защита героя +2/4/6, пока стойка активна."
+        "text": "+2/4/6 к защите героя. Одновременно может быть активна только одна боевая стойка."
       },
       {
         "ru": "Стойка минотавра",
         "en": "Minotaur Stance",
         "energy": null,
-        "text": "Атака героя +2/4/6, пока стойка активна."
+        "text": "+2/4/6 к атаке героя. Одновременно может быть активна только одна боевая стойка."
       }
     ]
   }
