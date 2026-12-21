@@ -33,7 +33,7 @@ describe('английские тексты: заклинания', () => {
 
   test('срок «Duration: 1 + 1 per every 4 SP rounds» — числом раундов', () => {
     const parts = spells.parseSpellText('Duration: 1 + 1 per every 4 SP rounds.', 9)
-    expect(parts.find((part) => part.kind === 'computed')).toMatchObject({ value: '3' })
+    expect(parts.find((part) => part.kind === 'computed')).toMatchObject({ value: '3 rounds' })
   })
 
   test('дробь — через точку: 15% + 0.5% × SP при SP 11 — 20.5%', () => {

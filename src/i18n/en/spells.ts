@@ -1,48 +1,52 @@
-/** Раздел «Заклинания». Тексты самих заклинаний — в данных, src/data/spells.ts. */
+/** Раздел «Заклинания». Тексты самих заклинаний — в данных, src/data/en/spells.ts. */
 export const spells = {
-  title: 'Заклинания',
-  /** «57 заклинаний» — формы для числа, см. shared/plural.ts */
-  count: { one: 'заклинание', few: 'заклинания', many: 'заклинаний' },
-  empty: 'Под эти фильтры не подходит ни одно заклинание.',
+  title: 'Spells',
+  /** «57 spells» — формы для числа, см. shared/plural.ts (по-английски few = many) */
+  count: { one: 'spell', few: 'spells', many: 'spells' },
+  empty: 'No spell matches these filters.',
 
   // Фильтры
-  school: 'Школа',
-  rank: 'Ранг',
-  use: 'Применение',
+  school: 'School',
+  rank: 'Tier',
+  use: 'Use',
   uses: {
-    all: 'Все',
-    combat: 'Боевые',
-    adventure: 'Походные',
+    all: 'All',
+    combat: 'Battle',
+    adventure: 'Global Map',
   },
 
   // Список
-  columns: { spell: 'Заклинание', rank: 'Ранг', mana: 'Мана' },
+  columns: { spell: 'Spell', rank: 'Tier', mana: 'Mana' },
   /** ✦ у названия */
-  hasMasterful: 'Есть искусная версия',
-  adventureTag: 'поход',
+  hasMasterful: 'Has a masterful version',
+  adventureTag: 'map',
 
   // Карточка
-  prev: 'Предыдущее заклинание',
-  next: 'Следующее заклинание',
-  rankTag: 'ранг {rank}',
-  combat: 'боевое',
-  adventure: 'походное',
-  mana: 'мана',
-  power: 'Сила магии героя',
-  powerUsed: 'Числа ниже посчитаны для этой силы магии',
-  powerUnused: 'От силы магии это заклинание не зависит',
-  /** расшифровка сокращения «СМ» в тексте */
-  powerAbbr: 'сила магии героя',
-  action: 'Действие',
-  level1: 'Уровень 1',
-  upgrades: 'Улучшения',
-  upgradesNote: '— изменения к предыдущему уровню',
-  /** «2 ур.» перед изменением уровня */
-  level: '{level} ур.',
-  masterful: '✦ Искусная версия',
+  prev: 'Previous spell',
+  next: 'Next spell',
+  rankTag: 'tier {rank}',
+  combat: 'battle',
+  adventure: 'global map',
+  mana: 'mana',
+  power: 'Hero’s Spell Power',
+  powerUsed: 'The numbers below are calculated for this Spell Power',
+  powerUnused: 'This spell does not depend on Spell Power',
+  /** расшифровка сокращения «SP» в тексте */
+  powerAbbr: 'hero’s Spell Power',
+  action: 'Effect',
+  level1: 'Level 1',
+  upgrades: 'Upgrades',
+  upgradesNote: '— changes from the previous level',
+  /** «Lvl 2» перед изменением уровня */
+  level: 'Lvl {level}',
+  masterful: '✦ Masterful version',
   /** подпись над героями с искусной версией — форма по их числу, см. shared/plural.ts */
-  masterfulHeroes: { one: 'Владеет герой', few: 'Владеют герои', many: 'Владеют герои' },
-  heroLevel: 'Чтобы изучить заклинание, герой должен быть как минимум {level}-го уровня.',
-  notes: 'СМ — сила магии героя. Мана — без улучшений и бонусов героя.',
-  hint: '↑ ↓ — соседние заклинания.',
+  masterfulHeroes: {
+    one: 'Known by the hero',
+    few: 'Known by the heroes',
+    many: 'Known by the heroes',
+  },
+  heroLevel: 'The hero must be at least level {level} to learn this spell.',
+  notes: 'SP — hero’s Spell Power. Mana — without upgrades and hero bonuses.',
+  hint: '↑ ↓ — neighboring spells.',
 }

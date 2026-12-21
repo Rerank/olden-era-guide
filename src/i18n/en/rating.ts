@@ -3,159 +3,160 @@
  */
 export const rating = {
   // Рейтинг существ
-  title: 'Рейтинг существ',
+  title: 'Creature rating',
   lead:
-    'Сравнивает существ одного ранга — по здоровью, атаке, защите и урону, поштучно или отрядами ' +
-    'недельного прироста. Скорость, инициатива и уникальные способности не учитываются.',
+    'Compares creatures of one tier — by HP, Attack, Defense and Damage, one by one or as stacks ' +
+    'of weekly growth. Speed, Initiative and unique abilities are not taken into account.',
   /**
    * Пояснения под «Подробнее»; термины в начале первых трёх строк — damageIndex,
    * hardinessIndex, powerIndex
    */
   notes: {
     damage:
-      'средний урон × K(атака − защита противника). Сколько урона одно существо наносит противнику.',
+      'average damage × K(attack − opponent’s defense). How much damage one creature deals to the opponent.',
     hardiness:
-      'здоровье × K(защита − атака противника). Сколько урона противника нужно, чтобы убить одно существо.',
+      'HP × K(defense − opponent’s attack). How much of the opponent’s damage it takes to kill one creature.',
     power:
-      '√(индекс урона × индекс живучести). Баланс удара и прочности: живучее существо без урона ' +
-      'никого не победит, поэтому индексы перемножаются, а не складываются.',
+      '√(damage index × hardiness index). The balance of offense and toughness: a durable creature without damage ' +
+      'defeats no one, so the indices are multiplied, not added.',
     /** K — тот же множитель, что в калькуляторе: domain/damage.ts; 18 существ ранга — см. notePool */
     opponent:
-      'Противник — среднее существо ранга: средние атака и защита всех 18 его существ. ' +
-      'По умолчанию это ранг самого существа, другой можно выбрать в фильтрах. ' +
-      'K — множитель от разницы атаки и защиты, как в калькуляторе урона: первое очко разницы ' +
-      'даёт +4%, каждое следующее — на 0,04% меньше. Поэтому от противника зависит, кто сильнее: ' +
-      'против слабых целей атака ценится меньше, чем против равных.',
+      'The opponent is the average creature of a tier: the average Attack and Defense of all 18 of its creatures. ' +
+      'By default it is the creature’s own tier; another one can be chosen in the filters. ' +
+      'K is the multiplier from the difference between Attack and Defense, as in the damage calculator: the first point ' +
+      'of difference gives +4%, each next one 0.04% less. That is why who is stronger depends on the opponent: ' +
+      'against weak targets Attack is worth less than against equal ones.',
     growth:
-      'С приростом сравниваются не отдельные существа, а отряды из базового недельного прироста: ' +
-      'индекс умножается на прирост.',
+      'With growth, the comparison is not between single creatures but between stacks of base weekly growth: ' +
+      'the index is multiplied by the growth.',
   },
-  category: 'Категория рейтинга',
+  category: 'Rating category',
   /**
    * Категории рейтинга: карточка выбора, заголовок таблицы и подпись
    * в шапке сводки — поштучно и за неделю
    */
   categories: {
     damage: {
-      title: 'Урон',
-      // «с учётом атаки» — чтобы категорию не путали с характеристикой «Урон»
-      desc: 'Сколько урона наносят существа с учётом атаки',
-      table: 'Рейтинг по потенциалу урона',
-      tableWeekly: 'Рейтинг по урону за неделю',
-      summary: 'урон',
-      summaryWeekly: 'урон за неделю',
+      title: 'Damage',
+      // «with Attack» — чтобы категорию не путали с характеристикой «Damage»
+      desc: 'How much damage creatures deal, Attack included',
+      table: 'Rating by damage potential',
+      tableWeekly: 'Rating by weekly damage',
+      summary: 'damage',
+      summaryWeekly: 'weekly damage',
     },
     hardiness: {
-      title: 'Живучесть',
-      desc: 'Сколько урона выдерживают существа с учётом защиты',
-      table: 'Рейтинг по потенциалу живучести',
-      tableWeekly: 'Рейтинг по живучести за неделю',
-      summary: 'живучесть',
-      summaryWeekly: 'живучесть за неделю',
+      title: 'Hardiness',
+      desc: 'How much damage creatures withstand, Defense included',
+      table: 'Rating by hardiness potential',
+      tableWeekly: 'Rating by weekly hardiness',
+      summary: 'hardiness',
+      summaryWeekly: 'weekly hardiness',
     },
     power: {
-      title: 'Мощность',
-      desc: 'Урон и живучесть вместе',
-      table: 'Рейтинг по мощности',
-      tableWeekly: 'Рейтинг по мощности за неделю',
-      summary: 'мощность',
-      summaryWeekly: 'мощность за неделю',
+      title: 'Power',
+      desc: 'Damage and hardiness together',
+      table: 'Rating by power',
+      tableWeekly: 'Rating by weekly power',
+      summary: 'power',
+      summaryWeekly: 'weekly power',
     },
   },
 
   // Фильтры рейтинга
-  filters: 'Фильтры',
-  /** подпись фильтра и строки таблицы: «Ранг III» */
-  tier: 'Ранг',
-  faction: 'Фракция',
+  filters: 'Filters',
+  /** подпись фильтра и строки таблицы: «Tier III» */
+  tier: 'Tier',
+  faction: 'Faction',
   /** фильтр по виду существ: базовые, улучшенные или все */
-  kind: 'Существа',
+  kind: 'Creatures',
   kinds: {
-    all: 'Все',
-    base: 'Базовые',
-    upgraded: 'Улучшенные',
+    all: 'All',
+    base: 'Base',
+    upgraded: 'Upgraded',
   },
   /** против кого считаются индексы: среднее существо своего ранга или одного из рангов */
-  opponent: 'Противник',
-  opponentOwn: 'Свой ранг',
-  weekly: 'Учитывать прирост',
-  weeklyHint: 'Сравниваются не отдельные существа, а отряды из базового недельного прироста',
+  opponent: 'Opponent',
+  opponentOwn: 'Own tier',
+  weekly: 'Include growth',
+  weeklyHint: 'Compares stacks of base weekly growth instead of single creatures',
 
   // Таблица рейтинга
   columns: {
-    place: '№',
-    name: 'Существо',
-    faction: 'Фракция',
-    growth: 'Прирост',
-    value: 'Индекс',
-    valueWeekly: 'За неделю',
-    share: '% от лидера',
-    solo: 'Поштучно',
+    place: '#',
+    name: 'Creature',
+    faction: 'Faction',
+    growth: 'Growth',
+    value: 'Index',
+    valueWeekly: 'Per week',
+    share: '% of leader',
+    solo: 'Single',
   },
   /**
    * Характеристики: заголовки столбцов — их набор делает прописными — и строка
-   * под именем на узком экране: «атк 6 · урон 4–6»
+   * под именем на узком экране: «atk 6 · dmg 4–6»
    */
   stats: {
-    attack: 'атк',
-    damage: 'урон',
-    hp: 'здор.',
-    defense: 'защ.',
+    attack: 'atk',
+    damage: 'dmg',
+    hp: 'hp',
+    defense: 'def',
   },
-  empty: 'Ничего не найдено. Ослабь фильтры.',
+  empty: 'Nothing found. Loosen the filters.',
   /**
    * Начало примечания под таблицей — среди кого считаются места: зависит
    * от фильтра «Существа». Числа охраняет тест в creatures.test.ts
    */
   notePool: {
-    all: 'Место и % от лидера считаются среди всех 18 существ ранга.',
-    base: 'Место и % от лидера считаются среди 6 базовых существ ранга, улучшенные не участвуют.',
+    all: 'Place and % of leader are counted among all 18 creatures of the tier.',
+    base: 'Place and % of leader are counted among the 6 base creatures of the tier; upgraded ones do not take part.',
     upgraded:
-      'Место и % от лидера считаются среди 12 улучшенных существ ранга, базовые не участвуют.',
+      'Place and % of leader are counted among the 12 upgraded creatures of the tier; base ones do not take part.',
   },
   note:
-    'Фильтры ранга и фракции их не меняют. Равный индекс — общее место, следующее пропускается. ' +
-    'Урон указан как в игре, в расчёте — среднее.',
+    'The tier and faction filters do not change them. An equal index means a shared place, and the next one is skipped. ' +
+    'Damage is shown as in the game; the calculation uses the average.',
   /** добавляется к note: против кого посчитано; {tier} — римская цифра */
   noteOpponent: {
-    own: 'Противник — среднее существо своего ранга.',
-    tier: 'Противник — среднее существо {tier} ранга: атака {attack}, защита {defense}.',
+    own: 'The opponent is the average creature of its own tier.',
+    tier: 'The opponent is the average tier {tier} creature: Attack {attack}, Defense {defense}.',
   },
   /** добавляется к note, когда учитывается прирост */
   noteWeekly:
-    'Прирост — базовый, без построек и бонусов; у улучшений тот же, что у базового существа. ' +
-    '«Поштучно» — место без учёта прироста: ▲ поднялось, ▼ опустилось.',
+    'Growth is the base one, without buildings or bonuses; upgrades have the same growth as the base creature. ' +
+    '“Single” is the place without growth: ▲ moved up, ▼ moved down.',
 
   // Сводка по фракциям
-  summaryTitle: 'Сводка по фракциям',
+  summaryTitle: 'Summary by faction',
   /**
    * Справа в шапке сводки, после него — категория и вид существ, если выбраны
-   * не все: «средний % от лидера · урон · базовые»
+   * не все: «average % of leader · damage · base»
    */
-  summaryAside: 'средний % от лидера',
+  summaryAside: 'average % of leader',
   summaryKinds: {
-    base: 'базовые',
-    upgraded: 'улучшенные',
+    base: 'base',
+    upgraded: 'upgraded',
   },
-  summaryAverage: 'Среднее',
+  summaryAverage: 'Average',
   /** пояснение под сводкой: что за числа в ячейках; за ним — пример из текущей сводки */
   summaryNote:
-    'Число — сколько в среднем набирают существа фракции от лидера своего ранга, в процентах.',
+    'The number is how much the faction’s creatures score on average relative to the leader of their tier, in percent.',
   /**
    * Пример под сводкой: откуда берутся 100% и как получилось число в ячейке.
    * I ранг, фракция — первая по сводке без лидера ранга; пересчитывается
-   * вместе со сводкой. {leaders} — «Фавн-мечница (Роща)»
+   * вместе со сводкой. {leaders} — «Faun Swordswoman (Grove)»
    */
-  summaryExampleLeader: 'Например, в {tier} ранге 100% — это лидер ранга, {leaders}.',
-  summaryExampleLeaders: 'Например, в {tier} ранге 100% — это лидеры ранга: {leaders}.',
-  /** {creatures} — «Паразит-опустошитель 60,0%, Паразит 53,1% и Паразит-смотритель 53,1%» */
-  summaryExample: 'У фракции {faction} здесь {creatures} — в среднем {share}.',
+  summaryExampleLeader: 'For example, in tier {tier} 100% is the tier leader, {leaders}.',
+  summaryExampleLeaders: 'For example, in tier {tier} 100% are the tier leaders: {leaders}.',
+  /** {creatures} — «Ravager 60.0%, Parasite 53.1% and Watcher 53.1%» */
+  summaryExample: 'The {faction} faction has {creatures} here — {share} on average.',
   /** то же, когда у фракции в ранге одно существо — при фильтре «Базовые» */
-  summaryExampleSingle: 'У фракции {faction} здесь {creatures} — это и есть число в ячейке.',
-  summaryExampleAverage: '«Среднее» — то же по всем рангам: {average}.',
+  summaryExampleSingle:
+    'The {faction} faction has {creatures} here — that is the number in the cell.',
+  summaryExampleAverage: '“Average” is the same across all tiers: {average}.',
   /** выбраны не все ранги — «Среднее» по показанным */
-  summaryExampleAverageSelected: '«Среднее» — то же по выбранным рангам: {average}.',
-  summaryBest: 'Жирным — лучшая фракция ранга.',
+  summaryExampleAverageSelected: '“Average” is the same across the selected tiers: {average}.',
+  summaryBest: 'Bold — the best faction of the tier.',
   /** выбраны не все фракции — лучшая и худшая среди показанных */
-  summaryBestSelected: 'Жирным — лучшая из выбранных фракций в ранге.',
+  summaryBestSelected: 'Bold — the best of the selected factions in the tier.',
 }

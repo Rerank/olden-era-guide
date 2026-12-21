@@ -1,102 +1,102 @@
-/** Раздел «Существа». Тексты свойств и способностей — в данных, src/data/creatureDetails.ts. */
+/** Раздел «Существа». Тексты свойств и способностей — в данных, src/data/en/creatureDetails.ts. */
 export const creatures = {
-  title: 'Существа',
-  /** «149 существ» — формы для числа, см. shared/plural.ts */
-  count: { one: 'существо', few: 'существа', many: 'существ' },
-  /** на плитке главной: «6 фракций и нейтралы» */
-  factions: '{count} фракций и нейтралы',
-  empty: 'Под эти фильтры не подходит ни одно существо.',
+  title: 'Creatures',
+  /** «149 creatures» — формы для числа, см. shared/plural.ts (по-английски few = many) */
+  count: { one: 'creature', few: 'creatures', many: 'creatures' },
+  /** на плитке главной: «6 factions and neutrals» */
+  factions: '{count} factions and neutrals',
+  empty: 'No creature matches these filters.',
 
   // Фильтры
-  faction: 'Фракция',
-  prop: 'Свойство',
-  tier: 'Ранг',
-  attack: 'Атака',
+  faction: 'Faction',
+  prop: 'Property',
+  tier: 'Tier',
+  attack: 'Attack',
   /** тип атаки — три группы, как их называет игра */
-  attackGroups: { melee: 'Ближний бой', ranged: 'Выстрел', reach: 'Атака на расстоянии' },
-  propCount: { one: 'свойство', few: 'свойства', many: 'свойств' },
-  propMenu: 'Фильтр по свойствам',
-  propSearch: 'Найти свойство',
-  propNone: 'Такого свойства нет',
-  propHint: 'Показаны существа хотя бы с одним из отмеченных свойств.',
-  propClear: 'Сбросить',
-  propDone: 'Готово',
+  attackGroups: { melee: 'Melee', ranged: 'Ranged', reach: 'Long Reach' },
+  propCount: { one: 'property', few: 'properties', many: 'properties' },
+  propMenu: 'Filter by properties',
+  propSearch: 'Find a property',
+  propNone: 'No such property',
+  propHint: 'Showing creatures with at least one of the checked properties.',
+  propClear: 'Reset',
+  propDone: 'Done',
   /** строка мини-карточки свойства */
-  propPreview: 'Свойство · {count} · нажмите — покажет всех',
-  /** подсказка после «все N существ ›»: «Полёт: 36 существ» */
+  propPreview: 'Property · {count} · click to show them all',
+  /** подсказка после «all N creatures ›»: «Flying: 36 creatures» */
   familyToast: '{family}: {count}',
 
   // Список
-  /** подгруппа: «III ранг» и справа прирост ранга фракции */
-  tierGroup: '{tier} ранг',
-  growth: '+{growth} в неделю',
+  /** подгруппа: «Tier III» и справа прирост ранга фракции */
+  tierGroup: 'Tier {tier}',
+  growth: '+{growth} per week',
 
   // Карточка
-  prev: 'Предыдущее существо',
-  next: 'Следующее существо',
-  base: 'базовое',
-  upgraded: 'улучшение',
+  prev: 'Previous creature',
+  next: 'Next creature',
+  base: 'base',
+  upgraded: 'upgrade',
   stats: {
-    attack: 'Атака',
-    defense: 'Защита',
-    damage: 'Урон',
-    hp: 'Здоровье',
-    initiative: 'Инициатива',
-    speed: 'Скорость',
+    attack: 'Attack',
+    defense: 'Defense',
+    damage: 'Damage',
+    hp: 'HP',
+    initiative: 'Initiative',
+    speed: 'Speed',
   },
-  morale: 'Боевой дух',
-  luck: 'Удача',
-  always: 'всегда',
-  range: 'от {min} до {max}',
+  morale: 'Morale',
+  luck: 'Luck',
+  always: 'always',
+  range: '{min} to {max}',
 
-  traits: 'Свойства',
-  traitKinds: { attack: 'атака', move: 'передвижение', type: 'тип существа' },
-  /** «все 36 существ ›» — фильтр списка по свойству */
-  who: 'все {count} ›',
-  /** ответный удар, когда он не обычный: «Ответный удар — выстрелом, полный урон.» */
-  counter: 'Ответный удар — {how}, {damage}.',
-  counterHow: { melee: 'в ближнем бою', ranged: 'выстрелом' },
+  traits: 'Properties',
+  traitKinds: { attack: 'attack', move: 'movement', type: 'creature type' },
+  /** «all 36 ›» — фильтр списка по свойству */
+  who: 'all {count} ›',
+  /** ответный удар, когда он не обычный: «Counterattack — with a shot, full damage.» */
+  counter: 'Counterattack — {how}, {damage}.',
+  counterHow: { melee: 'in melee', ranged: 'with a shot' },
   counterDamage: {
-    full: 'полный урон',
-    half: '−50% урона',
-    double: 'двойной урон',
-    other: 'урон ×{mult}',
+    full: 'full damage',
+    half: '−50% damage',
+    double: 'double damage',
+    other: 'damage ×{mult}',
   },
 
-  abilities: 'Способности',
-  passive: 'Пассивная способность',
-  energy: 'концентрация {count}',
-  cooldown: 'перезарядка {count}',
+  abilities: 'Abilities',
+  passive: 'Passive ability',
+  energy: 'focus {count}',
+  cooldown: 'cooldown {count}',
 
-  line: 'Линия улучшения',
-  lineNote: 'зелёным — что выросло после улучшения',
-  lineCreature: 'Существо',
+  line: 'Upgrade line',
+  lineNote: 'green — what grew after the upgrade',
+  lineCreature: 'Creature',
   /** столбцы таблицы: сокращение и полное название */
   lineColumns: {
-    attack: ['Атк', 'Атака'],
-    defense: ['Защ', 'Защита'],
-    damage: ['Урон', 'Урон'],
-    hp: ['Здор', 'Здоровье'],
-    initiative: ['Иниц', 'Инициатива'],
-    speed: ['Скор', 'Скорость'],
+    attack: ['Atk', 'Attack'],
+    defense: ['Def', 'Defense'],
+    damage: ['Dmg', 'Damage'],
+    hp: ['HP', 'HP'],
+    initiative: ['Init', 'Initiative'],
+    speed: ['Spd', 'Speed'],
   },
 
-  hire: 'Найм',
-  /** цена: «2400 золота и 2 драгоценных камня» — формы ресурса после числа */
+  hire: 'Hire',
+  /** цена: «2400 Gold and 2 Gems» — формы ресурса после числа */
   resources: {
-    gold: { one: 'золота', few: 'золота', many: 'золота' },
-    wood: { one: 'дерева', few: 'дерева', many: 'дерева' },
-    ore: { one: 'руды', few: 'руды', many: 'руды' },
-    mercury: { one: 'ртуть', few: 'ртути', many: 'ртути' },
-    dust: { one: 'алхимической пыли', few: 'алхимической пыли', many: 'алхимической пыли' },
-    crystals: { one: 'кристалл', few: 'кристалла', many: 'кристаллов' },
-    gemstones: { one: 'драгоценный камень', few: 'драгоценных камня', many: 'драгоценных камней' },
+    gold: { one: 'Gold', few: 'Gold', many: 'Gold' },
+    wood: { one: 'Wood', few: 'Wood', many: 'Wood' },
+    ore: { one: 'Ore', few: 'Ore', many: 'Ore' },
+    mercury: { one: 'Mercury', few: 'Mercury', many: 'Mercury' },
+    dust: { one: 'Alchemical Dust', few: 'Alchemical Dust', many: 'Alchemical Dust' },
+    crystals: { one: 'Crystal', few: 'Crystals', many: 'Crystals' },
+    gemstones: { one: 'Gem', few: 'Gems', many: 'Gems' },
   },
-  and: 'и',
-  /** «прирост +4 в неделю» — число между словами моноширинным */
-  hireGrowth: { before: 'прирост', after: 'в неделю' },
-  notHired: 'в городе не нанимается',
+  and: 'and',
+  /** «growth +4 per week» — число между словами моноширинным */
+  hireGrowth: { before: 'growth', after: 'per week' },
+  notHired: 'not hired in a town',
 
-  heroes: 'Специализация героев',
-  hint: '↑ ↓ — соседние существа.',
+  heroes: 'Heroes with this specialty',
+  hint: '↑ ↓ — neighboring creatures.',
 }

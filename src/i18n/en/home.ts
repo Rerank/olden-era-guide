@@ -1,9 +1,9 @@
 /** Главная: заголовок и плитки разделов и инструментов. */
 export const home = {
-  title: 'Справочник по игре',
-  /** «57 заклинаний · 5 школ» — формы для числа, см. shared/plural.ts */
+  title: 'Game reference',
+  /** «57 spells · 5 schools» — формы для числа, см. shared/plural.ts */
   counts: {
-    schools: { one: 'школа', few: 'школы', many: 'школ' },
+    schools: { one: 'school', few: 'schools', many: 'schools' },
   },
 
   /**
@@ -12,48 +12,48 @@ export const home = {
    */
   tiles: {
     creatures: {
-      name: 'Существа',
-      text: 'Характеристики, свойства, способности и линии улучшения',
+      name: 'Creatures',
+      text: 'Stats, properties, abilities and upgrade lines',
     },
     heroes: {
-      name: 'Герои',
-      text: 'Специализации, стартовые навыки, магия и армия',
+      name: 'Heroes',
+      text: 'Specializations, starting skills, magic and army',
     },
     skills: {
-      name: 'Навыки',
-      text: 'Уровни навыков и поднавыки на выбор',
+      name: 'Skills',
+      text: 'Skill levels and subskills to choose from',
     },
     classes: {
-      name: 'Элитные классы',
-      text: 'Таланты и пары талантов, которые открывают класс',
+      name: 'Elite Classes',
+      text: 'Talents and the talent pairs that unlock a class',
     },
     spells: {
-      name: 'Заклинания',
-      text: 'Действие с учётом силы магии и улучшения по уровням',
+      name: 'Spells',
+      text: 'Effects with Spell Power taken into account and upgrades by level',
     },
     laws: {
-      name: 'Законы',
-      text: 'Дерево законов фракции и планировщик печатей',
+      name: 'Laws',
+      text: 'Faction law tree and a Law Point planner',
     },
     artifacts: {
-      name: 'Артефакты',
-      text: 'Эффекты, улучшения и бонусы наборов',
+      name: 'Artifacts',
+      text: 'Effects, upgrades and set bonuses',
     },
     calculator: {
-      name: 'Калькулятор урона',
-      text: 'Чем закончится обмен ударами двух отрядов: урон, потери и ответный удар',
+      name: 'Damage calculator',
+      text: 'How an exchange of blows between two stacks ends: damage, losses and retaliation',
     },
     army: {
-      name: 'Сравнение армий',
-      text: 'Каждая армия — в нескольких итоговых числах: какая сильнее',
+      name: 'Army comparison',
+      text: 'Each army in a few summary numbers: which one is stronger',
     },
     rating: {
-      name: 'Рейтинг существ',
-      text: 'Существа одного ранга поштучно и отрядами недельного прироста',
+      name: 'Creature rating',
+      text: 'Creatures of one tier, one by one and as stacks of weekly growth',
     },
     buildings: {
-      name: 'Планировщик построек',
-      text: 'Сколько ресурсов и дней уйдёт на постройки в ваших городах — и успеете ли к концу недели',
+      name: 'Building planner',
+      text: 'How many resources and days your towns’ buildings will take — and whether you’ll make it by the end of the week',
     },
   },
 }

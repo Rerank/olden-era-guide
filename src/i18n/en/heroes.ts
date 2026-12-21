@@ -1,39 +1,39 @@
-/** Раздел «Герои». Тексты специализаций — в данных, src/data/heroes.ts. */
+/** Раздел «Герои». Тексты специализаций — в данных, src/data/en/heroes.ts. */
 export const heroes = {
-  title: 'Герои',
-  /** «108 героев» — формы для числа, см. shared/plural.ts */
-  count: { one: 'герой', few: 'героя', many: 'героев' },
-  specCount: { one: 'специализация', few: 'специализации', many: 'специализаций' },
-  empty: 'Под эти фильтры не подходит ни один герой.',
+  title: 'Heroes',
+  /** «108 heroes» — формы для числа, см. shared/plural.ts (по-английски few = many) */
+  count: { one: 'hero', few: 'heroes', many: 'heroes' },
+  specCount: { one: 'specialization', few: 'specializations', many: 'specializations' },
+  empty: 'No hero matches these filters.',
 
   // Фильтры
-  faction: 'Фракция',
-  type: 'Тип',
-  spec: 'Специализация',
-  /** тип героя: в карточке — «воин», в фильтре и подгруппе списка — «Воины» */
+  faction: 'Faction',
+  type: 'Type',
+  spec: 'Specialization',
+  /** тип героя: в карточке — «warrior», в фильтре и подгруппе списка — «Warriors» */
   types: {
-    might: { name: 'воин', plural: 'Воины' },
-    magic: { name: 'маг', plural: 'Маги' },
+    might: { name: 'warrior', plural: 'Warriors' },
+    magic: { name: 'mage', plural: 'Mages' },
   },
 
   // Карточка
-  prev: 'Предыдущий герой',
-  next: 'Следующий герой',
+  prev: 'Previous hero',
+  next: 'Next hero',
   /** атака, защита, сила магии, знания — в порядке данных */
-  stats: ['Атака', 'Защита', 'Сила магии', 'Знания'],
-  specTitle: 'Специализация',
-  growth: 'Рост с уровнем героя',
-  /** существо специализации: «существо III ранга» */
-  creatureTier: 'существо {tier} ранга',
-  sameSpec: 'Та же специализация',
-  start: 'Стартовые навыки и магия',
+  stats: ['Attack', 'Defense', 'Spell Power', 'Knowledge'],
+  specTitle: 'Specialization',
+  growth: 'Growth with hero level',
+  /** существо специализации: «tier III creature» */
+  creatureTier: 'tier {tier} creature',
+  sameSpec: 'Same specialization',
+  start: 'Starting skills and magic',
   /** уровень стартового навыка — строчными, см. t.skills.levels */
-  factionSkill: 'фракционный',
-  spell: 'заклинание',
-  masterful: '✦ искусное',
+  factionSkill: 'faction',
+  spell: 'spell',
+  masterful: '✦ masterful',
   /** элитные классы, доступные герою по фракции и типу */
-  eliteClasses: 'Элитные классы',
-  army: 'Стартовая армия',
-  armyNote: '— численность каждого отряда',
-  hint: '↑ ↓ — соседние герои.',
+  eliteClasses: 'Elite Classes',
+  army: 'Starting army',
+  armyNote: '— units in each stack',
+  hint: '↑ ↓ — neighboring heroes.',
 }

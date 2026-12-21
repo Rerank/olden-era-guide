@@ -1,13 +1,13 @@
 /** Общее для разделов справочника: фильтры, список, карточка. */
 export const wiki = {
-  filters: 'Фильтры',
-  resetFilters: 'Сбросить фильтры',
-  /** число в списке под фильтрами: «12 из 57» */
-  filtered: '{shown} из {total}',
+  filters: 'Filters',
+  resetFilters: 'Reset filters',
+  /** число в списке под фильтрами: «12 of 57» */
+  filtered: '{shown} of {total}',
 
   /** полоса карточки */
-  back: '‹ К списку',
-  position: '{index} из {total}',
+  back: '‹ Back to list',
+  position: '{index} of {total}',
   /** выбранный объект фильтры прячут — места в списке у него нет */
-  outside: 'вне фильтров',
+  outside: 'hidden by filters',
 }

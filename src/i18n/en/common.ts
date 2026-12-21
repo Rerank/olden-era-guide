@@ -7,89 +7,88 @@ export const common = {
 
   /**
    * Экраны: подпись в навигации и заголовок вкладки браузера. Ключи — Screen
-   * из app/routes.ts. Заголовки читает и сборка: у копии index.html
-   * для каждого экрана — свой, см. vite.config.ts. Заголовок главной
-   * повторён в index.html.
+   * из app/routes.ts. Заголовки копий index.html сборка берёт из русского
+   * словаря; английский заголовок ставит сама страница при загрузке.
    */
   screens: {
     home: {
-      nav: 'Главная',
-      documentTitle: 'Справочник по игре — HoMM: Olden Era',
+      nav: 'Home',
+      documentTitle: 'Game reference — HoMM: Olden Era',
     },
     creatures: {
-      nav: 'Существа',
-      documentTitle: 'Существа — справочник HoMM: Olden Era',
+      nav: 'Creatures',
+      documentTitle: 'Creatures — HoMM: Olden Era reference',
     },
     heroes: {
-      nav: 'Герои',
-      documentTitle: 'Герои — справочник HoMM: Olden Era',
+      nav: 'Heroes',
+      documentTitle: 'Heroes — HoMM: Olden Era reference',
     },
     skills: {
-      nav: 'Навыки',
-      documentTitle: 'Навыки — справочник HoMM: Olden Era',
+      nav: 'Skills',
+      documentTitle: 'Skills — HoMM: Olden Era reference',
     },
     classes: {
-      nav: 'Элитные классы',
-      documentTitle: 'Элитные классы и таланты — справочник HoMM: Olden Era',
+      nav: 'Elite Classes',
+      documentTitle: 'Elite Classes and talents — HoMM: Olden Era reference',
     },
     spells: {
-      nav: 'Заклинания',
-      documentTitle: 'Заклинания — справочник HoMM: Olden Era',
+      nav: 'Spells',
+      documentTitle: 'Spells — HoMM: Olden Era reference',
     },
     laws: {
-      nav: 'Законы',
-      documentTitle: 'Законы — справочник HoMM: Olden Era',
+      nav: 'Laws',
+      documentTitle: 'Laws — HoMM: Olden Era reference',
     },
     artifacts: {
-      nav: 'Артефакты',
-      documentTitle: 'Артефакты — справочник HoMM: Olden Era',
+      nav: 'Artifacts',
+      documentTitle: 'Artifacts — HoMM: Olden Era reference',
     },
     calculator: {
-      nav: 'Калькулятор',
-      documentTitle: 'Калькулятор входящего урона — HoMM: Olden Era',
+      nav: 'Calculator',
+      documentTitle: 'Incoming damage calculator — HoMM: Olden Era',
     },
     army: {
-      nav: 'Армии',
-      documentTitle: 'Сравнение армий — HoMM: Olden Era',
+      nav: 'Armies',
+      documentTitle: 'Army comparison — HoMM: Olden Era',
     },
     rating: {
-      nav: 'Рейтинг',
-      documentTitle: 'Рейтинг существ — HoMM: Olden Era',
+      nav: 'Rating',
+      documentTitle: 'Creature rating — HoMM: Olden Era',
     },
     buildings: {
-      nav: 'Постройки',
-      documentTitle: 'Планировщик построек — HoMM: Olden Era',
+      nav: 'Buildings',
+      documentTitle: 'Building planner — HoMM: Olden Era',
     },
   },
-  nav: 'Разделы',
+  nav: 'Sections',
   /** title у названия игры в шапке: оно ведёт на главную */
-  toHome: 'На главную справочника',
-  /** переключатель языка интерфейса в шапке; английского пока нет */
-  language: 'Язык интерфейса',
+  toHome: 'To the reference home page',
+  /** переключатель языка интерфейса в шапке */
+  language: 'Interface language',
   languages: { ru: 'Русский', en: 'English' },
-  languageSoon: 'Английский язык появится позже',
+  languageSoon: 'English is coming later',
   /** группы пунктов в шапке сайта — ключи ScreenGroup из app/routes.ts */
   screenGroups: {
-    reference: 'Справочник',
-    tools: 'Инструменты',
+    reference: 'Reference',
+    tools: 'Tools',
   },
-  more: 'Подробнее',
+  more: 'Details',
   /** кнопка фильтра, снимающая выбор */
-  all: 'Все',
+  all: 'All',
   /** цифра в поиске ищет по рангу — подсказка об этом прямо в поле */
-  templateSearch: 'Имя или ранг (1–8)',
-  decrease: 'уменьшить',
-  increase: 'увеличить',
-  close: 'Закрыть',
-  nothingFound: 'Ничего не найдено',
+  templateSearch: 'Name or tier (1–8)',
+  decrease: 'decrease',
+  increase: 'increase',
+  close: 'Close',
+  nothingFound: 'Nothing found',
 
   // Результаты
-  resultTitle: 'Итог',
+  resultTitle: 'Result',
 
-  // Куски строки расшифровки: «10 шт × 7–9 урона × … · увел. исх. 25%»
-  pcs: 'шт',
-  damageIndex: 'Индекс урона',
-  hardinessIndex: 'Индекс живучести',
-  powerIndex: 'Индекс мощности',
-  and: 'и',
+  // Куски строки расшифровки: «10 units × 7–9 damage × … · out. +25%»
+  pcs: 'units',
+  damageIndex: 'Damage index',
+  hardinessIndex: 'Hardiness index',
+  powerIndex: 'Power index',
+  and: 'and',
 }

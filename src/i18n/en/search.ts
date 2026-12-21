@@ -1,56 +1,56 @@
 /** Поиск по справочнику: поле в шапке, крупное поле на главной и результаты. */
 export const search = {
-  label: 'Поиск по справочнику',
-  placeholder: 'Поиск по справочнику',
+  label: 'Search the reference',
+  placeholder: 'Search the reference',
   /** крупное поле на главной — подсказывает, что можно искать */
-  heroPlaceholder: 'Существо, герой, заклинание, артефакт…',
+  heroPlaceholder: 'Creature, hero, spell, artifact…',
   /** подсказка о сочетании клавиш внутри поля */
   shortcut: 'Ctrl K',
   /** лупа в шапке на узком экране: поле спрятано, она открывает поиск на весь экран */
-  open: 'Поиск',
-  cancel: 'Отмена',
-  results: 'Результаты поиска',
+  open: 'Search',
+  cancel: 'Cancel',
+  results: 'Search results',
   /** подсказка, пока ничего не набрано; ↑ ↓ и Enter — клавишами */
-  hint: 'Ищет по всему справочнику: по названиям, а ниже — по описаниям. Попробуйте «дракон», «счетовод» или «воскреш».',
-  keys: { choose: '— выбор,', open: '— открыть.' },
-  nothing: 'Ничего не нашлось',
-  /** заголовок группы совпадений по описаниям: «В описаниях · 12» */
-  inText: 'В описаниях',
-  more: 'и ещё {count} — уточните запрос',
+  hint: 'Searches the whole reference: names first, then descriptions. Try “dragon”, “Necromancy” or “revive”.',
+  keys: { choose: '— select,', open: '— open.' },
+  nothing: 'Nothing found',
+  /** заголовок группы совпадений по описаниям: «In descriptions · 12» */
+  inText: 'In descriptions',
+  more: 'and {count} more — refine your search',
 
   /** группы совпадений по названию — ключи SearchType из shared/search/search.ts */
   groups: {
-    creature: 'Существа',
-    prop: 'Свойства существ',
-    hero: 'Герои',
-    skill: 'Навыки',
-    subskill: 'Поднавыки',
-    eliteClass: 'Элитные классы',
-    talent: 'Таланты',
-    spell: 'Заклинания',
-    law: 'Законы',
-    artifact: 'Артефакты',
-    set: 'Наборы',
+    creature: 'Creatures',
+    prop: 'Creature properties',
+    hero: 'Heroes',
+    skill: 'Skills',
+    subskill: 'Subskills',
+    eliteClass: 'Elite Classes',
+    talent: 'Talents',
+    spell: 'Spells',
+    law: 'Laws',
+    artifact: 'Artifacts',
+    set: 'Sets',
   },
   /** строка под названием */
   meta: {
-    spell: 'Заклинание · ранг {rank} · {mana} маны',
-    /** «Храм · III ранг · выстрел» */
-    creature: '{faction} · {tier} ранг · {attack}',
-    /** «Свойство · 36 существ» */
-    prop: 'Свойство · {count}',
-    /** «Храм · воин · Путник» */
+    spell: 'Spell · tier {rank} · {mana} mana',
+    /** «Temple · tier III · ranged» */
+    creature: '{faction} · tier {tier} · {attack}',
+    /** «Property · 36 creatures» */
+    prop: 'Property · {count}',
+    /** «Temple · warrior · Wayfarer» */
     hero: '{faction} · {type} · {spec}',
-    /** «Закон Храма · ранг I · фракция» */
-    law: 'Закон {faction} · ранг {rank} · {category}',
-    lawCategories: { faction: 'фракция', army: 'армия' },
-    /** «Элитный класс · Храм · только для воинов» */
-    eliteClass: 'Элитный класс · {faction} · {type}',
-    /** «Талант · нужен для 3 классов» */
-    talent: 'Талант · нужен для {classes}',
-    /** «Редкий · шлем» */
+    /** «Temple law · tier I · faction» */
+    law: '{faction} law · tier {rank} · {category}',
+    lawCategories: { faction: 'faction', army: 'army' },
+    /** «Elite Class · Temple · warriors only» */
+    eliteClass: 'Elite Class · {faction} · {type}',
+    /** «Talent · needed for 3 classes» */
+    talent: 'Talent · needed for {classes}',
+    /** «Rare · head» */
     artifact: '{rarity} · {slot}',
   },
-  /** название набора в результатах: «Набор «Доспехи титана»» */
-  set: 'Набор «{name}»',
+  /** название набора в результатах: «Set “Titan’s Armor”» */
+  set: 'Set “{name}”',
 }

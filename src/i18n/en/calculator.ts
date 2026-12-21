@@ -3,9 +3,9 @@
  */
 export const calculator = {
   // Шапка калькулятора
-  title: 'Калькулятор входящего урона',
+  title: 'Incoming damage calculator',
   /** слагаемые разделены « × »: по нему шапка разбивает формулу для переноса строк */
-  headerFormula: 'урон = кол-во × урон × K(ATK − DEF) × (100% + исх − вх) × (100% − штраф)',
+  headerFormula: 'damage = count × damage × K(ATK − DEF) × (100% + out − in) × (100% − penalty)',
   /**
    * Пояснения под «Подробнее»; термины в начале строк — K из формулы
    * и подписи полей outgoing и incoming
@@ -13,83 +13,84 @@ export const calculator = {
   formulaNotes: {
     /** множитель атаки/защиты; опорные значения посчитаны по domain/damage.ts */
     multiplier:
-      'множитель от разницы атаки и защиты с бонусами героев. Первое очко разницы даёт +4% ' +
-      'к урону, каждое следующее — на 0,04% меньше, а после разницы 100 рост прекращается. ' +
-      'Если атака выше защиты, урон умножается на K, если ниже — делится: разница ±10 даёт ' +
-      '×1,38 и ×0,72, ±20 — ×1,72 и ×0,58. Одинаковые бонусы обоих героев друг друга гасят.',
-    outgoing: 'бонус к урону в процентах того, кто бьёт (навыки, заклинания, артефакты).',
-    incoming: 'уменьшение входящего урона в процентах, аналогично предыдущему.',
-    where: 'Оба задаются в блоке «Дополнительно» у каждой стороны.',
-    floor: 'Вместе они срезают урон не больше чем на 90%, а штраф применяется уже поверх.',
+      'the multiplier from the difference between Attack and Defense, hero bonuses included. The first point of difference ' +
+      'gives +4% damage, each next one 0.04% less, and growth stops after a difference of 100. ' +
+      'If Attack is higher than Defense, damage is multiplied by K; if lower, divided: a difference of ±10 gives ' +
+      '×1.38 and ×0.72, ±20 — ×1.72 and ×0.58. Equal bonuses of both heroes cancel each other out.',
+    outgoing: 'the damage bonus in percent of the one who strikes (skills, spells, artifacts).',
+    incoming: 'the reduction of incoming damage in percent, same as above.',
+    where: 'Both are set in the “Additional” block of each side.',
+    floor: 'Together they cut damage by no more than 90%, and the penalty applies on top of that.',
     /**
      * Как вписать несколько бонусов: в игре бонусы из разных слоёв перемножаются,
-     * а поле одно — см. «Ограничения» в DEVELOPMENT_RU.md
+     * а поле одно — см. «Ограничения» в DEVELOPMENT.md
      */
     stacking:
-      'Бонусы из разных источников в игре часто перемножаются, а не складываются: ' +
-      '+20% и +10% дают +32% (1,2 × 1,1), а не +30%. Для примерного урона их можно сложить, ' +
-      'но чем крупнее бонусы, тем больше погрешность: +20%, +10% и +50% сложением дают +80%, ' +
-      'а перемножением — +98%.',
-    abilities: 'Калькулятор не учитывает уникальные способности существ.',
+      'In the game, bonuses from different sources often multiply rather than add up: ' +
+      '+20% and +10% give +32% (1.2 × 1.1), not +30%. For approximate damage you can add them up, ' +
+      'but the larger the bonuses, the bigger the error: +20%, +10% and +50% give +80% when added ' +
+      'and +98% when multiplied.',
+    abilities: 'The calculator does not take unique creature abilities into account.',
   },
 
   // Стороны
-  attacker: 'Атакующий',
-  defender: 'Защищающийся',
-  swapSides: 'Поменять стороны местами',
+  attacker: 'Attacker',
+  defender: 'Defender',
+  swapSides: 'Swap sides',
 
   // Герой и параметры существа
-  hero: 'Герой',
-  template: 'Шаблон',
+  hero: 'Hero',
+  template: 'Template',
   /** шаблон без существа; имена существ — в data/creatures.ts */
-  customTemplate: 'Свой',
-  hp: 'Здоровье',
-  hpCurrent: 'Здоровье верхнего существа',
-  hpMax: 'Максимальное здоровье существа',
-  attack: 'Атака',
-  defense: 'Защита',
-  damage: 'Урон',
-  damageMin: 'Минимальный урон',
-  damageMax: 'Максимальный урон',
-  count: 'Кол-во',
-  ranged: 'Дистанционная атака',
-  penalty: 'Штраф',
-  penaltyHint: '−10% за каждый гекс свыше трёх, но не больше −50%. У части существ штрафа нет',
-  weakCounter: 'Контратака 50%',
-  weakCounterHint: 'Стрелок, которого достали в ближнем бою, отвечает вполсилы',
+  customTemplate: 'Custom',
+  hp: 'HP',
+  hpCurrent: 'HP of the top creature',
+  hpMax: 'Max HP of the creature',
+  attack: 'Attack',
+  defense: 'Defense',
+  damage: 'Damage',
+  damageMin: 'Minimum damage',
+  damageMax: 'Maximum damage',
+  count: 'Count',
+  ranged: 'Ranged attack',
+  penalty: 'Penalty',
+  penaltyHint:
+    '−10% for each hex beyond three, but no more than −50%. Some creatures have no penalty',
+  weakCounter: 'Counterattack 50%',
+  weakCounterHint: 'A shooter caught in melee counterattacks at half strength',
 
   // Дополнительные параметры
-  extra: 'Дополнительно',
-  extraMarker: 'есть изменённые параметры',
-  outgoing: 'Увел. исх. урона',
-  incoming: 'Умен. вх. урона',
+  extra: 'Additional',
+  extraMarker: 'some parameters are changed',
+  outgoing: 'Outgoing dmg bonus',
+  incoming: 'Incoming dmg reduction',
 
   // Кнопки
-  strike: 'Удар',
-  pin: 'Закрепить',
-  unpin: 'Открепить',
-  pinnedTitle: 'Закреплено',
-  counterCard: 'Ответный удар',
-  strikeCard: 'Удар по защищающемуся',
-  breakdown: 'Расшифровка',
-  damageGenitive: 'урона',
-  outgoingShort: 'увел. исх.',
-  incomingShort: 'умен. вх.',
-  penaltyShort: 'штраф',
+  strike: 'Strike',
+  pin: 'Pin',
+  unpin: 'Unpin',
+  pinnedTitle: 'Pinned',
+  counterCard: 'Counterattack',
+  strikeCard: 'Strike on the defender',
+  breakdown: 'Breakdown',
+  damageGenitive: 'damage',
+  outgoingShort: 'out.',
+  incomingShort: 'in.',
+  penaltyShort: 'penalty',
 
-  // Куски слепка: «Свой · HP 35 · атака 10+4 · … · исх. +25% · вх. −0%»
+  // Куски слепка: «Custom · HP 35 · attack 10+4 · … · out. +25% · in. −0%»
   hpShort: 'HP',
-  attackShort: 'атака',
-  defenseShort: 'защ.',
-  damageShort: 'урон',
-  outgoingSnapshot: 'исх.',
-  incomingSnapshot: 'вх.',
+  attackShort: 'attack',
+  defenseShort: 'def.',
+  damageShort: 'damage',
+  outgoingSnapshot: 'out.',
+  incomingSnapshot: 'in.',
 
-  colMin: 'мин',
-  colMax: 'макс',
-  colAvg: 'сред',
-  rowDamage: 'Получено урона',
-  rowKilled: 'Умерло',
-  rowSurvived: 'Выжило',
-  rowHp: 'Здоровье',
+  colMin: 'min',
+  colMax: 'max',
+  colAvg: 'avg',
+  rowDamage: 'Damage taken',
+  rowKilled: 'Killed',
+  rowSurvived: 'Survived',
+  rowHp: 'HP',
 }

@@ -41,8 +41,9 @@ const EN = lang === 'en'
 /** Сокращение силы магии в текстах данных. */
 export const POWER_ABBR = EN ? 'SP' : 'СМ'
 
+// по-английски слово идёт после формулы («… 4 SP rounds»): число, каждые, слово
 const DURATION = EN
-  ? /(\d+)(?: (rounds?))? \+ 1 per every (\d+) SP/
+  ? /(\d+) \+ 1 per every (\d+) SP(?: (rounds?))?/
   : /(\d+)(?: (раунд(?:а|ов)?))? (?:\+|и ещё на) 1 за каждые (\d+) СМ/
 // скобки вокруг формулы ловим, чтобы не рисовать вторые поверх своих
 const FORMULA = EN
@@ -95,7 +96,8 @@ function withFormulas(text: string, power: number): TextPart[] {
   let last = 0
 
   for (const match of text.matchAll(RICH)) {
-    const [whole, base, unit, every, open, formula, close] = match
+    const [whole, base, second, third, open, formula, close] = match
+    const [unit, every] = EN ? [third, second] : [second, third]
     parts.push(...withPower(text.slice(last, match.index)))
     last = match.index + whole.length
 
@@ -103,9 +105,10 @@ function withFormulas(text: string, power: number): TextPart[] {
       const rounds = Number(base) + Math.floor(power / Number(every))
       parts.push({
         kind: 'computed',
-        // «Кол-во раундов: 3» — слово уже стоит перед формулой; иначе — «3 раунда»
+        // «Кол-во раундов: 3» — слово уже стоит перед формулой; иначе — «3 раунда», «1 round»
         value: unit ? `${rounds} ${plural(rounds, ROUNDS)}` : String(rounds),
-        formula: withPower(whole),
+        // в формуле при наведении английское слово не нужно — оно в самом значении
+        formula: withPower(EN && unit ? whole.slice(0, -unit.length - 1) : whole),
       })
     } else if (formula.includes(POWER_ABBR)) {
       // парная скобка вокруг формулы не нужна: свои скобки рисует формула

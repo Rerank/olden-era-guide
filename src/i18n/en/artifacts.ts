@@ -1,46 +1,46 @@
-/** Раздел «Артефакты». Тексты самих артефактов — в данных, src/data/artifacts.ts. */
+/** Раздел «Артефакты». Тексты самих артефактов — в данных, src/data/en/artifacts.ts. */
 export const artifacts = {
-  title: 'Артефакты',
-  /** «126 артефактов» — формы для числа, см. shared/plural.ts */
-  count: { one: 'артефакт', few: 'артефакта', many: 'артефактов' },
-  setCount: { one: 'набор', few: 'набора', many: 'наборов' },
-  items: { one: 'предмет', few: 'предмета', many: 'предметов' },
-  empty: 'Под эти фильтры не подходит ни один артефакт.',
+  title: 'Artifacts',
+  /** «126 artifacts» — формы для числа, см. shared/plural.ts (по-английски few = many) */
+  count: { one: 'artifact', few: 'artifacts', many: 'artifacts' },
+  setCount: { one: 'set', few: 'sets', many: 'sets' },
+  items: { one: 'item', few: 'items', many: 'items' },
+  empty: 'No artifact matches these filters.',
 
   // Фильтры
-  slot: 'Слот',
-  rarity: 'Редкость',
-  /** редкость 1–5: в карточке — «Редкий», в фильтре — «Редкие» */
+  slot: 'Slot',
+  rarity: 'Rarity',
+  /** редкость 1–5: в карточке — «Rare», в фильтре — тоже */
   rarities: {
-    1: { name: 'Обычный', plural: 'Обычные' },
-    2: { name: 'Редкий', plural: 'Редкие' },
-    3: { name: 'Эпический', plural: 'Эпические' },
-    4: { name: 'Легендарный', plural: 'Легендарные' },
-    5: { name: 'Мифический', plural: 'Мифические' },
+    1: { name: 'Common', plural: 'Common' },
+    2: { name: 'Rare', plural: 'Rare' },
+    3: { name: 'Epic', plural: 'Epic' },
+    4: { name: 'Legendary', plural: 'Legendary' },
+    5: { name: 'Mythic', plural: 'Mythic' },
   },
 
   // Список
-  columns: { artifact: 'Артефакт', rarity: 'Редкость' },
-  setTag: 'набор',
+  columns: { artifact: 'Artifact', rarity: 'Rarity' },
+  setTag: 'set',
 
   // Карточка
-  prev: 'Предыдущий артефакт',
-  next: 'Следующий артефакт',
-  effect: 'Эффект',
-  effectAndUpgrade: 'Эффект и улучшение',
-  noUpgrade: '— не улучшается',
-  baseEffect: 'Базовый эффект',
-  upgrade: 'Улучшение',
-  upgradeLevels: 'Улучшение до 10-го уровня',
-  /** «· 300 пыли» после подписи улучшения */
-  dust: 'пыли',
-  dustFurther: 'за первое, дальше дороже',
-  levelsTable: 'Цены улучшений по уровням',
-  levelsRows: { level: 'Уровень', cost: 'Пыль', total: 'Всего' },
-  /** заголовок блока набора: «Набор «Доспехи титана»» */
-  set: 'Набор «{name}»',
-  scrolls: 'Заклинания в свитке',
-  /** «— 12, по одному на свиток» */
-  scrollsNote: '— {count}, по одному на свиток',
-  hint: '↑ ↓ — соседние артефакты.',
+  prev: 'Previous artifact',
+  next: 'Next artifact',
+  effect: 'Effect',
+  effectAndUpgrade: 'Effect and upgrade',
+  noUpgrade: '— cannot be upgraded',
+  baseEffect: 'Base effect',
+  upgrade: 'Upgrade',
+  upgradeLevels: 'Upgrades up to level 10',
+  /** «· 300 Dust» после подписи улучшения */
+  dust: 'Dust',
+  dustFurther: 'for the first one, more after that',
+  levelsTable: 'Upgrade costs by level',
+  levelsRows: { level: 'Level', cost: 'Dust', total: 'Total' },
+  /** заголовок блока набора: «Set “Titan’s Armor”» */
+  set: 'Set “{name}”',
+  scrolls: 'Spells in the scroll',
+  /** «— 12, one per scroll» */
+  scrollsNote: '— {count}, one per scroll',
+  hint: '↑ ↓ — neighboring artifacts.',
 }

@@ -1,62 +1,64 @@
-/** Раздел «Законы». Тексты самих законов — в данных, src/data/laws.ts. */
+/** Раздел «Законы». Тексты самих законов — в данных, src/data/en/laws.ts. */
 export const laws = {
-  title: 'Законы',
-  /** «31 закон» — формы для числа, см. shared/plural.ts */
-  count: { one: 'закон', few: 'закона', many: 'законов' },
-  seals: { one: 'печать', few: 'печати', many: 'печатей' },
-  /** «после 5 печатей» — после числа родительный падеж */
-  sealsAfter: { one: 'печати', few: 'печатей', many: 'печатей' },
-  factionCount: { one: 'фракция', few: 'фракции', many: 'фракций' },
+  title: 'Laws',
+  /** «31 laws» — формы для числа, см. shared/plural.ts (по-английски few = many) */
+  count: { one: 'law', few: 'laws', many: 'laws' },
+  /** печати — в английской игре «Law Points» */
+  seals: { one: 'Law Point', few: 'Law Points', many: 'Law Points' },
+  /** «after 5 Law Points» */
+  sealsAfter: { one: 'Law Point', few: 'Law Points', many: 'Law Points' },
+  factionCount: { one: 'faction', few: 'factions', many: 'factions' },
 
   // Фракция и планировщик
-  faction: 'Фракция',
-  panel: 'Фракция и планировщик',
-  planner: 'Планировщик',
-  plannerHint: 'выберите уровни законов — посчитаю печати и открытые ранги',
+  faction: 'Faction',
+  panel: 'Faction and planner',
+  planner: 'Planner',
+  plannerHint: 'choose law levels — I’ll count the Law Points and unlocked tiers',
 
   // Дерево
-  /** «Законы Храма» — фракция в родительном падеже */
-  treeTitle: 'Законы {faction}',
+  /** «Temple laws» */
+  treeTitle: '{faction} laws',
+  /** по-русски — родительный падеж; по-английски — просто названия фракций */
   genitive: {
-    temple: 'Храма',
-    necropolis: 'Некрополя',
-    grove: 'Рощи',
-    hive: 'Роя',
-    schism: 'Раскола',
-    dungeon: 'Подземелья',
+    temple: 'Temple',
+    necropolis: 'Necropolis',
+    grove: 'Grove',
+    hive: 'Hive',
+    schism: 'Schism',
+    dungeon: 'Dungeon',
   },
-  /** сводка без планировщика: «31 закон · все уровни — 150 печатей» */
-  summary: '{laws} · все уровни — {seals}',
+  /** сводка без планировщика: «31 laws · all levels — 150 Law Points» */
+  summary: '{laws} · all levels — {seals}',
   columns: {
-    rank: 'Ранг',
-    faction: 'Фракция',
-    factionNote: '— экономика и герои',
-    army: 'Армия',
-    armyNote: '— бонусы войскам',
+    rank: 'Tier',
+    faction: 'Faction',
+    factionNote: '— economy and heroes',
+    army: 'Army',
+    armyNote: '— bonuses to troops',
   },
-  rank: 'Ранг {rank}',
-  openNow: 'открыт сразу',
-  after: 'после {count}',
-  opened: 'открыт',
-  need: 'ещё {count}',
-  /** подпись цены уровней при наведении: «Цена в печатях: ур. 1 — 3, ур. 2 — 2» */
-  price: 'Цена в печатях: {list}',
-  priceLevel: 'ур. {level} — {cost}',
+  rank: 'Tier {rank}',
+  openNow: 'unlocked from the start',
+  after: 'after {count}',
+  opened: 'unlocked',
+  need: '{count} more',
+  /** подпись цены уровней при наведении: «Cost in Law Points: lvl 1 — 3, lvl 2 — 2» */
+  price: 'Cost in Law Points: {list}',
+  priceLevel: 'lvl {level} — {cost}',
   notes:
-    'Цифры справа — цена уровней закона в печатях. Значения через «/» — эффект по уровням. Каждый уровень фракции даёт печать, за игру — до 100.',
+    'The numbers on the right are the cost of law levels in Law Points. Values separated by “/” are the effect by level. Each faction level gives a Law Point, up to 100 per game.',
 
   // Планировщик
-  /** «12 из 100 печатей» — первое число жирным */
-  spentOf: 'из {total} печатей',
-  allOpen: 'открыты все ранги',
-  oneOpen: 'открыт ранг {rank}',
-  someOpen: 'открыты ранги {first}–{last}',
-  toNext: 'до ранга {rank} — ещё {count}',
-  tooMany: 'за игру столько печатей не набрать',
-  invalid: '{count} в закрытых рангах',
-  reset: 'Сбросить',
-  steps: 'Уровень закона «{name}»',
-  step: 'ур. {level}',
-  take: 'Взять до {level}-го уровня',
-  drop: 'Снять этот уровень',
+  /** «12 of 100 Law Points» — первое число жирным */
+  spentOf: 'of {total} Law Points',
+  allOpen: 'all tiers unlocked',
+  oneOpen: 'tier {rank} unlocked',
+  someOpen: 'tiers {first}–{last} unlocked',
+  toNext: '{count} more to tier {rank}',
+  tooMany: 'you can’t collect that many Law Points in one game',
+  invalid: '{count} in locked tiers',
+  reset: 'Reset',
+  steps: 'Level of the law “{name}”',
+  step: 'lvl {level}',
+  take: 'Take up to level {level}',
+  drop: 'Remove this level',
 }

@@ -1,62 +1,63 @@
-/** Раздел «Элитные классы» — классы и таланты. Тексты самих классов — в данных, src/data/eliteClasses.ts. */
+/** Раздел «Элитные классы» — классы и таланты. Тексты самих классов — в данных, src/data/en/eliteClasses.ts. */
 export const classes = {
-  title: 'Элитные классы',
-  /** «24 класса», «20 талантов» — формы для числа, см. shared/plural.ts */
-  classCount: { one: 'класс', few: 'класса', many: 'классов' },
-  talentCount: { one: 'талант', few: 'таланта', many: 'талантов' },
-  /** «нужен для 1 класса / 3 классов» — родительный падеж */
-  classCountOf: { one: 'класса', few: 'классов', many: 'классов' },
-  empty: 'Под эти фильтры не подходит ни один класс и ни один талант.',
+  title: 'Elite Classes',
+  /** «24 classes», «20 talents» — формы для числа, см. shared/plural.ts (по-английски few = many) */
+  classCount: { one: 'class', few: 'classes', many: 'classes' },
+  talentCount: { one: 'talent', few: 'talents', many: 'talents' },
+  /** «needed for 1 class / 3 classes» — по-английски падежа нет */
+  classCountOf: { one: 'class', few: 'classes', many: 'classes' },
+  empty: 'No class or talent matches these filters.',
 
   // Фильтры
-  show: 'Показать',
-  shows: { class: 'Классы', talent: 'Таланты' },
-  faction: 'Фракция',
+  show: 'Show',
+  shows: { class: 'Classes', talent: 'Talents' },
+  faction: 'Faction',
 
   // Список
-  talentsGroup: 'Таланты',
-  talentsNote: 'Пара талантов открывает элитный класс. Справа — классы, для которых талант нужен.',
+  talentsGroup: 'Talents',
+  talentsNote:
+    'A pair of talents unlocks an elite class. On the right — the classes that need the talent.',
   /** метка в строке класса; у классов для всех метки нет */
-  typeTags: { might: 'воин', magic: 'маг' },
-  /** подсказка у пары значков в строке класса: «Воитель + Хранитель» */
+  typeTags: { might: 'warrior', magic: 'mage' },
+  /** подсказка у пары значков в строке класса: «Warrior + Custodian» */
   pair: '{first} + {second}',
   /** подсказка у значков классов в строке таланта */
-  neededForTitle: 'Нужен для: {classes}',
+  neededForTitle: 'Needed for: {classes}',
 
   // Карточка
-  prev: 'Предыдущий',
-  next: 'Следующий',
-  classTag: 'Элитный класс',
-  talentTag: 'Талант',
-  forAll: 'для всех героев',
+  prev: 'Previous',
+  next: 'Next',
+  classTag: 'Elite Class',
+  talentTag: 'Talent',
+  forAll: 'for all heroes',
   /** кому доступен класс */
   types: {
-    might: 'только для воинов',
-    magic: 'только для магов',
-    both: 'для воинов и магов',
+    might: 'warriors only',
+    magic: 'mages only',
+    both: 'for warriors and mages',
   },
-  effect: 'Эффект',
-  bonus: 'Бонус',
-  howTo: 'Как получить',
-  howToNote: '— изучить оба таланта',
+  effect: 'Effect',
+  bonus: 'Bonus',
+  howTo: 'How to get',
+  howToNote: '— learn both talents',
   howToRule:
-    'Класс открывается, как только у героя есть оба таланта. Талантов у героя не больше трёх, элитный класс — один.',
-  /** «Другие классы Храма» — фракция в родительном падеже, t.laws.genitive */
-  others: 'Другие классы {faction}',
-  neededFor: 'Нужен для классов',
-  neededForNote: '— вместе со вторым талантом пары',
-  /** «Храм · только для воинов · ещё нужен Хранитель» */
-  partner: 'ещё нужен',
+    'The class unlocks as soon as the hero has both talents. A hero has at most three talents and only one elite class.',
+  /** «Other Temple classes» — фракция из t.laws.genitive (по-английски — просто название) */
+  others: 'Other {faction} classes',
+  neededFor: 'Needed for the classes',
+  neededForNote: '— together with the other talent of the pair',
+  /** «Temple · warriors only · also needs Custodian» */
+  partner: 'also needs',
 
   // Правила получения талантов
-  rules: 'Как герой получает таланты',
-  /** «8, 18 и 50 уровень» */
-  levels: '{levels} уровень',
-  levelsRange: '{from}–{to} уровень',
-  guaranteed: 'выбор из трёх талантов — всегда',
-  chance: 'с вероятностью {percent}% один из предложенных навыков — талант',
-  always: 'один из предложенных навыков — всегда талант',
+  rules: 'How a hero gets talents',
+  /** «levels 8, 18 and 50» */
+  levels: 'level {levels}',
+  levelsRange: 'levels {from}–{to}',
+  guaranteed: 'a choice of three talents — always',
+  chance: 'with a {percent}% chance one of the offered skills is a talent',
+  always: 'one of the offered skills is always a talent',
   rulesNote:
-    'Талантов у героя не больше трёх, каждый даёт бонус сразу. Пара талантов открывает элитный класс — он у героя только один. Таланты доступны всем фракциям, воинам и магам.',
-  hint: '↑ ↓ — соседние классы и таланты.',
+    'A hero has at most three talents, and each one gives its bonus right away. A pair of talents unlocks an elite class — a hero has only one. Talents are available to all factions, warriors and mages.',
+  hint: '↑ ↓ — neighboring classes and talents.',
 }
