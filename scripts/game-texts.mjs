@@ -117,7 +117,14 @@ export function loadGameTexts(core = process.env.OLDEN_ERA_CORE ?? DEFAULT_CORE)
       continue // в базе есть файлы с комментариями — они не нужны
     }
     for (const item of Array.isArray(data?.array) ? data.array : [data]) {
-      if (item && typeof item.id === 'string') db.set(item.id, { ...item, _file: name })
+      if (!item || typeof item.id !== 'string') continue
+      // У одного id бывает несколько записей. В одном файле побеждает последняя, как у игры
+      // («Разложение»: −30% в последней, так было и в таблицах); в разных файлах — полная
+      // (предмет в DB/items и его логика на карте в DB/objects_logic)
+      const known = db.get(item.id)
+      if (!known || known._file === name || Object.keys(item).length > Object.keys(known).length) {
+        db.set(item.id, { ...item, _file: name })
+      }
     }
   }
   // Скрипты, которые вычисляют числа для подстановок в тексты: DB/info/**/*.script
@@ -182,7 +189,12 @@ export function runScript(game, name, ctx, depth = 0) {
   const vars = new Map()
   const val = (arg) =>
     arg.str !== undefined ? arg.str : vars.has(arg.name) ? vars.get(arg.name) : toNumber(arg.name)
-  const num = (arg) => Number(val(arg))
+  // нет поля в базе — 0, как у игры (у неулучшаемого предмета нет upgrade.increment);
+  // неизвестное только в бою — NaN, и результат тогда тоже неизвестен
+  const num = (arg) => {
+    const value = val(arg)
+    return value === undefined || value === null ? 0 : Number(value)
+  }
   const set = (arg, value) => vars.set(arg.name, toNumber(value))
   const current = {
     CurrentMagicBattleRoot: ctx.magic,
@@ -224,7 +236,7 @@ export function runScript(game, name, ctx, depth = 0) {
     else if (fn === 'Text' || fn === 'Return') set(target, val(rest[0] ?? target))
     else if (fn === 'Invoke') set(target, runScript(game, String(val(rest[0])), ctx, depth + 1))
     else if (fn === 'LocSid') set(target, game.ru.get(String(val(rest[0]))))
-    else set(target, undefined) // герой, сила магии, квесты — вне боя неизвестны
+    else set(target, NaN) // герой, сила магии, квесты — вне боя неизвестны
   }
   const result = vars.get('return')
   if (result === undefined || (typeof result === 'number' && isNaN(result))) return undefined
