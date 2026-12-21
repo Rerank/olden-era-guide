@@ -1,10 +1,13 @@
 import { SKILLS } from '../../data/skills'
 import { SPELLS } from '../../data/spells'
 import type { CreatureProperty, Skill, Spell } from '../../data/types'
+import { lang } from '../../i18n'
+import { nameOf } from '../names'
 
 /**
  * Текст справочника → куски для отрисовки: упоминания других объектов
- * в «ёлочках» становятся ссылками, числа — моноширинными. Так написаны
+ * в «ёлочках» (в английском тексте — в “кавычках”, как у игры) становятся
+ * ссылками, числа — моноширинными. Так написаны
  * эффекты навыков, артефактов, специализаций героев и способностей
  * существ. У заклинаний свой разбор — с формулами силы магии
  * (shared/spells/spells.ts).
@@ -27,29 +30,35 @@ export type RichPart =
   /** упоминание; text — как в тексте, в его падеже: «Берсерку» */
   | { kind: 'mention'; mention: Mention; text: string }
 
-/** Основа слова без окончания: «Тактику» и «Тактика» → «такти». */
+/**
+ * Основа слова без окончания: «Тактику» и «Тактика» → «такти». В английском
+ * названия не склоняются — основа это само название без притяжательного «’s».
+ */
 const stem = (text: string) =>
-  text
-    .toLowerCase()
-    .replace(/ё/g, 'е')
-    .split(/\s+/)
-    .map((word) => (word.length > 4 ? word.slice(0, -2) : word))
-    .join(' ')
+  lang === 'en'
+    ? exactName(text).replace(/'s$/, '')
+    : text
+        .toLowerCase()
+        .replace(/ё/g, 'е')
+        .split(/\s+/)
+        .map((word) => (word.length > 4 ? word.slice(0, -2) : word))
+        .join(' ')
 
-const exactName = (text: string) => text.toLowerCase().replace(/ё/g, 'е')
+// апостроф игры ’ и наш ' — одно и то же («Triumvirate’s Strength»)
+const exactName = (text: string) => text.toLowerCase().replace(/ё/g, 'е').replace(/’/g, "'")
 
 export type Candidate = { mention: Mention; name: string; stem: string }
 
-export const candidate = (mention: Mention, ru: string): Candidate => ({
+export const candidate = (mention: Mention, name: string): Candidate => ({
   mention,
-  name: exactName(ru),
-  stem: stem(ru),
+  name: exactName(name),
+  stem: stem(name),
 })
 
 /** Кого ищут упоминания: навыки, потом заклинания. Существа добавляют свои свойства. */
 export const CANDIDATES: Candidate[] = [
-  ...SKILLS.map((skill) => candidate({ kind: 'skill', skill }, skill.ru)),
-  ...SPELLS.map((spell) => candidate({ kind: 'spell', spell }, spell.ru)),
+  ...SKILLS.map((skill) => candidate({ kind: 'skill', skill }, nameOf(skill))),
+  ...SPELLS.map((spell) => candidate({ kind: 'spell', spell }, nameOf(spell))),
 ]
 
 /** В текстах игры заклинание иногда названо не так, как в книге магии. */
@@ -67,7 +76,7 @@ export function findMention(name: string, candidates: readonly Candidate[] = CAN
   const same = candidates.find((item) => item.name === exact)
   if (same) return same.mention
 
-  const nameStem = stem(name.replace(/^искусн\S*\s+/i, ''))
+  const nameStem = stem(name.replace(/^(искусн\S*|masterful)\s+/i, ''))
   if (nameStem.length < 4) return undefined
   return candidates.find(
     (item) =>
@@ -75,8 +84,14 @@ export function findMention(name: string, candidates: readonly Candidate[] = CAN
   )?.mention
 }
 
-/** Числа: знак, разряды через пробел, дробь через запятую, проценты. */
-const NUMBER = /[+−–-]?\d+(?:[  ]\d{3})*(?:,\d+)?%?/g
+/** Числа: знак, разряды через пробел, дробь через запятую (в английском — точку), проценты. */
+const NUMBER = lang === 'en' ? /[+−–-]?\d+(?:\.\d+)?%?/g : /[+−–-]?\d+(?:[  ]\d{3})*(?:,\d+)?%?/g
+
+/**
+ * Упоминание в тексте: «ёлочки» или, в английском, “кавычки” игры. Знак препинания
+ * перед закрывающей кавычкой (“Scouting.”) — не часть имени.
+ */
+export const MENTION = lang === 'en' ? /“([^”]+?)([.,;:!?]?)”/g : /«([^»]+)»()/g
 
 function withNumbers(text: string): RichPart[] {
   const parts: RichPart[] = []
@@ -104,13 +119,14 @@ export function parseRichText(text: string, { candidates, skip }: Options = {}):
   const parts: RichPart[] = []
   let last = 0
 
-  for (const match of text.matchAll(/«([^»]+)»/g)) {
-    const mention = findMention(match[1], candidates)
-    // неизвестное или пропущенное имя остаётся текстом вместе с «ёлочками»
+  for (const match of text.matchAll(MENTION)) {
+    const mention = findMention(match[1]!, candidates)
+    // неизвестное или пропущенное имя остаётся текстом вместе с кавычками
     if (!mention || skip?.(mention)) continue
 
     parts.push(...withNumbers(text.slice(last, match.index)))
-    parts.push({ kind: 'mention', mention, text: match[1] })
+    parts.push({ kind: 'mention', mention, text: match[1]! })
+    if (match[2]) parts.push({ kind: 'text', text: match[2] })
     last = match.index + match[0].length
   }
 

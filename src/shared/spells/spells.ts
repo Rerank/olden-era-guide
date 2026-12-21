@@ -2,6 +2,8 @@ import { SCHOOLS, SPELLS } from '../../data/spells'
 import type { SchoolId, Spell } from '../../data/types'
 import { lang } from '../../i18n'
 import { plural, type PluralForms } from '../../shared/plural'
+import { nameOf } from '../names'
+import { MENTION } from '../wiki/mentions'
 
 /**
  * Описание заклинания → куски для отрисовки. Текст в данных — как в игре:
@@ -30,18 +32,30 @@ export type TextPart =
  * Остальное («Урон за силу магии: 5 > 10» на следующих уровнях) — изменение
  * правила, а не число, поэтому остаётся текстом.
  */
-const DURATION = /(\d+)(?: (раунд(?:а|ов)?))? (?:\+|и ещё на) 1 за каждые (\d+) СМ/
-// скобки вокруг формулы ловим, чтобы не рисовать вторые поверх своих
-const FORMULA = /(\()?([+−]?\d+(?:,\d+)?%?(?:\s*[+×]\s*\d+(?:,\d+)?%?)*(?:\s*×\s*СМ)?)(\))?/
-const RICH = new RegExp(`${DURATION.source}|${FORMULA.source}`, 'g')
+/*
+ * По-английски — как в английском тексте игры: «Duration: 1 + 1 per every 4 SP rounds»,
+ * сила магии — «SP», дробь — через точку.
+ */
+const EN = lang === 'en'
 
 /** Сокращение силы магии в текстах данных. */
-export const POWER_ABBR = 'СМ'
+export const POWER_ABBR = EN ? 'SP' : 'СМ'
 
-/** «СМ» отдельным словом, а не частью другого: в «СМЕРТЬ» не ищем */
-const POWER = /(?<![А-Яа-яЁё])СМ(?![А-Яа-яЁё])/g
+const DURATION = EN
+  ? /(\d+)(?: (rounds?))? \+ 1 per every (\d+) SP/
+  : /(\d+)(?: (раунд(?:а|ов)?))? (?:\+|и ещё на) 1 за каждые (\d+) СМ/
+// скобки вокруг формулы ловим, чтобы не рисовать вторые поверх своих
+const FORMULA = EN
+  ? /(\()?([+−]?\d+(?:\.\d+)?%?(?:\s*[+×]\s*\d+(?:\.\d+)?%?)*(?:\s*×\s*SP)?)(\))?/
+  : /(\()?([+−]?\d+(?:,\d+)?%?(?:\s*[+×]\s*\d+(?:,\d+)?%?)*(?:\s*×\s*СМ)?)(\))?/
+const RICH = new RegExp(`${DURATION.source}|${FORMULA.source}`, 'g')
 
-const ROUNDS: PluralForms = { one: 'раунд', few: 'раунда', many: 'раундов' }
+/** «СМ» отдельным словом, а не частью другого: в «СМЕРТЬ» не ищем (и «SP» — в «SPEED») */
+const POWER = EN ? /(?<![A-Za-z])SP(?![A-Za-z])/g : /(?<![А-Яа-яЁё])СМ(?![А-Яа-яЁё])/g
+
+const ROUNDS: PluralForms = EN
+  ? { one: 'round', few: 'rounds', many: 'rounds' }
+  : { one: 'раунд', few: 'раунда', many: 'раундов' }
 
 const formatNumber = (n: number) => n.toLocaleString(lang, { maximumFractionDigits: 1 })
 
@@ -52,9 +66,13 @@ export function evaluate(formula: string, power: number) {
     .replace(/\s+/g, '')
     .split('+')
     .reduce((sum, term) => {
-      const perPower = term.endsWith('×СМ')
+      const perPower = term.endsWith('×' + POWER_ABBR)
       const value = Number(
-        term.replace('×СМ', '').replace('%', '').replace('−', '-').replace(',', '.'),
+        term
+          .replace('×' + POWER_ABBR, '')
+          .replace('%', '')
+          .replace('−', '-')
+          .replace(',', '.'),
       )
       return sum + value * (perPower ? power : 1)
     }, 0)
@@ -89,7 +107,7 @@ function withFormulas(text: string, power: number): TextPart[] {
         value: unit ? `${rounds} ${plural(rounds, ROUNDS)}` : String(rounds),
         formula: withPower(whole),
       })
-    } else if (formula.includes('СМ')) {
+    } else if (formula.includes(POWER_ABBR)) {
       // парная скобка вокруг формулы не нужна: свои скобки рисует формула
       const paired = Boolean(open && close)
       if (open && !paired) parts.push({ kind: 'text', text: open })
@@ -115,23 +133,29 @@ const stem = (text: string) =>
     .map((word) => (word.length > 4 ? word.slice(0, -2) : word))
     .join(' ')
 
-const SPELL_BY_STEM = new Map(SPELLS.map((spell) => [stem(spell.ru), spell]))
+/** Английское название для сравнения: без регистра, апостроф игры ’ — как наш ' */
+const englishKey = (name: string) => name.toLowerCase().replace(/’/g, "'").replace(/'s$/, '')
+
+const SPELL_BY_STEM = new Map(
+  SPELLS.map((spell) => [EN ? englishKey(nameOf(spell)) : stem(spell.ru), spell]),
+)
 
 /** Заклинание по названию из текста — в любом падеже: «Паутину» → «Паутина». */
-export const spellByName = (name: string) => SPELL_BY_STEM.get(stem(name))
+export const spellByName = (name: string) => SPELL_BY_STEM.get(EN ? englishKey(name) : stem(name))
 
 /** Текст описания → куски: упоминания, посчитанные формулы, числа, «СМ». */
 export function parseSpellText(text: string, power: number): TextPart[] {
   const parts: TextPart[] = []
   let last = 0
 
-  for (const match of text.matchAll(/«([^»]+)»/g)) {
-    const spell = spellByName(match[1])
-    // неизвестное название остаётся текстом вместе с «ёлочками»
+  for (const match of text.matchAll(MENTION)) {
+    const spell = spellByName(match[1]!)
+    // неизвестное название остаётся текстом вместе с кавычками
     if (!spell) continue
 
     parts.push(...withFormulas(text.slice(last, match.index), power))
-    parts.push({ kind: 'mention', spell, text: match[1] })
+    parts.push({ kind: 'mention', spell, text: match[1]! })
+    if (match[2]) parts.push({ kind: 'text', text: match[2] })
     last = match.index + match[0].length
   }
 

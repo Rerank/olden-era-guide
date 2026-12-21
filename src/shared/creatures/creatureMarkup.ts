@@ -1,4 +1,5 @@
 import { CREATURE_PROPERTIES } from '../../data/creatureDetails'
+import { nameOf } from '../names'
 import { CANDIDATES, candidate } from '../wiki/mentions'
 
 /**
@@ -42,6 +43,6 @@ export const plainText = (text: string) =>
 
 /** Кого ищут упоминания в текстах существ: сначала свойства — там они чаще, потом остальное. */
 export const CREATURE_CANDIDATES = [
-  ...CREATURE_PROPERTIES.map((prop) => candidate({ kind: 'prop', prop }, prop.ru)),
+  ...CREATURE_PROPERTIES.map((prop) => candidate({ kind: 'prop', prop }, nameOf(prop))),
   ...CANDIDATES,
 ]
