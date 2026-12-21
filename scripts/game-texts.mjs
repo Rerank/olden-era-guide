@@ -11,7 +11,7 @@
  * Путь к архиву — по умолчанию папка Steam; другой — в переменной OLDEN_ERA_CORE.
  * Скрипт только читает архив, ничего не распаковывает и в проект не копирует.
  */
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { inflateRawSync } from 'node:zlib'
 
 const DEFAULT_CORE =
@@ -308,9 +308,10 @@ export function renderLevels(game, sid, ctxs, lang = 'ru') {
 /**
  * Шаблон игры с готовыми значениями подстановок → текст, как на сайте: дробные
  * с запятой по-русски, знак не удваивается, разметка убрана (жирный — **…**,
- * если bold), окончания согласованы с числами, сила магии — сокращением.
+ * если bold; подсветка — пометками {good:…} и {bad:…}, если marks), окончания
+ * согласованы с числами, сила магии — сокращением.
  */
-export function fillSlots(template, values, lang, { bold = false } = {}) {
+export function fillSlots(template, values, lang, { bold = false, marks = false } = {}) {
   const decimal = (v) => (lang === 'ru' ? String(v).replace(/(\d)\.(\d)/g, '$1,$2') : String(v))
   const text = template.replace(SLOT, (match, i, offset) => {
     let value = decimal(values[Number(i)] ?? match)
@@ -320,12 +321,15 @@ export function fillSlots(template, values, lang, { bold = false } = {}) {
     return value
   })
   // формула вместо числа клеток: «в пределах 2 × радиус обзора героя клеток» — без «клеток»
-  const tidy = plain(text, { bold })
-    .replace(/(радиус обзора героя) клет(?:ок|ки|ку)/g, '$1')
-    .replace(/(hero[’']s sight) squares/gi, '$1 radius')
+  const tidy = plain(text, { bold, marks })
+    .replace(/(радиус обзора героя)(\uE001?) клет(?:ок|ки|ку)/g, '$1$2')
+    .replace(/(hero[’']s sight radius)(\uE001?) squares/gi, '$1$2')
+    .replace(/(hero[’']s sight) radius(\uE001?)-square radius/gi, '$1-square radius$2')
+    .replace(/(hero[’']s sight)(\uE001?) squares/gi, '$1 radius$2')
     // у игры «Usable 1 times per day» — число в шаблоне не согласовано
     .replace(/\b1 times\b/g, '1 time')
-  return inflect(powerAbbr(tidy, lang), lang)
+  const done = inflect(powerAbbr(tidy, lang), lang)
+  return marks ? tidyMarks(toMarks(done)) : done
 }
 
 /**
@@ -339,6 +343,8 @@ export function valueToEnglish(value) {
     .replace(/за каждые/g, 'per every')
     .replace(/численность отряда/g, 'amount of units')
     .replace(/радиус обзора героя/g, 'hero’s sight radius')
+    .replace(/уровень героя/g, 'hero’s Level')
+    .replace(/ - /g, ' – ')
     .replace(/за уровни героя: каждые (\S+)/g, 'for every $1 hero levels')
     .replace(/СМ/g, POWER.en)
     .replace(/ и ещё /g, ' and ')
@@ -363,7 +369,7 @@ export function inflect(text, lang) {
   return text.replace(
     /([A-Za-zА-Яа-яЁё]+)\(([A-Za-zА-Яа-яЁё/]{1,8})\)/g,
     (match, word, ending, offset) => {
-      const before = text.slice(Math.max(0, offset - 40), offset)
+      const before = text.slice(Math.max(0, offset - 40), offset).replace(/[\uE000-\uE002]/g, '')
       const number = before.match(/(\d+(?:[.,]\d+)?)\s*(?:[^\d\s.,;:!?]+\s+){0,2}$/)?.[1]
       const category = number ? rules.select(Number(number.replace(',', '.'))) : 'other'
       if (lang === 'ru') {
@@ -390,9 +396,42 @@ function formulaOf(text, lang) {
  */
 function powerAbbr(text, lang) {
   return lang === 'ru'
-    ? text.replace(/([\d×]\s*)сил[аыуе] магии( героя)?/g, `$1${POWER.ru}`)
-    : text.replace(/([\d×]\s*)(?:(?:the )?hero[’']s )?Spell Power/g, `$1${POWER.en}`)
+    ? text.replace(/([\d×][\uE000-\uE002]?\s*)сил[аыуе] магии( героя)?/g, `$1${POWER.ru}`)
+    : text.replace(
+        /([\d×][\uE000-\uE002]?\s*)(?:(?:the )?hero[’']s )?Spell Power/g,
+        `$1${POWER.en}`,
+      )
 }
+
+// ─── Подсветка эффектов ───
+
+/**
+ * Наши пометки подсветки в текстах данных — {good:…} и {bad:…}
+ * (src/shared/wiki/marks.ts). Ставит их команда marks по подсветке игры.
+ */
+export const OUR_MARK = /\{(good|bad):([^{}]*)\}/g
+
+/** Подсветка игры → наш тон. Attention_Yellow и прочие стили — просто текст. */
+const GAME_TONES = { Positive_effect: 'good', Negative_effect: 'bad' }
+
+/*
+ * Пока текст собирается (подстановки, согласование, «СМ»), пометка — служебными
+ * символами: их не задевают замены текста. В пометки их превращает toMarks в конце.
+ */
+const OPEN = { good: '\uE000', bad: '\uE002' }
+const CLOSE = '\uE001'
+
+/** Служебные символы → {good:…} / {bad:…}; пробелы — за пределы пометки, пустая — прочь. */
+export function toMarks(text) {
+  return text.replace(
+    /([\uE000\uE002])(\s*)([\s\S]*?)(\s*)\uE001/g,
+    (_, open, lead, inner, trail) =>
+      inner ? `${lead}{${open === OPEN.good ? 'good' : 'bad'}:${inner}}${trail}` : lead + trail,
+  )
+}
+
+/** Текст без наших пометок. */
+export const stripMarks = (text) => text.replace(OUR_MARK, '$2')
 
 /** Папки базы без объектов справочника: диалоги, отряды карт, арены, ИИ, обучение. */
 const SKIPPED_DB = ['ai_battle', 'ai_pick', 'ai_world', 'arenas', 'dialogs', 'guides', 'squads']
@@ -400,10 +439,17 @@ const SKIPPED_DB = ['ai_battle', 'ai_pick', 'ai_world', 'arenas', 'dialogs', 'gu
 /**
  * Текст игры без разметки: стили и курсив, значки [icon:…], неразрывные дефисы и пробелы.
  * Значок стоит рядом со словом («+10% [icon:PDMG] урона») — убирается вместе с пробелом.
+ * marks — подсветку игры оставить: служебными символами, пометками их делает toMarks.
  */
-export function plain(text, { bold = false } = {}) {
+export function plain(text, { bold = false, marks = false } = {}) {
   return (
     text
+      // наши пометки подсветки в текстах данных — сравнение с игрой идёт по словам
+      .replace(OUR_MARK, '$2')
+      // подсветка игры: с marks — служебными символами (toMarks сделает из них пометки)
+      .replace(/<style=([\w-]+)>([\s\S]*?)<\/style>/g, (_, style, inner) =>
+        marks && GAME_TONES[style] ? OPEN[GAME_TONES[style]] + inner + CLOSE : inner,
+      )
       // жирный у существ — разметка сайта **…** (creatureMarkup.ts), остальные теги — прочь
       .replace(/<b>([^<]*)<\/b>/g, bold ? '**$1**' : '$1')
       .replace(/<[^>]+>/g, '')
@@ -486,10 +532,12 @@ export function templateIndex(game) {
     // Окончания в скобках («раз(а)», «round(s)») игра не согласует с числом — у нас
     // текст пишется по правилам, поэтому на их месте допускается любое короткое окончание
     // (или те же скобки, если текст взят как есть)
+    // «{1} клеток» после формулы радиуса у нас без «клеток» (fillSlots) — слово необязательно
     const literal = (p) =>
       p
         .replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
         .replace(/([а-яa-z])\\\(([а-яa-z/]{1,7})\\\)/g, '$1(?:[а-яa-z]{0,3}|\\($2\\))')
+        .replace(/^ клет(?:ок|ки|ку)/, '(?: клет(?:ок|ки|ку))?')
     // без учёта регистра: значения захватываются из текста с регистром (caseKey)
     const pattern = new RegExp('^' + parts.map(literal).join('(.+?)') + '$', 'i')
     const word = key.replace(SLOT, ' ').match(/[a-zа-я]{4,}/)?.[0] ?? ''
@@ -564,8 +612,9 @@ function show(game, query) {
     console.log(`\n== ${prefix}  (${game.file.get(related[0] ?? sids[0])})`)
     for (const sid of related) {
       console.log(`${sid}`)
-      console.log(`  ru: ${plain(game.ru.get(sid)).replace(/\n/g, ' / ')}`)
-      console.log(`  en: ${plain(game.en.get(sid) ?? '—').replace(/\n/g, ' / ')}`)
+      const shown = (text) => toMarks(plain(text, { marks: true })).replace(/\n/g, ' / ')
+      console.log(`  ru: ${shown(game.ru.get(sid))}`)
+      console.log(`  en: ${shown(game.en.get(sid) ?? '—')}`)
       if (game.args.has(sid)) console.log(`  args: ${game.args.get(sid).join(', ')}`)
     }
   }
@@ -586,8 +635,9 @@ const DATA_MODULES = [
 /**
  * Английский текст игры для нашего русского: тот же шаблон по ключу sid с теми же
  * значениями подстановок. null — такого шаблона в игре нет (наш текст или дополнение).
+ * marks — с подсветкой игры пометками {good:…} / {bad:…}.
  */
-export function gameEnglish(game, index, ru, depth = 0) {
+export function gameEnglish(game, index, ru, depth = 0, { marks = false } = {}) {
   for (const { sid, values } of matchText(index, ru)) {
     const template = game.en.get(sid)
     if (!template) continue
@@ -595,7 +645,7 @@ export function gameEnglish(game, index, ru, depth = 0) {
     // значение не перевелось (шаблон слишком общий — «При улучшении: ещё {0}.» проглотил
     // русскую фразу) — это не тот текст игры
     if (english.some((value) => value === null)) continue
-    return latinLookalikes(fillSlots(template, english, 'en', { bold: ru.includes('**') }))
+    return latinLookalikes(fillSlots(template, english, 'en', { bold: ru.includes('**'), marks }))
   }
   return null
 }
@@ -652,7 +702,14 @@ async function englishOf(game, index, name) {
   const data = await import(`../src/data/${name}.ts`)
   const current = (await import(`../src/data/en/${name}.ts?t=${Date.now()}`)).EN
   return textFields(data).map(([key, ru]) => {
-    const fromGame = gameEnglish(game, index, ru)
+    // с подсветкой игры: она — часть текста игры, как и слова. Слова те же, что в файле, —
+    // строка остаётся как есть: в ней могут быть и наши пометки (команда marks, вручную)
+    const generated = gameEnglish(game, index, ru, 0, { marks: true })
+    const same =
+      generated !== null &&
+      current[key] !== undefined &&
+      stripMarks(generated) === stripMarks(current[key])
+    const fromGame = same ? current[key] : generated
     return { key, ru, en: fromGame ?? current[key] ?? null, fromGame: fromGame !== null }
   })
 }
@@ -664,18 +721,12 @@ async function englishOf(game, index, name) {
  */
 async function english(game, only) {
   const index = templateIndex(game)
-  const { writeFileSync } = await import('node:fs')
   for (const name of DATA_MODULES) {
     if (only && only !== name) continue
     const texts = await englishOf(game, index, name)
-    const lines = texts
-      .filter((t) => t.en !== null)
-      .map((t) => `  ${JSON.stringify(t.key)}: ${JSON.stringify(t.en)},`)
-    writeFileSync(
-      `src/data/en/${name}.ts`,
-      `// Английские тексты к src/data/${name}.ts — см. overlay.ts. Тексты игры обновляет\n` +
-        `// scripts/game-texts.mjs (команда english), остальные — вручную.\n` +
-        `export const EN: Record<string, string> = {\n${lines.join('\n')}\n}\n`,
+    writeEnglish(
+      name,
+      texts.filter((t) => t.en !== null).map((t) => [t.key, t.en]),
     )
     const missing = texts.filter((t) => t.en === null)
     const own = texts.filter((t) => t.en !== null && !t.fromGame)
@@ -686,13 +737,397 @@ async function english(game, only) {
   }
 }
 
-const COMMANDS = { show, english }
+// ─── Команда marks: подсветка игры → пометки в наших текстах ───
+
+/**
+ * Символы текста для сравнения с игрой и их места в исходном тексте. Регистр, «ё»,
+ * виды тире и кавычек не важны, любые пробелы и переносы — один пробел.
+ */
+function comparable(text) {
+  const chars = []
+  const at = []
+  for (let i = 0; i < text.length; i++) {
+    if (/\s/.test(text[i])) {
+      if (chars.length && chars.at(-1) !== ' ') {
+        chars.push(' ')
+        at.push(i)
+      }
+      continue
+    }
+    chars.push(
+      text[i]
+        .toLowerCase()
+        .replace('ё', 'е')
+        .replace(/[–—−‐‑]/, '-')
+        .replace(/[«»“”„]/, '"')
+        .replace(/[’`]/, "'"),
+    )
+    at.push(i)
+  }
+  if (chars.at(-1) === ' ') {
+    chars.pop()
+    at.pop()
+  }
+  return { chars, at }
+}
+
+/**
+ * Какой символ нашего текста соответствует каждому символу текста игры (−1 — никакой).
+ * Тексты совпадают — по порядку; иначе — по наибольшей общей подпоследовательности.
+ */
+function alignChars(game, ours) {
+  if (game.join('') === ours.join('')) return game.map((_, i) => i)
+  const n = game.length
+  const m = ours.length
+  const w = m + 1
+  const lcs = new Uint16Array((n + 1) * w)
+  for (let i = n - 1; i >= 0; i--) {
+    for (let j = m - 1; j >= 0; j--) {
+      lcs[i * w + j] =
+        game[i] === ours[j]
+          ? lcs[(i + 1) * w + j + 1] + 1
+          : Math.max(lcs[(i + 1) * w + j], lcs[i * w + j + 1])
+    }
+  }
+  const map = new Array(n).fill(-1)
+  for (let i = 0, j = 0; i < n && j < m;) {
+    if (game[i] === ours[j]) map[i++] = j++
+    else if (lcs[(i + 1) * w + j] >= lcs[i * w + j + 1]) i++
+    else j++
+  }
+  return map
+}
+
+/**
+ * Переносит пометки из текста игры в наш: слова остаются наши, добавляются только
+ * пометки — там, где в нашем тексте стоит то же самое. null — не вышло (значения
+ * в нашем тексте другого нет или оно другое): такую строку смотреть руками.
+ */
+export function transferMarks(marked, target) {
+  let text = ''
+  const spans = []
+  let last = 0
+  for (const m of marked.matchAll(OUR_MARK)) {
+    text += marked.slice(last, m.index)
+    spans.push({ tone: m[1], from: text.length, to: text.length + m[2].length })
+    text += m[2]
+    last = m.index + m[0].length
+  }
+  text += marked.slice(last)
+  if (!spans.length) return target
+
+  const game = comparable(text)
+  const ours = comparable(target)
+  const map = alignChars(game.chars, ours.chars)
+  const inserts = []
+  for (const { tone, from, to } of spans) {
+    // первый и последний сравнимые символы пометки в тексте игры
+    const first = game.at.findIndex((at) => at >= from)
+    const end = game.at.findLastIndex((at) => at < to)
+    if (first < 0 || end < first) continue
+    const a = map[first]
+    const b = map[end]
+    if (a < 0 || b < a) return null
+    // в нашем тексте между ними — то же, что внутри пометки игры
+    if (ours.chars.slice(a, b + 1).join('') !== game.chars.slice(first, end + 1).join('')) {
+      return null
+    }
+    inserts.push({ at: ours.at[a], text: `{${tone}:` }, { at: ours.at[b] + 1, text: '}' })
+  }
+  // с конца, чтобы места не сдвигались; на одном месте — сначала открытие следующей,
+  // потом закрытие предыдущей: «…}{good:…»
+  inserts.sort((x, y) => y.at - x.at || (x.text === '}' ? 1 : -1))
+  let out = target
+  for (const { at, text: piece } of inserts) out = out.slice(0, at) + piece + out.slice(at)
+  return out
+}
+
+/**
+ * Пометка не пересекает границ **…** и [ … ] — разметки текстов существ: формула
+ * или выделение целиком в пометке — пометкой внутри них; знак и процент рядом
+ * с формулой («+[ 4 × численность отряда ]») — своими пометками.
+ */
+function tidyMarks(text) {
+  return text
+    .replace(
+      /\{(good|bad):([^{}[\]]*)\[ ([^\]{}]*) \]([^{}[\]]*)\}/g,
+      (_, tone, before, inner, after) =>
+        (before ? `{${tone}:${before}}` : '') +
+        `[ {${tone}:${inner}} ]` +
+        (after ? `{${tone}:${after}}` : ''),
+    )
+    .replace(/\{(good|bad):\*\*([^*{}]*)\*\*\}/g, '**{$1:$2}**')
+}
+
+/** Пометка, которая всё же пересекает **…** или [ … ], — описание для отчёта. */
+const crossing = (text) =>
+  [...text.matchAll(OUR_MARK)].find((m) => /\*\*|[[\]]/.test(m[2]))?.[0] ?? null
+
+/** Наше правило: «удваивается» в предложении об удвоении поднавыка — тоже хорошее. */
+const DOUBLING = {
+  ru: /(^|[^:А-Яа-яЁё])(удваивается)(?![А-Яа-яЁё])/,
+  en: /(^|[^:A-Za-z])(doubled)(?![A-Za-z])/,
+}
+const markDoubling = (text, lang) => text.replace(DOUBLING[lang], '$1{good:$2}')
+
+/** Сколько в шаблоне своего текста, без подстановок и разметки, — мера его конкретности. */
+const literalLength = (template) => plain(template).replace(SLOT, '').length
+
+/** Номера подстановок, которые игра подсвечивает: внутри <style=…_effect>…</style>. */
+const slotsInStyles = (template) =>
+  [...template.matchAll(/<style=(?:Positive|Negative)_effect>([\s\S]*?)<\/style>/g)].flatMap((m) =>
+    [...m[1].matchAll(SLOT)].map((slot) => Number(slot[1])),
+  )
+
+/**
+ * Значение подсвеченной подстановки — число или формула («50 + 5 × СМ», «[ 24 ×
+ * численность отряда ]»). Другие слова в нём — признак, что шаблон проглотил фразу.
+ */
+const FORMULA_WORDS = /^(см|численность|отряда|радиус|обзора|героя|уровень|уровня|за|каждые)$/
+const valueLike = (value) =>
+  /^\[.*\]$/.test(value.trim()) ||
+  (value.match(/[А-Яа-яЁё]+/g) ?? []).every((word) => FORMULA_WORDS.test(word.toLowerCase()))
+
+/**
+ * Текст игры с подсветкой для нашего текста: { ru, en } — на обоих языках, 'plain' —
+ * текст в игре есть, но без подсветки, null — такого текста в игре нет.
+ */
+function gameMarked(game, index, text) {
+  let plainText = false
+  // сначала самые конкретные шаблоны: «При улучшении: ещё {0}.» подходит почти ко всему
+  const matches = matchText(index, text)
+    .map((match) => ({ ...match, template: game.ru.get(match.sid) }))
+    .sort((a, b) => literalLength(b.template) - literalLength(a.template))
+  for (const { values, template, sid } of matches) {
+    if (!/<style=(Positive|Negative)_effect>/.test(template)) {
+      plainText = true
+      continue
+    }
+    // в подсвеченную подстановку попала фраза — шаблон слишком общий, это не тот текст
+    if (!slotsInStyles(template).every((slot) => valueLike(values[slot] ?? ''))) continue
+    const bold = text.includes('**')
+    const ru = fillSlots(template, values, 'ru', { bold, marks: true })
+    // английский нужен только ради мест подсветки: перевод обязателен для подсвеченных
+    // подстановок, остальные — пустыми, если не переводятся (выравнивание их переживёт)
+    const enTemplate = game.en.get(sid)
+    const styled = new Set(slotsInStyles(template))
+    const enValues = values.map((value, slot) => {
+      const english = translateValue(game, index, value, 0)
+      return english ?? (styled.has(slot) ? null : '')
+    })
+    const en =
+      enTemplate && enValues.every((value) => value !== null)
+        ? latinLookalikes(fillSlots(enTemplate, enValues, 'en', { bold, marks: true }))
+        : null
+    return { ru, en }
+  }
+  return plainText ? 'plain' : null
+}
+
+/**
+ * Строки, которые сверяются с игрой вместе: специализация героя у нас — эффект и рост
+ * отдельно, а в игре это один текст. Остальное — по одной строке.
+ */
+function unitsOf(name, keys) {
+  if (name !== 'heroes') return keys.map((key) => [key])
+  const groups = new Map()
+  for (const key of keys) {
+    const base = key.replace(/\.spec\.(effect|growth)$/, '')
+    groups.set(base, [...(groups.get(base) ?? []), key])
+  }
+  return [...groups.values()]
+}
+
+/** Ключи строк, где действует правило «удваивается»: поднавыки с doubledBy. */
+function doublingKeys(name, data) {
+  if (name !== 'skills') return new Set()
+  return new Set(
+    data.SKILLS.flatMap((skill) =>
+      skill.subskills.flatMap((sub, i) =>
+        sub.doubledBy ? [`${skill.id}.subskills.${i}.effect`] : [],
+      ),
+    ),
+  )
+}
+
+/**
+ * Заменяет строки в исходнике модуля данных: формат файла не меняется. Строка ищется
+ * целиком, в кавычках, как её пишет файл: JSON-стиль или одинарные (prettier).
+ */
+function replaceLiterals(file, changes) {
+  let source = readFileSync(file, 'utf8')
+  const single = (text) =>
+    `'${text.replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\n/g, '\\n')}'`
+  const missed = []
+  for (const [before, after] of changes) {
+    const pair = [
+      [JSON.stringify(before), JSON.stringify(after)],
+      [single(before), single(after)],
+    ].find(([literal]) => source.includes(literal))
+    if (!pair) missed.push(before)
+    else source = source.split(pair[0]).join(pair[1])
+  }
+  writeFileSync(file, source)
+  return missed
+}
+
+/**
+ * marks [модуль] — пометки подсветки в текстах данных и английских текстах. Для каждой
+ * строки — её текст в игре (тот же поиск шаблона, что у english), подсветка игры
+ * переносится в наш текст: слова остаются наши, добавляются только пометки. Плюс наше
+ * правило «удваивается». Повторный запуск ничего не меняет. Что не перенеслось —
+ * списком: это смотреть руками (наши дополнения подсветки и не получают).
+ */
+async function marks(game, only) {
+  const { textFields } = await import('../src/data/en/overlay.ts')
+  const index = templateIndex(game)
+  // разделитель строк одной группы: его нет в тексте игры, и пометка через него не пройдёт
+  const JOIN = '\u0007'
+  for (const name of DATA_MODULES) {
+    if (only && only !== name) continue
+    const data = await import(`../src/data/${name}.ts?t=${Date.now()}`)
+    const current = (await import(`../src/data/en/${name}.ts?t=${Date.now()}`)).EN
+    const all = textFields(data)
+    const ru = new Map(all.filter(([key]) => !key.endsWith('.en')))
+    const en = { ...current }
+    const doubling = doublingKeys(name, data)
+    const failed = []
+    let plainCount = 0
+
+    // группа строк → пометки на обоих языках; группа не нашлась — по одной строке
+    const apply = (keys) => {
+      const ruBase = keys.map((key) => stripMarks(ru.get(key)))
+      const found = gameMarked(game, index, ruBase.join(' '))
+      if (found === 'plain') plainCount++
+      if (!found || found === 'plain') return found
+      const ruNew = transferMarks(found.ru, ruBase.join(JOIN))
+      if (ruNew === null) return null
+      ruNew.split(JOIN).forEach((text, i) => ru.set(keys[i], text))
+      const enBase = keys.map((key) => (en[key] === undefined ? null : stripMarks(en[key])))
+      if (found.en && enBase.every((text) => text !== null)) {
+        const enNew = transferMarks(found.en, enBase.join(JOIN))
+        if (enNew === null) failed.push(`en ${keys.join(' + ')}: ${enBase.join(' / ')}`)
+        else enNew.split(JOIN).forEach((text, i) => (en[keys[i]] = text))
+      }
+      return found
+    }
+
+    // без текста в игре или без переноса остаются строки с числами — их в отчёт; строку,
+    // размеченную вручную (у игры такого текста нет), команда не трогает и не выводит
+    const report = (key) => {
+      const text = ru.get(key)
+      if (/\d/.test(text) && !/\{(good|bad):/.test(text)) failed.push(`ru ${key}: ${text}`)
+    }
+    // строка целиком не нашлась — по предложениям: к тексту игры бывает дописана фраза
+    // из другого («Не действует на киринов»), а текст игры бывает из двух предложений.
+    // Поэтому — окна из нескольких предложений подряд, самое длинное подходящее.
+    // Английский — если предложений столько же (окна те же)
+    const bySentences = (key) => {
+      const split = (text) => text.split(/((?<=[.!?])\s+)/)
+      const ruParts = split(stripMarks(ru.get(key)))
+      const enParts = en[key] === undefined ? null : split(stripMarks(en[key]))
+      if (ruParts.length < 3) return null
+      const pairs = enParts?.length === ruParts.length
+      const joined = (parts, from, to) => parts.slice(from, to + 1).join('')
+      // предложений в английском столько же — окна те же; иначе подсвеченные окна игры
+      // собираются в один текст и переносятся на весь наш английский разом
+      const enWindows = []
+      let matched = false
+      for (let i = 0; i < ruParts.length;) {
+        let to = ruParts.length - 1
+        let found = null
+        for (; to >= i; to -= 2) {
+          found = gameMarked(game, index, joined(ruParts, i, to))
+          if (found) break
+        }
+        if (!found) {
+          i += 2
+          continue
+        }
+        matched = true
+        if (found !== 'plain') {
+          const ruNew = transferMarks(found.ru, joined(ruParts, i, to))
+          const enNew = pairs && found.en ? transferMarks(found.en, joined(enParts, i, to)) : null
+          // окно — одним куском, остальные места окна пустеют
+          if (ruNew !== null) ruParts.splice(i, to - i + 1, ruNew, ...Array(to - i).fill(''))
+          if (enNew !== null) enParts.splice(i, to - i + 1, enNew, ...Array(to - i).fill(''))
+          if (!pairs && found.en) enWindows.push(found.en)
+        }
+        i = to + 2
+      }
+      if (!matched) return null
+      ru.set(key, ruParts.join(''))
+      if (pairs) en[key] = enParts.join('')
+      else if (enParts && enWindows.length) {
+        en[key] = transferMarks(enWindows.join(' '), stripMarks(en[key])) ?? en[key]
+      }
+      return true
+    }
+    for (const keys of unitsOf(name, [...ru.keys()])) {
+      if (apply(keys) !== null) continue
+      // у игры рост специализации бывает первым: «Ежедневно приносит… Повышает…»
+      if (keys.length === 2 && apply([...keys].reverse()) !== null) continue
+      for (const key of keys) {
+        if (keys.length > 1 && apply([key]) !== null) continue
+        if (bySentences(key) === null) report(key)
+      }
+    }
+
+    for (const key of doubling) {
+      ru.set(key, markDoubling(ru.get(key), 'ru'))
+      if (en[key] !== undefined) en[key] = markDoubling(en[key], 'en')
+    }
+    for (const [key, text] of ru) ru.set(key, tidyMarks(text))
+    for (const key of Object.keys(en)) en[key] = tidyMarks(en[key])
+
+    // запись: русские строки — в исходнике модуля, английские — файлом целиком
+    const before = new Map(all)
+    const changes = new Map(
+      [...ru]
+        .filter(([key, text]) => before.get(key) !== text)
+        .map(([key, text]) => [before.get(key), text]),
+    )
+    const missed = replaceLiterals(`src/data/${name}.ts`, changes)
+    const enChanged = Object.keys(en).filter((key) => en[key] !== current[key])
+    if (enChanged.length) {
+      writeEnglish(
+        name,
+        all.filter(([key]) => en[key] !== undefined).map(([key]) => [key, en[key]]),
+      )
+    }
+
+    const marked = (texts) => texts.filter((text) => /\{(good|bad):/.test(text)).length
+    console.log(
+      `${name}: с подсветкой ru ${marked([...ru.values()])}, en ${marked(Object.values(en))};` +
+        ` изменено ru ${changes.size}, en ${enChanged.length}; в игре без подсветки ${plainCount}`,
+    )
+    for (const text of missed) console.log(`  не нашлась в файле: ${text}`)
+    for (const [key, text] of [...ru, ...Object.entries(en)]) {
+      const bad = crossing(text)
+      if (bad) console.log(`  пометка пересекает разметку: ${key} — ${bad}`)
+    }
+    for (const line of failed) console.log(`  не перенеслось: ${line}`)
+  }
+}
+
+/** Записывает src/data/en/<модуль>.ts: [[ключ, текст]] в порядке данных. */
+function writeEnglish(name, entries) {
+  const lines = entries.map(([key, text]) => `  ${JSON.stringify(key)}: ${JSON.stringify(text)},`)
+  writeFileSync(
+    `src/data/en/${name}.ts`,
+    `// Английские тексты к src/data/${name}.ts — см. overlay.ts. Тексты игры обновляет\n` +
+      `// scripts/game-texts.mjs (команда english), остальные — вручную.\n` +
+      `export const EN: Record<string, string> = {\n${lines.join('\n')}\n}\n`,
+  )
+}
+
+const COMMANDS = { show, english, marks }
 
 // Запуск из командной строки; при импорте модуля (тесты, другие скрипты) ничего не делает
 if (import.meta.url === `file:///${process.argv[1]?.replace(/\\/g, '/')}`) {
   const [command, ...rest] = process.argv.slice(2)
   if (!COMMANDS[command]) {
-    console.log('Команды: show <название> · english [модуль]')
+    console.log('Команды: show <название> · english [модуль] · marks [модуль]')
     process.exit(1)
   }
   await COMMANDS[command](loadGameTexts(), rest.join(' '))
