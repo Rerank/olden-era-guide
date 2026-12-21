@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import type { CreatureProperty } from '../../data/types'
 import { SkillMention } from '../skills/SkillMention'
 import { SpellMention } from '../spells/SpellText'
+import { numClass, toneClass } from './marks'
 import { parseRichText, type Candidate, type Mention } from './mentions'
 
 type Props = {
@@ -26,10 +27,17 @@ export function RichText({ text, candidates, skip, renderProp }: Props) {
   return parseRichText(text, { candidates, skip }).map((part, index) => {
     switch (part.kind) {
       case 'text':
-        return part.text
+        // слово внутри пометки подсветки («удваивается») — цветом её тона
+        return part.tone ? (
+          <span key={index} className={toneClass(part.tone)}>
+            {part.text}
+          </span>
+        ) : (
+          part.text
+        )
       case 'number':
         return (
-          <span key={index} className="num">
+          <span key={index} className={numClass(part.tone)}>
             {part.text}
           </span>
         )

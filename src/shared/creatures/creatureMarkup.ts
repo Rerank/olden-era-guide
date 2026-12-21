@@ -1,5 +1,6 @@
 import { CREATURE_PROPERTIES } from '../../data/creatureDetails'
 import { nameOf } from '../names'
+import { stripMarks } from '../wiki/marks'
 import { CANDIDATES, candidate } from '../wiki/mentions'
 
 /**
@@ -34,9 +35,9 @@ function lineParts(line: string): MarkupPart[] {
 export const parseMarkup = (text: string): MarkupPart[][][] =>
   text.split('\n\n').map((paragraph) => paragraph.split('\n').map(lineParts))
 
-/** Текст без разметки — для поиска и мини-карточки. */
+/** Текст без разметки и пометок подсветки — для поиска и мини-карточки. */
 export const plainText = (text: string) =>
-  text
+  stripMarks(text)
     .replace(/\*\*/g, '')
     .replace(/\[ ([^\]]+) \]/g, '$1')
     .replace(/\n+/g, ' ')

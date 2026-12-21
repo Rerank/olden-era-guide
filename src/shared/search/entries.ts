@@ -26,6 +26,7 @@ import { parentOf, skillIcon, subskillPlace } from '../skills/skills'
 import { spellIcon } from '../spells/spellIcons'
 import { normalizeName, type SearchEntry } from './search'
 import { nameOf } from '../names'
+import { stripMarks } from '../wiki/marks'
 
 /**
  * Всё, что находит поиск по справочнику, — записи из данных разделов.
@@ -37,7 +38,7 @@ import { nameOf } from '../names'
  * Новый раздел добавляет сюда свои записи, а свой вид — в SEARCH_TYPES
  * в search.ts.
  */
-export const SEARCH_ENTRIES: SearchEntry[] = [
+const ENTRIES: SearchEntry[] = [
   // существо находят имя и, ниже, тексты его способностей
   ...CREATURE_TEMPLATES.map((creature): SearchEntry => ({
     type: 'creature',
@@ -191,3 +192,12 @@ export const SEARCH_ENTRIES: SearchEntry[] = [
     text: set.bonuses.map((bonus) => bonus.text).join(' · '),
   })),
 ]
+
+/**
+ * Все записи поиска. Текст — без пометок подсветки ({good:…}, shared/wiki/marks.ts):
+ * поиск сравнивает слова, а отрывок под названием показывается без цвета.
+ */
+export const SEARCH_ENTRIES: SearchEntry[] = ENTRIES.map((entry) => ({
+  ...entry,
+  text: stripMarks(entry.text),
+}))

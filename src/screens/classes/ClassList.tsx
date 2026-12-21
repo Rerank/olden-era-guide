@@ -12,6 +12,7 @@ import { count } from '../../shared/plural'
 import { Tag } from '../../shared/ui/Tag'
 import { WikiGroup, WikiList, WikiListEmpty, WikiRow } from '../../shared/wiki/WikiList'
 import { nameOf } from '../../shared/names'
+import { stripMarks } from '../../shared/wiki/marks'
 
 type Props = {
   /** классы под фильтрами — в порядке данных, то есть по фракциям */
@@ -62,7 +63,7 @@ export function ClassList({ classes, talents, matching, selectedId, onSelect, on
                     {item.type !== 'both' && <Tag>{t.classes.typeTags[item.type]}</Tag>}
                   </>
                 }
-                effect={item.effect}
+                effect={stripMarks(item.effect)}
               >
                 <span className="class-pair" title={pairText(item)}>
                   {pairOf(item).map((talent, i) => (
@@ -95,7 +96,7 @@ export function ClassList({ classes, talents, matching, selectedId, onSelect, on
                 onSelect={() => onSelect(talent.id)}
                 icon={classIcon(talent.icon)}
                 name={nameOf(talent)}
-                effect={talent.effect}
+                effect={stripMarks(talent.effect)}
               >
                 <span
                   className="class-leads"

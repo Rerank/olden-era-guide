@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'vitest'
 import { SKILLS } from '../../data/skills'
 import { SPELLS } from '../../data/spells'
+import { parseMarks, stripMarks } from './marks'
 import { findMention, parseRichText, type RichPart } from './mentions'
 
 /** Куски обратно в строку: упоминание — <id>, число — [число]. */
@@ -53,5 +54,42 @@ describe('упоминания в тексте', () => {
       skip: (mention) => mention.kind === 'skill',
     })
     expect(flat(parts)).toBe(`Как «${skill.ru}».`)
+  })
+})
+
+describe('пометки подсветки', () => {
+  test('числа внутри пометок получают тон, снаружи — без тона', () => {
+    const parts = parseRichText('{good:+12} к атаке, но {bad:–4} к защите, раз в 3 раунда.')
+    expect(parts.filter((part) => part.kind === 'number')).toEqual([
+      { kind: 'number', text: '+12', tone: 'good' },
+      { kind: 'number', text: '–4', tone: 'bad' },
+      { kind: 'number', text: '3' },
+    ])
+    expect(flat(parts)).toBe('[+12] к атаке, но [–4] к защите, раз в [3] раунда.')
+  })
+
+  test('слово внутри пометки — с тоном, упоминание рядом — по-прежнему ссылка', () => {
+    const parts = parseRichText(`Бонус {good:удваивается}, если герой владеет «${skill.ru}».`)
+    expect(parts).toContainEqual({ kind: 'text', text: 'удваивается', tone: 'good' })
+    expect(flat(parts)).toBe(`Бонус удваивается, если герой владеет <${skill.id}>.`)
+  })
+})
+
+describe('пометки: разбор и снятие', () => {
+  test('parseMarks делит текст, stripMarks оставляет только слова', () => {
+    const text = 'Получает {good:+1} к атаке и {bad:–1} к защите'
+    expect(parseMarks(text)).toEqual([
+      { text: 'Получает ' },
+      { text: '+1', tone: 'good' },
+      { text: ' к атаке и ' },
+      { text: '–1', tone: 'bad' },
+      { text: ' к защите' },
+    ])
+    expect(stripMarks(text)).toBe('Получает +1 к атаке и –1 к защите')
+  })
+
+  test('незнакомая пометка и обычные скобки — просто текст', () => {
+    expect(parseMarks('{other:1} и {2}')).toEqual([{ text: '{other:1} и {2}' }])
+    expect(stripMarks('{other:1}')).toBe('{other:1}')
   })
 })

@@ -18,6 +18,7 @@ import {
   type Plan,
 } from './lawPlan'
 import { nameOf } from '../../shared/names'
+import { numClass, toneClass } from '../../shared/wiki/marks'
 
 type Props = {
   faction: string
@@ -263,16 +264,25 @@ function LawRow({ law, planning, level, locked, highlighted, onLevel }: RowProps
  */
 function LawEffect({ text, level }: { text: string; level: number }) {
   return parseLawEffect(text).map((part, index) => {
-    if (part.kind === 'text') return part.text
+    if (part.kind === 'text') {
+      return part.tone ? (
+        <span key={index} className={toneClass(part.tone)}>
+          {part.text}
+        </span>
+      ) : (
+        part.text
+      )
+    }
     if (part.kind === 'number') {
       return (
-        <span key={index} className="num">
+        <span key={index} className={numClass(part.tone)}>
           {part.text}
         </span>
       )
     }
+    // подсветка игры — цветом всей группы; притихшие уровни планировщика так и остаются тихими
     return (
-      <span key={index} className="law-values">
+      <span key={index} className={'law-values' + (part.tone ? ` law-values--${part.tone}` : '')}>
         {part.values.map((value, i) => (
           <span key={i}>
             {i > 0 && <span className="law-values__sep">/</span>}

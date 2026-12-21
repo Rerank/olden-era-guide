@@ -8,6 +8,7 @@ import { ROMAN } from '../../shared/roman'
 import { Tag } from '../../shared/ui/Tag'
 import { WikiGroup, WikiList, WikiListEmpty, WikiRow } from '../../shared/wiki/WikiList'
 import { nameOf } from '../../shared/names'
+import { stripMarks } from '../../shared/wiki/marks'
 
 type Props = {
   /** артефакты под фильтрами, в порядке списка */
@@ -59,7 +60,7 @@ export function ArtifactList({ visible, selectedId, onSelect, onReset }: Props) 
                       {artifact.set && <Tag>{t.artifacts.setTag}</Tag>}
                     </>
                   }
-                  effect={artifact.effect}
+                  effect={stripMarks(artifact.effect)}
                 >
                   <span
                     className="artifact-row__rarity"

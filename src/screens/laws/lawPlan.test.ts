@@ -65,3 +65,15 @@ describe('эффект закона', () => {
     ])
   })
 })
+
+describe('эффект закона: пометки подсветки', () => {
+  test('значения по уровням и числа внутри пометки получают её тон', () => {
+    expect(parseLawEffect('Атака {good:+2/4}, защита {bad:–1}.')).toEqual([
+      { kind: 'text', text: 'Атака ' },
+      { kind: 'levels', values: ['+2', '4'], tone: 'good' },
+      { kind: 'text', text: ', защита ' },
+      { kind: 'number', text: '–1', tone: 'bad' },
+      { kind: 'text', text: '.' },
+    ])
+  })
+})

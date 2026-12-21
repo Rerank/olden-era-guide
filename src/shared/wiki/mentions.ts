@@ -3,6 +3,7 @@ import { SPELLS } from '../../data/spells'
 import type { CreatureProperty, Skill, Spell } from '../../data/types'
 import { lang } from '../../i18n'
 import { nameOf } from '../names'
+import { parseMarks, type Tone } from './marks'
 
 /**
  * Текст справочника → куски для отрисовки: упоминания других объектов
@@ -24,9 +25,10 @@ export type Mention =
   | { kind: 'prop'; prop: CreatureProperty }
 
 export type RichPart =
-  | { kind: 'text'; text: string }
-  /** число — «+15%», «−2», «1 000» */
-  | { kind: 'number'; text: string }
+  /** tone — кусок внутри пометки подсветки (marks.ts): «удваивается» */
+  | { kind: 'text'; text: string; tone?: Tone }
+  /** число — «+15%», «−2», «1 000»; tone — если игра его подсвечивает */
+  | { kind: 'number'; text: string; tone?: Tone }
   /** упоминание; text — как в тексте, в его падеже: «Берсерку» */
   | { kind: 'mention'; mention: Mention; text: string }
 
@@ -114,8 +116,21 @@ type Options = {
   skip?: (mention: Mention) => boolean
 }
 
-/** Текст → куски: упоминания, числа и текст между ними. */
-export function parseRichText(text: string, { candidates, skip }: Options = {}): RichPart[] {
+/**
+ * Текст → куски: упоминания, числа и текст между ними. Пометки подсветки делят
+ * текст первыми: значение внутри пометки — число или слово — получает её тон.
+ * Упоминание пометку не пересекает: игра оборачивает значения, а не названия.
+ */
+export function parseRichText(text: string, options: Options = {}): RichPart[] {
+  return parseMarks(text).flatMap(({ text, tone }) =>
+    withMentions(text, options).map((part) =>
+      tone && part.kind !== 'mention' ? { ...part, tone } : part,
+    ),
+  )
+}
+
+/** Кусок без пометок → упоминания, числа и текст между ними. */
+function withMentions(text: string, { candidates, skip }: Options): RichPart[] {
   const parts: RichPart[] = []
   let last = 0
 

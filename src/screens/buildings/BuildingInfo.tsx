@@ -7,6 +7,7 @@ import { Button } from '../../shared/ui/Button'
 import { buildingOf, type BuildingStatus, type Town } from './planner'
 import { ResourceList } from './ResourceList'
 import { nameOf } from '../../shared/names'
+import { MarkedText } from '../../shared/wiki/MarkedText'
 
 type InfoProps = {
   town: Town
@@ -31,7 +32,9 @@ export function BuildingInfo({ town, id, nameId }: InfoProps) {
       <p className="build-info__name" id={nameId}>
         {nameOf(building)}
       </p>
-      <p className="build-info__text">{building.text}</p>
+      <p className="build-info__text">
+        <MarkedText text={building.text} />
+      </p>
       {building.hires && (
         <p className="build-info__units">
           {building.hires.map((unit) => {

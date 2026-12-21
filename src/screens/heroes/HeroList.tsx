@@ -5,6 +5,7 @@ import { HERO_FACTIONS, HERO_TYPES, heroIcon } from '../../shared/heroes/heroes'
 import { count } from '../../shared/plural'
 import { WikiGroup, WikiList, WikiListEmpty, WikiRow } from '../../shared/wiki/WikiList'
 import { nameOf } from '../../shared/names'
+import { stripMarks } from '../../shared/wiki/marks'
 
 type Props = {
   /** герои под фильтрами, в порядке списка */
@@ -58,7 +59,7 @@ export function HeroList({ visible, selectedId, onSelect, onReset }: Props) {
                         effect={
                           <>
                             <span className="hero-row__spec">{nameOf(hero.spec)}</span> —{' '}
-                            {hero.spec.effect}
+                            {stripMarks(hero.spec.effect)}
                           </>
                         }
                       />

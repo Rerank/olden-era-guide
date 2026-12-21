@@ -3,6 +3,7 @@ import type { SchoolId, Spell } from '../../data/types'
 import { lang } from '../../i18n'
 import { plural, type PluralForms } from '../../shared/plural'
 import { nameOf } from '../names'
+import { parseMarks, stripMarks, type Tone } from '../wiki/marks'
 import { MENTION } from '../wiki/mentions'
 
 /**
@@ -14,13 +15,14 @@ import { MENTION } from '../wiki/mentions'
  * проверяется тестом на всех текстах данных, а не глазами на нескольких.
  */
 export type TextPart =
-  | { kind: 'text'; text: string }
+  /** tone — кусок внутри пометки подсветки (shared/wiki/marks.ts) */
+  | { kind: 'text'; text: string; tone?: Tone }
   /** сокращение «СМ» — с расшифровкой при наведении */
   | { kind: 'power' }
   /** число без силы магии — моноширинным, как в калькуляторе */
-  | { kind: 'number'; text: string }
+  | { kind: 'number'; text: string; tone?: Tone }
   /** посчитанное для текущей СМ значение и формула, из которой оно взялось */
-  | { kind: 'computed'; value: string; formula: TextPart[] }
+  | { kind: 'computed'; value: string; formula: TextPart[]; tone?: Tone }
   /** упоминание другого заклинания */
   | { kind: 'mention'; spell: Spell; text: string }
 
@@ -47,8 +49,8 @@ const DURATION = EN
   : /(\d+)(?: (раунд(?:а|ов)?))? (?:\+|и ещё на) 1 за каждые (\d+) СМ/
 // скобки вокруг формулы ловим, чтобы не рисовать вторые поверх своих
 const FORMULA = EN
-  ? /(\()?([+−]?\d+(?:\.\d+)?%?(?:\s*[+×]\s*\d+(?:\.\d+)?%?)*(?:\s*×\s*SP)?)(\))?/
-  : /(\()?([+−]?\d+(?:,\d+)?%?(?:\s*[+×]\s*\d+(?:,\d+)?%?)*(?:\s*×\s*СМ)?)(\))?/
+  ? /(\()?((?:(?<!\d)[+−–])?\d+(?:\.\d+)?%?(?:\s*[+×]\s*\d+(?:\.\d+)?%?)*(?:\s*×\s*SP)?)(\))?/
+  : /(\()?((?:(?<!\d)[+−–])?\d+(?:,\d+)?%?(?:\s*[+×]\s*\d+(?:,\d+)?%?)*(?:\s*×\s*СМ)?)(\))?/
 const RICH = new RegExp(`${DURATION.source}|${FORMULA.source}`, 'g')
 
 /** «СМ» отдельным словом, а не частью другого: в «СМЕРТЬ» не ищем (и «SP» — в «SPEED») */
@@ -72,7 +74,7 @@ export function evaluate(formula: string, power: number) {
         term
           .replace('×' + POWER_ABBR, '')
           .replace('%', '')
-          .replace('−', '-')
+          .replace(/[−–]/, '-')
           .replace(',', '.'),
       )
       return sum + value * (perPower ? power : 1)
@@ -146,8 +148,21 @@ const SPELL_BY_STEM = new Map(
 /** Заклинание по названию из текста — в любом падеже: «Паутину» → «Паутина». */
 export const spellByName = (name: string) => SPELL_BY_STEM.get(EN ? englishKey(name) : stem(name))
 
-/** Текст описания → куски: упоминания, посчитанные формулы, числа, «СМ». */
+/**
+ * Текст описания → куски: упоминания, посчитанные формулы, числа, «СМ». Пометки
+ * подсветки делят текст первыми: формула или число внутри пометки получает её тон
+ * («{good:50 + 5 × СМ}» — посчитанное значение хорошее).
+ */
 export function parseSpellText(text: string, power: number): TextPart[] {
+  return parseMarks(text).flatMap(({ text, tone }) =>
+    withMentions(text, power).map((part) =>
+      tone && part.kind !== 'mention' && part.kind !== 'power' ? { ...part, tone } : part,
+    ),
+  )
+}
+
+/** Кусок без пометок → упоминания и всё остальное между ними. */
+function withMentions(text: string, power: number): TextPart[] {
   const parts: TextPart[] = []
   let last = 0
 
@@ -170,8 +185,8 @@ export function parseSpellText(text: string, power: number): TextPart[] {
 export const usesPower = (spell: Spell) =>
   [...spell.levels, spell.masterful].some((text) => text !== null && new RegExp(POWER).test(text))
 
-/** Первая фраза описания — для строки списка. */
-export const firstSentence = (text: string) => text.split(/(?<=\.)\s/)[0]
+/** Первая фраза описания — для строки списка: без подсветки, цвет — в карточке. */
+export const firstSentence = (text: string) => stripMarks(text).split(/(?<=\.)\s/)[0]
 
 const SCHOOL_ORDER = new Map(SCHOOLS.map((school, index) => [school.id, index]))
 const SCHOOL_BY_ID = new Map(SCHOOLS.map((school) => [school.id, school]))

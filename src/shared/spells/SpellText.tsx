@@ -1,6 +1,7 @@
 import type { Spell } from '../../data/types'
 import { fill, t } from '../../i18n'
 import { ROMAN } from '../roman'
+import { numClass, toneClass } from '../wiki/marks'
 import { WikiMention } from '../wiki/WikiMention'
 import { SchoolMark } from './SchoolMark'
 import { spellIcon } from './spellIcons'
@@ -29,7 +30,13 @@ function Parts({ parts, power }: { parts: TextPart[]; power: number | undefined 
   return parts.map((part, index) => {
     switch (part.kind) {
       case 'text':
-        return part.text
+        return part.tone ? (
+          <span key={index} className={toneClass(part.tone)}>
+            {part.text}
+          </span>
+        ) : (
+          part.text
+        )
       case 'power':
         return (
           <abbr key={index} title={t.spells.powerAbbr}>
@@ -38,21 +45,33 @@ function Parts({ parts, power }: { parts: TextPart[]; power: number | undefined 
         )
       case 'number':
         return (
-          <span key={index} className="num">
+          <span key={index} className={numClass(part.tone)}>
             {part.text}
           </span>
         )
-      case 'computed':
-        // считать не для кого — формула текстом, как в игре
-        if (power === undefined) return <Parts key={index} parts={part.formula} power={power} />
+      case 'computed': {
+        // считать не для кого — формула текстом, как в игре; числа в ней — тоном пометки
+        if (power === undefined) {
+          const { tone } = part
+          const formula = tone
+            ? part.formula.map((piece) => (piece.kind === 'number' ? { ...piece, tone } : piece))
+            : part.formula
+          return <Parts key={index} parts={formula} power={power} />
+        }
+        // посчитанное значение и так зелёное; плохое по разметке игры — красным
         return (
           <span key={index} className="formula">
-            <span className="formula__value">{part.value}</span>{' '}
+            <span
+              className={'formula__value' + (part.tone === 'bad' ? ' formula__value--bad' : '')}
+            >
+              {part.value}
+            </span>{' '}
             <span className="formula__expr">
               <Parts parts={part.formula} power={power} />
             </span>
           </span>
         )
+      }
       case 'mention':
         return (
           <SpellMention key={index} spell={part.spell} power={power}>

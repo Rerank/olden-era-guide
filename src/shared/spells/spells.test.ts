@@ -97,3 +97,37 @@ describe('упоминания и прочее', () => {
     expect(SPELLS.some((spell) => !usesPower(spell))).toBe(true)
   })
 })
+
+describe('описание: пометки подсветки', () => {
+  test('формула внутри пометки — посчитанное значение с её тоном', () => {
+    const parts = parseSpellText('Отряд восстанавливает {good:50 + 5 × СМ} здоровья.', 10)
+    expect(parts.find((part) => part.kind === 'computed')).toMatchObject({
+      value: '100',
+      tone: 'good',
+    })
+  })
+
+  test('число внутри пометки — с тоном, снаружи — без, «СМ» тона не получает', () => {
+    const parts = parseSpellText('Отряд получает {bad:–2} к атаке на 3 раунда.', 0)
+    expect(parts.filter((part) => part.kind === 'number')).toEqual([
+      { kind: 'number', text: '–2', tone: 'bad' },
+      { kind: 'number', text: '3' },
+    ])
+  })
+
+  test('первая фраза для строки списка — без пометок', () => {
+    expect(firstSentence('Получает {good:+2} к скорости. Ещё фраза.')).toBe(
+      'Получает +2 к скорости.',
+    )
+  })
+})
+
+describe('знак тире «–» в формулах', () => {
+  test('«–5 × СМ» считается как минус, «5–9» остаётся диапазоном', () => {
+    expect(evaluate('–5 × СМ', 2)).toBe('-10')
+    expect(parseSpellText('Урон 5–9.', 0).filter((part) => part.kind === 'number')).toEqual([
+      { kind: 'number', text: '5' },
+      { kind: 'number', text: '9' },
+    ])
+  })
+})

@@ -11,6 +11,27 @@
   white-space: nowrap;
 }
 
+/* Подсветка эффектов, как в игре (marks.ts): хорошее для игрока — зелёным,
+   плохое — красным. Подсвеченное число жирнее обычного, слово — полужирное */
+.num--good,
+.num--bad {
+  font-weight: 700;
+}
+
+.num--good,
+.tone--good {
+  color: var(--color-good);
+}
+
+.num--bad,
+.tone--bad {
+  color: var(--color-bad);
+}
+
+.tone {
+  font-weight: 600;
+}
+
 /* «СМ» и другие сокращения: расшифровка — при наведении */
 abbr[title] {
   text-decoration: underline dotted var(--color-text-meta);
@@ -26,6 +47,11 @@ abbr[title] {
   font-weight: 700;
   color: var(--color-computed);
   white-space: nowrap;
+}
+
+/* Посчитанное значение, которое игра помечает плохим для игрока (marks.ts) */
+.formula__value--bad {
+  color: var(--color-bad);
 }
 
 /* Формула — мелко и тише, в скобках: откуда взялось число */

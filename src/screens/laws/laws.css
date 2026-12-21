@@ -239,6 +239,21 @@
   color: var(--color-text-meta);
 }
 
+/* Подсветка эффектов, как в игре (shared/wiki/marks.ts): значения — цветом тона
+   и жирно, как подсвеченные числа; притихшие уровни планировщика не трогаем */
+.law-values--good .law-values__v:not(.law-values__v--off),
+.law-values--bad .law-values__v:not(.law-values__v--off) {
+  font-weight: 700;
+}
+
+.law-values--good .law-values__v:not(.law-values__v--off) {
+  color: var(--color-good);
+}
+
+.law-values--bad .law-values__v:not(.law-values__v--off) {
+  color: var(--color-bad);
+}
+
 /* Выбор уровня в планировщике — под эффектом */
 .law__steps {
   grid-column: 2 / -1;

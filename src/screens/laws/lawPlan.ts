@@ -1,5 +1,6 @@
 import { LAW_RANK_THRESHOLDS, LAWS } from '../../data/laws'
 import type { Law } from '../../data/types'
+import { parseMarks, type Tone } from '../../shared/wiki/marks'
 
 /**
  * Планировщик законов — чистые функции: сколько печатей потрачено, какие
@@ -79,18 +80,28 @@ export function planOf(faction: string, levels: Levels): Plan {
   }
 }
 
-/** Кусок эффекта: текст, число или значения по уровням «+2/4». */
+/** Кусок эффекта: текст, число или значения по уровням «+2/4»; tone — внутри пометки подсветки. */
 export type EffectPart =
-  | { kind: 'text'; text: string }
-  | { kind: 'number'; text: string }
-  | { kind: 'levels'; values: string[] }
+  | { kind: 'text'; text: string; tone?: Tone }
+  | { kind: 'number'; text: string; tone?: Tone }
+  | { kind: 'levels'; values: string[]; tone?: Tone }
 
-const NUMBER = '[+−-]?\\d+(?:,\\d+)?%?'
+// знак — и тире игры «–», но не между цифрами: «5–9» — диапазон, а не «5» и «−9»
+const NUMBER = '(?:(?<!\\d)[+−–-])?\\d+(?:,\\d+)?%?'
 // «+2/4», «250/500/750», «10%/15%/20%» — значения по уровням закона
 const BY_LEVEL = new RegExp(`${NUMBER}(?:/${NUMBER})+|${NUMBER}`, 'g')
 
-/** Эффект → куски: значения через «/» — по уровням, прочие числа — отдельно. */
+/**
+ * Эффект → куски: значения через «/» — по уровням, прочие числа — отдельно.
+ * Пометки подсветки (shared/wiki/marks.ts) делят текст первыми и дают тон кускам внутри.
+ */
 export function parseLawEffect(text: string): EffectPart[] {
+  return parseMarks(text).flatMap(({ text, tone }) =>
+    withLevels(text).map((part) => (tone ? { ...part, tone } : part)),
+  )
+}
+
+function withLevels(text: string): EffectPart[] {
   const parts: EffectPart[] = []
   let last = 0
   for (const match of text.matchAll(BY_LEVEL)) {
