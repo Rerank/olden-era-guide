@@ -107,6 +107,8 @@ export function loadGameTexts(core = process.env.OLDEN_ERA_CORE ?? DEFAULT_CORE)
   // База игры: объекты с id из DB/<папка>/…json. Какой ключ текста у объекта на каком
   // уровне — только здесь: в локализации бывают и старые, неиспользуемые варианты.
   const db = new Map()
+  // все записи, включая повторы id: какую из одинаковых брать, иногда решает файл
+  const records = []
   for (const name of zip.names) {
     const folder = name.match(/^DB\/([^/]+)\/.*\.json$/)?.[1]
     if (!folder || SKIPPED_DB.includes(folder)) continue
@@ -118,6 +120,7 @@ export function loadGameTexts(core = process.env.OLDEN_ERA_CORE ?? DEFAULT_CORE)
     }
     for (const item of Array.isArray(data?.array) ? data.array : [data]) {
       if (!item || typeof item.id !== 'string') continue
+      records.push({ ...item, _file: name })
       // У одного id бывает несколько записей. В одном файле побеждает последняя, как у игры
       // («Разложение»: −30% в последней, так было и в таблицах); в разных файлах — полная
       // (предмет в DB/items и его логика на карте в DB/objects_logic)
@@ -138,7 +141,7 @@ export function loadGameTexts(core = process.env.OLDEN_ERA_CORE ?? DEFAULT_CORE)
       scripts,
     )
   }
-  return { ru, en, args, file, db, scripts }
+  return { ru, en, args, file, db, records, scripts }
 }
 
 // ─── Скрипты игры: числа для подстановок ───
