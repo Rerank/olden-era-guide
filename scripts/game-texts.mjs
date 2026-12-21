@@ -376,15 +376,19 @@ const SKIPPED_DB = ['ai_battle', 'ai_pick', 'ai_world', 'arenas', 'dialogs', 'gu
  * Текст игры без разметки: стили и курсив, значки [icon:…], неразрывные дефисы и пробелы.
  * Значок стоит рядом со словом («+10% [icon:PDMG] урона») — убирается вместе с пробелом.
  */
-export function plain(text) {
-  return text
-    .replace(/<[^>]+>/g, '')
-    .replace(/\s*\[icon:[^\]]*\]/g, '')
-    .replace(/\u2011|\u2010/g, '-')
-    .replace(/\u00a0/g, ' ')
-    .replace(/[ \t]+/g, ' ')
-    .replace(/ *\n */g, '\n')
-    .trim()
+export function plain(text, { bold = false } = {}) {
+  return (
+    text
+      // жирный у существ — разметка сайта **…** (creatureMarkup.ts), остальные теги — прочь
+      .replace(/<b>([^<]*)<\/b>/g, bold ? '**$1**' : '$1')
+      .replace(/<[^>]+>/g, '')
+      .replace(/\s*\[icon:[^\]]*\]/g, '')
+      .replace(/\u2011|\u2010/g, '-')
+      .replace(/\u00a0/g, ' ')
+      .replace(/[ \t]+/g, ' ')
+      .replace(/ *\n */g, '\n')
+      .trim()
+  )
 }
 
 /** Ключ для сравнения названий: без регистра, «ё», типографских знаков и разметки. */
@@ -423,6 +427,7 @@ export const prefixOf = (sid) => sid.replace(/_name(_\w+)?$/, '').replace(/_desc
  */
 export const textKey = (text) =>
   nameKey(text)
+    .replace(/\*\*/g, '')
     .replace(/[«»“”„"]/g, '"')
     .replace(/−/g, '-')
     .replace(/ ?\n+ ?/g, ' ')
@@ -444,10 +449,11 @@ export function templateIndex(game) {
     const slots = [...key.matchAll(SLOT)].map((m) => Number(m[1]))
     // Окончания в скобках («раз(а)», «round(s)») игра не согласует с числом — у нас
     // текст пишется по правилам, поэтому на их месте допускается любое короткое окончание
+    // (или те же скобки, если текст взят как есть)
     const literal = (p) =>
       p
         .replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-        .replace(/([а-яa-z])\\\([а-яa-z/]{1,7}\\\)/g, '$1[а-яa-z]{0,3}')
+        .replace(/([а-яa-z])\\\(([а-яa-z/]{1,7})\\\)/g, '$1(?:[а-яa-z]{0,3}|\\($2\\))')
     const pattern = new RegExp('^' + parts.map(literal).join('(.+?)') + '$')
     const word = key.replace(SLOT, ' ').match(/[a-zа-я]{4,}/)?.[0] ?? ''
     const entry = { sid, slots, pattern }
