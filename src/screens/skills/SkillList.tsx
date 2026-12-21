@@ -5,6 +5,7 @@ import { count } from '../../shared/plural'
 import { accessTag, skillIcon } from '../../shared/skills/skills'
 import { Tag } from '../../shared/ui/Tag'
 import { WikiGroup, WikiList, WikiRow } from '../../shared/wiki/WikiList'
+import { nameOf } from '../../shared/names'
 
 type Props = {
   /** навыки под фильтром, в порядке списка */
@@ -43,7 +44,7 @@ export function SkillList({ visible, selectedId, onSelect }: Props) {
                   icon={skillIcon(skill.levels[0].icon)}
                   name={
                     <>
-                      {skill.ru}
+                      {nameOf(skill)}
                       {tag && <Tag>{tag}</Tag>}
                     </>
                   }

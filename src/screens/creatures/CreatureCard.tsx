@@ -25,6 +25,7 @@ import { count, plural } from '../../shared/plural'
 import { ROMAN } from '../../shared/roman'
 import { CARD_STATE } from '../../shared/wiki/useWikiSelection'
 import { WikiCard } from '../../shared/wiki/WikiCard'
+import { nameOf, otherNameOf } from '../../shared/names'
 
 type Props = {
   creature: CreatureTemplate
@@ -53,7 +54,7 @@ export function CreatureCard({ creature, index, total, onStep, onClose }: Props)
     factionName(creature),
     fill(t.creatures.tierGroup, { tier: ROMAN[creature.tier - 1] }),
     ...rank,
-    lower(typeOf(creature).ru),
+    lower(nameOf(typeOf(creature))),
   ]
 
   return (
@@ -76,7 +77,7 @@ export function CreatureCard({ creature, index, total, onStep, onClose }: Props)
         />
         <div>
           <h1 className="wiki-card__name">{creature.name[lang]}</h1>
-          <p className="wiki-card__en">{creature.name.en}</p>
+          <p className="wiki-card__en">{otherNameOf(creature.name)}</p>
           <p className="wiki-card__tags">
             {tags.flatMap((tag, i) => [
               ...(i > 0
@@ -228,10 +229,16 @@ function Traits({ creature }: { creature: CreatureTemplate }) {
   const kinds = t.creatures.traitKinds
 
   const rows: TraitRow[] = [
-    { name: attack.ru, kind: kinds.attack, text: attack.text, extra: counterText(creature) },
-    ...(move ? [{ name: move.ru, kind: kinds.move, text: move.text, family: move.ru }] : []),
-    ...propsOf(creature).map((prop) => ({ name: prop.ru, text: prop.text, family: prop.family })),
-    { name: type.ru, kind: kinds.type, text: type.note },
+    { name: nameOf(attack), kind: kinds.attack, text: attack.text, extra: counterText(creature) },
+    ...(move
+      ? [{ name: nameOf(move), kind: kinds.move, text: move.text, family: nameOf(move) }]
+      : []),
+    ...propsOf(creature).map((prop) => ({
+      name: nameOf(prop),
+      text: prop.text,
+      family: prop.family,
+    })),
+    { name: nameOf(type), kind: kinds.type, text: type.note },
   ]
 
   return (
@@ -297,7 +304,7 @@ function Abilities({ abilities }: { abilities: CreatureAbility[] }) {
       <ul className="creature-skills">
         {abilities.map((ability, i) => (
           <li key={`${ability.id}-${i}`} className="creature-skills__item">
-            <h3 className="creature-skills__name">{ability.ru}</h3>
+            <h3 className="creature-skills__name">{nameOf(ability)}</h3>
             <p className="creature-skills__meta">
               {/* пробел между метками — место переноса строки на узком экране */}
               {abilityMeta(ability).map((item, i) => (
@@ -465,8 +472,8 @@ function Heroes({ creature }: { creature: CreatureTemplate }) {
               width={24}
               height={24}
             />
-            <span className="hero-same__name">{hero.ru}</span>
-            <span className="hero-same__faction">{hero.spec.ru}</span>
+            <span className="hero-same__name">{nameOf(hero)}</span>
+            <span className="hero-same__faction">{nameOf(hero.spec)}</span>
           </Link>
         ))}
       </p>

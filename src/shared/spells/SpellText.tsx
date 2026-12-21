@@ -5,6 +5,7 @@ import { WikiMention } from '../wiki/WikiMention'
 import { SchoolMark } from './SchoolMark'
 import { spellIcon } from './spellIcons'
 import { parseSpellText, POWER_ABBR, schoolOf, type TextPart } from './spells'
+import { nameOf } from '../names'
 
 type Props = {
   text: string
@@ -88,10 +89,10 @@ export function SpellMention({
       id={spell.id}
       icon={bare ? undefined : spellIcon(spell.icon)}
       className={bare ? 'wiki-mention--bare' : undefined}
-      label={iconOnly ? spell.ru : undefined}
+      label={iconOnly ? nameOf(spell) : undefined}
       preview={<SpellPreview spell={spell} power={power} />}
     >
-      {iconOnly ? null : (children ?? spell.ru)}
+      {iconOnly ? null : (children ?? nameOf(spell))}
     </WikiMention>
   )
 }
@@ -103,7 +104,7 @@ function SpellPreview({ spell, power }: { spell: Spell; power: number | undefine
       <div className="wiki-preview__head">
         <img className="wiki-preview__icon" src={spellIcon(spell.icon)} alt="" />
         <div>
-          <p className="wiki-preview__name">{spell.ru}</p>
+          <p className="wiki-preview__name">{nameOf(spell)}</p>
           <p className="wiki-preview__meta">
             <SchoolMark school={spell.school} />
             {schoolOf(spell.school).short} ·{' '}

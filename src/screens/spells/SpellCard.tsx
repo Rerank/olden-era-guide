@@ -11,6 +11,7 @@ import { SpellText } from '../../shared/spells/SpellText'
 import { Stepper } from '../../shared/ui/Stepper'
 import { CARD_STATE } from '../../shared/wiki/useWikiSelection'
 import { WikiCard } from '../../shared/wiki/WikiCard'
+import { nameOf, otherNameOf } from '../../shared/names'
 
 /** Сила магии героя в поле карточки: в игре она двузначная. */
 const POWER_MAX = 99
@@ -61,8 +62,8 @@ export function SpellCard({ spell, index, total, power, onPowerChange, onStep, o
           height={72}
         />
         <div>
-          <h1 className="wiki-card__name">{spell.ru}</h1>
-          <p className="wiki-card__en">{spell.en}</p>
+          <h1 className="wiki-card__name">{nameOf(spell)}</h1>
+          <p className="wiki-card__en">{otherNameOf(spell)}</p>
           <p className="wiki-card__tags">
             <SchoolMark school={spell.school} />
             <span>{schoolOf(spell.school).name}</span>
@@ -180,7 +181,7 @@ function MasterfulHeroes({ spellId }: { spellId: string }) {
             width={24}
             height={24}
           />
-          <span className="hero-same__name">{hero.ru}</span>
+          <span className="hero-same__name">{nameOf(hero)}</span>
           <span className="hero-same__faction">{heroFactionName(hero)}</span>
         </Link>
       ))}

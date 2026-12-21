@@ -25,6 +25,7 @@ import { ROMAN } from '../roman'
 import { parentOf, skillIcon, subskillPlace } from '../skills/skills'
 import { spellIcon } from '../spells/spellIcons'
 import { normalizeName, type SearchEntry } from './search'
+import { nameOf } from '../names'
 
 /**
  * Всё, что находит поиск по справочнику, — записи из данных разделов.
@@ -42,7 +43,7 @@ export const SEARCH_ENTRIES: SearchEntry[] = [
     type: 'creature',
     screen: 'creatures',
     query: { id: creature.id },
-    title: creature.name.ru,
+    title: nameOf(creature.name),
     icon: creatureIcon(creature.id),
     square: true,
     meta: fill(t.search.meta.creature, {
@@ -52,13 +53,13 @@ export const SEARCH_ENTRIES: SearchEntry[] = [
     }),
     name: normalizeName(`${creature.name.ru} ${creature.name.en}`),
     text: abilitiesOf(creature)
-      .map((ability) => `${ability.ru}: ${plainText(ability.text)}`)
+      .map((ability) => `${nameOf(ability)}: ${plainText(ability.text)}`)
       .join(' · '),
   })),
   // свойство («дуэлянт», «полёт») — выбор ставит фильтр списка существ
   ...FAMILIES.map((family): SearchEntry => {
     const props = CREATURE_PROPERTIES.filter((prop) => prop.family === family)
-    const move = MOVEMENT.find((item) => item.ru === family)
+    const move = MOVEMENT.find((item) => nameOf(item) === family)
     return {
       type: 'prop',
       screen: 'creatures',
@@ -76,13 +77,13 @@ export const SEARCH_ENTRIES: SearchEntry[] = [
     type: 'hero',
     screen: 'heroes',
     query: { id: hero.id },
-    title: hero.ru,
+    title: nameOf(hero),
     icon: heroIcon(hero.portrait),
     square: true,
     meta: fill(t.search.meta.hero, {
       faction: heroFactionName(hero),
       type: t.heroes.types[hero.type].name,
-      spec: hero.spec.ru,
+      spec: nameOf(hero.spec),
     }),
     name: normalizeName(`${hero.ru} ${hero.en} ${hero.spec.ru} ${hero.spec.en}`),
     text: [hero.spec.effect, hero.spec.growth].filter(Boolean).join(' · '),
@@ -91,7 +92,7 @@ export const SEARCH_ENTRIES: SearchEntry[] = [
     type: 'spell',
     screen: 'spells',
     query: { id: spell.id },
-    title: spell.ru,
+    title: nameOf(spell),
     icon: spellIcon(spell.icon),
     meta: fill(t.search.meta.spell, {
       rank: ROMAN[spell.rank - 1],
@@ -104,7 +105,7 @@ export const SEARCH_ENTRIES: SearchEntry[] = [
     type: 'skill',
     screen: 'skills',
     query: { id: skill.id },
-    title: skill.ru,
+    title: nameOf(skill),
     icon: skillIcon(skill.levels[0].icon),
     meta: skill.summary,
     name: normalizeName(`${skill.ru} ${skill.en}`),
@@ -115,7 +116,7 @@ export const SEARCH_ENTRIES: SearchEntry[] = [
     type: 'subskill',
     screen: 'skills',
     query: { id: parentOf(sub).id, sub: sub.id },
-    title: sub.ru,
+    title: nameOf(sub),
     icon: skillIcon(sub.icon),
     square: true,
     meta: subskillPlace(sub),
@@ -127,7 +128,7 @@ export const SEARCH_ENTRIES: SearchEntry[] = [
     type: 'eliteClass',
     screen: 'classes',
     query: { id: item.id },
-    title: item.ru,
+    title: nameOf(item),
     icon: classIcon(item.icon),
     square: true,
     meta: fill(t.search.meta.eliteClass, {
@@ -141,7 +142,7 @@ export const SEARCH_ENTRIES: SearchEntry[] = [
     type: 'talent',
     screen: 'classes',
     query: { id: talent.id },
-    title: talent.ru,
+    title: nameOf(talent),
     icon: classIcon(talent.icon),
     meta: fill(t.search.meta.talent, {
       classes: count(classesOf(talent).length, t.classes.classCountOf),
@@ -154,7 +155,7 @@ export const SEARCH_ENTRIES: SearchEntry[] = [
     type: 'law',
     screen: 'laws',
     query: { faction: law.faction, law: law.id },
-    title: law.ru,
+    title: nameOf(law),
     icon: lawIcon(law.icon),
     square: true,
     meta: fill(t.search.meta.law, {
@@ -169,7 +170,7 @@ export const SEARCH_ENTRIES: SearchEntry[] = [
     type: 'artifact',
     screen: 'artifacts',
     query: { id: artifact.id },
-    title: artifact.ru,
+    title: nameOf(artifact),
     icon: artifactIcon(artifact.icon),
     meta: fill(t.search.meta.artifact, {
       rarity: t.artifacts.rarities[artifact.rarity].name,
@@ -183,7 +184,7 @@ export const SEARCH_ENTRIES: SearchEntry[] = [
     type: 'set',
     screen: 'artifacts',
     query: { id: set.members[0], set: '1' },
-    title: fill(t.search.set, { name: set.ru }),
+    title: fill(t.search.set, { name: nameOf(set) }),
     icon: artifactIcon(artifactById(set.members[0]).icon),
     meta: count(set.members.length, t.artifacts.items),
     name: normalizeName(`${set.ru} ${set.en}`),

@@ -3,6 +3,7 @@ import { t } from '../../i18n'
 import { RichText } from '../wiki/RichText'
 import { WikiMention } from '../wiki/WikiMention'
 import { classFactionName, classIcon, pairText } from './classes'
+import { nameOf } from '../names'
 
 /**
  * Упоминание элитного класса — ссылка с иконкой на него в разделе
@@ -35,7 +36,7 @@ export function ClassMention({
               alt=""
             />
             <div>
-              <p className="wiki-preview__name">{item.ru}</p>
+              <p className="wiki-preview__name">{nameOf(item)}</p>
               <p className="wiki-preview__meta">
                 {classFactionName(item)} · {t.classes.types[item.type]} · {pairText(item)}
               </p>
@@ -47,7 +48,7 @@ export function ClassMention({
         </>
       }
     >
-      {children ?? item.ru}
+      {children ?? nameOf(item)}
     </WikiMention>
   )
 }
@@ -73,7 +74,7 @@ export function TalentMention({
           <div className="wiki-preview__head wiki-preview__head--plain">
             <img className="wiki-preview__icon" src={classIcon(talent.icon)} alt="" />
             <div>
-              <p className="wiki-preview__name">{talent.ru}</p>
+              <p className="wiki-preview__name">{nameOf(talent)}</p>
               <p className="wiki-preview__meta">{t.classes.talentTag}</p>
             </div>
           </div>
@@ -83,7 +84,7 @@ export function TalentMention({
         </>
       }
     >
-      {children ?? talent.ru}
+      {children ?? nameOf(talent)}
     </WikiMention>
   )
 }

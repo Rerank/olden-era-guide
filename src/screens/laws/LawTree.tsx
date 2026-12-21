@@ -17,6 +17,7 @@ import {
   type Levels,
   type Plan,
 } from './lawPlan'
+import { nameOf } from '../../shared/names'
 
 type Props = {
   faction: string
@@ -217,7 +218,7 @@ function LawRow({ law, planning, level, locked, highlighted, onLevel }: RowProps
         loading="lazy"
       />
       <div className="law__body">
-        <h4 className="law__name">{law.ru}</h4>
+        <h4 className="law__name">{nameOf(law)}</h4>
         <p className="law__effect">
           <LawEffect text={law.effect} level={level} />
         </p>
@@ -227,7 +228,11 @@ function LawRow({ law, planning, level, locked, highlighted, onLevel }: RowProps
       </span>
 
       {planning && (
-        <div className="law__steps" role="group" aria-label={fill(t.laws.steps, { name: law.ru })}>
+        <div
+          className="law__steps"
+          role="group"
+          aria-label={fill(t.laws.steps, { name: nameOf(law) })}
+        >
           {law.costs.map((_, i) => {
             const value = i + 1
             const taken = value <= level

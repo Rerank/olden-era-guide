@@ -16,6 +16,7 @@ import type { Mention } from '../../shared/wiki/mentions'
 import { revealInCard } from '../../shared/wiki/revealInCard'
 import { RichText } from '../../shared/wiki/RichText'
 import { WikiCard } from '../../shared/wiki/WikiCard'
+import { nameOf, otherNameOf } from '../../shared/names'
 
 type Props = {
   skill: Skill
@@ -66,8 +67,8 @@ export function SkillCard({ skill, highlight, index, total, onStep, onClose }: P
           height={72}
         />
         <div>
-          <h1 className="wiki-card__name">{skill.ru}</h1>
-          <p className="wiki-card__en">{skill.en}</p>
+          <h1 className="wiki-card__name">{nameOf(skill)}</h1>
+          <p className="wiki-card__en">{otherNameOf(skill)}</p>
           <p className="wiki-card__tags">
             <span>{t.skills.categorySingular[skill.category]}</span>
             {access && (
@@ -103,9 +104,9 @@ export function SkillCard({ skill, highlight, index, total, onStep, onClose }: P
           </h3>
           <ul className="skill-actions">
             {skill.actions.map((action) => (
-              <li key={action.en} className="skill-actions__item">
+              <li key={otherNameOf(action)} className="skill-actions__item">
                 <h4 className="skill-actions__name">
-                  {action.ru}
+                  {nameOf(action)}
                   {action.energy !== null && (
                     <span className="skill-actions__cost">
                       {count(action.energy, t.skills.energy)}
@@ -235,7 +236,7 @@ function SubskillRow({
           height={32}
         />
         <div>
-          <h4 className="subskill-row__name">{sub.ru}</h4>
+          <h4 className="subskill-row__name">{nameOf(sub)}</h4>
           <p className="subskill-row__effect">
             <RichText text={sub.effect} skip={skip} />
           </p>

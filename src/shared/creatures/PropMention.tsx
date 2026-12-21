@@ -6,6 +6,7 @@ import { WikiMention } from '../wiki/WikiMention'
 import { FAMILY_COUNT } from './creatures'
 import { plainText } from './creatureMarkup'
 import { ShowFamilyContext } from './showFamily'
+import { nameOf } from '../names'
 
 /**
  * Упоминание свойства существ: не переход, а фильтр списка «у кого ещё
@@ -22,7 +23,7 @@ export function PropMention({ prop, children }: { prop: CreatureProperty; childr
         <>
           <div className="wiki-preview__head wiki-preview__head--text">
             <div>
-              <p className="wiki-preview__name">{prop.ru}</p>
+              <p className="wiki-preview__name">{nameOf(prop)}</p>
               <p className="wiki-preview__meta">
                 {fill(t.creatures.propPreview, { count: count(total, t.creatures.count) })}
               </p>
@@ -32,7 +33,7 @@ export function PropMention({ prop, children }: { prop: CreatureProperty; childr
         </>
       }
     >
-      {children ?? prop.ru}
+      {children ?? nameOf(prop)}
     </WikiMention>
   )
 }

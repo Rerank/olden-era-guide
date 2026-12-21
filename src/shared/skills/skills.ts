@@ -2,6 +2,7 @@ import { FACTIONS } from '../../data/creatures'
 import { SKILL_CATEGORIES, SKILLS } from '../../data/skills'
 import type { Skill, Subskill } from '../../data/types'
 import { fill, lang, t } from '../../i18n'
+import { nameOf } from '../names'
 
 /**
  * Навыки и поднавыки: поиск по id, кто чей родитель, кто кого усиливает,
@@ -74,4 +75,4 @@ export function accessText(skill: Skill) {
 
 /** «Нападение, продвинутый уровень» — где поднавык выбирают. */
 export const subskillPlace = (sub: Subskill) =>
-  fill(t.skills.subskillPlace, { skill: parentOf(sub).ru, level: t.skills.levels[sub.level] })
+  fill(t.skills.subskillPlace, { skill: nameOf(parentOf(sub)), level: t.skills.levels[sub.level] })

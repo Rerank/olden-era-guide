@@ -6,10 +6,26 @@ import { createRoot } from 'react-dom/client'
 import './styles/variables.css'
 import './styles/base.css'
 
-import { App } from './app/App'
+import { lang } from './i18n'
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-)
+/**
+ * Запуск. На английской странице сначала подставляются английские тексты
+ * справочника (data/en), и только потом загружается оболочка: так ни один
+ * модуль не успеет прочитать русский текст. Оболочка — отдельным файлом и на
+ * русской странице, ради этого порядка; браузер качает её параллельно (preload).
+ */
+async function start() {
+  document.documentElement.lang = lang
+  if (lang === 'en') {
+    const { applyEnglish } = await import('./data/en')
+    applyEnglish()
+  }
+  const { App } = await import('./app/App')
+  createRoot(document.getElementById('root')!).render(
+    <StrictMode>
+      <App />
+    </StrictMode>,
+  )
+}
+
+void start()

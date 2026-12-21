@@ -8,6 +8,7 @@ import { spellIcon } from '../../shared/spells/spellIcons'
 import { firstSentence } from '../../shared/spells/spells'
 import { Tag } from '../../shared/ui/Tag'
 import { WikiGroup, WikiList, WikiListEmpty, WikiRow } from '../../shared/wiki/WikiList'
+import { nameOf } from '../../shared/names'
 
 type Props = {
   /** заклинания под фильтрами, в порядке списка */
@@ -85,7 +86,7 @@ function SpellRow({
       icon={spellIcon(spell.icon)}
       name={
         <>
-          {spell.ru}
+          {nameOf(spell)}
           {spell.masterful && (
             <span className="spell-row__masterful" title={t.spells.hasMasterful}>
               ✦

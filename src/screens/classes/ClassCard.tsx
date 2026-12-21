@@ -4,6 +4,7 @@ import { classesOfFaction, classFactionName, classIcon, pairOf } from '../../sha
 import { ClassMention, TalentMention } from '../../shared/classes/ClassMention'
 import { RichText } from '../../shared/wiki/RichText'
 import { WikiCard } from '../../shared/wiki/WikiCard'
+import { nameOf, otherNameOf } from '../../shared/names'
 
 type Props = {
   item: EliteClass
@@ -35,8 +36,8 @@ export function ClassCard({ item, index, total, onStep, onClose }: Props) {
       <header className="wiki-card__header">
         <img className="wiki-card__icon" src={classIcon(item.icon)} alt="" width={72} height={72} />
         <div>
-          <h1 className="wiki-card__name">{item.ru}</h1>
-          <p className="wiki-card__en">{item.en}</p>
+          <h1 className="wiki-card__name">{nameOf(item)}</h1>
+          <p className="wiki-card__en">{otherNameOf(item)}</p>
           <p className="wiki-card__tags">
             <span>{t.classes.classTag}</span>
             <span className="wiki-card__dot">·</span>

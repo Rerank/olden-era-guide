@@ -11,6 +11,7 @@ import {
 import { ClassMention, TalentMention } from '../../shared/classes/ClassMention'
 import { RichText } from '../../shared/wiki/RichText'
 import { WikiCard } from '../../shared/wiki/WikiCard'
+import { nameOf, otherNameOf } from '../../shared/names'
 
 type Props = {
   talent: Talent
@@ -46,8 +47,8 @@ export function TalentCard({ talent, matching, index, total, onStep, onClose }: 
           height={72}
         />
         <div>
-          <h1 className="wiki-card__name">{talent.ru}</h1>
-          <p className="wiki-card__en">{talent.en}</p>
+          <h1 className="wiki-card__name">{nameOf(talent)}</h1>
+          <p className="wiki-card__en">{otherNameOf(talent)}</p>
           <p className="wiki-card__tags">
             <span>{t.classes.talentTag}</span>
             <span className="wiki-card__dot">·</span>

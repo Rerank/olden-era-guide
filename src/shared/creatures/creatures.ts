@@ -9,6 +9,7 @@ import {
 import { CREATURE_TEMPLATES, FACTIONS, type CreatureTemplate } from '../../data/creatures'
 import { HEROES } from '../../data/heroes'
 import { lang } from '../../i18n'
+import { nameOf } from '../names'
 
 /**
  * Существа в справочнике: числа — из creatures.ts (их же считает
@@ -77,7 +78,8 @@ export const attackGroup = (creature: CreatureTemplate): AttackGroup => attackOf
  */
 export function familiesOf(creature: CreatureTemplate) {
   const move = moveOf(creature)
-  const families = move ? [move.ru] : []
+  // семейство передвижения — по названию на языке страницы, как у свойств
+  const families = move ? [nameOf(move)] : []
   for (const prop of propsOf(creature)) {
     if (!families.includes(prop.family)) families.push(prop.family)
   }

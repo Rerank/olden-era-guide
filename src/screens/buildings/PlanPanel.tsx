@@ -5,6 +5,7 @@ import { buildingIcon } from './icons'
 import { addCost, buildingOf, dayOf, summarize, WEEK, type Cost } from './planner'
 import { ResourceList } from './ResourceList'
 import type { Planner } from './usePlanner'
+import { nameOf } from '../../shared/names'
 
 /**
  * Панель справа: сегодняшний день недели (общий для всех планов) и открытый
@@ -116,7 +117,7 @@ export function PlanPanel({ planner }: { planner: Planner }) {
                               width={26}
                               height={26}
                             />
-                            <span>{building.ru}</span>
+                            <span>{nameOf(building)}</span>
                             {many && (
                               <span className="build-day__town">
                                 {fill(text.townName, { n: String(town.n) })}

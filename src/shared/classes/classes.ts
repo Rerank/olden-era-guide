@@ -3,6 +3,7 @@ import { ELITE_CLASSES, TALENT_RULES, TALENTS } from '../../data/eliteClasses'
 import type { FactionId } from '../../data/creatures'
 import type { EliteClass, Hero, Talent } from '../../data/types'
 import { fill, lang, t } from '../../i18n'
+import { nameOf } from '../names'
 
 /**
  * Таланты и элитные классы: иконки, поиск по id, пары и обратные связи,
@@ -58,7 +59,7 @@ export const classesOfFaction = (faction: FactionId) =>
 /** «Воитель + Хранитель» */
 export const pairText = (item: EliteClass) => {
   const [first, second] = pairOf(item)
-  return fill(t.classes.pair, { first: first.ru, second: second.ru })
+  return fill(t.classes.pair, { first: nameOf(first), second: nameOf(second) })
 }
 
 /** «8, 18 и 50» — уровни, на которых талант предлагают всегда. */

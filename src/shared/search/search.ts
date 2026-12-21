@@ -1,5 +1,6 @@
 import type { Query } from '../../app/router'
 import type { Screen } from '../../app/routes'
+import { lang } from '../../i18n'
 
 /**
  * Поиск по всему справочнику — чистые функции: что нашлось и в каком
@@ -109,7 +110,7 @@ export function search(entries: readonly SearchEntry[], query: string): SearchRe
   // «Щит» раньше «Огненного щита»; дальше — по алфавиту
   const startsFirst = (entry: SearchEntry) => (entry.name.startsWith(words[0]) ? 0 : 1)
   const sorted = [...named].sort(
-    (a, b) => startsFirst(a) - startsFirst(b) || a.title.localeCompare(b.title, 'ru'),
+    (a, b) => startsFirst(a) - startsFirst(b) || a.title.localeCompare(b.title, lang),
   )
 
   const byName = SEARCH_TYPES.map((type) => {

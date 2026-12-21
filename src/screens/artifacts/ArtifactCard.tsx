@@ -12,6 +12,7 @@ import { revealInCard } from '../../shared/wiki/revealInCard'
 import { CARD_STATE } from '../../shared/wiki/useWikiSelection'
 import { RichText } from '../../shared/wiki/RichText'
 import { WikiCard } from '../../shared/wiki/WikiCard'
+import { nameOf, otherNameOf } from '../../shared/names'
 
 type Props = {
   artifact: Artifact
@@ -56,8 +57,8 @@ export function ArtifactCard({ artifact, toSet, index, total, onStep, onClose }:
           height={72}
         />
         <div>
-          <h1 className="wiki-card__name">{artifact.ru}</h1>
-          <p className="wiki-card__en">{artifact.en}</p>
+          <h1 className="wiki-card__name">{nameOf(artifact)}</h1>
+          <p className="wiki-card__en">{otherNameOf(artifact)}</p>
           <p className="wiki-card__tags">
             <RarityMark rarity={artifact.rarity} />
             <span>{t.artifacts.rarities[artifact.rarity].name}</span>
@@ -165,7 +166,7 @@ function SetBlock({ artifact }: { artifact: Artifact }) {
   return (
     <section className="wiki-card__section artifact-set" id={SET_ANCHOR}>
       <h3 className="wiki-card__subtitle">
-        {fill(t.artifacts.set, { name: set.ru })}
+        {fill(t.artifacts.set, { name: nameOf(set) })}
         <span className="wiki-card__subtitle-note">
           — {count(set.members.length, t.artifacts.items)}
         </span>
@@ -187,7 +188,7 @@ function SetBlock({ artifact }: { artifact: Artifact }) {
                 height={28}
               />
               {current ? (
-                <span className="artifact-set__current">{member.ru}</span>
+                <span className="artifact-set__current">{nameOf(member)}</span>
               ) : (
                 // переход к другому предмету набора — сразу к набору в его карточке
                 <Link
@@ -196,7 +197,7 @@ function SetBlock({ artifact }: { artifact: Artifact }) {
                   state={CARD_STATE}
                   className="artifact-set__link"
                 >
-                  {member.ru}
+                  {nameOf(member)}
                 </Link>
               )}
               <span className="artifact-set__slot">{slotName(member)}</span>

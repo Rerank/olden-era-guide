@@ -7,6 +7,7 @@ import { BuildingInfo, BuildingTip, InfoDialog } from './BuildingInfo'
 import { buildingIcon } from './icons'
 import { ancestors, dayOf, schedule, statusOf, type BuildingStatus, type Town } from './planner'
 import type { Planner } from './usePlanner'
+import { nameOf } from '../../shared/names'
 
 /**
  * Подсказка появляется, только если курсор задержался на клетке: когда мышь
@@ -165,7 +166,7 @@ function Cell({
         type="button"
         className="build-cell__check"
         aria-pressed={built}
-        aria-label={`${built ? text.unmarkBuilt : text.markBuilt}: ${building.ru}`}
+        aria-label={`${built ? text.unmarkBuilt : text.markBuilt}: ${nameOf(building)}`}
         onClick={onBuilt}
       >
         ✓
@@ -173,7 +174,7 @@ function Cell({
       <button
         type="button"
         className="build-cell__info"
-        aria-label={`${text.info}: ${building.ru}`}
+        aria-label={`${text.info}: ${nameOf(building)}`}
         onClick={onInfo}
       >
         i
@@ -181,7 +182,7 @@ function Cell({
       <button
         type="button"
         className="build-cell__body"
-        aria-label={building.ru + (statusText ? ` — ${statusText}` : '') + dayText}
+        aria-label={nameOf(building) + (statusText ? ` — ${statusText}` : '') + dayText}
         onClick={onTarget}
       >
         <span className="build-cell__frame">
@@ -193,7 +194,7 @@ function Cell({
             height={62}
           />
         </span>
-        <span className="build-cell__name">{building.ru}</span>
+        <span className="build-cell__name">{nameOf(building)}</span>
       </button>
       {day >= 0 && (
         <span

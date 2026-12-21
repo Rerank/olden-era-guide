@@ -6,6 +6,7 @@ import { creatureIcon } from '../../shared/creatures/creatureIcons'
 import { Button } from '../../shared/ui/Button'
 import { buildingOf, type BuildingStatus, type Town } from './planner'
 import { ResourceList } from './ResourceList'
+import { nameOf } from '../../shared/names'
 
 type InfoProps = {
   town: Town
@@ -28,7 +29,7 @@ export function BuildingInfo({ town, id, nameId }: InfoProps) {
   return (
     <>
       <p className="build-info__name" id={nameId}>
-        {building.ru}
+        {nameOf(building)}
       </p>
       <p className="build-info__text">{building.text}</p>
       {building.hires && (
@@ -76,7 +77,7 @@ export function BuildingInfo({ town, id, nameId }: InfoProps) {
               <Fragment key={r}>
                 {i > 0 && ', '}
                 <span className={built.has(r) ? 'build-info__done' : 'build-info__todo'}>
-                  {buildingOf(town.faction, r).ru}
+                  {nameOf(buildingOf(town.faction, r))}
                 </span>
               </Fragment>
             ))}

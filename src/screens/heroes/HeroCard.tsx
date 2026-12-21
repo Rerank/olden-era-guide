@@ -15,6 +15,7 @@ import { SpellMention } from '../../shared/spells/SpellText'
 import { CARD_STATE } from '../../shared/wiki/useWikiSelection'
 import { RichText } from '../../shared/wiki/RichText'
 import { WikiCard } from '../../shared/wiki/WikiCard'
+import { nameOf, otherNameOf } from '../../shared/names'
 
 type Props = {
   hero: Hero
@@ -49,8 +50,8 @@ export function HeroCard({ hero, index, total, onStep, onClose }: Props) {
           height={72}
         />
         <div>
-          <h1 className="wiki-card__name">{hero.ru}</h1>
-          <p className="wiki-card__en">{hero.en}</p>
+          <h1 className="wiki-card__name">{nameOf(hero)}</h1>
+          <p className="wiki-card__en">{otherNameOf(hero)}</p>
           <p className="wiki-card__tags">
             <span>{heroFactionName(hero)}</span>
             <span className="wiki-card__dot">·</span>
@@ -114,9 +115,9 @@ function Specialization({ hero }: { hero: Hero }) {
             width={48}
             height={48}
           />
-          <p className="hero-spec__name">{spec.ru}</p>
+          <p className="hero-spec__name">{nameOf(spec)}</p>
           <p className="hero-spec__meta">
-            {spec.en} · {spec.category.toLocaleLowerCase(lang)}
+            {otherNameOf(spec)} · {spec.category.toLocaleLowerCase(lang)}
           </p>
           <div className="hero-spec__body">
             <p className="wiki-card__effect">
@@ -172,7 +173,7 @@ function Specialization({ hero }: { hero: Hero }) {
                 width={24}
                 height={24}
               />
-              <span className="hero-same__name">{other.ru}</span>
+              <span className="hero-same__name">{nameOf(other)}</span>
               <span className="hero-same__faction">{heroFactionName(other)}</span>
             </Link>
           ))}
@@ -269,10 +270,11 @@ function Army({ hero }: { hero: Hero }) {
         <span className="wiki-card__subtitle-note">{t.heroes.armyNote}</span>
       </h3>
       <ul className="hero-army">
-        {hero.army.map((unit) => {
+        {hero.army.map((unit, index) => {
           const creature = findTemplate(unit.creature)!
+          // одно существо бывает в армии несколькими отрядами — ключ с номером отряда
           return (
-            <li key={unit.creature} className="hero-army__unit">
+            <li key={`${unit.creature}-${index}`} className="hero-army__unit">
               <img
                 className="hero-army__icon"
                 src={creatureIcon(creature.id)}

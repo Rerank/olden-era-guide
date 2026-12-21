@@ -7,6 +7,7 @@ import { count } from '../../shared/plural'
 import { ROMAN } from '../../shared/roman'
 import { Tag } from '../../shared/ui/Tag'
 import { WikiGroup, WikiList, WikiListEmpty, WikiRow } from '../../shared/wiki/WikiList'
+import { nameOf } from '../../shared/names'
 
 type Props = {
   /** артефакты под фильтрами, в порядке списка */
@@ -54,7 +55,7 @@ export function ArtifactList({ visible, selectedId, onSelect, onReset }: Props) 
                   icon={artifactIcon(artifact.icon)}
                   name={
                     <>
-                      {artifact.ru}
+                      {nameOf(artifact)}
                       {artifact.set && <Tag>{t.artifacts.setTag}</Tag>}
                     </>
                   }

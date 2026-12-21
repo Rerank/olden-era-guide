@@ -5,6 +5,7 @@ import { abilitiesOf, attackGroup, moveOf, propsOf, TIERS } from '../../shared/c
 import { count } from '../../shared/plural'
 import { ROMAN } from '../../shared/roman'
 import { WikiGroup, WikiList, WikiListEmpty, WikiRow } from '../../shared/wiki/WikiList'
+import { nameOf } from '../../shared/names'
 
 type Props = {
   /** существа под фильтрами, в порядке списка */
@@ -19,14 +20,14 @@ function roleLine(creature: CreatureTemplate) {
   const move = moveOf(creature)
   return [
     t.creatures.attackGroups[attackGroup(creature)],
-    ...(move ? [move.ru.toLocaleLowerCase(lang)] : []),
-    ...propsOf(creature).map((prop) => prop.ru),
+    ...(move ? [nameOf(move).toLocaleLowerCase(lang)] : []),
+    ...propsOf(creature).map((prop) => nameOf(prop)),
   ].join(' · ')
 }
 
 /** Собственные способности — именами, без повторов. */
 const ownNames = (creature: CreatureTemplate) =>
-  [...new Set(abilitiesOf(creature).map((ability) => ability.ru))].join(', ')
+  [...new Set(abilitiesOf(creature).map((ability) => nameOf(ability)))].join(', ')
 
 /**
  * Прирост ранга фракции — одинаков у всего ранга; у нейтралов его нет.

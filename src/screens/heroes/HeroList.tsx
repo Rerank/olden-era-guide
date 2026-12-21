@@ -4,6 +4,7 @@ import { fill, lang, t } from '../../i18n'
 import { HERO_FACTIONS, HERO_TYPES, heroIcon } from '../../shared/heroes/heroes'
 import { count } from '../../shared/plural'
 import { WikiGroup, WikiList, WikiListEmpty, WikiRow } from '../../shared/wiki/WikiList'
+import { nameOf } from '../../shared/names'
 
 type Props = {
   /** герои под фильтрами, в порядке списка */
@@ -53,10 +54,10 @@ export function HeroList({ visible, selectedId, onSelect, onReset }: Props) {
                         onSelect={() => onSelect(hero.id)}
                         icon={heroIcon(hero.portrait)}
                         iconClassName="hero-row__portrait"
-                        name={hero.ru}
+                        name={nameOf(hero)}
                         effect={
                           <>
-                            <span className="hero-row__spec">{hero.spec.ru}</span> —{' '}
+                            <span className="hero-row__spec">{nameOf(hero.spec)}</span> —{' '}
                             {hero.spec.effect}
                           </>
                         }

@@ -2,6 +2,7 @@ import type { Skill, Subskill } from '../../data/types'
 import { RichText } from '../wiki/RichText'
 import { WikiMention } from '../wiki/WikiMention'
 import { accessTag, categoryName, parentOf, skillIcon, subskillPlace } from './skills'
+import { nameOf } from '../names'
 
 /**
  * Упоминание навыка — ссылка с иконкой на него в разделе «Навыки»
@@ -29,7 +30,7 @@ export function SkillMention({
           <div className="wiki-preview__head wiki-preview__head--plain">
             <img className="wiki-preview__icon" src={skillIcon(skill.levels[2].icon)} alt="" />
             <div>
-              <p className="wiki-preview__name">{skill.ru}</p>
+              <p className="wiki-preview__name">{nameOf(skill)}</p>
               <p className="wiki-preview__meta">
                 {[categoryName(skill), accessTag(skill)].filter(Boolean).join(' · ')}
               </p>
@@ -41,7 +42,7 @@ export function SkillMention({
         </>
       }
     >
-      {children ?? skill.ru}
+      {children ?? nameOf(skill)}
     </WikiMention>
   )
 }
@@ -68,7 +69,7 @@ export function SubskillMention({ sub, children }: { sub: Subskill; children?: s
               alt=""
             />
             <div>
-              <p className="wiki-preview__name">{sub.ru}</p>
+              <p className="wiki-preview__name">{nameOf(sub)}</p>
               <p className="wiki-preview__meta">{subskillPlace(sub)}</p>
             </div>
           </div>
@@ -78,7 +79,7 @@ export function SubskillMention({ sub, children }: { sub: Subskill; children?: s
         </>
       }
     >
-      {children ?? sub.ru}
+      {children ?? nameOf(sub)}
     </WikiMention>
   )
 }
