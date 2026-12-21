@@ -154,7 +154,7 @@ Rules worth keeping:
 
 ```text
 src/
-├── main.tsx                   entry point: styles, page language, English texts, then <App/>
+├── main.tsx                   entry point: styles, page language in <html lang>, then <App/>
 ├── app/
 │   ├── routes.ts              screens: address and header group; no React, the build reads it too
 │   ├── router.ts              useScreen, useQueryParam, navigate, hrefOf
@@ -205,7 +205,7 @@ src/
 │   ├── buildings.ts           town buildings for the planner
 │   ├── types.ts               reference data types
 │   ├── en/                    English reference texts: <module>.ts — “key → text”,
-│   │                          overlay.ts — walk and apply, index.ts — applyEnglish
+│   │                          overlay.ts — walk and apply (applyEnglish — for data modules)
 │   └── reference.test.ts, creatures.test.ts: data integrity
 ├── i18n/
 │   ├── index.ts               language choice (chooseLang), lang, t, switchLang, fill
@@ -276,12 +276,13 @@ or on the site.
   scroll position. Screens know nothing about the shell: their state lives inside them. Disabled
   effects are also why only the visible screen listens to the keyboard (arrows, Ctrl K).
 - **Screen code is loaded lazily**: [screenComponents.ts](src/app/screenComponents.ts). In the build
-  every screen is a separate file, and the reference data is split into files by section.
+  every screen is a separate file, and so is every reference data module (set
+  in [vite.config.ts](vite.config.ts), see [Language](#language) for why).
 - **Background preloading.** From home and the reference sections, the code of the other screens is
   downloaded ahead of time, one at a time, while the browser is idle (`preloadInBackground`):
   the reference is ~80 KB gzipped, all screens ~115 KB, and home has already downloaded the data for
-  its tile counts. The calculator, armies and rating do not preload the reference; in data saver mode
-  nothing is preloaded.
+  its tile counts. On the English page a section's English texts come along with its data. The
+  calculator, armies and rating do not preload the reference; in data saver mode nothing is preloaded.
 - **An already downloaded screen renders without the lazy wrapper.** `React.lazy` suspends on the first
   render even if the code is already there, and React shows content that follows a fallback no sooner
   than 300 ms later. So `screenComponent` returns the screen itself if its code is already loaded.
@@ -317,11 +318,23 @@ constants — there is no language context and nothing to rebuild on a switch.
   Russian for `ru…`, English otherwise. Outside a browser (build, scripts) and in tests — Russian.
 - **Switching** — `switchLang`: remember the choice and reload the page without `?lang`. The section
   and the selected object live in the address and survive; unsaved calculator and army input is lost.
-- **Start order** — [main.tsx](src/main.tsx): the `lang` attribute of `<html>`; on the English page —
-  `applyEnglish()` from [data/en](src/data/en), which puts the English reference texts right into the
-  data objects; only then is the `App` shell loaded (as a separate file on the Russian page too, for
-  the sake of this order). So no module gets to read a Russian text. Russian-speaking visitors don't
-  download the `data/en` modules.
+- **Start order** — [main.tsx](src/main.tsx): first the `lang` attribute of `<html>`, then the
+  `App` shell, as a separate file (a static import would run earlier): data modules look at this
+  attribute when they load.
+- **English reference texts are loaded per section.** At its end a data module checks `lang` on
+  `<html>` and on the English page waits for its English texts — a top-level `await` — then puts
+  them right into its own objects (`applyEnglish` from [overlay.ts](src/data/en/overlay.ts)). Until
+  the `await` finishes the module is not loaded, so whatever imports it — a screen, search, mention
+  parsing — never sees a Russian text. A section's English is downloaded along with its data: when
+  the screen is opened or when its code is preloaded in the background; the calculator, armies and
+  rating don't need it at all. The Russian page and Node scripts (no `document` there) don't
+  download the `data/en` files.
+- **One file per data module** — `codeSplitting` in [vite.config.ts](vite.config.ts). If the build
+  glued two modules into one file, their `await`s would run one after the other, and the second
+  one's English would only start downloading after the first; in separate files the modules wait
+  at the same time. Vite's helper for `import()` is a separate group: a group also takes in the
+  module's dependencies, and without it the helper would move into the first data module's file,
+  which would then be downloaded on every page.
 - **Names** — `nameOf(x)` and `otherNameOf(x)` from [shared/names.ts](src/shared/names.ts): `x.ru`
   or `x.en` by the page language; the caption under a card title is in the other language. Where the
   Russian name is a key (word stems in mentions, finding a spell by a subskill name), the code reads `.ru`.
@@ -364,7 +377,8 @@ if the id repeats across factions — `faction/id` (`temple/taxcollectors.effect
 for a list of strings — `EXPORT_NAME.index` (`SPEC_CATEGORIES.3`). For a name with no English pair
 the key `<record>.en` adds an `en` field to the object (attack types, movement).
 [overlay.ts](src/data/en/overlay.ts): `textFields` — every Russian string of a module with its key,
-`applyOverlay` — applying the texts. Game texts in these files are written by
+`applyOverlay` — applying the texts, `applyEnglish` — the same for the end of a data module (see
+[Language](#language)). Game texts in these files are written by
 `node scripts/game-texts.mjs english`, the rest (our additions, site captions) by hand; the completeness
 test requires English for every Russian string and lets no Cyrillic through.
 
@@ -782,10 +796,14 @@ Vitest tests live next to the code, in `*.test.ts(x)`. There are three kinds:
   tier composition), [reference.test.ts](src/data/reference.test.ts) (reference links and icons),
   [icons.test.ts](src/shared/icons.test.ts) and `creatureIcons.test.ts` (the globs see every icon).
 - **The English version** — [data/en/en.test.ts](src/data/en/en.test.ts) (every Russian data string
-  has an English one, no extra keys, no Cyrillic, hero categories match the filter list),
+  has an English one, no extra keys, no Cyrillic, hero categories match the filter list) — on the
+  Russian data, [data/en/englishPage.test.ts](src/data/en/englishPage.test.ts) (the English page: data
+  modules apply their texts themselves, no Russian strings remain; it takes every module in
+  `src/data`, so a new module's forgotten ending won't slip through),
   [i18n/en/en.test.ts](src/i18n/en/en.test.ts) (the dictionary), [shared/english.test.ts](src/shared/english.test.ts)
-  (parsing English texts). The language is chosen at module load, so the latter mocks the language
-  module (`vi.mock`) and applies the English texts before loading the parsers — as on the page.
+  (parsing English texts). The language is chosen at module load, so in the last two the language
+  is written to `<html lang>` before the data loads (`vi.hoisted`), and the parsing test also mocks
+  the language module (`vi.mock`) — as on the page.
 - **Screen smoke tests**: Testing Library + user-event in happy-dom: a screen opens, a filter
   responds, a link leads where it should. The environment is enabled by the comment
   `// @vitest-environment happy-dom` at the top of the file, and `afterEach(cleanup)` is explicit.
@@ -916,7 +934,10 @@ The model is [screens/spells/](src/screens/spells), the most recent one is
    `ru/home.ts`, the section's strings in a new file in `i18n/ru/` included in `ru/index.ts`.
 4. **Data**: types in `data/types.ts`, a data module in `data/`, an object module in `shared/<object>/`
    (icons via a glob, lookup by id), a line in [icons.test.ts](src/shared/icons.test.ts) and the icon
-   folder in the icon check of [reference.test.ts](src/data/reference.test.ts).
+   folder in the icon check of [reference.test.ts](src/data/reference.test.ts). English: the data
+   module ends like the others (waits for its `data/en/<module>.ts`), the English texts file itself,
+   the module in the list in [en.test.ts](src/data/en/en.test.ts) and in `DATA_MODULES` of
+   `game-texts.mjs`.
 5. **Screen**: `screens/<section>/` with `WikiLayout`, `WikiList` with `WikiRow` rows, `WikiCard`
    and `useWikiSelection`. The section's styles go into its own file; the shared ones are already
    in `shared/wiki/`.
@@ -995,6 +1016,39 @@ The model is [screens/spells/](src/screens/spells), the most recent one is
 - **A name** — objects have an `en` field next to `ru` in the data itself; English names are exactly
   as in the game, its typos included.
 
+### Speed up loading
+
+Right now whatever the open screen needs is downloaded first, the rest in the background (see
+[Screens in the shell](#screens-in-the-shell) and [Language](#language)). If the first render still
+feels slow, here is what can be done, most worthwhile first:
+
+1. **Home tile counts at build time.** For its counts home downloads the data of seven sections
+   (~77 KB gzipped), and on the English page their English too (~32 KB). The counts can be computed
+   at build time: [vite.config.ts](vite.config.ts) runs the counting with the same code over the data
+   and passes the numbers through `define`, and [tiles.ts](src/screens/home/tiles.ts) only shows them.
+   Load the counting module with a dynamic `import()` and with `.ts` extensions in its imports — it
+   runs in Node, like [game-texts.mjs](scripts/game-texts.mjs). A static import of the data into the
+   config breaks `tsc -b`: the config is checked by Node rules — no DOM and extensions in imports.
+   Measured on 21.12.2026 on Slow 4G: home gets 0.5 s faster in Russian and 0.8 s in English, the
+   languages become equal; on a fast connection there is no difference. Downsides: in development the
+   counts update only after a server restart; the data will be downloaded by background preloading —
+   update its description in `preloadInBackground` and in [Screens in the shell](#screens-in-the-shell).
+2. **A section's English texts together with the screen code.** Removes the extra server response
+   on English reference screens (~0.2–0.3 s on Slow 4G). On the English page the screen loader in
+   [screenComponents.ts](src/app/screenComponents.ts) requests `data/en/<module>.ts` of the modules the
+   screen needs itself — at the same time as the screen code. The translation is still guaranteed by
+   the wait in the data module, the list only speeds things up. Downside: the “screen → data modules”
+   list has to be kept by hand; a forgotten module won't break the translation, it just brings the
+   delay back.
+3. **Gluing small files** (see [Limitations](#limitations)): the common modules of the entry and the
+   shell can be grouped by hand with `codeSplitting` groups — for example, React as its own group.
+   The gain is tens of milliseconds on a slow connection, and a hand-made layout has to be rechecked
+   after every Vite update.
+
+**How to measure** — on the build, not the dev server (it serves modules one by one): `npm run build`,
+`npm run preview`, in Chrome DevTools on the Network tab — “Disable cache” and the Slow 4G profile;
+look at the time until the screen appears and the amount of JS, a few visits per variant.
+
 ---
 
 ## Limitations
@@ -1026,8 +1080,15 @@ The model is [screens/spells/](src/screens/spells), the most recent one is
   matches only the whole phrase, three letters or more.
 - **Switching the language reloads the page:** the section and the selected object survive (they are
   in the address), unsaved calculator and army input does not.
-- **On the English page the reference is downloaded at once:** English texts are applied before the
-  first render, so the data of all sections loads with them — even if the calculator is open.
+- **An English reference screen waits for one more server response:** a section's English texts
+  start downloading once its data has arrived. On a slow connection (Slow 4G) that's ~0.2–0.3 s over
+  Russian, on a fast one it's unnoticeable. Home needs the data for its tile counts, and with it the
+  English of seven modules (~32 KB gzipped). The calculator, armies, rating and the planner open as
+  fast as in Russian. How to speed it up — [Speed up loading](#speed-up-loading).
+- **The build is split finer:** since the data modules have a top-level `await`, Rolldown turns off
+  common chunk merging for the whole build so as not to break execution order. The entry and the shell
+  come as several files instead of two (about +4 KB gzipped, downloaded in parallel). See
+  [Speed up loading](#speed-up-loading).
 - **The titles of the `index.html` copies** of the screens are Russian (search engines and link
   previews see them); the English tab title is set by the page itself.
 - **The creature property filter in the address** (`?prop=…`) is the property name in the page
