@@ -7,7 +7,7 @@ and buildings. It runs in the browser, on a computer or a phone, with nothing to
 
 **[Open the site →](https://rerank.github.io/olden-era-guide/)**
 
-The site is in Russian for now; English is planned. Search already understands English names.
+The site is available in English and Russian — switch the language in the header. Names and descriptions are taken from the game itself, in both languages.
 
 ## Reference
 
@@ -17,9 +17,9 @@ by side, so you can flip through entries one after another, even with the arrow 
 of waiting for a new page each time. If a description mentions another spell or skill, hover over
 it for a tooltip, or click it to open its card. Not sure which section to look in? Type into
 the search box at the top (or press Ctrl K). It understands Russian and English names with words
-in any order, and below the names it shows matches in descriptions (those are in Russian).
-It finds a hero by specialty too, and a property such as Duelist or Sharpshooter opens a list
-of every creature that has it.
+in any order, and below the names it shows matches in descriptions: “revive” finds everything
+that mentions reviving. It finds a hero by specialty too, and a property such as Duelist
+or Sharpshooter opens a list of every creature that has it.
 
 ## [Damage calculator](https://rerank.github.io/olden-era-guide/calculator/)
 
@@ -70,6 +70,8 @@ How the project is built and how to run it locally: [DEVELOPMENT.md](DEVELOPMENT
 в браузере — на компьютере и на телефоне, ничего устанавливать не нужно.
 
 **[Открыть сайт →](https://rerank.github.io/olden-era-guide/)**
+
+Сайт на русском и английском — язык переключается в шапке. Названия и описания взяты из самой игры, на обоих языках.
 
 ## Справочник
 

@@ -51,9 +51,12 @@ A single-page application with no server. Screens:
 
 - **Site:** https://rerank.github.io/olden-era-guide/
 - **Data:** everything is in [src/data/](src/data) and maintained by hand. Creature numbers for
-  the calculations are in [creatures.ts](src/data/creatures.ts), checked against the game. The rest
-  of the reference was exported once from game data tables and the official wiki and has been edited
-  directly in code ever since; see [Reference data](#reference-data-sources-and-updates).
+  the calculations are in [creatures.ts](src/data/creatures.ts), checked against the game. Reference
+  texts are the game's own texts with its numbers (localization and database from the game files),
+  except for our additions; [scripts/game-texts.mjs](scripts/game-texts.mjs) checks them — see
+  [Reference data](#reference-data-sources-and-updates).
+- **Languages:** Russian and English, switched in the header — see [Language](#language). English
+  reference texts are in [src/data/en/](src/data/en), interface strings in [src/i18n/en/](src/i18n/en).
 - **Damage formula:** the attack and defense multiplier comes from the
   [patch 0.82.06 notes](https://store.steampowered.com/news/app/3105440/view/696528162820981234),
   the rest from the [PvP combat mechanics guide](https://paradrew.com/ru/olden-era/guides/pvp-combat-mechanics/)
@@ -62,8 +65,8 @@ A single-page application with no server. Screens:
   oxlint, Prettier 3. Styles are plain CSS following BEM, with no frameworks or CSS modules. New icons
   are converted to WebP by `sharp` ([scripts/icons.mjs](scripts/icons.mjs)).
 - **Left out on purpose:** a server, a routing library (there is a small router of its own) and a state
-  manager. The only thing kept between visits is the building planner's plan, in the browser's
-  `localStorage`; a page reload returns everything else to its initial state.
+  manager. The only things kept between visits are the chosen language and the building planner's
+  plan, in the browser's `localStorage`; a page reload returns everything else to its initial state.
 
 ---
 
@@ -151,7 +154,7 @@ Rules worth keeping:
 
 ```text
 src/
-├── main.tsx                   entry point: global styles and <App/>
+├── main.tsx                   entry point: styles, page language, English texts, then <App/>
 ├── app/
 │   ├── routes.ts              screens: address and header group; no React, the build reads it too
 │   ├── router.ts              useScreen, useQueryParam, navigate, hrefOf
@@ -161,7 +164,7 @@ src/
 │   ├── SiteHeader.tsx         site header: game title, search, language, screen links in groups
 │   ├── NavMenu.tsx            screen links as a dropdown menu, when they do not fit in a row
 │   ├── sectionIcons.ts        section icons: home tiles and the header menu
-│   └── LangSwitch.tsx         RU | EN; English is a placeholder for now
+│   └── LangSwitch.tsx         RU | EN: change the language — remember the choice and reload
 ├── screens/
 │   ├── home/                  home: tiles with object counts (tiles.ts) and a large search
 │   ├── creatures/             creatures: Excel-style property filter (PropFilter), card
@@ -189,6 +192,7 @@ src/
 │   │                          reference objects: icons, lookup by id, order, mentions
 │   ├── fields.ts              input field limits for the calculator and armies (F)
 │   ├── media.ts               media queries for code: NARROW, PHONE, HOVER… and useMedia
+│   ├── names.ts               nameOf, otherNameOf — the name in the page language and the other one
 │   ├── plural.ts              plural forms via Intl.PluralRules
 │   ├── resources.ts           game resource icons and their order, for the planner and armies
 │   ├── roman.ts, keyboard.ts, ScreenHeader.tsx
@@ -200,10 +204,13 @@ src/
 │   ├── eliteClasses.ts        talents, elite classes and the rules for getting talents
 │   ├── buildings.ts           town buildings for the planner
 │   ├── types.ts               reference data types
+│   ├── en/                    English reference texts: <module>.ts — “key → text”,
+│   │                          overlay.ts — walk and apply, index.ts — applyEnglish
 │   └── reference.test.ts, creatures.test.ts: data integrity
 ├── i18n/
-│   ├── index.ts               lang, t, fill
-│   └── ru/                    strings by screen: common, home, search, wiki, sections, tools
+│   ├── index.ts               language choice (chooseLang), lang, t, switchLang, fill
+│   ├── ru/                    strings by screen: common, home, search, wiki, sections, tools
+│   └── en/                    the same strings in English (same Dictionary type)
 ├── styles/                    variables.css (tokens), base.css (reset and shared rules)
 └── assets/images/
     ├── units/<faction>/       creature icons, 96×96 WebP
@@ -214,6 +221,7 @@ src/
 scripts/
 ├── check-clean.js             git check before publishing
 ├── deploy.js                  publishes dist to the gh-pages branch
+├── game-texts.mjs             checks against the game files: show — object texts, english — English
 └── icons.mjs                  new reference icons: PNG → WebP, unused ones removed
 public/favicon.ico             copied into the build as is
 vite.config.ts                 site subfolder and a copy of index.html for every screen
@@ -292,11 +300,33 @@ in two groups.
 - **There is no width breakpoint**: `useCompactNav` measures the row itself, the sum of the group
   widths plus the gap against the header width, again on every width change and once the fonts have
   loaded. Labels in another language or a new section will move the switch point by themselves;
-  currently the row fits from about 1070px.
+  in Russian the row currently fits from about 1070px.
 - In the compact header the row stays in the markup, invisible, `inert` and clipped to the header
   width: that is how the header knows when to bring the row back.
 - Section icons are in [sectionIcons.ts](src/app/sectionIcons.ts), shared with the home tiles, so
   the header does not pull in the data that home computes for its tiles.
+
+### Language
+
+[i18n/index.ts](src/i18n/index.ts): the page language is chosen **once, at load**, and does not change
+afterwards. That is why the dictionary `t`, number formatters and lists built at module load stay plain
+constants — there is no language context and nothing to rebuild on a switch.
+
+- **How it is chosen** — `chooseLang`, a pure function with a test: the `?lang=ru|en` address
+  parameter (the choice is remembered), the saved choice (`localStorage`), the browser language —
+  Russian for `ru…`, English otherwise. Outside a browser (build, scripts) and in tests — Russian.
+- **Switching** — `switchLang`: remember the choice and reload the page without `?lang`. The section
+  and the selected object live in the address and survive; unsaved calculator and army input is lost.
+- **Start order** — [main.tsx](src/main.tsx): the `lang` attribute of `<html>`; on the English page —
+  `applyEnglish()` from [data/en](src/data/en), which puts the English reference texts right into the
+  data objects; only then is the `App` shell loaded (as a separate file on the Russian page too, for
+  the sake of this order). So no module gets to read a Russian text. Russian-speaking visitors don't
+  download the `data/en` modules.
+- **Names** — `nameOf(x)` and `otherNameOf(x)` from [shared/names.ts](src/shared/names.ts): `x.ru`
+  or `x.en` by the page language; the caption under a card title is in the other language. Where the
+  Russian name is a key (word stems in mentions, finding a spell by a subskill name), the code reads `.ru`.
+- **`ENGLISH_RELEASED`** — the release flag: with `false`, English is enabled only by `?lang=en`,
+  and the EN button answers “coming later”. Useful if a third language is ever added.
 
 ---
 
@@ -322,6 +352,21 @@ at build time, and Prettier leaves it alone.
   in a town (dragon lairs). Artifact rarity 5 is mythic.
 - [reference.test.ts](src/data/reference.test.ts) checks what the types cannot: unique ids, that
   references point to existing entries and that icons on disk match the data both ways.
+- **Texts are as in the game.** Descriptions come from the game localization, numbers from its
+  database (see [Reference data](#reference-data-sources-and-updates)); beyond the game there are only
+  our additions, where the game is silent or imprecise: the Heroic Strike formula, the clarification
+  on the Holy Sigils, dragon hiring, the short skill captions in the list.
+
+**English texts** — [src/data/en/](src/data/en), one module per data module: a “key → text”
+dictionary. The key says where the string lives: `<record>.<path>` — the record id and fields
+separated by dots, array indices as numbers (`healingwater.levels.0`, `offense.subskills.2.effect`);
+if the id repeats across factions — `faction/id` (`temple/taxcollectors.effect`, all buildings);
+for a list of strings — `EXPORT_NAME.index` (`SPEC_CATEGORIES.3`). For a name with no English pair
+the key `<record>.en` adds an `en` field to the object (attack types, movement).
+[overlay.ts](src/data/en/overlay.ts): `textFields` — every Russian string of a module with its key,
+`applyOverlay` — applying the texts. Game texts in these files are written by
+`node scripts/game-texts.mjs english`, the rest (our additions, site captions) by hand; the completeness
+test requires English for every Russian string and lets no Cyrillic through.
 
 ### Section framework — `shared/wiki/`
 
@@ -347,16 +392,18 @@ Six sections (all except laws) are built from the same parts:
 - keys: ↑ ↓ select the neighboring object in the filtered list, Esc closes the card. In input fields
   the keys belong to the field (`isTyping`).
 
-**Text.** Reference texts are in Russian, and their parsing relies on it. A mention in «guillemets»
-is looked up first by the whole name, then by the word stem: «Берсерку» (a declined form) finds
-«Берсерк» (Berserk), «Искусная целебная вода» finds «Целебную воду» (Healing Water). There are three
-parsers, from simple to complex:
+**Text.** In Russian a mention in «guillemets» is looked up first by the whole name, then by the word
+stem: «Берсерку» (a declined form) finds «Берсерк» (Berserk), «Искусная целебная вода» finds
+«Целебную воду» (Healing Water). In an English text mentions are in “quotes”, as in the game, the name
+is compared whole (the apostrophes ’ and ' are equal), and punctuation before the closing quote
+(“Scouting.”) is not part of the name. There are three parsers, from simple to complex:
 
 - [mentions.ts](src/shared/wiki/mentions.ts) + `RichText`: skills, spells, numbers;
-- [spells.ts](src/shared/spells/spells.ts) + `SpellText`: also spell power formulas: «50 + 10 × СМ»
-  (СМ is spell power) and durations «1 раунд + 1 за каждые 4 СМ» (1 round + 1 per 4 spell power)
-  are shown computed for the hero's spell power. Outside the spells section there is no spell power
-  field, so the formulas stay text there;
+- [spells.ts](src/shared/spells/spells.ts) + `SpellText`: also spell power formulas — “50 + 10 × SP”
+  and durations “Duration: 1 + 1 per every 4 SP rounds” (in Russian «50 + 10 × СМ», «Кол-во раундов:
+  1 + 1 за каждые 4 СМ», decimal comma) are shown computed for the hero's spell power. Level bonuses
+  (“Damage per Spell Power: 5 > 10”) change a rule, so they stay text. Outside the spells section there
+  is no spell power field, so the formulas stay text there;
 - [creatureMarkup.ts](src/shared/creatures/creatureMarkup.ts) + `CreatureText`: creature text markup
   (paragraphs, `**emphasis**`, `[ damage formula ]`) and property mentions. A property leads not
   to a page but to the "who else has it" filter, which the creatures screen provides through context
@@ -587,17 +634,22 @@ power index        = √(D × H)
 - Strings are split by screen: [i18n/ru/](src/i18n/ru) has `common.ts` (header, tab titles, common
   words), `home.ts`, `search.ts`, `wiki.ts` (shared by the sections) and one file per section and tool.
   In the dictionary the shared strings sit directly in `t` (`t.gameTitle`), screen strings in their
-  own section (`t.spells.title`). `Dictionary = typeof ru`, so an English dictionary cannot miss
-  a string.
+  own section (`t.spells.title`). [i18n/en/](src/i18n/en) holds the same files in English:
+  `Dictionary = typeof ru` won't let a string be missed, and a test compares the `{…}` placeholders and
+  lets no Cyrillic through. Terms follow the English game: Tier, Spell Power, Morale, Focus Charge,
+  Law Points, Gems.
 - `ru/index.ts` imports files with the `.ts` extension: the build reads this module too (the titles of
   the `index.html` copies), and its TypeScript settings will not resolve an import without
   the extension.
 - Phrases with substitutions are templates such as `'{tier} ранг'` ("tier {tier}"), filled in by
   `fill`. A template rather than concatenation, because the word order may differ in a translation.
 - Plural forms: [plural.ts](src/shared/plural.ts) via `Intl.PluralRules`. The dictionary holds
-  the forms `{ one, few, many }`, and the browser decides which one to use.
-- Creature and faction names are in `creatures.ts`, in both languages; the reference texts are Russian
-  only for now, in the data.
+  the forms `{ one, few, many }`, and the browser decides which one to use. In the English dictionary
+  `few` and `many` are the same plural form.
+- Creature and faction names are in `creatures.ts`, in both languages; English reference texts are
+  in `data/en` (see [Data](#data)).
+- The build takes the titles of the `index.html` copies from the Russian dictionary; the English tab
+  title is set by the page itself at load.
 
 ### Styles
 
@@ -648,10 +700,15 @@ The first version of the reference was exported by scripts from game data tables
 laws, artifacts, heroes) and from the Cargo tables of the official wiki (creature details, buildings).
 The tables were one-off and the scripts have been removed: **the source of truth is now the modules
 in `src/data/` themselves**, and fixes, patches and new entries go straight into them. Creature numbers
-for the calculations are checked against the game, the rest selectively.
+for the calculations are checked against the game. In December 2026 the reference texts were
+aligned with the game texts (words from its localization, numbers from its database), and English —
+also from the game — was added to them.
 
 ### Where to get new data
 
+- **The game files themselves** — the main source of texts and numbers: the localization in all
+  languages and the database the game takes its parameters from. They are read by
+  [scripts/game-texts.mjs](scripts/game-texts.mjs) — see [Game texts](#game-texts--scriptsgame-textsmjs).
 - **Patch notes**: the game's news on Steam. The news page itself gives its text only to a script
   running in a browser, so without a browser use the Steam Web API:
   `https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=3105440&count=10&maxlength=0`
@@ -669,6 +726,34 @@ for the calculations are checked against the game, the rest selectively.
   it can be read only from a regular browser, and requests to `api.php` have to be made from a wiki
   page. It updates later than the patch.
 - **The game** has the last word when the sources disagree.
+
+### Game texts — `scripts/game-texts.mjs`
+
+```bash
+node scripts/game-texts.mjs show <name>       # all game texts about an object, in Russian and English
+node scripts/game-texts.mjs english [module]  # update the English reference texts from the game
+```
+
+The source is the `Core.zip` archive of the installed game (`…/HeroesOldenEra_Data/StreamingAssets/`;
+the default path is the Steam folder, another one goes into the `OLDEN_ERA_CORE` variable). The
+script only reads the archive, with no unpacking or dependencies, and works where the game is
+installed; it does not get into the site build.
+
+- **Inside the archive:** `Lang/<language>/texts/*.json` — `{ sid, text }` strings, Russian and English
+  share the keys; texts are templates with `{0}` placeholders; `Lang/args/` — what fills them; `DB/` —
+  the database (which text an object has at which level, numbers); `DB/info/**/*.script` — small
+  scripts the game uses to compute placeholder numbers. The script interprets them: numbers come from
+  the game, spell power formulas are written as on the site (“50 + 5 × SP”).
+- **`show`** — what the game says about an object: all texts with its key, in both languages, with
+  the placeholders filled. Handy for seeing what changed after a patch.
+- **`english`** — for every Russian data string finds the game template with the same words and moves
+  the placeholder values into the English template of the same key (formulas are translated by the
+  game's “fallback” texts). Strings the game doesn't have — our additions and site captions — stay in
+  `data/en` as they were; anything missing in both places is listed — translate it by hand.
+- **Game quirks the script fixes:** endings in brackets (“1 раз(а)”, “2 round(s)”) agree with the
+  number, markup (`<style>`, `[icon:…]` icons) is removed, bold `<b>` in creature texts becomes
+  `**…**`, Cyrillic look-alikes of Latin letters in English (“сounterattack”) are replaced. Typos in
+  the names themselves stay as in the game (“Otherwordly Artifact”).
 
 ### Icons — `scripts/icons.mjs`
 
@@ -696,6 +781,11 @@ Vitest tests live next to the code, in `*.test.ts(x)`. There are three kinds:
 - **Data integrity**: [creatures.test.ts](src/data/creatures.test.ts) (ids, field limits, growth,
   tier composition), [reference.test.ts](src/data/reference.test.ts) (reference links and icons),
   [icons.test.ts](src/shared/icons.test.ts) and `creatureIcons.test.ts` (the globs see every icon).
+- **The English version** — [data/en/en.test.ts](src/data/en/en.test.ts) (every Russian data string
+  has an English one, no extra keys, no Cyrillic, hero categories match the filter list),
+  [i18n/en/en.test.ts](src/i18n/en/en.test.ts) (the dictionary), [shared/english.test.ts](src/shared/english.test.ts)
+  (parsing English texts). The language is chosen at module load, so the latter mocks the language
+  module (`vi.mock`) and applies the English texts before loading the parsers — as on the page.
 - **Screen smoke tests**: Testing Library + user-event in happy-dom: a screen opens, a filter
   responds, a link leads where it should. The environment is enabled by the comment
   `// @vitest-environment happy-dom` at the top of the file, and `afterEach(cleanup)` is explicit.
@@ -809,7 +899,10 @@ IX, extend `ROMAN` in [roman.ts](src/shared/roman.ts).
 
 Edit `src/data/<section>.ts` directly. A new field goes into [types.ts](src/data/types.ts) first: make
 it optional if not every entry has it, and the old entries will not need touching. New icons go through
-`scripts/icons.mjs`, see [Icons](#icons--scriptsiconsmjs). `npm test` checks the references and icons.
+`scripts/icons.mjs`, see [Icons](#icons--scriptsiconsmjs). Every new Russian string needs English:
+`node scripts/game-texts.mjs english` takes it from the game, the rest goes by hand into `src/data/en/`,
+see [Fix an English text](#fix-an-english-text). `npm test` checks the references, icons and English
+completeness.
 
 ### Add a reference section
 
@@ -867,11 +960,15 @@ The model is [screens/spells/](src/screens/spells), the most recent one is
    in `creatureDetails.ts`. The patch notes give numbers as "was → now": if "was" does not match
    the project, the data went stale earlier; check against the game.
 3. **Reference**: edits go straight into `src/data/`: skills, spells, artifacts, heroes, laws, elite
-   classes. What the notes lack (texts of new abilities, upgrade costs, icons) comes from oldenera.gg,
-   the wiki or the game.
-4. **Formula**: `damage.ts` and `RULES`, texts and tests; see the recipe above. If the multiplier
+   classes. The text of a changed or new object comes from the game: `node scripts/game-texts.mjs
+   show <name>` shows its texts in both languages with numbers. Don't replace our additions (see “Texts
+   are as in the game” in [Data](#data)) with the game text. Icons — oldenera.gg or the wiki.
+4. **English**: `node scripts/game-texts.mjs english` rewrites the English game texts from the new
+   Russian ones. Whatever it reports as missing — translate by hand in `src/data/en/<module>.ts`; new
+   interface captions go into `src/i18n/en/`. Then `npm test` (English completeness).
+5. **Formula**: `damage.ts` and `RULES`, texts and tests; see the recipe above. If the multiplier
    changes its form, check which opponent the indices need.
-5. **Patch number and date**: in README (both parts), at the top of this document and of its Russian
+6. **Patch number and date**: in README (both parts), at the top of this document and of its Russian
    version, and in the comment at the top of `creatures.ts`.
 
 ### Add a parameter to a calculator side
@@ -888,21 +985,15 @@ The model is [screens/spells/](src/screens/spells), the most recent one is
    Additional, account for it in `hasExtras`), a label in `ru/calculator.ts`, the breakdown and
    the snapshot in `format.ts`.
 
-### Add a language
+### Fix an English text
 
-1. A folder `src/i18n/en/` shaped like `ru/`: `export const en: Dictionary = { … }`; the type will not
-   let a string be missed.
-2. Make `lang` and `t` in [i18n/index.ts](src/i18n/index.ts) reactive (a context), enable the switch
-   in [LangSwitch.tsx](src/app/LangSwitch.tsx) and update the `lang` attribute of `<html>`.
-3. Some lists and formatters are built once when their module loads: creature templates
-   (`templateGroups.ts`), the number formatters of armies and the rating, search entries
-   (`entries.ts`), tile counts (`tiles.ts`). They have to be rebuilt when the language changes.
-4. Creature and faction names already exist in English, and almost everything in the reference has
-   an English name; only attack types, creature types and movement types lack one (`ATTACK_TYPES`,
-   `CREATURE_TYPES`, `MOVEMENT` in `creatureDetails.ts`). The reference texts are Russian only; English
-   ones will have to be added to the data.
-5. Parsing of the reference texts relies on Russian: word stems in mentions, «СМ» and «раунд»
-   in spell formulas.
+- **An interface string** — `src/i18n/en/<file>.ts`, the same key as in the Russian dictionary.
+- **A reference text from the game** — not by hand: fix the Russian text in the data and run
+  `node scripts/game-texts.mjs english` — the English comes from the same game template.
+- **Our own text** (an addition, a site caption) — directly in `src/data/en/<module>.ts` by the string
+  key; the `english` command keeps it. The completeness test shows the key if English is missing.
+- **A name** — objects have an `en` field next to `ru` in the data itself; English names are exactly
+  as in the game, its typos included.
 
 ---
 
@@ -910,8 +1001,14 @@ The model is [screens/spells/](src/screens/spells), the most recent one is
 
 ### Reference
 
-- **Data is as in the sources.** Where the tables or the wiki are wrong, so is the reference; creature
-  numbers are checked against the game, the rest selectively.
+- **Texts are as in the game.** Where the game is imprecise, so is the reference — except where we know
+  more and kept our own addition. Numbers in texts come from the game database: if the game computes
+  differently in battle than what is stored, the reference doesn't know it. Creature numbers for the
+  calculations are checked against the game.
+- **Spell level bonuses** are as in the game: “Damage per Spell Power: 5 > 10”, not recomputed for the
+  hero's spell power (the reference used to write out the whole level formula).
+- **In the spell list** many rows start the same way (“Target friendly creature…”): the first sentence
+  of the game description tells spells apart worse than the old retelling.
 - **The upgrade cost of mythic artifacts (200 dust) has not been checked in the game.** It is converted
   from oldenera.gg (120) with the same ratio as the other rarities, whose costs (25/50/75/100) are
   checked in the game. The exceptions to the scale, Drum of War (epic, 50) and Lifeblood Fae
@@ -924,13 +1021,19 @@ The model is [screens/spells/](src/screens/spells), the most recent one is
 - **The creature stats row is cramped at medium widths** (about 900–1250px): six cells in a narrow
   card, and long labels («Инициатива», Initiative) run into their neighbors. On a wide screen and
   on a phone everything fits.
-- **Rule changes on spell levels** («За каждое очко СМ +6%», +6% per point of spell power) are not
-  computed; only formulas of the form "a + b × spell power" and durations "N rounds + 1 per K spell
-  power" are.
+- **Only formulas are computed:** “a + b × SP” and durations “Duration: N + 1 per every K SP rounds”.
 - **Search matches substrings:** «щит» (shield) also finds «защиту» (defense). In descriptions it
   matches only the whole phrase, three letters or more.
-- **There is no English yet**: the language switch is a placeholder.
-- **Nothing is saved** between visits: filters, spell power, the law plan.
+- **Switching the language reloads the page:** the section and the selected object survive (they are
+  in the address), unsaved calculator and army input does not.
+- **On the English page the reference is downloaded at once:** English texts are applied before the
+  first render, so the data of all sections loads with them — even if the calculator is open.
+- **The titles of the `index.html` copies** of the screens are Russian (search engines and link
+  previews see them); the English tab title is set by the page itself.
+- **The creature property filter in the address** (`?prop=…`) is the property name in the page
+  language: a link with the Russian name won't turn the filter on on the English page.
+- **Nothing is saved** between visits except the language and the building plan: filters, spell power,
+  the law plan.
 
 ### Damage calculator
 
