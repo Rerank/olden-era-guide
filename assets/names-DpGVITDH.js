@@ -1,1 +1,0 @@
-import{n as e,r as t}from"./i18n-Dw9WRQVe.js";var n=t=>t[e]??t.ru,r=e=>e[t]??e.ru;export{r as n,n as t};
