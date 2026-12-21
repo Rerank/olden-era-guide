@@ -25,12 +25,12 @@ export type TextPart =
 /*
  * От силы магии зависят два вида записей — их и считаем:
  *   формула:  «50 + 10 × СМ», «(30% + 3% × СМ)», «15 × СМ»;
- *   срок:     «1 раунд + 1 за каждые 4 СМ», «2 раунда и ещё на 1 за каждые 5 СМ».
- * Остальное («За каждое очко СМ +6%», «Базовая длительность 3 раунда») — правка
- * правила, а не число: без разбора всей лестницы уровней её не посчитать,
- * поэтому она остаётся текстом.
+ *   срок:     «Кол-во раундов: 1 + 1 за каждые 4 СМ» (так пишет игра), а также
+ *             «1 раунд + 1 за каждые 4 СМ» и «2 раунда и ещё на 1 за каждые 5 СМ».
+ * Остальное («Урон за силу магии: 5 > 10» на следующих уровнях) — изменение
+ * правила, а не число, поэтому остаётся текстом.
  */
-const DURATION = /(\d+) (раунд(?:а|ов)?) (?:\+|и ещё на) 1 за каждые (\d+) СМ/
+const DURATION = /(\d+)(?: (раунд(?:а|ов)?))? (?:\+|и ещё на) 1 за каждые (\d+) СМ/
 // скобки вокруг формулы ловим, чтобы не рисовать вторые поверх своих
 const FORMULA = /(\()?([+−]?\d+(?:,\d+)?%?(?:\s*[+×]\s*\d+(?:,\d+)?%?)*(?:\s*×\s*СМ)?)(\))?/
 const RICH = new RegExp(`${DURATION.source}|${FORMULA.source}`, 'g')
@@ -77,7 +77,7 @@ function withFormulas(text: string, power: number): TextPart[] {
   let last = 0
 
   for (const match of text.matchAll(RICH)) {
-    const [whole, base, , every, open, formula, close] = match
+    const [whole, base, unit, every, open, formula, close] = match
     parts.push(...withPower(text.slice(last, match.index)))
     last = match.index + whole.length
 
@@ -85,7 +85,8 @@ function withFormulas(text: string, power: number): TextPart[] {
       const rounds = Number(base) + Math.floor(power / Number(every))
       parts.push({
         kind: 'computed',
-        value: `${rounds} ${plural(rounds, ROUNDS)}`,
+        // «Кол-во раундов: 3» — слово уже стоит перед формулой; иначе — «3 раунда»
+        value: unit ? `${rounds} ${plural(rounds, ROUNDS)}` : String(rounds),
         formula: withPower(whole),
       })
     } else if (formula.includes('СМ')) {
