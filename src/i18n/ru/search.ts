@@ -25,6 +25,8 @@ export const search = {
     hero: 'Герои',
     skill: 'Навыки',
     subskill: 'Поднавыки',
+    eliteClass: 'Элитные классы',
+    talent: 'Таланты',
     spell: 'Заклинания',
     law: 'Законы',
     artifact: 'Артефакты',
@@ -42,6 +44,10 @@ export const search = {
     /** «Закон Храма · ранг I · фракция» */
     law: 'Закон {faction} · ранг {rank} · {category}',
     lawCategories: { faction: 'фракция', army: 'армия' },
+    /** «Элитный класс · Храм · только для воинов» */
+    eliteClass: 'Элитный класс · {faction} · {type}',
+    /** «Талант · нужен для 3 классов» */
+    talent: 'Талант · нужен для {classes}',
     /** «Редкий · шлем» */
     artifact: '{rarity} · {slot}',
   },

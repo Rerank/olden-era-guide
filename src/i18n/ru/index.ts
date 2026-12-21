@@ -12,6 +12,7 @@ import { army } from './army.ts'
 import { artifacts } from './artifacts.ts'
 import { buildings } from './buildings.ts'
 import { calculator } from './calculator.ts'
+import { classes } from './classes.ts'
 import { common } from './common.ts'
 import { creatures } from './creatures.ts'
 import { heroes } from './heroes.ts'
@@ -32,6 +33,7 @@ export const ru = {
   heroes,
   spells,
   skills,
+  classes,
   laws,
   artifacts,
   calculator,

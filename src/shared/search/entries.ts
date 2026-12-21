@@ -1,12 +1,14 @@
 import { ARTIFACT_SETS, ARTIFACTS } from '../../data/artifacts'
 import { CREATURE_PROPERTIES, MOVEMENT } from '../../data/creatureDetails'
 import { CREATURE_TEMPLATES } from '../../data/creatures'
+import { ELITE_CLASSES, TALENTS } from '../../data/eliteClasses'
 import { HEROES } from '../../data/heroes'
 import { LAWS } from '../../data/laws'
 import { SKILLS } from '../../data/skills'
 import { SPELLS } from '../../data/spells'
 import { fill, lang, t } from '../../i18n'
 import { artifactById, artifactIcon, slotName } from '../artifacts/artifacts'
+import { classesOf, classFactionName, classIcon, pairText } from '../classes/classes'
 import { creatureIcon } from '../creatures/creatureIcons'
 import { plainText } from '../creatures/creatureMarkup'
 import {
@@ -119,6 +121,33 @@ export const SEARCH_ENTRIES: SearchEntry[] = [
     meta: subskillPlace(sub),
     name: normalizeName(`${sub.ru} ${sub.en}`),
     text: sub.effect,
+  })),
+  // элитный класс находят и его таланты: «воитель» покажет классы, где он нужен
+  ...ELITE_CLASSES.map((item): SearchEntry => ({
+    type: 'eliteClass',
+    screen: 'classes',
+    query: { id: item.id },
+    title: item.ru,
+    icon: classIcon(item.icon),
+    square: true,
+    meta: fill(t.search.meta.eliteClass, {
+      faction: classFactionName(item),
+      type: t.classes.types[item.type],
+    }),
+    name: normalizeName(`${item.ru} ${item.en}`),
+    text: [item.effect, pairText(item)].join(' · '),
+  })),
+  ...TALENTS.map((talent): SearchEntry => ({
+    type: 'talent',
+    screen: 'classes',
+    query: { id: talent.id },
+    title: talent.ru,
+    icon: classIcon(talent.icon),
+    meta: fill(t.search.meta.talent, {
+      classes: count(classesOf(talent).length, t.classes.classCountOf),
+    }),
+    name: normalizeName(`${talent.ru} ${talent.en}`),
+    text: talent.effect,
   })),
   // закон открывается деревом своей фракции, где он подсвечен
   ...LAWS.map((law): SearchEntry => ({

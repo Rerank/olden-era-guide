@@ -10,6 +10,7 @@ import {
   RESOURCES,
 } from './creatureDetails'
 import { CREATURE_TEMPLATES, FACTIONS } from './creatures'
+import { ELITE_CLASSES, TALENTS } from './eliteClasses'
 import { HEROES, SPEC_CATEGORIES } from './heroes'
 import { LAWS } from './laws'
 import { SKILLS } from './skills'
@@ -45,6 +46,8 @@ describe('id не повторяются', () => {
     expect(duplicates(ARTIFACTS.map((a) => a.id))).toEqual([])
     expect(duplicates(ARTIFACT_SETS.map((s) => s.id))).toEqual([])
     expect(duplicates(HEROES.map((h) => h.id))).toEqual([])
+    // классы и таланты — один список раздела, id общие
+    expect(duplicates([...ELITE_CLASSES, ...TALENTS].map((item) => item.id))).toEqual([])
     expect(duplicates(CREATURE_ABILITIES.map((a) => a.id))).toEqual([])
     expect(duplicates(CREATURE_PROPERTIES.map((p) => p.id))).toEqual([])
     for (const list of Object.values(BUILDINGS))
@@ -57,6 +60,38 @@ describe('id не повторяются', () => {
 })
 
 describe('ссылки ведут на существующие записи', () => {
+  test('элитный класс: фракция и пара талантов', () => {
+    const factions = new Set(FACTIONS.map((faction) => faction.id))
+    const talents = ids(TALENTS)
+    expect(
+      missing(
+        ELITE_CLASSES.map((item) => item.faction),
+        factions,
+      ),
+    ).toEqual([])
+    expect(
+      missing(
+        ELITE_CLASSES.flatMap((item) => item.talents),
+        talents,
+      ),
+    ).toEqual([])
+    // пара — два разных таланта, и каждый талант нужен хоть одному классу
+    expect(ELITE_CLASSES.filter((item) => item.talents[0] === item.talents[1])).toEqual([])
+    const used = new Set(ELITE_CLASSES.flatMap((item) => item.talents))
+    expect(TALENTS.filter((talent) => !used.has(talent.id)).map((talent) => talent.id)).toEqual([])
+  })
+
+  test('элитные классы фракции: четыре — воин, маг и два общих, у Роя все общие', () => {
+    for (const faction of new Set(ELITE_CLASSES.map((item) => item.faction))) {
+      const types = ELITE_CLASSES.filter((item) => item.faction === faction)
+        .map((item) => item.type)
+        .sort()
+      expect(types, faction).toEqual(
+        faction === 'hive' ? ['both', 'both', 'both', 'both'] : ['both', 'both', 'magic', 'might'],
+      )
+    }
+  })
+
   test('герой: фракция, навыки, заклинания, существа армии и специализации', () => {
     const categories = new Set(SPEC_CATEGORIES)
 
@@ -217,6 +252,7 @@ const ICON_FILES: Record<string, string[]> = {
   artifacts: Object.keys(import.meta.glob('../assets/images/artifacts/**/*.webp')),
   heroes: Object.keys(import.meta.glob('../assets/images/heroes/**/*.webp')),
   buildings: Object.keys(import.meta.glob('../assets/images/buildings/**/*.webp')),
+  'elite-classes': Object.keys(import.meta.glob('../assets/images/elite-classes/**/*.webp')),
 }
 
 const ICONS_IN_DATA: Record<string, string[]> = {
@@ -229,6 +265,7 @@ const ICONS_IN_DATA: Record<string, string[]> = {
   artifacts: ARTIFACTS.map((a) => a.icon),
   heroes: HEROES.flatMap((h) => [h.portrait, h.spec.icon]),
   buildings: Object.values(BUILDINGS).flatMap((list) => list.map((b) => b.icon)),
+  'elite-classes': [...ELITE_CLASSES, ...TALENTS].map((item) => item.icon),
 }
 
 describe('иконки', () => {

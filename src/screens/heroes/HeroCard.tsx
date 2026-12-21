@@ -3,6 +3,8 @@ import { findTemplate } from '../../data/creatures'
 import { SPELLS } from '../../data/spells'
 import type { Hero } from '../../data/types'
 import { fill, lang, t } from '../../i18n'
+import { classesForHero } from '../../shared/classes/classes'
+import { ClassMention } from '../../shared/classes/ClassMention'
 import { creatureIcon } from '../../shared/creatures/creatureIcons'
 import { heroFactionName, heroIcon, sameSpec } from '../../shared/heroes/heroes'
 import { ROMAN } from '../../shared/roman'
@@ -25,7 +27,7 @@ type Props = {
 
 /**
  * Карточка героя: фракция и тип, четыре характеристики (самая высокая —
- * золотом), специализация деревом, стартовые навыки и магия, армия.
+ * золотом), специализация деревом, стартовые навыки и магия, элитные классы, армия.
  */
 export function HeroCard({ hero, index, total, onStep, onClose }: Props) {
   return (
@@ -60,6 +62,7 @@ export function HeroCard({ hero, index, total, onStep, onClose }: Props) {
       <Stats hero={hero} />
       <Specialization hero={hero} />
       <Start hero={hero} />
+      <EliteClasses hero={hero} />
       <Army hero={hero} />
 
       <p className="wiki-card__notes wiki-card__hint">{t.heroes.hint}</p>
@@ -234,6 +237,23 @@ function Start({ hero }: { hero: Hero }) {
           )
         })}
       </ul>
+    </section>
+  )
+}
+
+/**
+ * Элитные классы, доступные герою по фракции и типу, — просто ссылками:
+ * какие таланты нужны, показывает карточка класса.
+ */
+function EliteClasses({ hero }: { hero: Hero }) {
+  return (
+    <section className="wiki-card__section">
+      <h3 className="wiki-card__subtitle">{t.heroes.eliteClasses}</h3>
+      <p className="hero-classes">
+        {classesForHero(hero).map((item) => (
+          <ClassMention key={item.id} item={item} />
+        ))}
+      </p>
     </section>
   )
 }

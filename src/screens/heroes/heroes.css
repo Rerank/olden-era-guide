@@ -419,3 +419,13 @@
   text-decoration: underline dotted;
   text-underline-offset: 3px;
 }
+
+/* ─────────────  Элитные классы героя — ссылками в строку  ───────────── */
+
+.hero-classes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 0;
+  font-size: 16px;
+}

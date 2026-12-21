@@ -28,6 +28,10 @@ export const common = {
       nav: 'Навыки',
       documentTitle: 'Навыки — справочник HoMM: Olden Era',
     },
+    classes: {
+      nav: 'Элитные классы',
+      documentTitle: 'Элитные классы и таланты — справочник HoMM: Olden Era',
+    },
     spells: {
       nav: 'Заклинания',
       documentTitle: 'Заклинания — справочник HoMM: Olden Era',

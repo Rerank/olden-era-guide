@@ -208,6 +208,34 @@ export interface Hero {
   army: Array<{ creature: string; count: string }>
 }
 
+// ─── Таланты и элитные классы ───
+
+/**
+ * Талант — с патча 0.82.24 героя ведут к элитному классу не навыки,
+ * а таланты: пара талантов открывает класс. Доступен всем героям.
+ */
+export interface Talent {
+  id: string
+  ru: string
+  en: string
+  /** бонус, который талант даёт сам по себе */
+  effect: string
+  icon: string
+}
+
+export interface EliteClass {
+  id: string
+  ru: string
+  en: string
+  faction: FactionId
+  /** кому доступен: воинам, магам или и тем и другим */
+  type: HeroType | 'both'
+  /** пара талантов (id из TALENTS), которая открывает класс */
+  talents: [string, string]
+  effect: string
+  icon: string
+}
+
 // ─── Существа: то, чего нет в creatures.ts ───
 
 /** Тип атаки: ближний бой, выстрел или атака на расстоянии (через гекс). */

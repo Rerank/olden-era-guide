@@ -1,16 +1,8 @@
-import armyIcon from '../../assets/images/sections/Army_Comparison.svg'
-import artifactsIcon from '../../assets/images/sections/Artifacts.svg'
-import buildingsIcon from '../../assets/images/sections/Buildings.svg'
-import ratingIcon from '../../assets/images/sections/Creature_Ranking.svg'
-import creaturesIcon from '../../assets/images/sections/Creatures.svg'
-import calculatorIcon from '../../assets/images/sections/Damage_Calculator.svg'
-import heroesIcon from '../../assets/images/sections/Heroes.svg'
-import lawsIcon from '../../assets/images/sections/Laws.svg'
-import skillsIcon from '../../assets/images/sections/Skills.svg'
-import spellsIcon from '../../assets/images/sections/Spells.svg'
 import type { Screen } from '../../app/routes'
+import { SECTION_ICONS } from '../../app/sectionIcons'
 import { ARTIFACT_SETS, ARTIFACTS } from '../../data/artifacts'
 import { CREATURE_TEMPLATES, FACTIONS } from '../../data/creatures'
+import { ELITE_CLASSES, TALENTS } from '../../data/eliteClasses'
 import { HEROES } from '../../data/heroes'
 import { LAWS } from '../../data/laws'
 import { SKILLS } from '../../data/skills'
@@ -40,31 +32,35 @@ const factionCount = FACTIONS.filter((faction) => faction.id !== 'neutral').leng
 
 export const TILES: Record<TileScreen, Tile> = {
   creatures: {
-    icon: creaturesIcon,
+    icon: SECTION_ICONS.creatures,
     count: `${count(CREATURE_TEMPLATES.length, t.creatures.count)} · ${fill(t.creatures.factions, { count: String(factionCount) })}`,
   },
   heroes: {
-    icon: heroesIcon,
+    icon: SECTION_ICONS.heroes,
     count: `${count(HEROES.length, t.heroes.count)} · ${count(specCount, t.heroes.specCount)}`,
   },
   skills: {
-    icon: skillsIcon,
+    icon: SECTION_ICONS.skills,
     count: `${count(SKILLS.length, t.skills.count)} · ${count(subskillCount, t.skills.subskillCount)}`,
   },
+  classes: {
+    icon: SECTION_ICONS.classes,
+    count: `${count(ELITE_CLASSES.length, t.classes.classCount)} · ${count(TALENTS.length, t.classes.talentCount)}`,
+  },
   spells: {
-    icon: spellsIcon,
+    icon: SECTION_ICONS.spells,
     count: `${count(SPELLS.length, t.spells.count)} · ${count(SCHOOLS.length, t.home.counts.schools)}`,
   },
   laws: {
-    icon: lawsIcon,
+    icon: SECTION_ICONS.laws,
     count: `${count(LAWS.length, t.laws.count)} · ${count(new Set(LAWS.map((law) => law.faction)).size, t.laws.factionCount)}`,
   },
   artifacts: {
-    icon: artifactsIcon,
+    icon: SECTION_ICONS.artifacts,
     count: `${count(ARTIFACTS.length, t.artifacts.count)} · ${count(ARTIFACT_SETS.length, t.artifacts.setCount)}`,
   },
-  calculator: { icon: calculatorIcon },
-  army: { icon: armyIcon },
-  rating: { icon: ratingIcon },
-  buildings: { icon: buildingsIcon },
+  calculator: { icon: SECTION_ICONS.calculator },
+  army: { icon: SECTION_ICONS.army },
+  rating: { icon: SECTION_ICONS.rating },
+  buildings: { icon: SECTION_ICONS.buildings },
 }

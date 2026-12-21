@@ -1,0 +1,116 @@
+/* ============================================================
+   nav-menu — пункты экранов выпадающим меню, когда строкой они
+   в шапку не помещаются. Кнопка — как пункт открытого раздела
+   в строке: тёмный текст и красная черта на двойной линии.
+   ============================================================ */
+
+.nav-menu {
+  position: relative;
+  margin-top: 14px;
+}
+
+.nav-menu__toggle {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: -1px;
+  padding: 0 0 8px;
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-text-meta);
+  cursor: pointer;
+}
+
+.nav-menu__toggle--current {
+  color: var(--color-text);
+  border-bottom-color: var(--color-attacker);
+}
+
+.nav-menu__toggle:hover {
+  color: var(--color-attacker);
+}
+
+.nav-menu__caret {
+  font-size: 11px;
+  color: var(--color-text-meta);
+  transition: transform 0.12s ease;
+}
+
+.nav-menu__toggle[aria-expanded='true'] .nav-menu__caret {
+  transform: rotate(180deg);
+}
+
+/* ─────────────  Меню: две колонки, «Справочник» и «Инструменты»  ───────────── */
+
+.nav-menu__panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 60;
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  gap: 4px 40px;
+  padding: 14px 18px 16px;
+  background-color: var(--color-panel);
+  border: 1px solid var(--color-border);
+  box-shadow: 4px 4px 0 var(--color-shadow);
+}
+
+.nav-menu__panel[hidden] {
+  display: none;
+}
+
+.nav-menu__title {
+  margin: 0 0 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-text-meta);
+}
+
+/* пункт — строкой списка: значок раздела и название; открытый — с чертой слева */
+.nav-menu__link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 -8px;
+  padding: 6px 8px;
+  font-size: 16px;
+  text-decoration: none;
+  color: var(--color-text);
+  box-shadow: inset 3px 0 0 transparent;
+}
+
+.nav-menu__link:hover {
+  color: var(--color-text);
+  background-color: var(--color-row-hover);
+}
+
+.nav-menu__link--current,
+.nav-menu__link--current:hover {
+  font-weight: 600;
+  background-color: var(--color-row-selected);
+  box-shadow: inset 3px 0 0 var(--color-attacker);
+}
+
+.nav-menu__icon {
+  flex: none;
+  width: 24px;
+  height: 24px;
+}
+
+/* телефон: меню во всю ширину, наборы пунктов один под другим */
+@media (max-width: 600px) {
+  .nav-menu__panel {
+    right: 0;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+}

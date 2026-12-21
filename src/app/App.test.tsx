@@ -187,7 +187,9 @@ describe('оболочка', () => {
       await screen.findByRole('heading', { level: 1, name: spell.ru }, { timeout: 5000 }),
     ).toBeTruthy()
     expect(location.pathname + location.search).toBe(`${BASE}spells/?id=${spell.id}`)
-  })
+    // записи поиска тянут данные и иконки всех разделов: в тестах их первая
+    // сборка при полном прогоне идёт дольше пяти секунд по умолчанию
+  }, 15_000)
 
   test('Ctrl K ставит фокус в поиск; на главной поле одно — крупное, под заголовком', async () => {
     history.replaceState(null, '', BASE)

@@ -16,6 +16,8 @@ const LOADERS: Record<Screen, () => Promise<{ default: ComponentType }>> = {
     import('../screens/creatures/CreaturesScreen').then((m) => ({ default: m.CreaturesScreen })),
   heroes: () => import('../screens/heroes/HeroesScreen').then((m) => ({ default: m.HeroesScreen })),
   skills: () => import('../screens/skills/SkillsScreen').then((m) => ({ default: m.SkillsScreen })),
+  classes: () =>
+    import('../screens/classes/ClassesScreen').then((m) => ({ default: m.ClassesScreen })),
   spells: () => import('../screens/spells/SpellsScreen').then((m) => ({ default: m.SpellsScreen })),
   laws: () => import('../screens/laws/LawsScreen').then((m) => ({ default: m.LawsScreen })),
   artifacts: () =>

@@ -2,10 +2,12 @@
    site-header — шапка сайта, одна на все экраны: название игры
    и переключатель языка сверху, пункты экранов группами под
    ними. Снизу — двойная линия, как под заголовком экрана.
-   На узком экране пункты листаются лентой.
+   Пункты не помещаются в строку — вместо неё выпадающее меню
+   (nav-menu.css); когда, решает SiteHeader.tsx.
    ============================================================ */
 
 .site-header {
+  position: relative;
   margin-bottom: 20px;
   border-bottom: 3px double var(--color-rule);
 }
@@ -84,23 +86,21 @@
   border-bottom-color: var(--color-attacker);
 }
 
+/* Компактная шапка: строка пунктов невидима и не занимает места, но остаётся
+   в разметке — по её ширине шапка меряет, не пора ли вернуть строку.
+   Обрезана по ширине шапки, чтобы не растягивать страницу вбок */
+.site-header--compact .site-header__nav {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 0;
+  margin: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+
 @media (max-width: 900px) {
-  /* Пункты — лентой с прокруткой до края экрана: все в строку не помещаются */
-  .site-header__nav {
-    margin-right: calc(-1 * var(--page-padding));
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
-  .site-header__nav::-webkit-scrollbar {
-    display: none;
-  }
-
-  /* последний пункт не прилипает к краю экрана */
-  .site-header__group:last-child {
-    padding-right: var(--page-padding);
-  }
-
   .site-header__tools {
     gap: 6px;
   }
@@ -110,18 +110,5 @@
   .site-header__game {
     font-size: 10px;
     letter-spacing: 0.16em;
-  }
-
-  .site-header__group {
-    gap: 14px;
-  }
-
-  .site-header__group + .site-header__group {
-    padding-left: 18px;
-  }
-
-  .site-header__link {
-    font-size: 11px;
-    letter-spacing: 0.08em;
   }
 }
