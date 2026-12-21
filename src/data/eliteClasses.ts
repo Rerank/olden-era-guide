@@ -423,3 +423,12 @@ export const ELITE_CLASSES: EliteClass[] = [
     icon: 'Classes/Triumvirate_Emissary.webp',
   },
 ]
+
+// Английская страница: модуль дожидается своих английских текстов — см. en/overlay.ts
+if (globalThis.document?.documentElement.lang === 'en') {
+  const [{ applyEnglish }, { EN }] = await Promise.all([
+    import('./en/overlay'),
+    import('./en/eliteClasses'),
+  ])
+  applyEnglish('eliteClasses', { TALENT_RULES, TALENTS, ELITE_CLASSES }, EN)
+}

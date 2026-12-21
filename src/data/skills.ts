@@ -2684,3 +2684,12 @@ export const SKILLS: Skill[] = [
     ]
   }
 ]
+
+// Английская страница: модуль дожидается своих английских текстов — см. en/overlay.ts
+if (globalThis.document?.documentElement.lang === 'en') {
+  const [{ applyEnglish }, { EN }] = await Promise.all([
+    import('./en/overlay'),
+    import('./en/skills'),
+  ])
+  applyEnglish('skills', { SKILL_CATEGORIES, SKILLS }, EN)
+}

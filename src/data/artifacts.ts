@@ -3602,3 +3602,12 @@ export const ARTIFACTS: Artifact[] = [
     "icon": "Boots/Boots_of_Divinity.webp"
   }
 ]
+
+// Английская страница: модуль дожидается своих английских текстов — см. en/overlay.ts
+if (globalThis.document?.documentElement.lang === 'en') {
+  const [{ applyEnglish }, { EN }] = await Promise.all([
+    import('./en/overlay'),
+    import('./en/artifacts'),
+  ])
+  applyEnglish('artifacts', { ARTIFACT_SLOTS, ARTIFACT_SETS, ARTIFACTS }, EN)
+}

@@ -5531,3 +5531,12 @@ export const HEROES: Hero[] = [
     ]
   }
 ]
+
+// Английская страница: модуль дожидается своих английских текстов — см. en/overlay.ts
+if (globalThis.document?.documentElement.lang === 'en') {
+  const [{ applyEnglish }, { EN }] = await Promise.all([
+    import('./en/overlay'),
+    import('./en/heroes'),
+  ])
+  applyEnglish('heroes', { SPEC_CATEGORIES, HEROES }, EN)
+}

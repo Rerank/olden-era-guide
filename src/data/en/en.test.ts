@@ -1,6 +1,37 @@
 import { describe, expect, test } from 'vitest'
-import { ENGLISH_MODULES } from '.'
+import * as artifacts from '../artifacts'
+import * as buildings from '../buildings'
+import * as creatureDetails from '../creatureDetails'
+import * as eliteClasses from '../eliteClasses'
+import * as heroes from '../heroes'
+import * as laws from '../laws'
+import * as skills from '../skills'
+import * as spells from '../spells'
+import { EN as artifactsEn } from './artifacts'
+import { EN as buildingsEn } from './buildings'
+import { EN as creatureDetailsEn } from './creatureDetails'
+import { EN as eliteClassesEn } from './eliteClasses'
+import { EN as heroesEn } from './heroes'
+import { EN as lawsEn } from './laws'
 import { applyOverlay, textFields } from './overlay'
+import { EN as skillsEn } from './skills'
+import { EN as spellsEn } from './spells'
+
+/*
+ * Полнота английских текстов — на русских данных: в тестах <html lang> не
+ * английский, и модули данных приходят как есть. Что на английской странице
+ * модули сами подставляют свои тексты, проверяет englishPage.test.ts.
+ */
+const ENGLISH_MODULES = [
+  { name: 'artifacts', data: artifacts, en: artifactsEn },
+  { name: 'buildings', data: buildings, en: buildingsEn },
+  { name: 'creatureDetails', data: creatureDetails, en: creatureDetailsEn },
+  { name: 'eliteClasses', data: eliteClasses, en: eliteClassesEn },
+  { name: 'heroes', data: heroes, en: heroesEn },
+  { name: 'laws', data: laws, en: lawsEn },
+  { name: 'skills', data: skills, en: skillsEn },
+  { name: 'spells', data: spells, en: spellsEn },
+]
 
 /** Копия экспортов модуля: подстановка в тесте не должна менять сами данные */
 const copyOf = (data: Record<string, unknown>) =>

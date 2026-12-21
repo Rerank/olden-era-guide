@@ -3953,3 +3953,12 @@ export const BUILDINGS: Record<string, Building[]> = {
     }
   ]
 }
+
+// Английская страница: модуль дожидается своих английских текстов — см. en/overlay.ts
+if (globalThis.document?.documentElement.lang === 'en') {
+  const [{ applyEnglish }, { EN }] = await Promise.all([
+    import('./en/overlay'),
+    import('./en/buildings'),
+  ])
+  applyEnglish('buildings', { BUILDINGS }, EN)
+}

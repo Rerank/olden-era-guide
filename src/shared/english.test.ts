@@ -1,10 +1,16 @@
+// @vitest-environment happy-dom
 import { beforeAll, describe, expect, test, vi } from 'vitest'
 
 /*
  * Разбор английских текстов справочника. Язык выбирается при загрузке модулей,
- * поэтому здесь модуль языка подменён на английский, английские тексты подставлены
- * в данные до загрузки разбора — как на английской странице (main.tsx).
+ * поэтому здесь всё как на английской странице: модуль языка подменён на
+ * английский, а язык записан в <html lang> до загрузки данных (так делает
+ * main.tsx) — модули данных сами подставят английские тексты.
  */
+vi.hoisted(() => {
+  document.documentElement.lang = 'en'
+})
+
 vi.mock('../i18n', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../i18n')>()),
   lang: 'en',
@@ -17,8 +23,6 @@ let data: typeof import('../data/spells')
 let skillsData: typeof import('../data/skills')
 
 beforeAll(async () => {
-  const { applyEnglish } = await import('../data/en')
-  applyEnglish()
   spells = await import('./spells/spells')
   mentions = await import('./wiki/mentions')
   data = await import('../data/spells')

@@ -1579,3 +1579,12 @@ export const SPELLS: Spell[] = [
     "icon": "Neutral/Pocket_Dimension.webp"
   }
 ]
+
+// Английская страница: модуль дожидается своих английских текстов — см. en/overlay.ts
+if (globalThis.document?.documentElement.lang === 'en') {
+  const [{ applyEnglish }, { EN }] = await Promise.all([
+    import('./en/overlay'),
+    import('./en/spells'),
+  ])
+  applyEnglish('spells', { SCHOOLS, SPELLS }, EN)
+}

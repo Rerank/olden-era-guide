@@ -2654,3 +2654,12 @@ export const LAWS: Law[] = [
     "icon": "Dungeon/Dungeon_Masters_7.webp"
   }
 ]
+
+// Английская страница: модуль дожидается своих английских текстов — см. en/overlay.ts
+if (globalThis.document?.documentElement.lang === 'en') {
+  const [{ applyEnglish }, { EN }] = await Promise.all([
+    import('./en/overlay'),
+    import('./en/laws'),
+  ])
+  applyEnglish('laws', { LAW_RANK_THRESHOLDS, LAWS }, EN)
+}

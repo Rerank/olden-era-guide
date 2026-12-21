@@ -8636,3 +8636,24 @@ export const CREATURE_DETAILS: Record<string, CreatureDetails> = {
     "hire": "нанимается в логове «Элементальная пещера» после победы над охраной — двумя такими же драконами; охрана возвращается каждую неделю и становится сильнее после каждой победы над ней"
   }
 }
+
+// Английская страница: модуль дожидается своих английских текстов — см. en/overlay.ts
+if (globalThis.document?.documentElement.lang === 'en') {
+  const [{ applyEnglish }, { EN }] = await Promise.all([
+    import('./en/overlay'),
+    import('./en/creatureDetails'),
+  ])
+  applyEnglish(
+    'creatureDetails',
+    {
+      ATTACK_TYPES,
+      CREATURE_TYPES,
+      MOVEMENT,
+      RESOURCES,
+      CREATURE_PROPERTIES,
+      CREATURE_ABILITIES,
+      CREATURE_DETAILS,
+    },
+    EN,
+  )
+}
