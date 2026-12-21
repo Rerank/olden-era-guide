@@ -302,6 +302,15 @@ export function renderLevels(game, sid, ctxs, lang = 'ru') {
   const values = (perLevel[0] ?? []).map((_, i) =>
     [...new Set(perLevel.map((v) => v[i]))].join('/'),
   )
+  return fillSlots(template, values, lang)
+}
+
+/**
+ * Шаблон игры с готовыми значениями подстановок → текст, как на сайте: дробные
+ * с запятой по-русски, знак не удваивается, разметка убрана (жирный — **…**,
+ * если bold), окончания согласованы с числами, сила магии — сокращением.
+ */
+export function fillSlots(template, values, lang, { bold = false } = {}) {
   const decimal = (v) => (lang === 'ru' ? String(v).replace(/(\d)\.(\d)/g, '$1,$2') : String(v))
   const text = template.replace(SLOT, (match, i, offset) => {
     let value = decimal(values[Number(i)] ?? match)
@@ -311,12 +320,28 @@ export function renderLevels(game, sid, ctxs, lang = 'ru') {
     return value
   })
   // формула вместо числа клеток: «в пределах 2 × радиус обзора героя клеток» — без «клеток»
-  const tidy = plain(text)
+  const tidy = plain(text, { bold })
     .replace(/(радиус обзора героя) клет(?:ок|ки|ку)/g, '$1')
     .replace(/(hero[’']s sight) squares/gi, '$1 radius')
     // у игры «Usable 1 times per day» — число в шаблоне не согласовано
     .replace(/\b1 times\b/g, '1 time')
   return inflect(powerAbbr(tidy, lang), lang)
+}
+
+/**
+ * Значение подстановки из русского текста → для английского шаблона: дробные с точкой,
+ * формулы — английскими словами («50 + 5 × СМ» → «50 + 5 × SP»,
+ * «[ 24 × численность отряда ]» → «[ 24 × amount of units ]»).
+ */
+export function valueToEnglish(value) {
+  return String(value)
+    .replace(/(\d),(\d)/g, '$1.$2')
+    .replace(/за каждые/g, 'per every')
+    .replace(/численность отряда/g, 'amount of units')
+    .replace(/радиус обзора героя/g, 'hero’s sight radius')
+    .replace(/за уровни героя: каждые (\S+)/g, 'for every $1 hero levels')
+    .replace(/СМ/g, POWER.en)
+    .replace(/ и ещё /g, ' and ')
 }
 
 /** Русские слова с окончанием в скобках у игры: формы для 1, 2–4 и 5 */
@@ -425,12 +450,23 @@ export const prefixOf = (sid) => sid.replace(/_name(_\w+)?$/, '').replace(/_desc
  * (кавычки, тире, минус, пробелы, «ё»). Наш текст и текст игры, совпадающие
  * по этому ключу, считаются одним и тем же текстом.
  */
-export const textKey = (text) =>
-  nameKey(text)
+export const textKey = (text) => caseKey(text).toLowerCase()
+
+/**
+ * То же, что textKey, но с регистром: по нему шаблон захватывает значения подстановок
+ * как в тексте («СМ», а не «см») — их переносят в английский шаблон.
+ */
+export const caseKey = (text) =>
+  plain(text)
+    .replace(/ё/g, 'е')
+    .replace(/Ё/g, 'Е')
+    .replace(/[’`]/g, "'")
+    .replace(/[–—]/g, '-')
     .replace(/\*\*/g, '')
     .replace(/[«»“”„"]/g, '"')
     .replace(/−/g, '-')
-    .replace(/ ?\n+ ?/g, ' ')
+    .replace(/\s*\n+\s*/g, ' ')
+    .replace(/\s+/g, ' ')
 
 /** Подстановка в шаблоне: {0}, {1}… */
 const SLOT = /\{(\d+)\}/g
@@ -454,7 +490,8 @@ export function templateIndex(game) {
       p
         .replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
         .replace(/([а-яa-z])\\\(([а-яa-z/]{1,7})\\\)/g, '$1(?:[а-яa-z]{0,3}|\\($2\\))')
-    const pattern = new RegExp('^' + parts.map(literal).join('(.+?)') + '$')
+    // без учёта регистра: значения захватываются из текста с регистром (caseKey)
+    const pattern = new RegExp('^' + parts.map(literal).join('(.+?)') + '$', 'i')
     const word = key.replace(SLOT, ' ').match(/[a-zа-я]{4,}/)?.[0] ?? ''
     const entry = { sid, slots, pattern }
     byWord.set(word, [...(byWord.get(word) ?? []), entry])
@@ -468,10 +505,11 @@ export function templateIndex(game) {
  */
 export function matchText(index, text) {
   const key = textKey(text)
+  const subject = caseKey(text) // значения — с регистром исходного текста
   const out = []
   for (const word of new Set(key.match(/[a-zа-я]{4,}/g) ?? [])) {
     for (const entry of index.get(word) ?? []) {
-      const match = key.match(entry.pattern)
+      const match = subject.match(entry.pattern)
       if (!match) continue
       const values = []
       entry.slots.forEach((slot, i) => (values[slot] ??= match[i + 1]))
@@ -533,14 +571,129 @@ function show(game, query) {
   }
 }
 
-const COMMANDS = { show }
+/** Модули данных справочника, у которых есть английские тексты в src/data/en/ */
+const DATA_MODULES = [
+  'artifacts',
+  'buildings',
+  'creatureDetails',
+  'eliteClasses',
+  'heroes',
+  'laws',
+  'skills',
+  'spells',
+]
+
+/**
+ * Английский текст игры для нашего русского: тот же шаблон по ключу sid с теми же
+ * значениями подстановок. null — такого шаблона в игре нет (наш текст или дополнение).
+ */
+export function gameEnglish(game, index, ru, depth = 0) {
+  for (const { sid, values } of matchText(index, ru)) {
+    const template = game.en.get(sid)
+    if (!template) continue
+    const english = values.map((value) => translateValue(game, index, value, depth))
+    // значение не перевелось (шаблон слишком общий — «При улучшении: ещё {0}.» проглотил
+    // русскую фразу) — это не тот текст игры
+    if (english.some((value) => value === null)) continue
+    return latinLookalikes(fillSlots(template, english, 'en', { bold: ru.includes('**') }))
+  }
+  return null
+}
+
+const CYRILLIC = /[А-Яа-яЁё]/
+
+/**
+ * Значение подстановки на английский: числа и известные слова формул — valueToEnglish;
+ * формула с другими русскими словами («[ 15 × (уровень героя - 1) ]») — по «запасному»
+ * тексту игры с таким же шаблоном. null — перевести нельзя.
+ */
+function translateValue(game, index, value, depth) {
+  if (value === undefined) return ''
+  const simple = valueToEnglish(value)
+  if (!CYRILLIC.test(simple)) return simple
+  if (depth > 2) return null
+  const english = gameEnglish(game, index, value, depth + 1)
+  return english !== null && !CYRILLIC.test(english) ? english : null
+}
+
+/**
+ * Кириллические двойники латинских букв внутри английских слов — опечатки игры
+ * («They сounterattack twice» с русской «с»): на латинские.
+ */
+function latinLookalikes(text) {
+  const pairs = {
+    а: 'a',
+    е: 'e',
+    о: 'o',
+    р: 'p',
+    с: 'c',
+    у: 'y',
+    х: 'x',
+    А: 'A',
+    В: 'B',
+    Е: 'E',
+    К: 'K',
+    М: 'M',
+    Н: 'H',
+    О: 'O',
+    Р: 'P',
+    С: 'C',
+    Т: 'T',
+    Х: 'X',
+  }
+  return text.replace(/[A-Za-z]*[аеорсухАВЕКМНОРСТХ][A-Za-z]*/g, (word) =>
+    /[A-Za-z]/.test(word) ? word.replace(/[аеорсухАВЕКМНОРСТХ]/g, (c) => pairs[c]) : word,
+  )
+}
+
+/** Английские тексты модуля: [[ключ, русский, английский или null]] и что было в файле */
+async function englishOf(game, index, name) {
+  const { textFields } = await import('../src/data/en/overlay.ts')
+  const data = await import(`../src/data/${name}.ts`)
+  const current = (await import(`../src/data/en/${name}.ts?t=${Date.now()}`)).EN
+  return textFields(data).map(([key, ru]) => {
+    const fromGame = gameEnglish(game, index, ru)
+    return { key, ru, en: fromGame ?? current[key] ?? null, fromGame: fromGame !== null }
+  })
+}
+
+/**
+ * english [модуль] — обновляет src/data/en/<модуль>.ts: у текстов, которые есть в игре,
+ * английский — из игры; остальные (наши дополнения, подписи сайта) остаются как были.
+ * Чего нет ни там, ни там — выводится списком: это нужно перевести вручную.
+ */
+async function english(game, only) {
+  const index = templateIndex(game)
+  const { writeFileSync } = await import('node:fs')
+  for (const name of DATA_MODULES) {
+    if (only && only !== name) continue
+    const texts = await englishOf(game, index, name)
+    const lines = texts
+      .filter((t) => t.en !== null)
+      .map((t) => `  ${JSON.stringify(t.key)}: ${JSON.stringify(t.en)},`)
+    writeFileSync(
+      `src/data/en/${name}.ts`,
+      `// Английские тексты к src/data/${name}.ts — см. overlay.ts. Тексты игры обновляет\n` +
+        `// scripts/game-texts.mjs (команда english), остальные — вручную.\n` +
+        `export const EN: Record<string, string> = {\n${lines.join('\n')}\n}\n`,
+    )
+    const missing = texts.filter((t) => t.en === null)
+    const own = texts.filter((t) => t.en !== null && !t.fromGame)
+    console.log(
+      `${name}: из игры ${texts.length - missing.length - own.length}, свои ${own.length}, нет ${missing.length}`,
+    )
+    for (const t of missing) console.log(`  нет английского: ${t.key} — ${t.ru}`)
+  }
+}
+
+const COMMANDS = { show, english }
 
 // Запуск из командной строки; при импорте модуля (тесты, другие скрипты) ничего не делает
 if (import.meta.url === `file:///${process.argv[1]?.replace(/\\/g, '/')}`) {
   const [command, ...rest] = process.argv.slice(2)
   if (!COMMANDS[command]) {
-    console.log('Команды: show <название>')
+    console.log('Команды: show <название> · english [модуль]')
     process.exit(1)
   }
-  COMMANDS[command](loadGameTexts(), rest.join(' '))
+  await COMMANDS[command](loadGameTexts(), rest.join(' '))
 }

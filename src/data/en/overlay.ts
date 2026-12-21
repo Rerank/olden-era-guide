@@ -82,10 +82,22 @@ export function textFields(exports: Record<string, Json>): [string, string][] {
     }
   }
 
-  // у записей, которые встречаются под двумя ключами («фракция/id» и «id»), — первый
+  // Запись с фракцией доступна и по «фракция/id», и по «id». Ключ — «id», если он
+  // в модуле один (герои); «фракция/id» — только если повторяется (законы)
   const records = recordsOf(exports)
+  const idCount = new Map<string, number>()
+  for (const [key] of records) {
+    if (!key.includes('/')) continue
+    const id = key.slice(key.indexOf('/') + 1)
+    idCount.set(id, (idCount.get(id) ?? 0) + 1)
+  }
   const byObject = new Map<Record_, string>()
-  for (const [key, record] of records) if (!byObject.has(record)) byObject.set(record, key)
+  for (const [key, record] of records) {
+    if (byObject.has(record)) continue
+    const id = key.slice(key.indexOf('/') + 1)
+    const unique = key.includes('/') && idCount.get(id) === 1 && records.get(id) === record
+    byObject.set(record, unique ? id : key)
+  }
   for (const [record, key] of byObject) walk(record, key)
 
   // группы без id (подписи слотов, школ…) — в массивах экспортов они тоже с id; прочее — нет

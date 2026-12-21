@@ -11,3 +11,14 @@ src/data/heroes.ts
 src/data/laws.ts
 src/data/skills.ts
 src/data/spells.ts
+
+# Английские тексты справочника — словари «ключ → текст»; тексты игры в них
+# пишет scripts/game-texts.mjs (команда english), формат — его
+src/data/en/artifacts.ts
+src/data/en/buildings.ts
+src/data/en/creatureDetails.ts
+src/data/en/eliteClasses.ts
+src/data/en/heroes.ts
+src/data/en/laws.ts
+src/data/en/skills.ts
+src/data/en/spells.ts
