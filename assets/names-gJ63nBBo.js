@@ -1,1 +1,0 @@
-import{a as e,i as t}from"./index-BbpnWHIQ.js";var n=e=>e[t]??e.ru,r=t=>t[e]??t.ru;export{r as n,n as t};

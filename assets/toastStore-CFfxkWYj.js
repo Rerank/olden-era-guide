@@ -1,0 +1,1 @@
+import{n as e}from"./jsx-runtime-CgFBNnBn.js";var t=e(),n=2200,r=null,i=0,a,o=new Set,s=()=>o.forEach(e=>e());function c(e){return o.add(e),()=>o.delete(e)}function l(e){r={text:e,id:++i},s(),clearTimeout(a),a=setTimeout(()=>{r=null,s()},n)}var u=()=>(0,t.useSyncExternalStore)(c,()=>r);export{u as n,l as t};

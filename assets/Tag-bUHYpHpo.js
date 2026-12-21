@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-CgFBNnBn.js";var t=e();function n({children:e}){return(0,t.jsx)(`span`,{className:`tag`,children:e})}export{n as t};
