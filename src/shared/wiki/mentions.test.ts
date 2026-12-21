@@ -1,6 +1,8 @@
 import { describe, expect, test } from 'vitest'
 import { SKILLS } from '../../data/skills'
 import { SPELLS } from '../../data/spells'
+import { textFields } from '../../data/en/overlay'
+import { parseMarkup } from '../creatures/creatureMarkup'
 import { parseMarks, stripMarks } from './marks'
 import { findMention, parseRichText, type RichPart } from './mentions'
 
@@ -91,5 +93,34 @@ describe('пометки: разбор и снятие', () => {
   test('незнакомая пометка и обычные скобки — просто текст', () => {
     expect(parseMarks('{other:1} и {2}')).toEqual([{ text: '{other:1} и {2}' }])
     expect(stripMarks('{other:1}')).toBe('{other:1}')
+  })
+})
+
+describe('пометки во всех текстах данных', () => {
+  // русские данные и английские тексты: разбор оставляет пометки только тоном, без скобок
+  const DATA = import.meta.glob<Record<string, unknown>>(
+    ['../../data/*.ts', '!../../data/*.test.ts', '!../../data/types.ts'],
+    { eager: true },
+  )
+  const ENGLISH = import.meta.glob<Record<string, string>>(
+    ['../../data/en/*.ts', '!../../data/en/*.test.ts', '!../../data/en/overlay.ts'],
+    { eager: true, import: 'EN' },
+  )
+  const texts = [
+    ...Object.values(DATA).flatMap((data) => textFields(data).map(([, text]) => text)),
+    ...Object.values(ENGLISH).flatMap((en) => Object.values(en)),
+  ]
+
+  test('RichText и разметка существ разбирают каждую пометку', () => {
+    const leftovers = texts.filter((text) =>
+      parseMarkup(text)
+        .flat(2)
+        .some((part) =>
+          parseRichText(part.text).some(
+            (piece) => piece.kind !== 'mention' && /[{}]/.test(piece.text),
+          ),
+        ),
+    )
+    expect(leftovers).toEqual([])
   })
 })

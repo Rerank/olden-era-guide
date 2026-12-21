@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { LAW_RANK_THRESHOLDS } from '../../data/laws'
+import { LAW_RANK_THRESHOLDS, LAWS } from '../../data/laws'
 import type { Law } from '../../data/types'
 import { lawKey, lawsOf, parseLawEffect, planOf, type Levels } from './lawPlan'
 
@@ -75,5 +75,16 @@ describe('эффект закона: пометки подсветки', () => {
       { kind: 'number', text: '–1', tone: 'bad' },
       { kind: 'text', text: '.' },
     ])
+  })
+})
+
+describe('пометки во всех эффектах законов', () => {
+  test('разбор не оставляет сырых пометок', () => {
+    const raw = LAWS.filter((law) =>
+      parseLawEffect(law.effect).some((part) =>
+        part.kind === 'levels' ? part.values.some((v) => /[{}]/.test(v)) : /[{}]/.test(part.text),
+      ),
+    )
+    expect(raw.map((law) => law.id)).toEqual([])
   })
 })

@@ -49,14 +49,14 @@ export const TALENTS: Talent[] = [
     id: 'blademaster',
     ru: 'Фехтовальщик',
     en: 'Blademaster',
-    effect: 'Удар героя наносит +10 базового урона.',
+    effect: 'Удар героя наносит {good:+10} базового урона.',
     icon: 'Talents/Blademaster.webp',
   },
   {
     id: 'swiftfoot',
     ru: 'Скороход',
     en: 'Swiftfoot',
-    effect: 'Герой получает +15 к очкам движения.',
+    effect: 'Герой получает {good:+15} к очкам движения.',
     icon: 'Talents/Swiftfoot.webp',
   },
   {
@@ -70,21 +70,21 @@ export const TALENTS: Talent[] = [
     id: 'monk',
     ru: 'Монах',
     en: 'Monk',
-    effect: 'Каждое утро герой восстанавливает +15% маны.',
+    effect: 'Каждое утро герой восстанавливает {good:+15%} маны.',
     icon: 'Talents/Monk.webp',
   },
   {
     id: 'battlemage',
     ru: 'Боевой маг',
     en: 'Battlemage',
-    effect: 'Снижает время восстановления всех заклинаний на несколько раундов: –1.',
+    effect: 'Снижает время восстановления всех заклинаний на несколько раундов: {good:–1}.',
     icon: 'Talents/Battlemage.webp',
   },
   {
     id: 'sage',
     ru: 'Мудрец',
     en: 'Sage',
-    effect: '+1 к уровню всех боевых заклинаний героя.',
+    effect: '{good:+1} к уровню всех боевых заклинаний героя.',
     icon: 'Talents/Sage.webp',
   },
   {
@@ -100,14 +100,15 @@ export const TALENTS: Talent[] = [
     ru: 'Избранник фортуны',
     en: 'Fortune’s Chosen',
     effect:
-      'Шанс, что герой нанесёт удачный удар или обнулит восстановление удара героя, повышается в 2 раза.',
+      'Шанс, что герой нанесёт удачный удар или обнулит восстановление удара героя, повышается в {good:2} раза.',
     icon: 'Talents/Fortunes_Chosen.webp',
   },
   {
     id: 'grandmaster',
     ru: 'Грандмастер',
     en: 'Grandmaster',
-    effect: 'Увеличивает область расстановки дружественных существ в тактической фазе на 1 ряд.',
+    effect:
+      'Увеличивает область расстановки дружественных существ в тактической фазе на {good:1} ряд.',
     icon: 'Talents/Grandmaster.webp',
   },
   {
@@ -121,7 +122,7 @@ export const TALENTS: Talent[] = [
     id: 'treasurehunter',
     ru: 'Кладоискатель',
     en: 'Treasure Hunter',
-    effect: 'Повышает количество золота и ресурсов, найденных на карте, на 15%.',
+    effect: 'Повышает количество золота и ресурсов, найденных на карте, на {good:15%}.',
     icon: 'Talents/Treasure_Hunter.webp',
   },
   {
@@ -135,7 +136,7 @@ export const TALENTS: Talent[] = [
     id: 'folkhero',
     ru: 'Народный герой',
     en: 'Folk Hero',
-    effect: 'Герой получает +25% очков законов.',
+    effect: 'Герой получает {good:+25%} очков законов.',
     icon: 'Talents/Folk_Hero.webp',
   },
   {
@@ -150,14 +151,14 @@ export const TALENTS: Talent[] = [
     ru: 'Заклинатель',
     en: 'Conjurer',
     effect:
-      'Герой наносит +10% урона заклинаниями, а наложенные им положительные и отрицательные эффекты длятся на несколько раундов дольше: +1.',
+      'Герой наносит {good:+10%} урона заклинаниями, а наложенные им положительные и отрицательные эффекты длятся на несколько раундов дольше: {good:+1}.',
     icon: 'Talents/Conjurer.webp',
   },
   {
     id: 'jackofalltrades',
     ru: 'Мастер на все руки',
     en: 'Jack-of-All-Trades',
-    effect: 'Герой получает +1 к атаке, защите, силе магии и знаниям.',
+    effect: 'Герой получает {good:+1} к атаке, защите, силе магии и знаниям.',
     icon: 'Talents/Jack-of-All-Trades.webp',
   },
 ]
@@ -182,7 +183,7 @@ export const ELITE_CLASSES: EliteClass[] = [
     faction: 'temple',
     type: 'magic',
     talents: ['scientist', 'monk'],
-    effect: 'Все заклинания героя всегда стоят 0 маны.',
+    effect: 'Все заклинания героя всегда стоят {good:0} маны.',
     icon: 'Classes/Ascendant.webp',
   },
   {
@@ -324,7 +325,7 @@ export const ELITE_CLASSES: EliteClass[] = [
     faction: 'hive',
     type: 'both',
     talents: ['treasurehunter', 'folkhero'],
-    effect: '+200% к приросту всех существ во всех ваших городах.',
+    effect: '{good:+200%} к приросту всех существ во всех ваших городах.',
     icon: 'Classes/Progenitor.webp',
   },
   {
@@ -366,7 +367,7 @@ export const ELITE_CLASSES: EliteClass[] = [
     faction: 'schism',
     type: 'both',
     talents: ['blademaster', 'jackofalltrades'],
-    effect: 'Герой получает +6 к атаке, защите, силе магии и знаниям.',
+    effect: 'Герой получает {good:+6} к атаке, защите, силе магии и знаниям.',
     icon: 'Classes/Unstoppable.webp',
   },
   {
@@ -389,7 +390,7 @@ export const ELITE_CLASSES: EliteClass[] = [
     faction: 'dungeon',
     type: 'might',
     talents: ['blademaster', 'custodian'],
-    effect: 'Удар героя наносит +2 урона за каждую единицу характеристик героя.',
+    effect: 'Удар героя наносит {good:+2} урона за каждую единицу характеристик героя.',
     icon: 'Classes/Protector_of_Jadame.webp',
   },
   {
@@ -409,7 +410,8 @@ export const ELITE_CLASSES: EliteClass[] = [
     faction: 'dungeon',
     type: 'both',
     talents: ['stargazer', 'treasurehunter'],
-    effect: 'В самом начале дня приносит +5% от имеющихся у игрока ресурсов (но не менее 1).',
+    effect:
+      'В самом начале дня приносит {good:+5%} от имеющихся у игрока ресурсов (но не менее 1).',
     icon: 'Classes/Overlord_of_Jadame.webp',
   },
   {
@@ -419,7 +421,7 @@ export const ELITE_CLASSES: EliteClass[] = [
     faction: 'dungeon',
     type: 'both',
     talents: ['spy', 'jackofalltrades'],
-    effect: 'Герой получает +20% к атаке, защите и силе магии.',
+    effect: 'Герой получает {good:+20%} к атаке, защите и силе магии.',
     icon: 'Classes/Triumvirate_Emissary.webp',
   },
 ]

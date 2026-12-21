@@ -131,3 +131,19 @@ describe('знак тире «–» в формулах', () => {
     ])
   })
 })
+
+describe('пометки во всех описаниях заклинаний', () => {
+  test('разбор не оставляет сырых пометок — ни в одном описании', () => {
+    // у части заклинаний уровни без текста — null, как в данных
+    const texts = SPELLS.flatMap((spell) => [...spell.levels, spell.masterful]).filter(
+      (text): text is string => Boolean(text),
+    )
+    const raw = (parts: TextPart[]): boolean =>
+      parts.some(
+        (part) =>
+          ((part.kind === 'text' || part.kind === 'number') && /[{}]/.test(part.text)) ||
+          (part.kind === 'computed' && raw(part.formula)),
+      )
+    expect(texts.filter((text) => raw(parseSpellText(text, 10)))).toEqual([])
+  })
+})
