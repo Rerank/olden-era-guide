@@ -85,7 +85,7 @@ export const SEARCH_ENTRIES: SearchEntry[] = [
       spec: hero.spec.ru,
     }),
     name: normalizeName(`${hero.ru} ${hero.en} ${hero.spec.ru} ${hero.spec.en}`),
-    text: [hero.spec.effect, hero.spec.growth].join(' · '),
+    text: [hero.spec.effect, hero.spec.growth].filter(Boolean).join(' · '),
   })),
   ...SPELLS.map((spell): SearchEntry => ({
     type: 'spell',

@@ -144,12 +144,14 @@ function Specialization({ hero }: { hero: Hero }) {
             )}
           </div>
         </div>
-        <div className="hero-spec__branch">
-          <p className="effect-tree__label">{t.heroes.growth}</p>
-          <p className="effect-tree__text">
-            <RichText text={spec.growth} />
-          </p>
-        </div>
+        {spec.growth && (
+          <div className="hero-spec__branch">
+            <p className="effect-tree__label">{t.heroes.growth}</p>
+            <p className="effect-tree__text">
+              <RichText text={spec.growth} />
+            </p>
+          </div>
+        )}
       </div>
 
       {same.length > 0 && (
