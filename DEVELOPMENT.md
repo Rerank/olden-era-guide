@@ -1,67 +1,75 @@
-# Документация для разработчиков
+**English** · [Русский](DEVELOPMENT_RU.md)
 
-Справочник по **Heroes of Might and Magic: Olden Era** и четыре инструмента к нему: калькулятор урона,
-сравнение армий, рейтинг существ и планировщик построек. Этот документ — для тех, кто хочет запустить проект у себя,
-разобраться в коде или доработать его. Описание для игроков — в [README](README.md).
+# Developer documentation
 
-Документ — карта: что где лежит, как связано и как сделать типичные вещи. Подробные «почему сделано
-так» написаны в комментариях прямо в коде — ссылки на файлы ведут к ним.
+A reference for **Heroes of Might and Magic: Olden Era** and four tools around it: a damage calculator,
+army comparison, creature rating and a building planner. This document is for anyone who wants to run
+the project locally, understand the code or improve it. The description for players is in
+[README](README.md).
 
-**Данные — по патчу 0.82.24 от 17 декабря 2026 года; формула урона в нём не менялась.** Как обновить
-проект под следующий патч — в [рецепте](#обновить-под-новый-патч).
+The document is a map: what lives where, how it fits together and how to do common things. The detailed
+"why it is done this way" notes are in code comments, which the file links lead to. Code comments,
+commit messages and the site's interface are in Russian; where this document mentions an on-screen
+label, the Russian original is given in «guillemets».
 
-## Содержание
+The document exists in two languages: this one and the Russian [DEVELOPMENT_RU.md](DEVELOPMENT_RU.md).
+When you change one, update the other.
 
-- [О проекте](#о-проекте)
-- [Быстрый старт](#быстрый-старт)
-- [Как устроено](#как-устроено)
-- [Оболочка: адреса и экраны](#оболочка-адреса-и-экраны)
-- [Справочник](#справочник)
-- [Инструменты](#инструменты)
-- [Расчёт — domain/](#расчёт--domain)
-- [Строки, стили, картинки](#строки-стили-картинки)
-- [Данные справочника: откуда и как обновить](#данные-справочника-откуда-и-как-обновить)
-- [Тесты](#тесты)
-- [Проверки и публикация](#проверки-и-публикация)
-- [Типичные задачи](#типичные-задачи)
-- [Ограничения](#ограничения)
+**Data is from patch 0.82.24 of December 17, 2026; the damage formula did not change in it.** How to
+update the project for the next patch: see the [recipe](#update-for-a-new-patch).
+
+## Contents
+
+- [About the project](#about-the-project)
+- [Quick start](#quick-start)
+- [How it is organized](#how-it-is-organized)
+- [Shell: addresses and screens](#shell-addresses-and-screens)
+- [Reference](#reference)
+- [Tools](#tools)
+- [Calculations — domain/](#calculations--domain)
+- [Strings, styles, images](#strings-styles-images)
+- [Reference data: sources and updates](#reference-data-sources-and-updates)
+- [Tests](#tests)
+- [Checks and publishing](#checks-and-publishing)
+- [Common tasks](#common-tasks)
+- [Limitations](#limitations)
 
 ---
 
-## О проекте
+## About the project
 
-Одностраничное приложение без сервера. Экраны:
+A single-page application with no server. Screens:
 
-| Экран | Адрес | Что это |
+| Screen | Address | What it is |
 |---|---|---|
-| Главная | `/` | крупный поиск по справочнику и плитки разделов и инструментов |
-| Существа, Герои, Навыки, Элитные классы, Заклинания, Законы, Артефакты | `/creatures/`, `/heroes/`, `/skills/`, `/classes/`, `/spells/`, `/laws/`, `/artifacts/` | разделы справочника: список и карточка рядом (у законов — дерево фракции и планировщик) |
-| Калькулятор урона | `/calculator/` | обмен ударами двух отрядов: урон, погибшие, ответный удар |
-| Сравнение армий | `/army/` | до девяти армий по семь отрядов, индексы урона, живучести и мощности, цена в золоте |
-| Рейтинг существ | `/rating/` | существа внутри ранга по тем же индексам, сводка по фракциям |
-| Планировщик построек | `/buildings/` | дерево построек города как в игре; планы — ресурсы и дни постройки по городам |
+| Home | `/` | a large reference search and tiles for the sections and tools |
+| Creatures, Heroes, Skills, Elite classes, Spells, Laws, Artifacts | `/creatures/`, `/heroes/`, `/skills/`, `/classes/`, `/spells/`, `/laws/`, `/artifacts/` | reference sections: the list and the card side by side (laws have a faction tree and a planner instead) |
+| Damage calculator | `/calculator/` | an exchange of blows between two stacks: damage, losses, retaliation |
+| Army comparison | `/army/` | up to nine armies of seven stacks; damage, hardiness and power indices; cost in gold |
+| Creature rating | `/rating/` | creatures within a tier by the same indices, a summary by faction |
+| Building planner | `/buildings/` | a town's building tree as in the game; plans with resources and build days per town |
 
-- **Сайт:** https://rerank.github.io/olden-era-guide/
-- **Данные:** всё в [src/data/](src/data) и ведётся вручную. Числа существ для расчётов —
-  [creatures.ts](src/data/creatures.ts), сверены с игрой. Остальной справочник однажды выгружен из
-  таблиц игровых данных и официальной вики, а дальше правится прямо в коде — см.
-  [Данные справочника](#данные-справочника-откуда-и-как-обновить).
-- **Формула урона:** множитель от атаки и защиты — из
-  [списка изменений патча 0.82.06](https://store.steampowered.com/news/app/3105440/view/696528162820981234),
-  остальное — из [гайда по механике PvP-боя](https://paradrew.com/ru/olden-era/guides/pvp-combat-mechanics/)
-  на paradrew.com. Правило округления сверено с игрой до патча.
-- **Стек:** React 19, TypeScript 6 (strict), Vite 8, Vitest 5 + Testing Library + happy-dom, oxlint,
-  Prettier 3. Стили — обычный CSS по БЭМ, без фреймворков и CSS-модулей. Новые иконки переводит
-  в WebP `sharp` ([scripts/icons.mjs](scripts/icons.mjs)).
-- **Чего нет намеренно:** сервера, библиотеки маршрутизации (свой маленький роутер), менеджера
-  состояния. Между визитами хранится только план планировщика построек — в `localStorage`
-  браузера; остальное перезагрузка страницы возвращает к исходному.
+- **Site:** https://rerank.github.io/olden-era-guide/
+- **Data:** everything is in [src/data/](src/data) and maintained by hand. Creature numbers for
+  the calculations are in [creatures.ts](src/data/creatures.ts), checked against the game. The rest
+  of the reference was exported once from game data tables and the official wiki and has been edited
+  directly in code ever since; see [Reference data](#reference-data-sources-and-updates).
+- **Damage formula:** the attack and defense multiplier comes from the
+  [patch 0.82.06 notes](https://store.steampowered.com/news/app/3105440/view/696528162820981234),
+  the rest from the [PvP combat mechanics guide](https://paradrew.com/ru/olden-era/guides/pvp-combat-mechanics/)
+  on paradrew.com. The rounding rule was checked against the game before that patch.
+- **Tech stack:** React 19, TypeScript 6 (strict), Vite 8, Vitest 5 + Testing Library + happy-dom,
+  oxlint, Prettier 3. Styles are plain CSS following BEM, with no frameworks or CSS modules. New icons
+  are converted to WebP by `sharp` ([scripts/icons.mjs](scripts/icons.mjs)).
+- **Left out on purpose:** a server, a routing library (there is a small router of its own) and a state
+  manager. The only thing kept between visits is the building planner's plan, in the browser's
+  `localStorage`; a page reload returns everything else to its initial state.
 
 ---
 
-## Быстрый старт
+## Quick start
 
-Нужен **Node.js 20.19+ или 22.12+** — этого требует Vite 8. Проект разрабатывается на Node 24.
+You need **Node.js 20.19+ or 22.12+**, as required by Vite 8. The project is developed on Node 24.
 
 ```bash
 git clone https://github.com/Rerank/olden-era-guide.git
@@ -70,51 +78,52 @@ npm install
 npm run dev
 ```
 
-Открой **http://localhost:5173/olden-era-guide/** — именно с подпапкой. Сайт публикуется на GitHub
-Pages в подпапку с именем репозитория, и в [vite.config.ts](vite.config.ts) она задана для всех
-режимов, включая разработку. Экраны — по своим адресам: `…/olden-era-guide/spells/`,
-`…/olden-era-guide/calculator/` и т. д.
+Open **http://localhost:5173/olden-era-guide/**, subfolder included. The site is published on GitHub
+Pages in a subfolder named after the repository, and [vite.config.ts](vite.config.ts) sets it for all
+modes, development included. Screens have their own addresses: `…/olden-era-guide/spells/`,
+`…/olden-era-guide/calculator/` and so on.
 
-| Команда | Что делает |
+| Command | What it does |
 |---|---|
-| `npm run dev` | дев-сервер с горячей перезагрузкой |
-| `npm test` | все тесты, один прогон |
-| `npx vitest` | тесты в режиме наблюдения |
-| `npm run lint` | линтер oxlint |
-| `npm run format` / `npm run format:check` | Prettier: отформатировать / только проверить |
-| `npm run build` | проверка типов (`tsc -b`) и сборка в `dist` |
-| `npm run preview` | сервер для собранного `dist` — ровно то, что уедет на сайт: http://localhost:4173/olden-era-guide/ |
-| `npm run predeploy` | все проверки перед публикацией, ничего не публикуя |
-| `npm run deploy` | проверки, сборка и публикация на GitHub Pages — см. [Публикация](#проверки-и-публикация) |
+| `npm run dev` | dev server with hot reload |
+| `npm test` | all tests, a single run |
+| `npx vitest` | tests in watch mode |
+| `npm run lint` | the oxlint linter |
+| `npm run format` / `npm run format:check` | Prettier: format / check only |
+| `npm run build` | type check (`tsc -b`) and a build into `dist` |
+| `npm run preview` | serves the built `dist`, exactly what goes to the site: http://localhost:4173/olden-era-guide/ |
+| `npm run predeploy` | all pre-publishing checks, without publishing anything |
+| `npm run deploy` | checks, build and publishing to GitHub Pages; see [Publishing](#checks-and-publishing) |
 
-**Скорость судить по `preview`, а не по дев-серверу.** Дев-сервер отдаёт каждый модуль отдельным
-запросом, и каждый адрес иконки — тоже модуль: первое открытие раздела справочника — несколько сотен
-запросов и секунда-две. В сборке тот же раздел — пара десятков файлов и доли секунды.
+**Judge speed by `preview`, not by the dev server.** The dev server serves every module as a separate
+request, and every icon URL is a module too: opening a reference section for the first time means
+several hundred requests and a second or two. In the build, the same section is a couple dozen files
+and a fraction of a second.
 
 ---
 
-## Как устроено
+## How it is organized
 
-### Слои
+### Layers
 
-| Папка | Что это | Что может импортировать |
+| Folder | What it is | What it may import |
 |---|---|---|
-| `app/` | оболочка: адреса экранов, роутер, шапка сайта, ленивая загрузка экранов | всё |
-| `screens/<экран>/` | экран целиком: компоненты, его хук состояния, переходы, форматирование, стили, тесты | `shared`, `domain`, `data`, `i18n`, `app` (ссылки и роутер) |
-| `shared/` | то, что нужно нескольким экранам: элементы интерфейса, каркас справочника, поиск, модули объектов справочника | `domain`, `data`, `i18n`, `app` (ссылки и роутер) |
-| `domain/` | расчёт урона, индексы армий, рейтинг: чистые функции, типы, константы | ничего |
-| `data/` | данные: существа калькулятора и справочник | ничего |
-| `i18n/` | строки интерфейса | ничего |
-| `styles/` | дизайн-токены и общие правила | — |
+| `app/` | the shell: screen addresses, router, site header, lazy loading of screens | anything |
+| `screens/<screen>/` | a whole screen: components, its state hook, transitions, formatting, styles, tests | `shared`, `domain`, `data`, `i18n`, `app` (links and router) |
+| `shared/` | what several screens need: UI elements, the reference framework, search, reference object modules | `domain`, `data`, `i18n`, `app` (links and router) |
+| `domain/` | damage calculation, army indices, rating: pure functions, types, constants | nothing |
+| `data/` | data: calculator creatures and the reference | nothing |
+| `i18n/` | interface strings | nothing |
+| `styles/` | design tokens and shared rules | — |
 
 ```mermaid
 flowchart TD
-    app["app/<br>оболочка"]
-    screens["screens/*<br>экраны"]
-    shared["shared/<br>общее"]
-    domain["domain/<br>расчёт"]
-    data["data/<br>данные"]
-    i18n["i18n/<br>строки"]
+    app["app/<br>shell"]
+    screens["screens/*<br>screens"]
+    shared["shared/<br>shared code"]
+    domain["domain/<br>calculations"]
+    data["data/<br>data"]
+    i18n["i18n/<br>strings"]
 
     app --> screens
     screens --> shared
@@ -126,572 +135,604 @@ flowchart TD
     shared --> i18n
 ```
 
-Правила, которых стоит держаться:
+Rules worth keeping:
 
-- **Экраны друг друга не импортируют.** Что нужно двоим — переезжает в `shared/`. Исключение одно
-  и оно явное: экран существ подключает стили героев (`heroes.css`) — строка списка, портрет
-  и ячейки характеристик у них общие.
-- **Чем глубже слой, тем меньше он знает.** Расчёт не знает ни про React, ни про данные, ни про
-  строки: на вход — числа и флаги, на выход — числа. Поэтому он легко тестируется и не меняется,
-  когда меняется интерфейс.
-- **Правила правок — в чистых функциях-переходах**, хук экрана — тонкий фасад над `useState`.
-  Переходы тестируются без React. Если правка ничего не меняет, переход возвращает **тот же
-  объект** — по этому признаку экран понимает, что результат стирать не нужно.
+- **Screens do not import each other.** Whatever two screens need moves to `shared/`. There is one
+  explicit exception: the creatures screen pulls in the heroes' styles (`heroes.css`), because they
+  share the list row, the portrait and the stat cells.
+- **The deeper the layer, the less it knows.** The calculations know nothing about React, the data
+  or the strings: numbers and flags in, numbers out. That makes them easy to test and keeps them
+  unchanged when the interface changes.
+- **Editing rules live in pure transition functions**; the screen hook is a thin facade over
+  `useState`. Transitions are tested without React. If an edit changes nothing, the transition returns
+  **the same object**, which is how the screen knows the result does not need clearing.
 
-### Структура папок
+### Folder structure
 
 ```text
 src/
-├── main.tsx                   точка входа: глобальные стили и <App/>
+├── main.tsx                   entry point: global styles and <App/>
 ├── app/
-│   ├── routes.ts              экраны: адрес и группа в шапке — без React, его читает и сборка
+│   ├── routes.ts              screens: address and header group; no React, the build reads it too
 │   ├── router.ts              useScreen, useQueryParam, navigate, hrefOf
-│   ├── Link.tsx               ссылка на экран: обычный клик — без перезагрузки, Ctrl-клик — новая вкладка
-│   ├── screenComponents.ts    ленивая загрузка экранов и фоновая подгрузка их кода
-│   ├── App.tsx                оболочка: шапка, экраны в <Activity>, всплывающая подсказка
-│   ├── SiteHeader.tsx         шапка сайта: название игры, поиск, язык, пункты экранов группами
-│   ├── NavMenu.tsx            пункты экранов выпадающим меню — когда строкой не помещаются
-│   ├── sectionIcons.ts        значки разделов: плитки главной и меню шапки
-│   └── LangSwitch.tsx         RU | EN — английский пока заглушка
+│   ├── Link.tsx               link to a screen: a plain click without reload, Ctrl-click in a new tab
+│   ├── screenComponents.ts    lazy loading of screens and background preloading of their code
+│   ├── App.tsx                shell: header, screens in <Activity>, toast
+│   ├── SiteHeader.tsx         site header: game title, search, language, screen links in groups
+│   ├── NavMenu.tsx            screen links as a dropdown menu, when they do not fit in a row
+│   ├── sectionIcons.ts        section icons: home tiles and the header menu
+│   └── LangSwitch.tsx         RU | EN; English is a placeholder for now
 ├── screens/
-│   ├── home/                  главная: плитки с числами объектов (tiles.ts) и крупный поиск
-│   ├── creatures/             существа: фильтр свойств «как в Excel» (PropFilter), карточка
-│   ├── heroes/                герои
-│   ├── skills/                навыки: дерево уровней и поднавыков, формула удара героя, кнопки в бою
-│   ├── classes/               элитные классы и таланты одним списком
-│   ├── spells/                заклинания: сила магии героя, формулы
-│   ├── laws/                  законы: дерево фракции, планировщик (lawPlan.ts — чистые функции)
-│   ├── artifacts/             артефакты: дерево «эффект → улучшение», наборы, свитки
-│   ├── calculator/            калькулятор: useCalculator, transitions, format, стороны, результаты
-│   ├── army/                  сравнение армий: useArmies, armyTransitions, armyFormat
-│   ├── rating/                рейтинг: useRating, ratingTransitions, ratingRows, ratingFormat
-│   └── buildings/             планировщик построек: planner.ts (модель и правила), usePlanner,
-│                              полотна планов, дерево построек, панель плана
+│   ├── home/                  home: tiles with object counts (tiles.ts) and a large search
+│   ├── creatures/             creatures: Excel-style property filter (PropFilter), card
+│   ├── heroes/                heroes
+│   ├── skills/                skills: level and subskill tree, hero strike formula, combat buttons
+│   ├── classes/               elite classes and talents in one list
+│   ├── spells/                spells: hero spell power, formulas
+│   ├── laws/                  laws: faction tree, planner (lawPlan.ts, pure functions)
+│   ├── artifacts/             artifacts: "effect → upgrade" tree, sets, scrolls
+│   ├── calculator/            calculator: useCalculator, transitions, format, sides, results
+│   ├── army/                  army comparison: useArmies, armyTransitions, armyFormat
+│   ├── rating/                rating: useRating, ratingTransitions, ratingRows, ratingFormat
+│   └── buildings/             building planner: planner.ts (model and rules), usePlanner,
+│                              plan canvases, building tree, plan panel
 ├── shared/
-│   ├── ui/                    элементы, ничего не знающие о предметной области: Button, Stepper,
+│   ├── ui/                    elements that know nothing about the game: Button, Stepper,
 │   │                          Combobox, FilterRow (+ Chip, MultiChoice), Panel, Toggle, Tag, Toast…
-│   ├── wiki/                  каркас разделов справочника: раскладка, список, карточка, выбор
-│   │                          объекта, упоминания, разбор текста
-│   ├── search/                поиск по справочнику: search.ts (чистые функции), entries.ts (записи),
-│   │                          SiteSearch.tsx (поле и результаты)
-│   ├── creatures/             существа: иконки, шаблоны для списков выбора, подробности
-│   │                          справочника, тексты способностей, упоминание свойства
+│   ├── wiki/                  reference section framework: layout, list, card, object
+│   │                          selection, mentions, text parsing
+│   ├── search/                reference search: search.ts (pure functions), entries.ts (entries),
+│   │                          SiteSearch.tsx (field and results)
+│   ├── creatures/             creatures: icons, templates for pickers, reference details,
+│   │                          ability texts, property mention
 │   ├── heroes/, skills/, classes/, spells/, artifacts/, laws/
-│   │                          объекты справочника: иконки, поиск по id, порядок, упоминания
-│   ├── fields.ts              границы полей ввода калькулятора и армий (F)
-│   ├── media.ts               медиазапросы для кода: NARROW, PHONE, HOVER… и useMedia
-│   ├── plural.ts              формы слова для числа через Intl.PluralRules
-│   ├── resources.ts           значки ресурсов игры и их порядок — планировщику и армиям
+│   │                          reference objects: icons, lookup by id, order, mentions
+│   ├── fields.ts              input field limits for the calculator and armies (F)
+│   ├── media.ts               media queries for code: NARROW, PHONE, HOVER… and useMedia
+│   ├── plural.ts              plural forms via Intl.PluralRules
+│   ├── resources.ts           game resource icons and their order, for the planner and armies
 │   ├── roman.ts, keyboard.ts, ScreenHeader.tsx
 ├── domain/                    damage.ts, indices.ts, army.ts, rating.ts, rules.ts, types.ts
 ├── data/
-│   ├── creatures.ts           фракции и 153 существа: числа для расчёта
-│   ├── creatureDetails.ts     подробности существ для справочника
+│   ├── creatures.ts           factions and 153 creatures: numbers for the calculations
+│   ├── creatureDetails.ts     creature details for the reference
 │   ├── spells.ts, skills.ts, laws.ts, artifacts.ts, heroes.ts
-│   ├── eliteClasses.ts        таланты, элитные классы и правила получения талантов
-│   ├── buildings.ts           постройки городов для планировщика
-│   ├── types.ts               типы данных справочника
-│   └── reference.test.ts, creatures.test.ts — целостность данных
+│   ├── eliteClasses.ts        talents, elite classes and the rules for getting talents
+│   ├── buildings.ts           town buildings for the planner
+│   ├── types.ts               reference data types
+│   └── reference.test.ts, creatures.test.ts: data integrity
 ├── i18n/
 │   ├── index.ts               lang, t, fill
-│   └── ru/                    строки по экранам: common, home, search, wiki, разделы, инструменты
-├── styles/                    variables.css (токены), base.css (сброс и общие правила)
+│   └── ru/                    strings by screen: common, home, search, wiki, sections, tools
+├── styles/                    variables.css (tokens), base.css (reset and shared rules)
 └── assets/images/
-    ├── units/<фракция>/       иконки существ, 96×96 WebP
-    ├── spells/, skills/, laws/, artifacts/, heroes/, elite-classes/   иконки справочника, WebP
-    ├── buildings/, resources/ иконки построек и ресурсов планировщика, WebP
-    └── sections/              значки разделов: плитки главной и меню шапки
+    ├── units/<faction>/       creature icons, 96×96 WebP
+    ├── spells/, skills/, laws/, artifacts/, heroes/, elite-classes/   reference icons, WebP
+    ├── buildings/, resources/ building and resource icons for the planner, WebP
+    └── sections/              section icons: home tiles and the header menu
 
 scripts/
-├── check-clean.js             проверка git перед публикацией
-├── deploy.js                  публикация dist в ветку gh-pages
-└── icons.mjs                  новые иконки справочника: PNG → WebP, лишние — удалить
-public/favicon.ico             копируется в сборку как есть
-vite.config.ts                 подпапка сайта и копия index.html для каждого экрана
-.github/workflows/check.yml    проверки на каждый пуш и пул-реквест
+├── check-clean.js             git check before publishing
+├── deploy.js                  publishes dist to the gh-pages branch
+└── icons.mjs                  new reference icons: PNG → WebP, unused ones removed
+public/favicon.ico             copied into the build as is
+vite.config.ts                 site subfolder and a copy of index.html for every screen
+.github/workflows/check.yml    checks on every push and pull request
 ```
 
 ---
 
-## Оболочка: адреса и экраны
+## Shell: addresses and screens
 
-### Таблица экранов
+### Screen table
 
-[routes.ts](src/app/routes.ts) — единственное место, где перечислены экраны: `Screen`, адрес
-и группа в шапке (`reference` или `tools`, у главной группы нет). Порядок в `ROUTES` — порядок
-пунктов в шапке, плиток на главной и фоновой подгрузки. Модуль без React и без `import.meta.env`:
-его читает и сборка.
+[routes.ts](src/app/routes.ts) is the only place that lists the screens: `Screen`, the address and
+the header group (`reference` or `tools`; home has no group). The order in `ROUTES` is the order
+of the header links, the home tiles and background preloading. The module has no React and no
+`import.meta.env`, because the build reads it too.
 
-### Роутер
+### Router
 
-[router.ts](src/app/router.ts) — адрес страницы как внешнее хранилище (`useSyncExternalStore`):
+[router.ts](src/app/router.ts) treats the page address as an external store (`useSyncExternalStore`):
 
-- `useScreen()` — экран по адресу; неизвестный адрес — главная;
-- `useQueryParam(name)` — параметр адреса: у разделов справочника в нём выбранный объект;
-- `navigate(screen, { query, replace, state })` — переход без перезагрузки. `replace` — заменить
-  запись истории (выбор строки, листание стрелками), а не добавить (переход по ссылке). В `state`
-  раздел кладёт пометку, что карточку открыл переход, — тогда её закрывает «Назад»;
-- `hrefOf(screen, query)` — адрес для ссылки.
+- `useScreen()`: the screen for the address; an unknown address means home;
+- `useQueryParam(name)`: an address parameter; reference sections keep the selected object in it;
+- `navigate(screen, { query, replace, state })`: navigation without a reload. `replace` replaces
+  the history entry (selecting a row, flipping with the arrows) instead of adding one (following
+  a link). In `state` a section marks that the card was opened by navigation, so that Back closes it;
+- `hrefOf(screen, query)`: the address for a link.
 
-[Link.tsx](src/app/Link.tsx) — настоящая ссылка: обычный клик перехватывается, Ctrl-клик и средняя
-кнопка открывают экран в новой вкладке.
+[Link.tsx](src/app/Link.tsx) is a real link: a plain click is intercepted, while Ctrl-click and
+the middle button open the screen in a new tab.
 
-**Почему объект — в параметрах, а не в пути** (`/spells/?id=fireball`, а не `/spells/fireball/`).
-GitHub Pages раздаёт только файлы: для пути понадобилась бы своя копия `index.html` на каждый из
-~1000 объектов или страница-заглушка 404. Параметры отдаются той же `spells/index.html`, и их можно
-несколько: подсветить поднавык (`skills/?id=offense&sub=archery`), закон (`laws/?faction=temple&law=…`).
+**Why the object is in the query, not the path** (`/spells/?id=fireball`, not `/spells/fireball/`).
+GitHub Pages serves only files: a path would need its own copy of `index.html` for each of ~1000
+objects, or a 404 fallback page. Query parameters are served by the same `spells/index.html`, and
+there can be several of them: highlight a subskill (`skills/?id=offense&sub=archery`) or a law
+(`laws/?faction=temple&law=…`).
 
-**Копия index.html для каждого экрана.** Прямая ссылка на `/army/` и обновление страницы идут
-к серверу, а тот ищет `army/index.html` и без него отдаёт свою 404. Поэтому плагин `screenPages`
-в [vite.config.ts](vite.config.ts) кладёт при сборке копию `index.html` по адресу каждого экрана
-из `ROUTES`. Отличается только `<title>` — из `t.screens`. Дев-сервер и `preview` отдают приложение
-по любому адресу, поэтому проверить копии можно только в `dist` или на сайте.
+**A copy of index.html for every screen.** A direct link to `/army/` or a page reload goes
+to the server, which looks for `army/index.html` and returns its own 404 without it. So the
+`screenPages` plugin in [vite.config.ts](vite.config.ts) puts a copy of `index.html` at the address
+of every screen from `ROUTES` at build time. Only the `<title>` differs, taken from `t.screens`.
+The dev server and `preview` serve the app at any address, so the copies can only be checked in `dist`
+or on the site.
 
-### Экраны в оболочке
+### Screens in the shell
 
-[App.tsx](src/app/App.tsx): шапка сайта, открытые экраны — каждый в `<Activity>`, и всплывающая
-подсказка (`Toast`).
+[App.tsx](src/app/App.tsx): the site header, the open screens (each in `<Activity>`) and the toast
+(`Toast`).
 
-- **Открытый хотя бы раз экран не размонтируется.** `Activity` прячет его через `display: none`
-  и отключает его эффекты, поэтому при переключении сохраняется всё: ввод, фильтры, выбранный
-  объект, прокрутка. Экраны об оболочке не знают: их состояние живёт в них самих. Отключённые
-  эффекты — это и то, что клавиатуру (стрелки, Ctrl K) слушает только видимый экран.
-- **Код экранов грузится лениво** — [screenComponents.ts](src/app/screenComponents.ts). В сборке
-  каждый экран — отдельный файл, данные справочника — отдельные файлы по разделам.
-- **Фоновая подгрузка.** С главной и из разделов справочника код остальных экранов скачивается
-  заранее, по одному, в свободные минуты браузера (`preloadInBackground`): справочник ~80 КБ
-  в gzip, все экраны ~115 КБ, данные главная и так скачала ради чисел на плитках. Из калькулятора,
-  армий и рейтинга справочник не качается; в режиме экономии трафика — ничего.
-- **Скачанный экран рисуется без ленивой обёртки.** `React.lazy` при первой отрисовке
-  приостанавливается, даже если код уже скачан, а React показывает содержимое после заглушки
-  не раньше чем через 300 мс. Поэтому `screenComponent` отдаёт сам экран, если его код уже на месте.
-  Выбор делается один раз на экран: подмена обёртки на экран позже пересоздала бы его вместе
-  с состоянием.
+- **A screen opened at least once is never unmounted.** `Activity` hides it with `display: none`
+  and disables its effects, so switching keeps everything: input, filters, the selected object,
+  scroll position. Screens know nothing about the shell: their state lives inside them. Disabled
+  effects are also why only the visible screen listens to the keyboard (arrows, Ctrl K).
+- **Screen code is loaded lazily**: [screenComponents.ts](src/app/screenComponents.ts). In the build
+  every screen is a separate file, and the reference data is split into files by section.
+- **Background preloading.** From home and the reference sections, the code of the other screens is
+  downloaded ahead of time, one at a time, while the browser is idle (`preloadInBackground`):
+  the reference is ~80 KB gzipped, all screens ~115 KB, and home has already downloaded the data for
+  its tile counts. The calculator, armies and rating do not preload the reference; in data saver mode
+  nothing is preloaded.
+- **An already downloaded screen renders without the lazy wrapper.** `React.lazy` suspends on the first
+  render even if the code is already there, and React shows content that follows a fallback no sooner
+  than 300 ms later. So `screenComponent` returns the screen itself if its code is already loaded.
+  The choice is made once per screen: swapping the wrapper for the screen later would recreate it
+  along with its state.
 
-### Шапка
+### Header
 
-[SiteHeader.tsx](src/app/SiteHeader.tsx): название игры, поиск, язык и пункты экранов двумя группами.
+[SiteHeader.tsx](src/app/SiteHeader.tsx): the game title, search, language and the screen links
+in two groups.
 
-- **Пункты не помещаются в строку — выпадающее меню** ([NavMenu.tsx](src/app/NavMenu.tsx)): кнопка
-  с открытым разделом (на главной — «Разделы»), в меню — обе группы колонками со значками разделов,
-  на телефоне одна под другой. Закрывается щелчком мимо, Esc (фокус — на кнопку) и переходом.
-- **Порога ширины нет** — `useCompactNav` меряет саму строку: сумма ширин групп с промежутком против
-  ширины шапки, заново — при изменении ширины и когда догрузятся шрифты. Подписи на другом языке
-  или новый раздел переключение сдвинут сами; сейчас строка помещается примерно от 1070px.
-- В компактной шапке строка остаётся в разметке — невидимой, `inert` и обрезанной по ширине шапки:
-  по ней шапка и понимает, что пора вернуть строку.
-- Значки разделов — [sectionIcons.ts](src/app/sectionIcons.ts), общие с плитками главной: шапка
-  не тянет за собой данные, которые главная считает для плиток.
+- **When the links do not fit in a row, they turn into a dropdown menu**
+  ([NavMenu.tsx](src/app/NavMenu.tsx)): a button with the open section («Разделы», Sections, on home)
+  and a menu with both groups as columns with section icons, one under the other on a phone. It closes
+  on a click outside, on Esc (focus returns to the button) and on navigation.
+- **There is no width breakpoint**: `useCompactNav` measures the row itself, the sum of the group
+  widths plus the gap against the header width, again on every width change and once the fonts have
+  loaded. Labels in another language or a new section will move the switch point by themselves;
+  currently the row fits from about 1070px.
+- In the compact header the row stays in the markup, invisible, `inert` and clipped to the header
+  width: that is how the header knows when to bring the row back.
+- Section icons are in [sectionIcons.ts](src/app/sectionIcons.ts), shared with the home tiles, so
+  the header does not pull in the data that home computes for its tiles.
 
 ---
 
-## Справочник
+## Reference
 
-### Данные
+### Data
 
-Всё в [src/data/](src/data) и **ведётся вручную**: типы — в [types.ts](src/data/types.ts), данные —
-по модулю на раздел (`spells.ts`, `skills.ts`, `laws.ts`, `artifacts.ts`, `heroes.ts`,
-`eliteClasses.ts`, `creatureDetails.ts`). Большинство модулей выглядят как
-`export const SPELLS: Spell[] = <JSON>` — так их выгрузили в первый раз; TypeScript проверяет данные
-при сборке, Prettier их не трогает.
+Everything is in [src/data/](src/data) and **maintained by hand**: types are in
+[types.ts](src/data/types.ts), data is one module per section (`spells.ts`, `skills.ts`, `laws.ts`,
+`artifacts.ts`, `heroes.ts`, `eliteClasses.ts`, `creatureDetails.ts`). Most modules look like
+`export const SPELLS: Spell[] = <JSON>`, the way they were first exported; TypeScript checks the data
+at build time, and Prettier leaves it alone.
 
-- Записи ссылаются друг на друга **по id**: герой — на навыки, заклинания и существ, артефакт —
-  на набор и заклинания свитка. Существа справочника — те же, что в калькуляторе:
-  `creatureDetails.ts` хранит подробности (инициатива, способности, свойства, цена…) под id
-  из `creatures.ts`. Числа для расчёта остаются в `creatures.ts` — одно место правды.
-- **Тексты хранятся один раз.** Общие свойства существ («Снайпер», «Полёт») и способности — словари
-  по id, существо перечисляет id.
-- **Необязательные поля для редких случаев:** у навыка `mechanic` — правило игры отдельной плашкой
-  (формула удара героя у «Ратного дела») и `actions` — кнопки в бою (молитвы «Праведности», стойки
-  «Силы Триумвирата»); у существа в подробностях `hire` — где нанимают, если не в городе (логова
-  драконов). Редкость артефакта 5 — мифическая.
-- [reference.test.ts](src/data/reference.test.ts) проверяет то, чего не видят типы: уникальность id,
-  что ссылки ведут на существующие записи и что иконки на диске совпадают с данными в обе стороны.
+- Entries refer to each other **by id**: a hero to skills, spells and creatures, an artifact to its
+  set and scroll spells. The reference creatures are the same as the calculator's: `creatureDetails.ts`
+  keeps the details (initiative, abilities, properties, cost…) under the id from `creatures.ts`.
+  The numbers for the calculations stay in `creatures.ts`, the single source of truth.
+- **Texts are stored once.** Shared creature properties (Sharpshooter, Duelist) and abilities are
+  dictionaries by id, and a creature lists the ids.
+- **Optional fields for rare cases:** a skill's `mechanic` is a game rule shown as a separate panel
+  (the hero strike formula on Combat), and `actions` are combat buttons (the prayers of Righteousness,
+  the stances of Triumvirate's Strength); in a creature's details, `hire` says where it is hired if not
+  in a town (dragon lairs). Artifact rarity 5 is mythic.
+- [reference.test.ts](src/data/reference.test.ts) checks what the types cannot: unique ids, that
+  references point to existing entries and that icons on disk match the data both ways.
 
-### Каркас раздела — `shared/wiki/`
+### Section framework — `shared/wiki/`
 
-Шесть разделов (все, кроме законов) собраны из одних деталей:
+Six sections (all except laws) are built from the same parts:
 
-| Деталь | Что делает |
+| Part | What it does |
 |---|---|
-| `WikiLayout` | панель фильтров, под ней список и карточка рядом; до 900px карточка — поверх списка |
-| `WikiList`, `WikiGroup`, `WikiRow`, `WikiListEmpty` | список: заголовок с числом, подписи столбцов, группы, строка-кнопка, «ничего не подошло» |
-| `WikiCard` | карточка: место в списке, стрелки, «К списку»; новая карточка начинается сверху |
-| `useWikiSelection` | выбранный объект — см. ниже |
-| `WikiMention` | упоминание: ссылка с иконкой и мини-карточкой при наведении (только при мыши) |
-| `RichText` + `mentions.ts` | текст: упоминания в «ёлочках» — ссылками, числа — моноширинным |
-| `revealInCard` | прокрутить карточку к части (поднавыку, набору), не трогая страницу |
+| `WikiLayout` | a filter panel with the list and the card side by side below it; under 900px the card covers the list |
+| `WikiList`, `WikiGroup`, `WikiRow`, `WikiListEmpty` | the list: a header with a count, column labels, groups, a row button, "nothing matched" |
+| `WikiCard` | the card: position in the list, arrows, «К списку» (Back to list); a new card starts at the top |
+| `useWikiSelection` | the selected object, see below |
+| `WikiMention` | a mention: a link with an icon and a mini card on hover (mouse only) |
+| `RichText` + `mentions.ts` | text: mentions in «guillemets» become links, numbers are set in monospace |
+| `revealInCard` | scrolls the card to a part (a subskill, a set) without moving the page |
 
-**Выбранный объект** — [useWikiSelection.ts](src/shared/wiki/useWikiSelection.ts):
+**The selected object**: [useWikiSelection.ts](src/shared/wiki/useWikiSelection.ts):
 
-- выбор живёт в адресе (`?id=`) **и** в состоянии экрана: ушли в другой раздел и вернулись пунктом
-  шапки (адрес без id) — выбрано то же, что было;
-- щелчок по строке на ПК — замена записи истории, на узком экране — переход (карточка открывается
-  поверх списка, и «Назад» её закрывает); листание ↑ ↓ — замена; упоминание и поиск — переход;
-- на узком экране карточка открыта ровно тогда, когда в адресе есть id;
-- клавиши: ↑ ↓ — соседний объект в списке под фильтрами, Esc — закрыть карточку. В полях ввода
-  клавиши — поля (`isTyping`).
+- the selection lives in the address (`?id=`) **and** in the screen state: go to another section
+  and come back via the header (an address without an id), and the same object is still selected;
+- a click on a row replaces the history entry on desktop and navigates on a narrow screen (the card
+  opens over the list, and Back closes it); flipping with ↑ ↓ replaces; a mention or search navigates;
+- on a narrow screen the card is open exactly when the address has an id;
+- keys: ↑ ↓ select the neighboring object in the filtered list, Esc closes the card. In input fields
+  the keys belong to the field (`isTyping`).
 
-**Текст.** Упоминание в «ёлочках» ищется сначала по имени целиком, потом по основе слова: «Берсерку»
-находит «Берсерк», «Искусная целебная вода» — «Целебную воду». Три разбора, от простого к сложному:
+**Text.** Reference texts are in Russian, and their parsing relies on it. A mention in «guillemets»
+is looked up first by the whole name, then by the word stem: «Берсерку» (a declined form) finds
+«Берсерк» (Berserk), «Искусная целебная вода» finds «Целебную воду» (Healing Water). There are three
+parsers, from simple to complex:
 
-- [mentions.ts](src/shared/wiki/mentions.ts) + `RichText` — навыки, заклинания, числа;
-- [spells.ts](src/shared/spells/spells.ts) + `SpellText` — ещё формулы силы магии: «50 + 10 × СМ»
-  и сроки «1 раунд + 1 за каждые 4 СМ» показываются посчитанными для силы магии героя. Вне раздела
-  заклинаний поля силы магии нет — там формулы остаются текстом;
-- [creatureMarkup.ts](src/shared/creatures/creatureMarkup.ts) + `CreatureText` — разметка текстов
-  существ (абзацы, `**выделение**`, `[ формула урона ]`) и упоминания свойств. Свойство ведёт
-  не на страницу, а к фильтру «у кого ещё» — его даёт экран существ через контекст
-  (`ShowFamilyContext`). Поэтому `RichText` свойства сам не рисует: иначе каждый раздел с текстом
-  тянул бы за собой данные существ.
+- [mentions.ts](src/shared/wiki/mentions.ts) + `RichText`: skills, spells, numbers;
+- [spells.ts](src/shared/spells/spells.ts) + `SpellText`: also spell power formulas: «50 + 10 × СМ»
+  (СМ is spell power) and durations «1 раунд + 1 за каждые 4 СМ» (1 round + 1 per 4 spell power)
+  are shown computed for the hero's spell power. Outside the spells section there is no spell power
+  field, so the formulas stay text there;
+- [creatureMarkup.ts](src/shared/creatures/creatureMarkup.ts) + `CreatureText`: creature text markup
+  (paragraphs, `**emphasis**`, `[ damage formula ]`) and property mentions. A property leads not
+  to a page but to the "who else has it" filter, which the creatures screen provides through context
+  (`ShowFamilyContext`). That is why `RichText` does not render properties itself: otherwise every
+  section with text would pull in the creature data.
 
-**Модули объектов** — `shared/<объект>/`: иконки, поиск по id, порядок списка, подписи и компонент
-упоминания. Их используют сам раздел, другие разделы (герой упоминает навык) и поиск. То, что нужно
-только своему экрану, лежит в `screens/<раздел>/`.
+**Object modules**, `shared/<object>/`: icons, lookup by id, list order, labels and the mention
+component. They are used by the section itself, by other sections (a hero mentions a skill) and
+by search. What only its own screen needs lives in `screens/<section>/`.
 
-### Разделы
+### Sections
 
-| Раздел | Адрес объекта | Особенности |
+| Section | Object address | Specifics |
 |---|---|---|
-| Существа | `?id=archangel`; фильтр из поиска — `?prop=Полёт` (ставит фильтр и уходит из адреса) | фильтр свойств меню с галочками; семейства свойств (ступени I–V — одно семейство); линия улучшения — базовое существо ранга фракции и два улучшения; герои специализации |
-| Герои | `?id=ister` | внутри фракции — воины и маги; та же специализация у других героев |
-| Навыки | `?id=offense`, с подсветкой поднавыка — `&sub=archery` | дерево уровней и поднавыков; обратная связь «усиливает чужие поднавыки»; у некоторых — кнопки в бою и формула удара героя |
-| Элитные классы | `?id=paragon` — класс или талант, id у них общие | один список: классы по фракциям, ниже таланты; фильтр «Показать» (классы / таланты) и «Фракция»; класс — пара талантов «рецептом», талант — классы, для которых нужен, и правила получения; в карточке героя — доступные ему классы ссылками |
-| Заклинания | `?id=fireball` | сила магии героя — одна на все карточки |
-| Законы | `?faction=temple`, закон — `&law=…` | карточки нет; планировщик — [lawPlan.ts](src/screens/laws/lawPlan.ts): пороги рангов 0/5/15/30/50, «Законы Роя» снижают их на 2 за уровень |
-| Артефакты | `?id=…`, сразу к набору — `&set=1` | дерево «эффект → улучшение», таблица цен, набор, заклинания свитка |
+| Creatures | `?id=archangel`; a filter from search, `?prop=Полёт` (sets the filter and leaves the address) | property filter as a menu with checkboxes; property families (tiers I–V are one family); upgrade line: the base creature of a faction tier and its two upgrades; specialty heroes |
+| Heroes | `?id=ister` | warriors and mages within a faction; other heroes with the same specialty |
+| Skills | `?id=offense`, with a subskill highlighted, `&sub=archery` | a tree of levels and subskills; the reverse link "boosts other skills' subskills"; some have combat buttons and the hero strike formula |
+| Elite classes | `?id=paragon`, a class or a talent; they share one id space | one list: classes by faction, talents below; filters «Показать» (Show: classes / talents) and «Фракция» (Faction); a class shows its pair of talents as a "recipe", a talent shows the classes that need it and the rules for getting it; the hero card links to the classes available to the hero |
+| Spells | `?id=fireball` | hero spell power, one value for all cards |
+| Laws | `?faction=temple`, a law `&law=…` | no card; the planner is [lawPlan.ts](src/screens/laws/lawPlan.ts): tier thresholds 0/5/15/30/50, Laws of the Hive lower them by 2 per level |
+| Artifacts | `?id=…`, straight to the set `&set=1` | "effect → upgrade" tree, price table, set, scroll spells |
 
-### Поиск
+### Search
 
-- [search.ts](src/shared/search/search.ts) — чистые функции: по названиям (русскому и английскому,
-  все слова в любом порядке, выше — начинающиеся с первого слова) группами, ниже — по описаниям
-  (вся фраза, от трёх букв) с отрывком вокруг находки.
-- [entries.ts](src/shared/search/entries.ts) — записи из данных всех разделов. Тянет все данные,
-  поэтому шапка грузит его отдельным файлом при первом открытии поиска.
-- [SiteSearch.tsx](src/shared/search/SiteSearch.tsx) — поле (`bar` в шапке, `hero` на главной)
-  и результаты по образцу combobox/listbox. Ctrl K и «/» — к полю; на узком экране поиск
-  раскрывается на весь экран.
+- [search.ts](src/shared/search/search.ts): pure functions. By name (Russian and English, all words
+  in any order, names starting with the first word ranked higher) in groups, and below that by
+  description (the whole phrase, three letters or more) with an excerpt around the match.
+- [entries.ts](src/shared/search/entries.ts): entries from the data of all sections. It pulls in all
+  the data, so the header loads it as a separate file when search is first opened.
+- [SiteSearch.tsx](src/shared/search/SiteSearch.tsx): the field (`bar` in the header, `hero` on home)
+  and the results, following the combobox/listbox pattern. Ctrl K and "/" focus the field; on a narrow
+  screen search expands to the full screen.
 
-### Главная
+### Home
 
-[tiles.ts](src/screens/home/tiles.ts) — числа плиток, значки — из
-[sectionIcons.ts](src/app/sectionIcons.ts). Числа считаются из тех же данных, что у разделов,
-поэтому главная скачивает данные справочника — и они уже на месте, когда пользователь открывает
-раздел. Плитки идут из `ROUTES`: раздел появляется на главной, как только появляется в таблице
-экранов.
+[tiles.ts](src/screens/home/tiles.ts) holds the tile counts; the icons come from
+[sectionIcons.ts](src/app/sectionIcons.ts). The counts are computed from the same data the sections
+use, so home downloads the reference data, and it is already there when the user opens a section.
+The tiles come from `ROUTES`: a section appears on home as soon as it appears in the screen table.
 
 ---
 
-## Инструменты
+## Tools
 
-Все устроены одинаково: хук экрана (`useCalculator`, `useArmies`, `useRating`, `usePlanner`) —
-`useState` за фасадом, правила правок — чистые переходы рядом, расчёт боя — `domain/`.
+They all work the same way: the screen hook (`useCalculator`, `useArmies`, `useRating`, `usePlanner`)
+is `useState` behind a facade, the editing rules are pure transitions next to it, and the battle math
+is in `domain/`.
 
-### Калькулятор — `screens/calculator/`
+### Calculator — `screens/calculator/`
 
-1. Панель стороны (`UnitSide`) передаёт наверх патч: «атака стала 9».
-2. `useCalculator` отдаёт его переходу из [transitions.ts](src/screens/calculator/transitions.ts).
-   Переход подтягивает связанные поля и, если изменилось свойство самого существа, сбрасывает шаблон
-   на «Свой». Выбор существа работает так же, только числа берутся из `creatures.ts`.
-3. «Удар» вызывает `calculate(input)` из `domain/`. Хук сохраняет слепок входных данных вместе
-   с результатом — это «Итог». Строки расшифровки и слепка собирает [format.ts](src/screens/calculator/format.ts).
-4. «Закрепить» переносит итог в стопку закреплённых — дальнейшие правки их не трогают.
+1. The side panel (`UnitSide`) passes a patch up: "attack is now 9".
+2. `useCalculator` hands it to a transition from [transitions.ts](src/screens/calculator/transitions.ts).
+   The transition updates related fields and, if a property of the creature itself changed, resets
+   the template to «Свой» (Custom). Choosing a creature works the same way, except that the numbers come
+   from `creatures.ts`.
+3. «Удар» (Strike) calls `calculate(input)` from `domain/`. The hook stores a snapshot of the input
+   together with the result: this is «Итог» (Result). The breakdown lines and the snapshot are built
+   by [format.ts](src/screens/calculator/format.ts).
+4. «Закрепить» (Pin) moves the result into the stack of pinned ones; further edits do not touch them.
 
-| Переход | Что делает |
+| Transition | What it does |
 |---|---|
-| `patchSide` | правка поля стороны; урон «мин» не больше «макс», здоровье верхнего существа не больше максимального и следует за ним, пока существо цело |
-| `patchAttack` | «Дистанционная атака» и «Штраф» |
-| `selectTemplate` | подставляет параметры существа и делает стек целым; у атакующего выставляет «Дистанционную атаку» по данным |
-| `swapSides` | меняет стороны местами; «Дистанционную атаку» выставляет по новому атакующему, у «Своего» выключает |
+| `patchSide` | edits a side field; min damage stays no greater than max; the top creature's health is capped at the maximum and follows it while the creature is unhurt |
+| `patchAttack` | «Дистанционная атака» (Ranged attack) and «Штраф» (Penalty) |
+| `selectTemplate` | fills in the creature's parameters and makes the stack whole; for the attacker sets Ranged attack from the data |
+| `swapSides` | swaps the sides; sets Ranged attack for the new attacker, turns it off for Custom |
 
-- **Когда шаблон сбрасывается на «Свой».** `CREATURE_FIELDS` — свойства самого существа: здоровье,
-  атака, защита, урон, «Контратака 50%». Изменилось любое — имя больше не соответствует числам.
-  Количество, раненое верхнее существо, герой, проценты, дистанция и штраф описывают ситуацию
-  и шаблон не трогают. По тому же списку шаблон и подставляется — разойтись они не могут.
-- **Жизнь результатов:** «Удар» кладёт запись в `fresh`; любая правка формы его убирает; «Закрепить»
-  переносит в начало `pinned`; «Открепить» возвращает панель в «Итог», только если она единственная
-  и форма с момента расчёта не менялась (`sameInput` сравнивает по значениям, а не по истории).
-- **Поле атаки и защиты показывает итог с героем** — то число, что уходит в расчёт; редактируется
-  тоже итог, а в состояние пишется собственное значение существа (`withHero` в
-  [UnitSide.tsx](src/screens/calculator/UnitSide.tsx)).
-- Анимации появления и ухода панелей привязаны к спискам id, а не к монтированию: закрепление
-  переставляет узел в DOM. `ANIMATION_MS` в `useCalculator.ts` должна совпадать с `--result-anim`.
+- **When the template resets to Custom.** `CREATURE_FIELDS` are the properties of the creature itself:
+  health, attack, defense, damage, «Контратака 50%» (Retaliation 50%). If any of them changes, the name
+  no longer matches the numbers. Count, a wounded top creature, the hero, percentages, distance and
+  penalty describe the situation and leave the template alone. The template is filled in from the same
+  list, so the two cannot drift apart.
+- **Lifecycle of results:** Strike puts an entry into `fresh`; any form edit removes it; Pin moves it
+  to the top of `pinned`; «Открепить» (Unpin) returns the panel to Result only if it is the only one
+  and the form has not changed since the calculation (`sameInput` compares by value, not by history).
+- **The attack and defense fields show the total with the hero**, the number that goes into
+  the calculation; editing also edits the total, while the creature's own value is written to the state
+  (`withHero` in [UnitSide.tsx](src/screens/calculator/UnitSide.tsx)).
+- The appear and leave animations of the panels are tied to id lists, not to mounting: pinning moves
+  the node in the DOM. `ANIMATION_MS` in `useCalculator.ts` must match `--result-anim`.
 
-### Сравнение армий — `screens/army/`
+### Army comparison — `screens/army/`
 
-- **Армия — всегда 7 ячеек** (`ARMY_RULES.slots`), пустая — `null`; в ячейке только id существа
-  и количество, числа берутся из `creatures.ts` при расчёте. Армий от 1 до 9; номер — место
-  в списке, ключ для React — `id`.
-- **ПК и узкий экран обращаются с ячейками по-разному** (флаг `narrow` у переходов): на ПК удалённый
-  отряд оставляет дыру, новый встаёт в кликнутую ячейку; на узком экране армия всегда сжата.
-  Раскладку экран проверяет в момент клика — `matches(NARROW)` из [media.ts](src/shared/media.ts).
-- **Кого сравнивает «Итог»** — `summaryTroops` в [useArmies.ts](src/screens/army/useArmies.ts):
-  обычно армии; если существа есть только в одной армии — её отряды.
-- **Цена в золоте** — `gold` у существа в `creatures.ts` (тест сверяет её с ценой в подробностях
-  справочника), сумма — в `armyStats`. В «Итоге» цена устроена так же, как индексы: полоска — доля
-  от самой дорогой армии, процент — насколько дешевле. Иначе полоски соседних колонок читались бы
-  по-разному. В вердикт цена не входит.
-- Новый отряд — одно существо; на ПК фокус сразу встаёт в его количество (`landingSlot` говорит, куда
-  встал отряд, — им пользуются и переход, и экран).
+- **An army always has 7 slots** (`ARMY_RULES.slots`), an empty one is `null`; a slot holds only
+  the creature id and the count, and the numbers come from `creatures.ts` at calculation time. There
+  are 1 to 9 armies; the number is the position in the list, the React key is `id`.
+- **Desktop and narrow screens treat slots differently** (the `narrow` flag of the transitions):
+  on desktop a removed stack leaves a gap and a new one goes into the clicked slot; on a narrow screen
+  the army is always compacted. The screen checks the layout at click time, with `matches(NARROW)` from
+  [media.ts](src/shared/media.ts).
+- **What Result compares**: `summaryTroops` in [useArmies.ts](src/screens/army/useArmies.ts): usually
+  the armies; if creatures are present in only one army, its stacks.
+- **Cost in gold**: `gold` on the creature in `creatures.ts` (a test checks it against the cost in
+  the reference details), summed in `armyStats`. In Result the cost works like the indices: the bar is
+  the share of the most expensive army, the percentage is how much cheaper. Otherwise the bars of
+  neighboring columns would read differently. Cost is not part of the verdict.
+- A new stack is one creature; on desktop focus goes straight into its count (`landingSlot` says where
+  the stack landed; both the transition and the screen use it).
 
-### Рейтинг — `screens/rating/`
+### Rating — `screens/rating/`
 
-- **Кто в рейтинге** — существа с приростом (`RATED_CREATURES`): их нанимают в городе. Одним правилом
-  отсекаются нейтралы и Огненная личинка.
-- **Фильтры трёх видов:** ранг и фракция только прячут строки (места и доли считаются среди всех
-  существ ранга — прячет [ratingRows.ts](src/screens/rating/ratingRows.ts)); вид существ решает,
-  кто соревнуется (`ratingPool`); противник меняет сами индексы.
-- **Противник** — среднее существо ранга (`TIER_OPPONENTS`): средние атака и защита всех его
-  существ, дробные. Вид существ на него не влияет.
-- **Пример под сводкой** (`summaryExample` в [ratingFormat.ts](src/screens/rating/ratingFormat.ts))
-  собирается из той же сводки и не устаревает при правке данных.
+- **Who is rated**: creatures with growth (`RATED_CREATURES`), which are hired in a town. One rule
+  excludes the neutrals and the Fire Larva.
+- **Three kinds of filters:** tier and faction only hide rows (places and shares are computed among
+  all creatures of the tier, and the hiding is done by [ratingRows.ts](src/screens/rating/ratingRows.ts));
+  creature kind decides who competes (`ratingPool`); the opponent changes the indices themselves.
+- **The opponent** is the average creature of the tier (`TIER_OPPONENTS`): the average attack and
+  defense of all its creatures, fractional. Creature kind does not affect it.
+- **The example below the summary** (`summaryExample` in [ratingFormat.ts](src/screens/rating/ratingFormat.ts))
+  is built from the same summary and does not go stale when the data changes.
 
-### Планировщик построек — `screens/buildings/`
+### Building planner — `screens/buildings/`
 
-- **Модель** — [planner.ts](src/screens/buildings/planner.ts), чистые функции. Планов несколько, каждый
-  — независимое полотно: свои города, у города — фракция, построенное и цели в порядке добавления.
-  Открыт один план или ни одного (`collapsed`); общий у всех только сегодняшний день недели.
-- **Расписание города** (`schedule`) — обход целей в порядке добавления, перед каждой — её
-  непостроенные требования. Индекс — день плана: в каждом городе одна постройка в день, города строят
-  параллельно, дней в плане — сколько в самом длинном городе.
-- **Отметка «построено»** тянет за собой все требования (без них постройку не построить), снятие —
-  все зависимые. Главное здание I и жилище 1-го ранга построены с начала игры (`startBuilt`).
-- **Сохранение** — `usePlanner` пишет состояние в `localStorage`; `restore` отбрасывает чужой формат
-  и неизвестные постройки — так переживается и обновление данных.
-- **Дерево** — CSS-сетка 9 × 5 по клеткам из игры (`x`, `y`). Линии требований рисуются отрезками
-  с позицией в CSS по номерам столбца и строки (`TreeLines` в
-  [BuildingTree.tsx](src/screens/buildings/BuildingTree.tsx), размеры — в `.build-tree`), без замеров
-  в скрипте. Тест данных проверяет, что требование всегда выше зависимой: трёх отрезков хватает.
-- **Описание постройки** — подсказка при наведении через 0,3 с (`TIP_DELAY`: меньше — окна мелькают при
-  движении мыши); без наведения и на узком экране — кнопка «i» и окно `<dialog>`.
-- **Полотна** не размонтируются при сворачивании: рабочая область свёрнутого — нулевой высоты и `inert`,
-  поэтому сворачивание анимируется (`grid-template-rows` 0fr ↔ 1fr), а не обрывается.
-- **Ширина страницы** — флаг `full` в `ROUTES`: сетке в 9 столбцов и плану рядом нужно 1440px.
-
----
-
-## Расчёт — `domain/`
-
-### Удар — `damage.ts`
-
-На вход — `Input`: две стороны (`Side`) и параметры удара. На выход — `Result`: удар по
-защищающемуся и ответный удар (или `null`).
-
-```text
-урон = кол-во × урон существа
-     × K(атака − защита)
-     × max(10%, 100% + исх − вх)
-     × (100% − штраф)
-```
-
-- **Множитель K** (`attackDefenseMultiplier`) с патча 0.82.06 зависит только от разницы
-  Δ = атака − защита. Первое очко прибавляет 4%, каждое следующее — на 0,04% меньше, после 100
-  прибавка кончается: C(n) = n × (2 × 4% − (n − 1) × 0,04%) / 2, сотня очков — 202%. Атака выше —
-  урон умножается на 1 + C(Δ), ниже — делится на 1 + C(|Δ|); множитель лежит между ×0,33 и ×3,02.
-  Примеры из списка изменений (разница 17 → ×1,6256, −18 → ÷1,6588) стоят в тестах.
-- Атака и защита — **уже с бонусом героя**. Важна только разница, поэтому одинаковые бонусы обоих
-  героев гасят друг друга.
-- `исх` берётся у того, кто бьёт, `вх` — у того, кто получает. Внутри скобки проценты складываются;
-  нижняя граница 10% есть только у неё, штраф — поверх. В игре бонусы из разных слоёв
-  перемножаются — см. [Ограничения](#калькулятор-урона).
-- **Округление — к ближайшему, один раз в самом конце, и не меньше 1.** Выведено сверкой с игрой
-  до патча 0.82.06 (4 × 5–9 против защиты 5: 23,2 и 41,76 → игра показывала 23 и 42). Перед
-  округлением добавляется крошечный `EPSILON`: 5 × 4 × 75% × 70% — ровно 10,5, а компьютер получает
-  10,499999999999998 и без поправки округлил бы вниз. Поправку охраняет тест в `damage.test.ts`.
-- Три ветки: минимум, максимум и среднее — `(min + max) / 2` на одно существо.
-- **Штраф** — у выстрела за дистанцию (не больше 50%), у ответного удара — 50%, если у
-  защищающегося «Контратака 50%» (стрелок, которого достали в ближнем бою).
-- **Раскладка по стеку** (`applyToStack`): урон сначала добивает раненое верхнее существо (`topHp`),
-  потом снимает целых. Ранено всегда не больше одного.
-- **Ответный удар:** его нет, если удар дистанционный или защищающиеся погибли все. Отвечают
-  выжившие, поэтому ветки перекрёстные: минимальный ответ — после самого сильного удара.
-
-Константы — [rules.ts](src/domain/rules.ts): `RULES` (игровые числа) и `ARMY_RULES` (лимиты армий,
-порог ничьей). Границы полей ввода — `F` в [fields.ts](src/shared/fields.ts), значения формы при
-открытии — `DEFAULT_INPUT` в [transitions.ts](src/screens/calculator/transitions.ts).
-
-### Индексы — `indices.ts`
-
-Общая математика армий и рейтинга: набор отрядов сводится к трём числам против заданного противника.
-
-```text
-индекс урона      D = Σ кол-во × средний урон × K(атака − защита противника)
-индекс живучести  H = Σ кол-во × здоровье / K(атака противника − защита)
-индекс мощности     = √(D × H)
-```
-
-- **Зачем противник.** Старый множитель (20 + атака) / (20 + защита) раскладывался на часть атакующего
-  и часть цели, и противник сокращался. Новый зависит от разницы, и каждое очко даёт меньше
-  предыдущего — кто сильнее, теперь зависит от того, против кого. Пример из `indices.test.ts`:
-  Надзиратель Бездны и Королева роя по старой формуле наносили поровну, а по новой по защите 0 сильнее
-  Королева, по защите 30 — Надзиратель.
-- **Какой противник где** — выбрано сверкой с боем один на один и армия на армию: армии и отряды —
-  `NO_OPPONENT` (без атаки и защиты; на смешанных армиях расходится с боем ~на 1%), рейтинг — среднее
-  существо ранга (так угадывается победитель всех дуэлей ранга).
-- **Произведение, а не сумма:** армия А уничтожит армию Б за H(Б) / D(А) ходов. **Корень** возвращает
-  масштаб: вдвое больше тех же существ — вдвое больше мощности.
-- Существо в рейтинге — это армия из одного отряда: формулы одни, противник разный.
-- `shareOf`, `nearlyEqual`, `placeAmong` — доля от лучшего, равенство с допуском, место (1, 2, 2, 4).
-  Допуск `EPSILON` нужен суммам в разном порядке: 0,1 + 0,2 = 0.30000000000000004.
-
-### Армии и рейтинг — `army.ts`, `rating.ts`
-
-- `armyStats` — итог армии против цели без атаки и защиты; `compareArmies` — доли от лучшего, лидеры,
-  вердикт. Отряды одной армии сравнивает та же функция: отряд — армия из одного отряда. **Ничья** —
-  отставание по мощности не больше 3% (`ARMY_RULES.tieThreshold`); ровно 3% — ещё ничья.
-- `rateUnits` — индекс, доля от лидера ранга, место в ранге и место поштучно; противник — функция
-  «ранг → противник». Мощность недельного отряда — мощность существа × прирост, так выходит
-  из формулы.
-- `factionSummary` — средняя доля от лидера у существ фракции по рангам; показанные ранги и фракции
-  меняют столбцы и средние, но не доли.
+- **The model** is [planner.ts](src/screens/buildings/planner.ts), pure functions. There are several
+  plans, each an independent canvas with its own towns; a town has a faction, what is built and
+  the goals in the order they were added. Either one plan is open or none (`collapsed`); the only thing
+  all plans share is today's day of the week.
+- **A town's schedule** (`schedule`) walks the goals in the order they were added, each preceded by its
+  unbuilt requirements. The index is the plan day: one building a day in each town, towns build
+  in parallel, and the plan has as many days as the longest town.
+- **Marking a building as built** pulls in all its requirements (it cannot be built without them);
+  unmarking removes everything that depends on it. Main building I and the tier 1 dwelling are built
+  from the start (`startBuilt`).
+- **Saving**: `usePlanner` writes the state to `localStorage`; `restore` discards a foreign format and
+  unknown buildings, which is also how a plan survives data updates.
+- **The tree** is a 9 × 5 CSS grid on the cells from the game (`x`, `y`). Requirement lines are drawn
+  as segments positioned in CSS by column and row numbers (`TreeLines` in
+  [BuildingTree.tsx](src/screens/buildings/BuildingTree.tsx), sizes in `.build-tree`), with no
+  measuring in script. A data test checks that a requirement is always above its dependent, so three
+  segments are enough.
+- **A building's description** is a tooltip on hover after 0.3 s (`TIP_DELAY`: any shorter and tooltips
+  flicker as the mouse moves); without hover and on a narrow screen there is an "i" button and
+  a `<dialog>` window.
+- **Canvases** are not unmounted when collapsed: a collapsed one has a zero-height work area and is
+  `inert`, so collapsing is animated (`grid-template-rows` 0fr ↔ 1fr) rather than cut off.
+- **Page width**: the `full` flag in `ROUTES`; a 9-column grid with the plan beside it needs 1440px.
 
 ---
 
-## Строки, стили, картинки
+## Calculations — `domain/`
 
-### Строки — `i18n/`
+### Strike — `damage.ts`
 
-- Строки разложены по экранам: [i18n/ru/](src/i18n/ru) — `common.ts` (шапка, заголовки вкладок,
-  общие слова), `home.ts`, `search.ts`, `wiki.ts` (общее для разделов), по файлу на раздел
-  и инструмент. В словаре общие лежат прямо в `t` (`t.gameTitle`), экранные — в своём разделе
-  (`t.spells.title`). `Dictionary = typeof ru` — английский словарь не сможет пропустить строку.
-- `ru/index.ts` импортирует файлы с расширением `.ts`: этот модуль читает и сборка (заголовки копий
-  `index.html`), а в её настройках TypeScript без расширения импорт не найдёт.
-- Фразы с подстановкой — шаблоны `'{tier} ранг'`, подставляет `fill`. Шаблон, а не склейка: в переводе
-  порядок слов может быть другим.
-- Формы слова для числа — [plural.ts](src/shared/plural.ts) через `Intl.PluralRules`: в словаре лежат
-  формы `{ one, few, many }`, а какую взять, решает браузер.
-- Имена существ и фракций — в `creatures.ts` сразу на двух языках; тексты справочника — пока только
-  русские, в данных.
+The input is `Input`: two sides (`Side`) and the strike parameters. The output is `Result`: the strike
+on the defender and the retaliation (or `null`).
 
-### Стили
+```text
+damage = count × creature damage
+       × K(attack − defense)
+       × max(10%, 100% + out − in)
+       × (100% − penalty)
+```
 
-- Обычный CSS по БЭМ (`блок__элемент--модификатор`), у компонента свой файл рядом,
-  импортируется из `.tsx`. Сырые значения — цвета, шрифты, размеры — только в
+- **The K multiplier** (`attackDefenseMultiplier`) has depended only on the difference
+  Δ = attack − defense since patch 0.82.06. The first point adds 4%, each next one 0.04% less, and
+  after 100 the bonus stops growing: C(n) = n × (2 × 4% − (n − 1) × 0.04%) / 2, so a hundred points give
+  202%. If attack is higher, damage is multiplied by 1 + C(Δ); if lower, divided by 1 + C(|Δ|);
+  the multiplier lies between ×0.33 and ×3.02. The examples from the patch notes (difference
+  17 → ×1.6256, −18 → ÷1.6588) are in the tests.
+- Attack and defense **already include the hero's bonus**. Only the difference matters, so equal
+  bonuses of both heroes cancel out.
+- `out` is taken from the one who strikes, `in` from the one who receives the blow. Inside the brackets
+  the percentages add up; only the brackets have the 10% floor, and the penalty applies on top. In the
+  game, bonuses from different layers multiply; see [Limitations](#damage-calculator).
+- **Rounding is to the nearest integer, once at the very end, and to no less than 1.** It was derived
+  by checking against the game before patch 0.82.06 (4 × 5–9 against defense 5: 23.2 and 41.76 →
+  the game showed 23 and 42). A tiny `EPSILON` is added before rounding: 5 × 4 × 75% × 70% is exactly
+  10.5, but the computer gets 10.499999999999998 and would round down without the correction. A test
+  in `damage.test.ts` guards it.
+- Three branches: minimum, maximum and average, which is `(min + max) / 2` per creature.
+- **Penalty**: for a shot at a distance (no more than 50%); for retaliation it is 50% if the defender
+  has Retaliation 50% (a shooter caught in melee).
+- **Applying to the stack** (`applyToStack`): damage first finishes off the wounded top creature
+  (`topHp`), then removes whole ones. At most one creature is ever wounded.
+- **Retaliation:** there is none if the strike is ranged or all the defenders died. The survivors
+  retaliate, so the branches cross: the minimum retaliation follows the strongest strike.
+
+Constants are in [rules.ts](src/domain/rules.ts): `RULES` (game numbers) and `ARMY_RULES` (army limits,
+the draw threshold). The input field limits are `F` in [fields.ts](src/shared/fields.ts), the form's
+initial values are `DEFAULT_INPUT` in [transitions.ts](src/screens/calculator/transitions.ts).
+
+### Indices — `indices.ts`
+
+The math shared by armies and the rating: a set of stacks is reduced to three numbers against a given
+opponent.
+
+```text
+damage index     D = Σ count × average damage × K(attack − opponent's defense)
+hardiness index  H = Σ count × health / K(opponent's attack − defense)
+power index        = √(D × H)
+```
+
+- **Why an opponent.** The old multiplier (20 + attack) / (20 + defense) split into the attacker's
+  part and the target's part, and the opponent cancelled out. The new one depends on the difference,
+  and each point gives less than the previous one, so who is stronger now depends on whom you face.
+  An example from `indices.test.ts`: by the old formula the Abyssal Overseer and the Hive Queen dealt
+  equal damage, but by the new one the Queen is stronger against defense 0 and the Overseer against
+  defense 30.
+- **Which opponent where** was chosen by checking against one-on-one and army-on-army battles: armies
+  and stacks use `NO_OPPONENT` (no attack or defense; on mixed armies it differs from battle by ~1%),
+  the rating uses the average creature of the tier (that way it predicts the winner of every duel
+  in the tier).
+- **A product, not a sum:** army A destroys army B in H(B) / D(A) turns. **The square root** restores
+  the scale: twice as many of the same creatures give twice the power.
+- A creature in the rating is an army of one stack: the formulas are the same, the opponent differs.
+- `shareOf`, `nearlyEqual`, `placeAmong`: the share of the best, equality within a tolerance, the place
+  (1, 2, 2, 4). The `EPSILON` tolerance is needed for sums added in a different order:
+  0.1 + 0.2 = 0.30000000000000004.
+
+### Armies and rating — `army.ts`, `rating.ts`
+
+- `armyStats`: an army's totals against a target with no attack or defense; `compareArmies`: shares
+  of the best, the leaders, the verdict. Stacks of one army are compared by the same function: a stack
+  is an army of one stack. **A draw** is a power gap of no more than 3% (`ARMY_RULES.tieThreshold`);
+  exactly 3% is still a draw.
+- `rateUnits`: the index, the share of the tier leader, the place in the tier and the place per unit;
+  the opponent is a function "tier → opponent". The power of a weekly stack is the creature's power ×
+  growth, which follows from the formula.
+- `factionSummary`: the average share of the leader for the faction's creatures, by tier; the shown
+  tiers and factions change the columns and the averages but not the shares.
+
+---
+
+## Strings, styles, images
+
+### Strings — `i18n/`
+
+- Strings are split by screen: [i18n/ru/](src/i18n/ru) has `common.ts` (header, tab titles, common
+  words), `home.ts`, `search.ts`, `wiki.ts` (shared by the sections) and one file per section and tool.
+  In the dictionary the shared strings sit directly in `t` (`t.gameTitle`), screen strings in their
+  own section (`t.spells.title`). `Dictionary = typeof ru`, so an English dictionary cannot miss
+  a string.
+- `ru/index.ts` imports files with the `.ts` extension: the build reads this module too (the titles of
+  the `index.html` copies), and its TypeScript settings will not resolve an import without
+  the extension.
+- Phrases with substitutions are templates such as `'{tier} ранг'` ("tier {tier}"), filled in by
+  `fill`. A template rather than concatenation, because the word order may differ in a translation.
+- Plural forms: [plural.ts](src/shared/plural.ts) via `Intl.PluralRules`. The dictionary holds
+  the forms `{ one, few, many }`, and the browser decides which one to use.
+- Creature and faction names are in `creatures.ts`, in both languages; the reference texts are Russian
+  only for now, in the data.
+
+### Styles
+
+- Plain CSS following BEM (`block__element--modifier`); a component has its own file next to it,
+  imported from the `.tsx`. Raw values (colors, fonts, sizes) live only in
   [variables.css](src/styles/variables.css).
-- **Ширина страницы — по экрану:** главная и справочник — `--container-wide` (1240px, список
-  и карточка рядом), инструменты — `--container-max` (1024px). Решает `App` по группе экрана.
-- **Две контрольные ширины:** до 900px — одноколоночная раскладка, карточка справочника поверх списка,
-  поиск в шапке прячется за лупу; до 600px — компактные размеры. В коде те же границы —
-  в [media.ts](src/shared/media.ts): меняешь одну — меняй и другую. Пункты шапки на эти границы
-  не завязаны: в меню они уходят, когда не помещаются, — см. [Шапка](#шапка).
-- Общие для разделов классы живут у общих деталей: `.num`, `.formula__*`, `.wiki-restriction` —
-  в `wiki-text.css` (его подключает `WikiCard`), подпись и текст ветки дерева `.effect-tree__label/__text` —
-  в `wiki-card.css`. Если экрану нужны чужие стили без компонента, он подключает их явно (законы —
-  `wiki-layout.css` и `wiki-text.css`).
-- Шрифты Spectral и JetBrains Mono — из Google Fonts в `index.html`.
+- **The page width depends on the screen:** home and the reference use `--container-wide` (1240px,
+  the list and the card side by side), the tools use `--container-max` (1024px). `App` decides by
+  the screen's group.
+- **Two breakpoints:** under 900px there is a single-column layout, the reference card covers the list,
+  and the header search hides behind a magnifier; under 600px sizes become compact. The code uses
+  the same breakpoints in [media.ts](src/shared/media.ts): change one, change the other. The header
+  links do not depend on these breakpoints: they move into the menu when they do not fit; see
+  [Header](#header).
+- Classes shared by the sections live with the shared parts: `.num`, `.formula__*`, `.wiki-restriction`
+  in `wiki-text.css` (loaded by `WikiCard`), the label and text of a tree branch
+  `.effect-tree__label/__text` in `wiki-card.css`. If a screen needs someone else's styles without
+  the component, it imports them explicitly (laws import `wiki-layout.css` and `wiki-text.css`).
+- The Spectral and JetBrains Mono fonts come from Google Fonts in `index.html`.
 
-### Картинки
+### Images
 
-- Картинки из `src/assets/images` импортируются в коде — Vite добавит в имя хеш, а в путь — подпапку
-  сайта. Файлы из `public/` копируются как есть, ссылаться на них — путём от корня.
-- **Иконки подключаются через `import.meta.glob` с `?no-inline`** — по модулю на вид объекта
-  (`shared/creatures/creatureIcons.ts`, `shared/spells/spellIcons.ts`…). Без `?no-inline` Vite вшил бы
-  в JS все мелкие картинки строками base64, и бандл вырос бы в разы. Отдельный файл грузится, только
-  когда иконку показывают.
-- Шаблон пути глоба должен доставать до самой глубокой папки: у свитков иконки лежат
-  в `artifacts/Item/Magic_Scroll/`. [icons.test.ts](src/shared/icons.test.ts) проверяет, что функция
-  иконки находит файл у каждого объекта, — на диске файл может быть, а глоб его не видеть.
-- Иконки существ названы по английскому имени (`Sun's Aegis` → `Suns_Aegis.webp`), и имя файла
-  строчными без знаков — ровно `id` существа: таблица соответствий не нужна. Так же названы иконки
-  артефактов, талантов и элитных классов (`elite-classes/Talents/Fortunes_Chosen.webp`), но у них путь
-  записан в данных.
-- Иконки построек лежат под именами файлов вики (`H_build_bank.webp`), ресурсов — под id ресурса
-  (`gold.webp`); функции иконок — [screens/buildings/icons.ts](src/screens/buildings/icons.ts) и
-  [shared/resources.ts](src/shared/resources.ts) — значки ресурсов нужны и сравнению армий.
+- Images from `src/assets/images` are imported in code: Vite adds a hash to the name and the site
+  subfolder to the path. Files from `public/` are copied as is; refer to them by a path from the root.
+- **Icons are imported via `import.meta.glob` with `?no-inline`**, one module per object type
+  (`shared/creatures/creatureIcons.ts`, `shared/spells/spellIcons.ts`…). Without `?no-inline` Vite
+  would inline all the small images into the JS as base64 strings, and the bundle would grow several
+  times over. A separate file is loaded only when the icon is shown.
+- The glob pattern must reach the deepest folder: scroll icons live in `artifacts/Item/Magic_Scroll/`.
+  [icons.test.ts](src/shared/icons.test.ts) checks that the icon function finds a file for every
+  object: a file can be on disk while the glob does not see it.
+- Creature icons are named after the English name (`Sun's Aegis` → `Suns_Aegis.webp`), and the file
+  name lowercased without symbols is exactly the creature's `id`, so no mapping table is needed.
+  Artifact, talent and elite class icons are named the same way
+  (`elite-classes/Talents/Fortunes_Chosen.webp`), but their path is written in the data.
+- Building icons keep the wiki file names (`H_build_bank.webp`), resource icons are named after
+  the resource id (`gold.webp`); the icon functions are in
+  [screens/buildings/icons.ts](src/screens/buildings/icons.ts) and
+  [shared/resources.ts](src/shared/resources.ts), since army comparison needs the resource icons too.
 
 ---
 
-## Данные справочника: откуда и как обновить
+## Reference data: sources and updates
 
-### Как появились
+### How it came about
 
-Первая версия справочника выгружена скриптами из таблиц игровых данных (заклинания, навыки, законы,
-артефакты, герои) и из таблиц Cargo официальной вики (подробности существ, постройки). Таблицы были
-одноразовыми, скрипты удалены — **источник правды теперь сами модули в `src/data/`**: правки, патчи,
-новые записи вносятся прямо в них. Числа существ для расчёта сверены с игрой, остальное — выборочно.
+The first version of the reference was exported by scripts from game data tables (spells, skills,
+laws, artifacts, heroes) and from the Cargo tables of the official wiki (creature details, buildings).
+The tables were one-off and the scripts have been removed: **the source of truth is now the modules
+in `src/data/` themselves**, and fixes, patches and new entries go straight into them. Creature numbers
+for the calculations are checked against the game, the rest selectively.
 
-### Где брать новое
+### Where to get new data
 
-- **Список изменений патча** — новости игры в Steam. Сама страница новости отдаёт текст только
-  скрипту в браузере, поэтому без браузера — через Steam Web API:
+- **Patch notes**: the game's news on Steam. The news page itself gives its text only to a script
+  running in a browser, so without a browser use the Steam Web API:
   `https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=3105440&count=10&maxlength=0`
-  (поле `contents`, разметка BBCode).
-- **[oldenera.gg](https://www.oldenera.gg/database)** — база, собранная из файлов игры, с номером
-  сборки; есть русская версия (`/ru/…`) с игровыми текстами. Обновляется в день патча и находит то,
-  о чём список изменений молчит (так нашлись цена улучшенных Разорителей и рост специализаций
-  героев-магов в 0.82.24). Оттуда же — иконки драконов, мифических артефактов, талантов и классов:
-  те же рендеры, что в игре. **Цену разового улучшения артефакта в пыли сайт показывает в 0,6 раза
-  меньше игровой** (15/30/45/60 против 25/50/75/100, сверено в игре): число с сайта умножай на 5/3.
-  Многоуровневые улучшения на сайте и в игре совпадают.
-- **[Официальная вики](https://wiki.hoodedhorse.com/Heroes_of_Might_and_Magic_Olden_Era/Main_Page)** —
-  таблицы Cargo, иконки навыков и построек. Закрыта Cloudflare от автоматических запросов: читать
-  её можно только из обычного браузера, запросы к `api.php` — со страницы вики. Обновляется позже
-  патча.
-- **Игра** — последнее слово, когда источники расходятся.
+  (the `contents` field, BBCode markup).
+- **[oldenera.gg](https://www.oldenera.gg/database)**: a database built from the game files, with
+  a build number; there is a Russian version (`/ru/…`) with the in-game texts. It updates on the day
+  of a patch and finds what the patch notes leave out (that is how the cost of the upgraded Reavers and
+  the specialty growth of mage heroes in 0.82.24 were found). It is also where the icons of the dragons,
+  mythic artifacts, talents and classes came from: the same renders as in the game. **The site shows
+  the one-time artifact upgrade cost in alchemical dust at 0.6 of the in-game price** (15/30/45/60
+  versus 25/50/75/100, checked in the game): multiply the site's number by 5/3. Multi-level upgrades
+  match between the site and the game.
+- **[Official wiki](https://wiki.hoodedhorse.com/Heroes_of_Might_and_Magic_Olden_Era/Main_Page)**:
+  Cargo tables, skill and building icons. It is behind Cloudflare, which blocks automated requests:
+  it can be read only from a regular browser, and requests to `api.php` have to be made from a wiki
+  page. It updates later than the patch.
+- **The game** has the last word when the sources disagree.
 
-### Иконки — `scripts/icons.mjs`
+### Icons — `scripts/icons.mjs`
 
 ```bash
-node scripts/icons.mjs <spells|skills|laws|artifacts|heroes|buildings> <папка с PNG> [размер]
+node scripts/icons.mjs <spells|skills|laws|artifacts|heroes|buildings> <folder with PNGs> [size]
 ```
 
-Скрипт берёт пути иконок из `src/data/<раздел>.ts` и делает WebP (качество 85, прозрачность без
-потерь) только для тех, которых в проекте ещё нет: в папке с PNG достаточно новых картинок, по тому
-же пути, что в данных. Третий параметр приводит картинку к размеру соседей (у навыков, заклинаний
-и артефактов — 128px). Иконки, на которые данные больше не ссылаются, скрипт удаляет. Иконки существ
-и элитных классов он не знает — их кладут руками (`sharp`), см. [Картинки](#картинки).
+The script takes the icon paths from `src/data/<section>.ts` and makes WebP (quality 85, lossless
+alpha) only for the icons the project does not have yet: the PNG folder needs only the new images,
+at the same paths as in the data. The third parameter resizes the image to match its neighbors (128px
+for skills, spells and artifacts). The script deletes icons the data no longer refers to. It does not
+handle creature and elite class icons; those are added by hand (`sharp`), see [Images](#images).
 
-После правки данных — `npm test` (целостность ссылок и иконок) и просмотр раздела в браузере.
+After editing the data, run `npm test` (integrity of references and icons) and look at the section
+in the browser.
 
 ---
 
-## Тесты
+## Tests
 
-Тесты на Vitest лежат рядом с кодом, в `*.test.ts(x)`. Три вида:
+Vitest tests live next to the code, in `*.test.ts(x)`. There are three kinds:
 
-- **Чистые функции** — расчёт (`domain/`), переходы состояния, форматирование, разбор текстов
-  справочника, поиск, планировщики законов и построек. Основная масса.
-- **Целостность данных** — [creatures.test.ts](src/data/creatures.test.ts) (id, границы полей,
-  прирост, состав рангов), [reference.test.ts](src/data/reference.test.ts) (ссылки и иконки
-  справочника), [icons.test.ts](src/shared/icons.test.ts) и `creatureIcons.test.ts` (глобы видят
-  каждую иконку).
-- **Дымовые тесты экранов** — Testing Library + user-event в happy-dom: экран открывается, фильтр
-  откликается, переход по ссылке ведёт куда надо. Окружение включается комментарием
-  `// @vitest-environment happy-dom` в начале файла, `afterEach(cleanup)` — явно. Экраны грузятся
-  лениво, поэтому в тестах оболочки появившийся экран ждут (`findBy…` с запасом по времени).
+- **Pure functions**: calculations (`domain/`), state transitions, formatting, parsing of reference
+  texts, search, the law and building planners. The bulk of the tests.
+- **Data integrity**: [creatures.test.ts](src/data/creatures.test.ts) (ids, field limits, growth,
+  tier composition), [reference.test.ts](src/data/reference.test.ts) (reference links and icons),
+  [icons.test.ts](src/shared/icons.test.ts) and `creatureIcons.test.ts` (the globs see every icon).
+- **Screen smoke tests**: Testing Library + user-event in happy-dom: a screen opens, a filter
+  responds, a link leads where it should. The environment is enabled by the comment
+  `// @vitest-environment happy-dom` at the top of the file, and `afterEach(cleanup)` is explicit.
+  Screens load lazily, so the shell tests wait for a screen to appear (`findBy…` with a generous
+  timeout).
 
-Принципы:
+Principles:
 
-- **Ожидания в тестах расчёта посчитаны вручную** и записаны числом. Формула в тестах не повторяется:
-  иначе тест сверял бы код сам с собой.
-- **Тесты не завязаны на конкретные данные.** Существо берётся по признаку («любой стрелок»,
-  «навык, который удваивает чужой поднавык»), ожидания — из самих данных. Обновление данных тесты
-  не ломает.
+- **Expected values in the calculation tests are computed by hand** and written as numbers.
+  The formula is not repeated in the tests: otherwise a test would check the code against itself.
+- **Tests are not tied to specific data.** A creature is picked by a trait ("any shooter", "a skill
+  that doubles another skill's subskill"), and the expectations come from the data itself. Data
+  updates do not break the tests.
 
 ```bash
-npm test                          # один прогон
-npx vitest                        # режим наблюдения
-npx vitest run -t "раненый стек"  # только тесты с этим текстом в названии
+npm test                          # a single run
+npx vitest                        # watch mode
+npx vitest run -t "раненый стек"  # only tests with this text in the name (test names are in Russian)
 ```
 
 ---
 
-## Проверки и публикация
+## Checks and publishing
 
-### Проверки
+### Checks
 
-- **На каждый пуш и пул-реквест** GitHub Actions ([check.yml](.github/workflows/check.yml)) запускает
-  линтер, проверку формата, тесты и сборку. Публикацию он не делает.
-- **Форматирование** — Prettier: без точек с запятой, одинарные кавычки, ширина 100. Данные
-  справочника в виде JSON и `creatures.ts` с его плотными строками исключены в `.prettierignore`.
+- **On every push and pull request** GitHub Actions ([check.yml](.github/workflows/check.yml)) runs
+  the linter, the format check, the tests and the build. It does not publish.
+- **Formatting**: Prettier, with no semicolons, single quotes and a width of 100. The reference data
+  in JSON form and `creatures.ts` with its dense lines are excluded in `.prettierignore`.
 
-### Публикация
+### Publishing
 
-Сайт статический: GitHub Pages раздаёт папку `dist` из ветки `gh-pages`. **Пуш в `main` сайт
-не меняет** — публикация только явной командой:
+The site is static: GitHub Pages serves the `dist` folder from the `gh-pages` branch. **A push to
+`main` does not change the site**; it is published only by an explicit command:
 
-1. Закоммитить изменения в `main`.
+1. Commit the changes to `main`.
 2. `npm run deploy`.
 
 ```text
@@ -699,234 +740,256 @@ predeploy:  node scripts/check-clean.js → lint → format:check → test → b
 deploy:     node scripts/deploy.js
 ```
 
-- [check-clean.js](scripts/check-clean.js) останавливает публикацию, если ветка не `main` или есть
-  незакоммиченные изменения: публикуется локальная папка, и без проверки на сайт могли бы уехать
-  правки, которых нет ни в одном коммите.
-- [deploy.js](scripts/deploy.js) выкладывает ветку `gh-pages` во временную папку (`git worktree`),
-  заменяет её содержимое на `dist`, коммитит с сообщением `Сайт из main <коммит>` и пушит. Если
-  сайт уже совпадает со сборкой, ничего не публикует. Временная папка убирается и после ошибки.
-  Перед копированием скрипт очищает индекс git: на Windows git не различает регистр имён, и файл,
-  переименованный только регистром (`Panel-….css` → `panel-….css`), остался бы на сайте под старым
-  именем — а GitHub Pages регистр различает и ответил бы 404.
-- Пустой `.nojekyll` в корне сайта отключает Jekyll на стороне Pages: он молча выбросил бы файлы,
-  начинающиеся с `_`.
-- **Пробный запуск:** `npm run deploy -- --dry-run` — все проверки и сборка, затем список файлов,
-  которые изменились бы на сайте, без коммита и пуша.
-- Почему не пакет `gh-pages`: старые файлы он удаляет одной командой `git rm` со всеми путями
-  в аргументах. Когда файлов на сайте стало больше тысячи, строка вышла за предел Windows
-  в 32 767 символов, и публикация падала с `spawn ENAMETOOLONG`.
-- Через минуту-две сайт обновится; Pages кеширует до 10 минут (Ctrl+F5). Стоит открыть прямой
-  ссылкой и обновить не только главную, но и пару экранов: копию `index.html` для экрана кладёт
-  сборка, и без неё Pages ответил бы 404.
-- **Откат:** `git revert <коммит>`, затем снова `npm run deploy`.
+- [check-clean.js](scripts/check-clean.js) stops publishing if the branch is not `main` or there are
+  uncommitted changes: what gets published is the local folder, and without the check changes that are
+  in no commit could end up on the site.
+- [deploy.js](scripts/deploy.js) checks out the `gh-pages` branch into a temporary folder
+  (`git worktree`), replaces its contents with `dist`, commits with the message `Сайт из main <commit>`
+  (Site from main) and pushes. If the site already matches the build, it publishes nothing.
+  The temporary folder is removed even after an error. Before copying, the script clears the git
+  index: on Windows git ignores letter case in file names, so a file renamed only by case
+  (`Panel-….css` → `panel-….css`) would stay on the site under its old name, while GitHub Pages does
+  distinguish case and would respond with 404.
+- An empty `.nojekyll` at the site root turns off Jekyll on the Pages side: it would silently drop
+  files whose names start with `_`.
+- **Dry run:** `npm run deploy -- --dry-run` runs all the checks and the build, then lists the files
+  that would change on the site, without a commit or a push.
+- Why not the `gh-pages` package: it deletes old files with a single `git rm` command that has all
+  the paths as arguments. Once the site had more than a thousand files, the command line exceeded
+  the Windows limit of 32,767 characters, and publishing failed with `spawn ENAMETOOLONG`.
+- The site updates in a minute or two; Pages caches for up to 10 minutes (Ctrl+F5). Open it via
+  a direct link and reload not only home but a couple of screens too: the copy of `index.html` for
+  a screen is made by the build, and without it Pages would respond with 404.
+- **Rollback:** `git revert <commit>`, then `npm run deploy` again.
 
-### Первая настройка — для своей копии репозитория
+### First-time setup for your own copy of the repository
 
-1. **Подпапка.** `base` в [vite.config.ts](vite.config.ts) должна совпадать с именем репозитория
-   **с учётом регистра**: `'/имя-репозитория/'`. Иначе сайт откроется белым экраном.
-2. **Публичный репозиторий** — на бесплатном плане Pages работает только с публичными.
-3. **Ветка `gh-pages`** — скрипт публикации её не создаёт. Нужна пустая, без истории `main`:
+1. **Subfolder.** `base` in [vite.config.ts](vite.config.ts) must match the repository name, **case
+   included**: `'/repository-name/'`. Otherwise the site opens as a blank white page.
+2. **A public repository**: on the free plan Pages works only with public repositories.
+3. **The `gh-pages` branch**: the publishing script does not create it. It has to be empty, without
+   the `main` history:
    ```bash
    git switch --orphan gh-pages
-   git commit --allow-empty -m "Пустая ветка для публикации на GitHub Pages"
+   git commit --allow-empty -m "Empty branch for GitHub Pages"
    git push origin gh-pages
    git switch main
    git branch -D gh-pages
    ```
 4. `npm run deploy`.
-5. Settings → Pages → Source: *Deploy from a branch*, ветка `gh-pages`, папка `/ (root)`.
+5. Settings → Pages → Source: *Deploy from a branch*, branch `gh-pages`, folder `/ (root)`.
 
 ---
 
-## Типичные задачи
+## Common tasks
 
-### Добавить или поправить существо
+### Add or fix a creature
 
-1. В [creatures.ts](src/data/creatures.ts) — объект в `CREATURE_TEMPLATES`, в блок своей фракции,
-   по рангу. `id` — английское имя строчными без пробелов и знаков: `Sun's Aegis` → `sunsaegis`.
-2. Флаги (ложные не пишутся): `ranged` — бьёт без ответного удара (стрелок, снайпер, атака через гекс);
-   `counterHalved` — −50% в ближнем бою (стрелок, снайпер). `growth` — недельный прирост: у существ
-   фракции обязателен и одинаков в ранге, у нейтралов его нет. `upgraded` — улучшение.
-3. Иконку 96×96 WebP — в `src/assets/images/units/<фракция>/`: пробелы — `_`, апострофы выбросить.
-4. Подробности для справочника — запись под тем же `id` в `CREATURE_DETAILS`
-   ([creatureDetails.ts](src/data/creatureDetails.ts)): инициатива, скорость, боевой дух и удача,
-   цена, тип атаки, свойства и способности. Новые способности — в `CREATURE_ABILITIES`, общие
-   свойства — ссылкой на `CREATURE_PROPERTIES`. Нанимают не в городе — `hire`.
-5. `npm test`. В списках выбора, поиске, армиях, рейтинге и справочнике существо появится само.
+1. In [creatures.ts](src/data/creatures.ts): an object in `CREATURE_TEMPLATES`, in its faction's block,
+   by tier. The `id` is the English name lowercased without spaces or symbols: `Sun's Aegis` →
+   `sunsaegis`.
+2. Flags (false ones are omitted): `ranged` means it strikes without retaliation (shooter,
+   sharpshooter, an attack through a hex); `counterHalved` means −50% in melee (shooter,
+   sharpshooter). `growth` is the weekly growth: required for faction creatures and the same within
+   a tier; neutrals have none. `upgraded` marks an upgrade.
+3. A 96×96 WebP icon goes into `src/assets/images/units/<faction>/`: spaces become `_`, apostrophes
+   are dropped.
+4. Details for the reference: an entry under the same `id` in `CREATURE_DETAILS`
+   ([creatureDetails.ts](src/data/creatureDetails.ts)): initiative, speed, morale and luck, cost,
+   attack type, properties and abilities. New abilities go into `CREATURE_ABILITIES`; shared properties
+   are referenced from `CREATURE_PROPERTIES`. If the creature is not hired in a town, fill in `hire`.
+5. `npm test`. The creature will appear in the pickers, search, armies, the rating and the reference
+   by itself.
 
-Число не помещается в поле (атака больше 999) — расширь границы в `F` ([fields.ts](src/shared/fields.ts)),
-для пяти цифр — ещё `--stepper-input-width`. Ранг выше IX — допиши `ROMAN` в [roman.ts](src/shared/roman.ts).
+If a number does not fit a field (attack above 999), widen the limits in `F`
+([fields.ts](src/shared/fields.ts)), and for five digits also `--stepper-input-width`. For a tier above
+IX, extend `ROMAN` in [roman.ts](src/shared/roman.ts).
 
-### Обновить данные справочника
+### Update reference data
 
-Править прямо `src/data/<раздел>.ts`. Новое поле — сначала в [types.ts](src/data/types.ts):
-необязательное, если оно есть не у всех записей, — тогда старые записи трогать не придётся.
-Новые иконки — `scripts/icons.mjs`, см. [Иконки](#иконки--scriptsiconsmjs). Ссылки и иконки
-проверит `npm test`.
+Edit `src/data/<section>.ts` directly. A new field goes into [types.ts](src/data/types.ts) first: make
+it optional if not every entry has it, and the old entries will not need touching. New icons go through
+`scripts/icons.mjs`, see [Icons](#icons--scriptsiconsmjs). `npm test` checks the references and icons.
 
-### Добавить раздел справочника
+### Add a reference section
 
-Образец — [screens/spells/](src/screens/spells), самый свежий — [screens/classes/](src/screens/classes).
-Подсказывать будет компилятор: после первого шага `npm run build` покажет все словари и таблицы,
-где нового экрана не хватает.
+The model is [screens/spells/](src/screens/spells), the most recent one is
+[screens/classes/](src/screens/classes). The compiler will guide you: after the first step,
+`npm run build` shows every dictionary and table that lacks the new screen.
 
-1. **Экран и адрес** — `Screen` и `ROUTES` в [routes.ts](src/app/routes.ts), группа `reference`.
-2. **Загрузчик** — в `LOADERS` в [screenComponents.ts](src/app/screenComponents.ts).
-3. **Строки** — пункт шапки и заголовок вкладки в `screens` (`ru/common.ts`), плитка в `ru/home.ts`,
-   строки раздела — новый файл в `i18n/ru/` и его подключение в `ru/index.ts`.
-4. **Данные** — типы в `data/types.ts`, модуль данных в `data/`, модуль объекта в `shared/<объект>/`
-   (иконки через глоб, поиск по id), строка в [icons.test.ts](src/shared/icons.test.ts) и папка иконок
-   в проверке иконок [reference.test.ts](src/data/reference.test.ts).
-5. **Экран** — `screens/<раздел>/`: `WikiLayout`, `WikiList` со строками `WikiRow`, `WikiCard`,
-   `useWikiSelection`. Стили раздела — свой файл, общее уже в `shared/wiki/`.
-6. **Значок и главная** — значок раздела в [sectionIcons.ts](src/app/sectionIcons.ts) (его берут
-   плитка и меню шапки), число на плитке — в [tiles.ts](src/screens/home/tiles.ts).
-7. **Поиск** — вид в `SEARCH_TYPES` ([search.ts](src/shared/search/search.ts)), записи
-   в [entries.ts](src/shared/search/entries.ts), название группы и строка под названием —
-   в `ru/search.ts`.
-8. **Упоминания** — если объект упоминают в текстах других разделов: компонент упоминания
-   в `shared/<объект>/` и кандидаты в [mentions.ts](src/shared/wiki/mentions.ts).
-9. **Тесты** — дымовой тест экрана по образцу `SpellsScreen.test.tsx`.
+1. **Screen and address**: `Screen` and `ROUTES` in [routes.ts](src/app/routes.ts), group `reference`.
+2. **Loader**: in `LOADERS` in [screenComponents.ts](src/app/screenComponents.ts).
+3. **Strings**: the header link and the tab title in `screens` (`ru/common.ts`), the tile in
+   `ru/home.ts`, the section's strings in a new file in `i18n/ru/` included in `ru/index.ts`.
+4. **Data**: types in `data/types.ts`, a data module in `data/`, an object module in `shared/<object>/`
+   (icons via a glob, lookup by id), a line in [icons.test.ts](src/shared/icons.test.ts) and the icon
+   folder in the icon check of [reference.test.ts](src/data/reference.test.ts).
+5. **Screen**: `screens/<section>/` with `WikiLayout`, `WikiList` with `WikiRow` rows, `WikiCard`
+   and `useWikiSelection`. The section's styles go into its own file; the shared ones are already
+   in `shared/wiki/`.
+6. **Icon and home**: the section icon in [sectionIcons.ts](src/app/sectionIcons.ts) (used by the tile
+   and the header menu), the tile count in [tiles.ts](src/screens/home/tiles.ts).
+7. **Search**: a type in `SEARCH_TYPES` ([search.ts](src/shared/search/search.ts)), entries
+   in [entries.ts](src/shared/search/entries.ts), the group name and the line under the name
+   in `ru/search.ts`.
+8. **Mentions**: if other sections mention the object in their texts, a mention component
+   in `shared/<object>/` and candidates in [mentions.ts](src/shared/wiki/mentions.ts).
+9. **Tests**: a smoke test for the screen modeled on `SpellsScreen.test.tsx`.
 
-### Добавить инструмент
+### Add a tool
 
-1. `Screen` и `ROUTES` (группа `tools`), загрузчик в `screenComponents.ts`, строки в `ru/common.ts`
-   и `ru/home.ts`, значок в `sectionIcons.ts`.
-2. Экран — по образцу [ArmyScreen.tsx](src/screens/army/ArmyScreen.tsx): `ScreenHeader` и своё
-   состояние внутри, правила — в чистых переходах.
-3. Инструменты свёрстаны под 1024px; если экрану нужно шире — флаг `full` в `ROUTES`, как у
-   планировщика построек (1440px).
+1. `Screen` and `ROUTES` (group `tools`), a loader in `screenComponents.ts`, strings in `ru/common.ts`
+   and `ru/home.ts`, an icon in `sectionIcons.ts`.
+2. The screen, modeled on [ArmyScreen.tsx](src/screens/army/ArmyScreen.tsx): `ScreenHeader` and its own
+   state inside, with the rules in pure transitions.
+3. Tools are laid out for 1024px; if a screen needs more width, use the `full` flag in `ROUTES`, as
+   the building planner does (1440px).
 
-### Поменять игровую константу
+### Change a game constant
 
-1. Число в `RULES` в [rules.ts](src/domain/rules.ts) — расчёт подхватит сам.
-2. Тексты, где число написано словами:
-   - `formulaNotes` в [ru/calculator.ts](src/i18n/ru/calculator.ts) — множитель K, пол 90%,
-     сложение бонусов; там же `penaltyHint` и `weakCounter`;
-   - `notes.multiplier`, `armyNote`, `troopNote` в [ru/army.ts](src/i18n/ru/army.ts) — множитель
-     и ничья 1–3%;
-   - `notes.opponent` в [ru/rating.ts](src/i18n/ru/rating.ts).
-3. `npm test` — тесты расчёта упадут: ожидания записаны числами. Пересчитай их **вручную**, а не
-   копируй вывод теста.
+1. Change the number in `RULES` in [rules.ts](src/domain/rules.ts); the calculations pick it up
+   by themselves.
+2. Texts where the number is spelled out:
+   - `formulaNotes` in [ru/calculator.ts](src/i18n/ru/calculator.ts): the K multiplier, the 90% floor,
+     adding up bonuses; `penaltyHint` and `weakCounter` are there too;
+   - `notes.multiplier`, `armyNote`, `troopNote` in [ru/army.ts](src/i18n/ru/army.ts): the multiplier
+     and the 1–3% draw;
+   - `notes.opponent` in [ru/rating.ts](src/i18n/ru/rating.ts).
+3. `npm test`: the calculation tests will fail, since the expected values are written as numbers.
+   Recompute them **by hand** rather than copying the test output.
 
-### Обновить под новый патч
+### Update for a new patch
 
-1. **Список изменений** — в новостях игры в Steam, текст — через Steam Web API, см.
-   [Где брать новое](#где-брать-новое). Сразу сверь его с oldenera.gg: там найдутся изменения,
-   о которых список молчит.
-2. **Существа** — числа и прирост в `creatures.ts`, инициатива, цена и способности — в
-   `creatureDetails.ts`. В списке изменений числа — «было → стало»: если «было» не совпадает
-   с проектом, данные устарели раньше — сверь с игрой.
-3. **Справочник** — правки прямо в `src/data/`: навыки, заклинания, артефакты, герои, законы,
-   элитные классы. Чего в списке нет (тексты новых способностей, цены улучшений, иконки) — из
-   oldenera.gg, вики или игры.
-4. **Формула** — `damage.ts` и `RULES`, тексты и тесты — см. рецепт выше. Если множитель поменяется
-   по виду, проверь, какой противник нужен индексам.
-5. **Номер и дата патча** — в README, в начале этого документа и в комментарии в начале
-   `creatures.ts`.
+1. **Patch notes**: in the game's Steam news, with the text via the Steam Web API; see
+   [Where to get new data](#where-to-get-new-data). Check them against oldenera.gg right away: it will
+   show changes the notes leave out.
+2. **Creatures**: numbers and growth in `creatures.ts`; initiative, cost and abilities
+   in `creatureDetails.ts`. The patch notes give numbers as "was → now": if "was" does not match
+   the project, the data went stale earlier; check against the game.
+3. **Reference**: edits go straight into `src/data/`: skills, spells, artifacts, heroes, laws, elite
+   classes. What the notes lack (texts of new abilities, upgrade costs, icons) comes from oldenera.gg,
+   the wiki or the game.
+4. **Formula**: `damage.ts` and `RULES`, texts and tests; see the recipe above. If the multiplier
+   changes its form, check which opponent the indices need.
+5. **Patch number and date**: in README (both parts), at the top of this document and of its Russian
+   version, and in the comment at the top of `creatures.ts`.
 
-### Добавить параметр стороне калькулятора
+### Add a parameter to a calculator side
 
-1. Поле в `Side` — [domain/types.ts](src/domain/types.ts); `npm run build` покажет все места, где его
-   не хватает.
-2. Значение по умолчанию — в `DEFAULT_INPUT` ([transitions.ts](src/screens/calculator/transitions.ts)),
-   границы — в `F`.
-3. Учёт в `buildStrike` ([damage.ts](src/domain/damage.ts)) и тест с ожиданием, посчитанным вручную.
-4. Свойство существа (задают данные) — в тип `CreatureTemplate`, данные и `CREATURE_FIELDS`; ситуация
-   (как количество) — переходы не трогать.
-5. Поле в [UnitSide.tsx](src/screens/calculator/UnitSide.tsx) (если в «Дополнительно» — учесть
-   в `hasExtras`), подпись в `ru/calculator.ts`, расшифровка и слепок — в `format.ts`.
+1. A field in `Side` in [domain/types.ts](src/domain/types.ts); `npm run build` shows every place that
+   lacks it.
+2. The default value in `DEFAULT_INPUT` ([transitions.ts](src/screens/calculator/transitions.ts)),
+   the limits in `F`.
+3. Account for it in `buildStrike` ([damage.ts](src/domain/damage.ts)), with a test whose expectation
+   is computed by hand.
+4. A property of the creature (set by the data) goes into the `CreatureTemplate` type, the data and
+   `CREATURE_FIELDS`; for a situation (like the count), leave the transitions alone.
+5. A field in [UnitSide.tsx](src/screens/calculator/UnitSide.tsx) (if it goes under «Дополнительно»,
+   Additional, account for it in `hasExtras`), a label in `ru/calculator.ts`, the breakdown and
+   the snapshot in `format.ts`.
 
-### Добавить язык
+### Add a language
 
-1. Папка `src/i18n/en/` той же формы, что `ru/`: `export const en: Dictionary = { … }` — тип не даст
-   пропустить строку.
-2. `lang` и `t` в [i18n/index.ts](src/i18n/index.ts) сделать реактивными (контекст), включить
-   переключатель в [LangSwitch.tsx](src/app/LangSwitch.tsx), менять атрибут `lang` у `<html>`.
-3. Один раз при загрузке модуля собираются списки и форматтеры: шаблоны существ
-   (`templateGroups.ts`), форматтеры чисел армий и рейтинга, записи поиска (`entries.ts`), числа на
-   плитках (`tiles.ts`). Их нужно пересобирать при смене языка.
-4. Имена существ и фракций на английском уже есть, английские названия есть у всего в справочнике;
-   тексты справочника — только русские, английские придётся добавить в данные.
-5. Разбор текстов справочника завязан на русский: основы слов в упоминаниях, «СМ» и «раунд»
-   в формулах заклинаний.
+1. A folder `src/i18n/en/` shaped like `ru/`: `export const en: Dictionary = { … }`; the type will not
+   let a string be missed.
+2. Make `lang` and `t` in [i18n/index.ts](src/i18n/index.ts) reactive (a context), enable the switch
+   in [LangSwitch.tsx](src/app/LangSwitch.tsx) and update the `lang` attribute of `<html>`.
+3. Some lists and formatters are built once when their module loads: creature templates
+   (`templateGroups.ts`), the number formatters of armies and the rating, search entries
+   (`entries.ts`), tile counts (`tiles.ts`). They have to be rebuilt when the language changes.
+4. Creature and faction names already exist in English, and almost everything in the reference has
+   an English name; only attack types, creature types and movement types lack one (`ATTACK_TYPES`,
+   `CREATURE_TYPES`, `MOVEMENT` in `creatureDetails.ts`). The reference texts are Russian only; English
+   ones will have to be added to the data.
+5. Parsing of the reference texts relies on Russian: word stems in mentions, «СМ» and «раунд»
+   in spell formulas.
 
 ---
 
-## Ограничения
+## Limitations
 
-### Справочник
+### Reference
 
-- **Данные — как в источниках.** Где таблицы или вики ошибаются, ошибается и справочник; числа
-  существ сверены с игрой, остальное — выборочно.
-- **Цена улучшения мифических артефактов (200 пыли) в игре не сверена.** Она пересчитана
-  из oldenera.gg (120) по той же пропорции, что у остальных редкостей: их цены (25/50/75/100)
-  проверены в игре. Исключения шкалы — «Барабан войны» (эпический, 50) и «Кровавая фея»
-  (легендарная, 75) — взяты из файлов игры, но в игре тоже не проверены.
-- **Тип у способностей четырёх драконов 0.82.24 не указан** («Атака», «Призыв»…): в файлах игры,
-  откуда взяты тексты, его нет.
-- **Формула удара героя** в карточке «Ратного дела» — по подсказке игры (база 30, +20% за уровень)
-  и oldenera.gg. Что прибавки к базе («Ратное дело», «Сфера разрушения») тоже растут с уровнем
-  и что атака героя не учитывается, в игре не сверено.
-- **Ряд характеристик существа тесен на средних ширинах** (примерно 900–1250px): шесть ячеек
-  в узкой карточке, длинные подписи («Инициатива») налезают на соседние. На широком экране
-  и на телефоне всё помещается.
-- **Правки правил на уровнях заклинаний** («За каждое очко СМ +6%») не считаются — посчитаны только
-  формулы вида «a + b × СМ» и сроки «N раунд + 1 за каждые K СМ».
-- **Поиск ищет подстроку:** «щит» найдёт и «защиту». По описаниям — только фраза целиком от трёх букв.
-- **Английского нет** — переключатель языка пока заглушка.
-- **Ничего не сохраняется** между визитами: фильтры, сила магии, план законов.
+- **Data is as in the sources.** Where the tables or the wiki are wrong, so is the reference; creature
+  numbers are checked against the game, the rest selectively.
+- **The upgrade cost of mythic artifacts (200 dust) has not been checked in the game.** It is converted
+  from oldenera.gg (120) with the same ratio as the other rarities, whose costs (25/50/75/100) are
+  checked in the game. The exceptions to the scale, Drum of War (epic, 50) and Lifeblood Fae
+  (legendary, 75), come from the game files but have not been checked in the game either.
+- **The abilities of the four 0.82.24 dragons have no type** (Attack, Summon…): the game files
+  the texts were taken from do not have it.
+- **The hero strike formula** on the Combat card is based on the game's tooltip (base 30, +20% per
+  level) and on oldenera.gg. Whether the additions to the base (Combat, Orb of Destruction) also scale
+  with level, and whether the hero's attack is ignored, has not been checked in the game.
+- **The creature stats row is cramped at medium widths** (about 900–1250px): six cells in a narrow
+  card, and long labels («Инициатива», Initiative) run into their neighbors. On a wide screen and
+  on a phone everything fits.
+- **Rule changes on spell levels** («За каждое очко СМ +6%», +6% per point of spell power) are not
+  computed; only formulas of the form "a + b × spell power" and durations "N rounds + 1 per K spell
+  power" are.
+- **Search matches substrings:** «щит» (shield) also finds «защиту» (defense). In descriptions it
+  matches only the whole phrase, three letters or more.
+- **There is no English yet**: the language switch is a placeholder.
+- **Nothing is saved** between visits: filters, spell power, the law plan.
 
-### Калькулятор урона
+### Damage calculator
 
-- **Уникальные способности существ** не учитываются — двойные удары, атаки без ответа и прочее.
-  **Удача** — тоже.
-- **Процентные модификаторы сведены в одну пару «исх / вх».** В игре они разнесены по слоям: внутри
-  слоя проценты складываются, слои перемножаются. Калькулятор складывает всё в одну скобку с полом
-  10%: делить поле на слои не стали — интерфейс и так плотный, а в каком слое бонус, игра не показывает.
-  - **Когда расходится:** +20% от навыка и +10% на родной земле — в игре ×1,32, а вписанные +30% дают
-    ×1,30. С крупными бонусами разница растёт: +20%, +10% и +50% — ×1,98 в игре, ×1,80 суммой.
-  - **Что делать:** вписывать произведение (+32%, а не +30%). Сумма даёт нижнюю оценку, произведение —
-    верхнюю. Пользователю это объясняет `formulaNotes.stacking` под «Подробнее».
-- **Ситуативные бонусы** — например, «Один за всех» из «Тактики»: +1 к атаке за каждый соседний отряд
-  врага, с «Нападением» — +2. До боя их не видно на карточке; прибавляют вручную.
-- **Штраф стрелка при собственной атаке вплотную** (−50%) учитывается только у ответного удара:
-  атаковать стрелком вплотную приходится редко.
-- **Округление ровно половины** (x,5) — предположение: с игрой сверены значения не на половине.
-- **Раскрытый список шаблонов не закрывается при прокрутке страницы** — уезжает вместе с полем.
-  То же у списка выбора существа в ячейке армии.
+- **Unique creature abilities** are not taken into account: double strikes, attacks without
+  retaliation and so on. **Luck** is not either.
+- **Percentage modifiers are merged into one "out / in" pair.** In the game they are split into layers:
+  within a layer percentages add up, and the layers multiply. The calculator adds everything up inside
+  one bracket with a 10% floor. Splitting the field into layers was rejected: the interface is dense
+  as it is, and the game does not show which layer a bonus belongs to.
+  - **When it differs:** +20% from a skill and +10% on native terrain give ×1.32 in the game, while
+    an entered +30% gives ×1.30. With large bonuses the gap grows: +20%, +10% and +50% give ×1.98
+    in the game and ×1.80 as a sum.
+  - **What to do:** enter the product (+32%, not +30%). The sum gives the lower estimate, the product
+    the upper one. `formulaNotes.stacking` under «Подробнее» (Details) explains this to the user.
+- **Situational bonuses**, for example One for All from Tactics: +1 attack for each adjacent enemy
+  stack, +2 with Offense. They are not visible on the card before the battle; add them by hand.
+- **The shooter penalty for its own melee attack** (−50%) applies only to retaliation: attacking
+  point-blank with a shooter is rare.
+- **Rounding of exact halves** (x.5) is an assumption: the values checked against the game did not fall
+  on a half.
+- **An open template list does not close when the page scrolls**; it moves along with the field.
+  The same goes for the creature picker in an army slot.
 
-### Сравнение армий
+### Army comparison
 
-- **Вся армия сражается со всей армией**, урон распределяется равномерно; в бою отряды гибнут
-  по одному, и важно, кого бить первым.
-- **Противник — без атаки и защиты.** На армиях из существ сильно разных рангов оценка грубее.
-- **Не учитываются** скорость и инициатива, преимущества стрелков, ответные удары, способности, магия.
-  Бонусы героя расчёт умеет (`armyStats`, второй параметр), но в интерфейсе их нет.
-- **Разницу до 3% стоит считать ничьей** — так и пишет вердикт.
-- **Цена — только золото.** Существа 7-го ранга стоят ещё и редкий ресурс (кристаллы, ртуть или
-  драгоценные камни) — в цене армии его нет.
-- **На планшете** (600–900px) лента армий обрезается по странице шириной 560px, а не по краю экрана.
+- **The whole army fights the whole army**, and damage spreads evenly; in a battle stacks die one
+  by one, and whom to hit first matters.
+- **The opponent has no attack or defense.** For armies of creatures of very different tiers
+  the estimate is rougher.
+- **Not taken into account:** speed and initiative, shooter advantages, retaliation, abilities, magic.
+  The calculation supports hero bonuses (`armyStats`, second parameter), but the interface does not
+  expose them.
+- **A difference of up to 3% should be considered a draw**, which is what the verdict says.
+- **The cost is in gold only.** Tier 7 creatures also cost a rare resource (crystals, mercury
+  or gemstones), which is not in the army cost.
+- **On a tablet** (600–900px) the army strip is clipped to the 560px page width rather than to the edge
+  of the screen.
 
-### Рейтинг существ
+### Creature rating
 
-- **Только здоровье, атака, защита и урон** — без способностей, инициативы, скорости, боевого духа
-  и удачи. Урон стрелков — без штрафа в ближнем бою.
-- **Прирост — базовый**, без построек и героя; у улучшений тот же, что у базового существа.
-- **Нейтралы и Огненная личинка не входят**: их не нанимают в городе.
-- **Противник — усреднённый**: против конкретного существа порядок может немного отличаться.
-- **В сводке все ранги весят одинаково**: I ранг значит столько же, сколько VII.
-- **В примере под сводкой** доли округлены, а среднее посчитано по точным — пересчёт может
-  разойтись на 0,1.
-- **Сортировка по столбцу, спрятанному на узком экране,** сохраняется, но её не видно.
+- **Only health, attack, defense and damage**: no abilities, initiative, speed, morale or luck.
+  Shooter damage is without the melee penalty.
+- **Growth is the base growth**, without buildings or a hero; upgrades have the same growth as the base
+  creature.
+- **The neutrals and the Fire Larva are excluded**: they are not hired in a town.
+- **The opponent is averaged**: against a specific creature the order may differ slightly.
+- **In the summary all tiers weigh the same**: tier I counts as much as tier VII.
+- **In the example below the summary** the shares are rounded while the average uses the exact values,
+  so a recalculation may differ by 0.1.
+- **Sorting by a column hidden on a narrow screen** is kept, but it is not visible.
 
-### Планировщик построек
+### Building planner
 
-- **Ресурсы не сверяются с казной и доходом** — намеренно: в игре много ресурсов приходит с карты
-  случайно (подобрал, получил за бой), спланировать это нельзя. План показывает, сколько нужно.
-- **Порядок постройки автоматический**: требования раньше целей, цели — в порядке добавления.
-  Переставить постройки вручную нельзя.
-- **Цена главного здания I и жилища 1-го ранга не показывается**: на всех шаблонах они построены
-  с начала игры, и в игре её не узнать.
-- **Тексты улучшений на выбор** сняты со скриншотов одной фракции; что у остальных они те же, известно
-  из таблицы пользователя, а не из игры.
+- **Resources are not checked against the treasury and income**, on purpose: in the game many resources
+  come from the map at random (picked up, won in battle), and that cannot be planned. The plan shows
+  how much is needed.
+- **The build order is automatic**: requirements before goals, goals in the order they were added.
+  Buildings cannot be reordered by hand.
+- **The cost of main building I and the tier 1 dwelling is not shown**: on all templates they are built
+  from the start, and the game gives no way to find it out.
+- **The texts of upgrade choices** were taken from screenshots of one faction; that they are the same
+  for the others is known from the author's spreadsheet, not from the game.

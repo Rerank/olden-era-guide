@@ -15,7 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      # Node — как в разработке (см. «Быстрый старт» в DEVELOPMENT.md);
+      # Node — как в разработке (см. «Быстрый старт» в DEVELOPMENT_RU.md);
       # зависимости кешируются по package-lock.json
       - uses: actions/setup-node@v7
         with:

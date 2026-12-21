@@ -1,3 +1,69 @@
+**English** · [Русский](#справочник-и-калькуляторы-по-heroes-of-might-and-magic-olden-era)
+
+# Reference and calculators for Heroes of Might and Magic: Olden Era
+
+Everything about the game in one place: a reference and four tools for working out battles, armies
+and buildings. It runs in the browser, on a computer or a phone, with nothing to install.
+
+**[Open the site →](https://rerank.github.io/olden-era-guide/)**
+
+The site is in Russian for now; English is planned. Search already understands English names.
+
+## Reference
+
+Creatures, heroes, skills, elite classes with talents, spells, laws and artifacts, with stats,
+abilities, upgrades and everything else the game has on them. The list and the card sit side
+by side, so you can flip through entries one after another, even with the arrow keys, instead
+of waiting for a new page each time. If a description mentions another spell or skill, hover over
+it for a tooltip, or click it to open its card. Not sure which section to look in? Type into
+the search box at the top (or press Ctrl K). It understands Russian and English names with words
+in any order, and below the names it shows matches in descriptions (those are in Russian).
+It finds a hero by specialty too, and a property such as Duelist or Sharpshooter opens a list
+of every creature that has it.
+
+## [Damage calculator](https://rerank.github.io/olden-era-guide/calculator/)
+
+Put two stacks against each other and see at once how much damage goes through, how many
+creatures die and what comes back in retaliation. Handy when choosing which buff is stronger,
+whether to attack a big stack, or which upgrade actually hits harder. Pick a creature from
+the list and adjust any number by hand. In the list, search by name in Russian or English,
+by tier number ("7") or by name within a tier ("7 dragon"). Where the result may differ from
+the game is explained right on the screen, under «Подробнее» (Details).
+
+## [Army comparison](https://rerank.github.io/olden-era-guide/army/)
+
+Build up to nine armies — yours before and after a battle, yours and the enemy's, or a few
+lineup options — and see which one is stronger and by what percentage, as well as what each costs
+in gold. Creatures come from the same list as in the calculator, with the same search.
+The estimate is rough: only health, attack, defense and damage, without abilities, speed or magic.
+But it is enough to tell whether an army got stronger or weaker.
+
+## [Creature rating](https://rerank.github.io/olden-era-guide/rating/)
+
+Compares creatures of the same tier, one by one or by whole weekly growth, and shows who is
+strongest in the tier and which faction is ahead overall. It uses the same four stats as the army
+comparison.
+
+## [Building planner](https://rerank.github.io/olden-era-guide/buildings/)
+
+The town's building tree, just like in the game. Mark what is already built, click what you want
+to get, and the planner adds everything it requires, spreads the work over days (one building
+a day in each town) and counts the resources for each day and for the whole plan. Pick today's day
+of the week to see right away whether you will make it by the end of the week. You can have several
+towns and up to five plans: for example, to compare "tier 6 in two towns" with "mage guild and bank",
+or two factions with each other. Hover over a building to see what it gives, whom it hires and what
+it costs. The plan is saved in the browser.
+
+---
+
+Data is from patch 0.82.24 of December 17, 2026.
+
+How the project is built and how to run it locally: [DEVELOPMENT.md](DEVELOPMENT.md).
+
+<br>
+
+[English](#reference-and-calculators-for-heroes-of-might-and-magic-olden-era) · **Русский**
+
 # Справочник и калькуляторы по Heroes of Might and Magic: Olden Era
 
 Всё по игре в одном месте: справочник и четыре инструмента — считать бои, армии и постройки. Работает
@@ -52,4 +118,4 @@
 
 Данные — по патчу 0.82.24 от 17 декабря 2026 года.
 
-Как устроен проект и как запустить его у себя — в [DEVELOPMENT.md](DEVELOPMENT.md).
+Как устроен проект и как запустить его у себя — в [DEVELOPMENT_RU.md](DEVELOPMENT_RU.md).
