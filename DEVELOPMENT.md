@@ -183,7 +183,7 @@ src/
 │   ├── ui/                    elements that know nothing about the game: Button, Stepper,
 │   │                          Combobox, FilterRow (+ Chip, MultiChoice), Panel, Toggle, Tag, Toast…
 │   ├── wiki/                  reference section framework: layout, list, card, object
-│   │                          selection, mentions, text parsing
+│   │                          selection, mentions, text parsing, highlight (marks.ts)
 │   ├── search/                reference search: search.ts (pure functions), entries.ts (entries),
 │   │                          SiteSearch.tsx (field and results)
 │   ├── creatures/             creatures: icons, templates for pickers, reference details,
@@ -369,6 +369,14 @@ at build time, and Prettier leaves it alone.
   database (see [Reference data](#reference-data-sources-and-updates)); beyond the game there are only
   our additions, where the game is silent or imprecise: the Heroic Strike formula, the clarification
   on the Holy Sigils, dragon hiring, the short skill captions in the list.
+- **Effect highlight — as in the game.** A value the game highlights as good for the player is
+  `{good:+12}` in the data text, a bad one is `{bad:–4}`: “{good:+12} Attack, but {bad:–4} Defense”.
+  The tone is about meaning, not the sign: “{good:–2} Attack” to an enemy stack is good. The marks
+  in both languages are placed by the `marks` command ([Game texts](#game-texts--scriptsgame-textsmjs));
+  our own rule is just one — “{good:doubled}” for subskills with `doubledBy`. Our additions get no
+  highlight. Where the game has a formula and we have words (Righteousness prayers, the avatar growth
+  of Sullie and Urgo), the marks are placed by hand — the command leaves such strings alone. A mark
+  is never nested in another and never crosses `**…**` and `[ … ]` of creature texts.
 
 **English texts** — [src/data/en/](src/data/en), one module per data module: a “key → text”
 dictionary. The key says where the string lives: `<record>.<path>` — the record id and fields
@@ -394,6 +402,7 @@ Six sections (all except laws) are built from the same parts:
 | `useWikiSelection` | the selected object, see below |
 | `WikiMention` | a mention: a link with an icon and a mini card on hover (mouse only) |
 | `RichText` + `mentions.ts` | text: mentions in «guillemets» become links, numbers are set in monospace |
+| `marks.ts`, `MarkedText` | highlight: parsing and stripping `{good:…}` / `{bad:…}` marks, classes; `MarkedText` — text with marks only |
 | `revealInCard` | scrolls the card to a part (a subskill, a set) without moving the page |
 
 **The selected object**: [useWikiSelection.ts](src/shared/wiki/useWikiSelection.ts):
@@ -423,6 +432,13 @@ is compared whole (the apostrophes ’ and ' are equal), and punctuation before 
   to a page but to the "who else has it" filter, which the creatures screen provides through context
   (`ShowFamilyContext`). That is why `RichText` does not render properties itself: otherwise every
   section with text would pull in the creature data.
+
+**Highlight** — [marks.ts](src/shared/wiki/marks.ts). Every parser (law effects too —
+`parseLawEffect`) first splits the text by marks and then works inside a piece as before: a number,
+formula or word inside a mark gets its tone (`num--good`, `tone--good`; a value computed from spell
+power is green anyway, a bad one is `formula__value--bad`). A building text in the planner goes
+through `MarkedText`, without mentions: `RichText` would pull in the skill and spell data. List rows
+and search snippets come without marks (`stripMarks`): the color is in the card.
 
 **Object modules**, `shared/<object>/`: icons, lookup by id, list order, labels and the mention
 component. They are used by the section itself, by other sections (a hero mentions a skill) and
@@ -678,7 +694,8 @@ power index        = √(D × H)
   the same breakpoints in [media.ts](src/shared/media.ts): change one, change the other. The header
   links do not depend on these breakpoints: they move into the menu when they do not fit; see
   [Header](#header).
-- Classes shared by the sections live with the shared parts: `.num`, `.formula__*`, `.wiki-restriction`
+- Classes shared by the sections live with the shared parts: `.num` (and the highlight `.num--good/--bad`,
+  `.tone--good/--bad` — colors `--color-good`, `--color-bad`), `.formula__*`, `.wiki-restriction`
   in `wiki-text.css` (loaded by `WikiCard`), the label and text of a tree branch
   `.effect-tree__label/__text` in `wiki-card.css`. If a screen needs someone else's styles without
   the component, it imports them explicitly (laws import `wiki-layout.css` and `wiki-text.css`).
@@ -746,6 +763,7 @@ also from the game — was added to them.
 ```bash
 node scripts/game-texts.mjs show <name>       # all game texts about an object, in Russian and English
 node scripts/game-texts.mjs english [module]  # update the English reference texts from the game
+node scripts/game-texts.mjs marks [module]    # the game's highlight — as marks in data and English
 ```
 
 The source is the `Core.zip` archive of the installed game (`…/HeroesOldenEra_Data/StreamingAssets/`;
@@ -759,13 +777,24 @@ installed; it does not get into the site build.
   scripts the game uses to compute placeholder numbers. The script interprets them: numbers come from
   the game, spell power formulas are written as on the site (“50 + 5 × SP”).
 - **`show`** — what the game says about an object: all texts with its key, in both languages, with
-  the placeholders filled. Handy for seeing what changed after a patch.
+  the placeholders filled and the highlight (`{good:…}`). Handy for seeing what changed after a patch.
 - **`english`** — for every Russian data string finds the game template with the same words and moves
   the placeholder values into the English template of the same key (formulas are translated by the
-  game's “fallback” texts). Strings the game doesn't have — our additions and site captions — stay in
-  `data/en` as they were; anything missing in both places is listed — translate it by hand.
+  game's “fallback” texts). The game's highlight comes along with the text; if the words of a string
+  haven't changed, the string stays as it is — with our marks. Strings the game doesn't have — our
+  additions and site captions — stay in `data/en` as they were; anything missing in both places is
+  listed — translate it by hand.
+- **`marks`** — highlight marks in the data and English texts. For a string its game text is found
+  by the same template search as in `english`; the game's highlight is moved into our text by
+  alignment — the words stay ours (ё, quotes, line breaks), only marks are added. The most specific
+  template wins: in “При улучшении: ещё {0}.” the placeholder swallows a whole phrase — such
+  a template is dropped. If the whole string isn't found, windows of consecutive sentences are tried
+  (the game text sometimes has “Не действует на киринов” appended); a hero specialization is matched
+  by joining effect and growth in either order. A second run changes nothing and leaves hand-marked
+  strings alone. At the end — a “не перенеслось” list: our texts (they stay without color) or
+  a text rewritten unlike the game — look at those by hand.
 - **Game quirks the script fixes:** endings in brackets (“1 раз(а)”, “2 round(s)”) agree with the
-  number, markup (`<style>`, `[icon:…]` icons) is removed, bold `<b>` in creature texts becomes
+  number, `[icon:…]` icons are removed, the `<style>` highlight becomes marks, bold `<b>` in creature texts becomes
   `**…**`, Cyrillic look-alikes of Latin letters in English (“сounterattack”) are replaced. Typos in
   the names themselves stay as in the game (“Otherwordly Artifact”).
 
@@ -804,6 +833,10 @@ Vitest tests live next to the code, in `*.test.ts(x)`. There are three kinds:
   (parsing English texts). The language is chosen at module load, so in the last two the language
   is written to `<html lang>` before the data loads (`vi.hoisted`), and the parsing test also mocks
   the language module (`vi.mock`) — as on the page.
+- **Highlight** — [data/en/marks.test.ts](src/data/en/marks.test.ts) (marks are written correctly,
+  a Russian and an English string have the same tones — a hero's effect and growth together, more than
+  a thousand strings are marked); the parser tests (`mentions`, `spells`, `lawPlan`) go through every
+  data text in both languages and check that no raw marks remain.
 - **Screen smoke tests**: Testing Library + user-event in happy-dom: a screen opens, a filter
   responds, a link leads where it should. The environment is enabled by the comment
   `// @vitest-environment happy-dom` at the top of the file, and `afterEach(cleanup)` is explicit.
@@ -919,8 +952,9 @@ Edit `src/data/<section>.ts` directly. A new field goes into [types.ts](src/data
 it optional if not every entry has it, and the old entries will not need touching. New icons go through
 `scripts/icons.mjs`, see [Icons](#icons--scriptsiconsmjs). Every new Russian string needs English:
 `node scripts/game-texts.mjs english` takes it from the game, the rest goes by hand into `src/data/en/`,
-see [Fix an English text](#fix-an-english-text). `npm test` checks the references, icons and English
-completeness.
+see [Fix an English text](#fix-an-english-text). The game's highlight is added by
+`node scripts/game-texts.mjs marks`. `npm test` checks the references, icons, English completeness
+and the marks.
 
 ### Add a reference section
 
@@ -984,9 +1018,11 @@ The model is [screens/spells/](src/screens/spells), the most recent one is
    classes. The text of a changed or new object comes from the game: `node scripts/game-texts.mjs
    show <name>` shows its texts in both languages with numbers. Don't replace our additions (see “Texts
    are as in the game” in [Data](#data)) with the game text. Icons — oldenera.gg or the wiki.
-4. **English**: `node scripts/game-texts.mjs english` rewrites the English game texts from the new
-   Russian ones. Whatever it reports as missing — translate by hand in `src/data/en/<module>.ts`; new
-   interface captions go into `src/i18n/en/`. Then `npm test` (English completeness).
+4. **English and highlight**: `node scripts/game-texts.mjs english` rewrites the English game texts
+   from the new Russian ones. Whatever it reports as missing — translate by hand
+   in `src/data/en/<module>.ts`; new interface captions go into `src/i18n/en/`. Then
+   `node scripts/game-texts.mjs marks` — the game's highlight in the new texts; look at whatever it
+   reports as “не перенеслось”. Then `npm test` (English completeness, marks).
 5. **Formula**: `damage.ts` and `RULES`, texts and tests; see the recipe above. If the multiplier
    changes its form, check which opponent the indices need.
 6. **Patch number and date**: in README (both parts), at the top of this document and of its Russian
@@ -1076,6 +1112,10 @@ look at the time until the screen appears and the amount of JS, a few visits per
   card, and long labels («Инициатива», Initiative) run into their neighbors. On a wide screen and
   on a phone everything fits.
 - **Only formulas are computed:** “a + b × SP” and durations “Duration: N + 1 per every K SP rounds”.
+- **The highlight is as in the game, quirks included.** Where the game highlights inconsistently
+  (the spell cost increase is red for Wisdom and green for the specialist hero), so does the site.
+  Our additions have no color. In spells green already marked values computed from spell power:
+  there green means both “good” and “computed”.
 - **Search matches substrings:** «щит» (shield) also finds «защиту» (defense). In descriptions it
   matches only the whole phrase, three letters or more.
 - **Switching the language reloads the page:** the section and the selected object survive (they are
