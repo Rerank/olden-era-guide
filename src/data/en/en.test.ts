@@ -31,3 +31,17 @@ describe.each(ENGLISH_MODULES)('английские тексты: $name', ({ da
     expect(textFields(copy).filter(([key]) => !key.endsWith('.en'))).toEqual([])
   })
 })
+
+describe('английские тексты: связи внутри данных', () => {
+  test('категории специализаций героев — из списка фильтра, на обоих языках', async () => {
+    const heroes = ENGLISH_MODULES.find((m) => m.name === 'heroes')!
+    const copy = copyOf(heroes.data) as unknown as typeof import('../heroes')
+    applyOverlay(copy, heroes.en)
+    for (const data of [heroes.data as unknown as typeof import('../heroes'), copy]) {
+      const missing = data.HEROES.filter(
+        (hero) => !data.SPEC_CATEGORIES.includes(hero.spec.category),
+      )
+      expect(missing.map((hero) => `${hero.id}: ${hero.spec.category}`)).toEqual([])
+    }
+  })
+})

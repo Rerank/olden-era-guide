@@ -100,9 +100,15 @@ export function textFields(exports: Record<string, Json>): [string, string][] {
   }
   for (const [record, key] of byObject) walk(record, key)
 
-  // группы без id (подписи слотов, школ…) — в массивах экспортов они тоже с id; прочее — нет
+  // Экспорт — просто список строк (SPEC_CATEGORIES): ключ «ИМЯ_ЭКСПОРТА.номер»
+  for (const [name, value] of Object.entries(exports)) {
+    if (isStringList(value)) walk(value, name)
+  }
   return out
 }
+
+const isStringList = (value: Json): value is string[] =>
+  Array.isArray(value) && value.length > 0 && value.every((item) => typeof item === 'string')
 
 /** Подставляет английские тексты в данные. Ключ, который не нашёл места, — ошибка данных. */
 export function applyOverlay(exports: Record<string, Json>, overlay: Record<string, string>) {
@@ -110,6 +116,14 @@ export function applyOverlay(exports: Record<string, Json>, overlay: Record<stri
   const missing: string[] = []
   for (const [key, text] of Object.entries(overlay)) {
     const dot = key.indexOf('.')
+    // список строк — экспорт целиком («SPEC_CATEGORIES.3»)
+    const list = exports[key.slice(0, dot)]
+    if (isStringList(list)) {
+      const index = Number(key.slice(dot + 1))
+      if (index < list.length) list[index] = text
+      else missing.push(key)
+      continue
+    }
     const record = records.get(key.slice(0, dot))
     if (!record) {
       missing.push(key)

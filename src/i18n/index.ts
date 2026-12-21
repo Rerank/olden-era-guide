@@ -9,7 +9,7 @@ export type { Dictionary }
  * в шапке работает. До выпуска английский включается только явно —
  * параметром ?lang=en в адресе (для проверки), выбор запоминается.
  */
-export const ENGLISH_RELEASED = false
+export const ENGLISH_RELEASED = true
 
 /** Ключ в localStorage: выбранный язык переживает перезагрузку и новые визиты */
 export const LANG_STORAGE_KEY = 'olden-era-guide:lang'

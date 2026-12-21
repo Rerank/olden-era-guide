@@ -1,9 +1,9 @@
 // @vitest-environment happy-dom
 import { act, cleanup, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { afterEach, beforeEach, describe, expect, test } from 'vitest'
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { SPELLS } from '../data/spells'
-import { t } from '../i18n'
+import { LANG_STORAGE_KEY, t } from '../i18n'
 import { armyName } from '../screens/army/armyFormat'
 import { App } from './App'
 
@@ -65,14 +65,20 @@ describe('оболочка', () => {
     expect(location.pathname).toBe(`${BASE}rating/`)
   })
 
-  test('английского пока нет — переключатель отвечает подсказкой', async () => {
+  test('переключатель языка запоминает выбор и перезагружает страницу', async () => {
     history.replaceState(null, '', BASE)
+    // перезагрузку в тесте только фиксируем: язык выбирается при загрузке модулей
+    const reload = vi.spyOn(window.location, 'reload').mockImplementation(() => {})
     const user = userEvent.setup()
     render(<App />)
     await shown(homeTitle)
 
     await user.click(screen.getByRole('button', { name: 'EN' }))
-    expect(screen.getByRole('status').textContent).toBe(t.languageSoon)
+    expect(localStorage.getItem(LANG_STORAGE_KEY)).toBe('en')
+    expect(reload).toHaveBeenCalled()
+
+    localStorage.removeItem(LANG_STORAGE_KEY)
+    reload.mockRestore()
   })
 
   test('плитка планировщика построек ведёт на его экран', async () => {
