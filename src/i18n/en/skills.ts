@@ -32,8 +32,6 @@ export const skills = {
   choice: 'Choose one subskill of {count}',
   three: 'three',
   givesSpell: 'Grants the spell',
-  /** «×2 with the skill Luck» */
-  doubledWith: 'with the skill',
   /** кнопки навыка на панели героя в бою */
   actions: 'In battle',
   actionsNote: '— buttons on the hero panel; “/” separates the basic, advanced and expert levels',

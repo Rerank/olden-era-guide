@@ -3,14 +3,8 @@ import { SPELLS } from '../../data/spells'
 import type { Skill, SkillLevelInfo, Subskill } from '../../data/types'
 import { fill, t } from '../../i18n'
 import { count } from '../../shared/plural'
-import { SkillMention, SubskillMention } from '../../shared/skills/SkillMention'
-import {
-  accessText,
-  boostedBy,
-  skillById,
-  skillIcon,
-  subskillPlace,
-} from '../../shared/skills/skills'
+import { SubskillMention } from '../../shared/skills/SkillMention'
+import { accessText, boostedBy, skillIcon, subskillPlace } from '../../shared/skills/skills'
 import { SpellMention } from '../../shared/spells/SpellText'
 import type { Mention } from '../../shared/wiki/mentions'
 import { revealInCard } from '../../shared/wiki/revealInCard'
@@ -220,7 +214,6 @@ function SubskillRow({
   skip: LevelProps['skip']
 }) {
   const spell = spellOf(sub)
-  const doubler = sub.doubledBy ? skillById(sub.doubledBy) : null
 
   return (
     <li
@@ -240,15 +233,11 @@ function SubskillRow({
           <p className="subskill-row__effect">
             <RichText text={sub.effect} skip={skip} />
           </p>
+          {/* что поднавык вдвое сильнее с другим навыком, говорит сам текст игры
+              («Бонус удваивается, если герой владеет…»), отдельной строки не нужно */}
           {spell && (
             <p className="subskill-row__extra">
               {t.skills.givesSpell} <SpellMention spell={spell} />
-            </p>
-          )}
-          {doubler && (
-            <p className="subskill-row__extra">
-              <span className="subskill-row__times">×2</span> {t.skills.doubledWith}{' '}
-              <SkillMention skill={doubler} />
             </p>
           )}
         </div>

@@ -137,17 +137,11 @@
   text-wrap: pretty;
 }
 
-/* «×2 с навыком …» и «Даёт заклинание …» — строкой под эффектом */
+/* «Даёт заклинание …» — строкой под эффектом */
 .subskill-row__extra {
   margin-top: 3px;
   font-size: 14px;
   color: var(--color-text-muted);
-}
-
-.subskill-row__times {
-  font-family: var(--font-mono);
-  font-weight: 700;
-  color: var(--color-power);
 }
 
 /* Поднавык, открытый по ссылке или из поиска: вспыхивает и остаётся отмеченным */
