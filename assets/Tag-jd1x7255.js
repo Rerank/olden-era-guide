@@ -1,1 +1,0 @@
-import{y as e}from"./index-AgmZpNe7.js";var t=e();function n({children:e}){return(0,t.jsx)(`span`,{className:`tag`,children:e})}export{n as t};
