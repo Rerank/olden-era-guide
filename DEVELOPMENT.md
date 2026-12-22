@@ -43,7 +43,7 @@ A single-page application with no server. Screens:
 | Screen | Address | What it is |
 |---|---|---|
 | Home | `/` | a large reference search and tiles for the sections and tools |
-| Creatures, Heroes, Skills, Elite classes, Spells, Laws, Artifacts | `/creatures/`, `/heroes/`, `/skills/`, `/classes/`, `/spells/`, `/laws/`, `/artifacts/` | reference sections: the list and the card side by side (laws have a faction tree and a planner instead) |
+| Creatures, Heroes, Skills, Elite classes, Spells, Laws, Artifacts, Objects | `/creatures/`, `/heroes/`, `/skills/`, `/classes/`, `/spells/`, `/laws/`, `/artifacts/`, `/objects/` | reference sections: the list and the card side by side (laws have a faction tree and a planner instead) |
 | Damage calculator | `/calculator/` | an exchange of blows between two stacks: damage, losses, retaliation |
 | Army comparison | `/army/` | up to nine armies of seven stacks; damage, hardiness and power indices; cost in gold |
 | Creature rating | `/rating/` | creatures within a tier by the same indices, a summary by faction |
@@ -174,6 +174,7 @@ src/
 │   ├── spells/                spells: hero spell power, formulas
 │   ├── laws/                  laws: faction tree, planner (lawPlan.ts, pure functions)
 │   ├── artifacts/             artifacts: "effect → upgrade" tree, sets, scrolls
+│   ├── objects/               map objects: guard and reward table, dwellings, prices and exchange
 │   ├── calculator/            calculator: useCalculator, transitions, format, sides, results
 │   ├── army/                  army comparison: useArmies, armyTransitions, armyFormat
 │   ├── rating/                rating: useRating, ratingTransitions, ratingRows, ratingFormat
@@ -188,13 +189,14 @@ src/
 │   │                          SiteSearch.tsx (field and results)
 │   ├── creatures/             creatures: icons, templates for pickers, reference details,
 │   │                          ability texts, property mention
-│   ├── heroes/, skills/, classes/, spells/, artifacts/, laws/
+│   ├── heroes/, skills/, classes/, spells/, artifacts/, laws/, objects/
 │   │                          reference objects: icons, lookup by id, order, mentions
+│   ├── resources/             game resources: icons, order, ResourceList — for the planner,
+│   │                          armies and map objects
 │   ├── fields.ts              input field limits for the calculator and armies (F)
 │   ├── media.ts               media queries for code: NARROW, PHONE, HOVER… and useMedia
 │   ├── names.ts               nameOf, otherNameOf — the name in the page language and the other one
 │   ├── plural.ts              plural forms via Intl.PluralRules
-│   ├── resources.ts           game resource icons and their order, for the planner and armies
 │   ├── roman.ts, keyboard.ts, ScreenHeader.tsx
 ├── domain/                    damage.ts, indices.ts, army.ts, rating.ts, rules.ts, types.ts
 ├── data/
@@ -202,6 +204,7 @@ src/
 │   ├── creatureDetails.ts     creature details for the reference
 │   ├── spells.ts, skills.ts, laws.ts, artifacts.ts, heroes.ts
 │   ├── eliteClasses.ts        talents, elite classes and the rules for getting talents
+│   ├── objects.ts             map objects: guard and reward variants, dwellings, exchange
 │   ├── buildings.ts           town buildings for the planner
 │   ├── types.ts               reference data types
 │   ├── en/                    English reference texts: <module>.ts — “key → text”,
@@ -214,7 +217,8 @@ src/
 ├── styles/                    variables.css (tokens), base.css (reset and shared rules)
 └── assets/images/
     ├── units/<faction>/       creature icons, 96×96 WebP
-    ├── spells/, skills/, laws/, artifacts/, heroes/, elite-classes/   reference icons, WebP
+    ├── spells/, skills/, laws/, artifacts/, heroes/, elite-classes/, objects/
+    │                          reference icons, WebP
     ├── buildings/, resources/ building and resource icons for the planner, WebP
     └── sections/              section icons: home tiles and the header menu
 
@@ -222,6 +226,7 @@ scripts/
 ├── check-clean.js             git check before publishing
 ├── deploy.js                  publishes dist to the gh-pages branch
 ├── game-texts.mjs             checks against the game files: show — object texts, english — English
+├── game-objects.mjs           checks map objects against the game database: chances, guards, rewards
 └── icons.mjs                  new reference icons: PNG → WebP, unused ones removed
 public/favicon.ico             copied into the build as is
 vite.config.ts                 site subfolder and a copy of index.html for every screen
@@ -301,7 +306,7 @@ in two groups.
 - **There is no width breakpoint**: `useCompactNav` measures the row itself, the sum of the group
   widths plus the gap against the header width, again on every width change and once the fonts have
   loaded. Labels in another language or a new section will move the switch point by themselves;
-  in Russian the row currently fits from about 1070px.
+  in Russian the row currently fits from about 1150px.
 - In the compact header the row stays in the markup, invisible, `inert` and clipped to the header
   width: that is how the header knows when to bring the row back.
 - Section icons are in [sectionIcons.ts](src/app/sectionIcons.ts), shared with the home tiles, so
@@ -349,7 +354,7 @@ constants — there is no language context and nothing to rebuild on a switch.
 
 Everything is in [src/data/](src/data) and **maintained by hand**: types are in
 [types.ts](src/data/types.ts), data is one module per section (`spells.ts`, `skills.ts`, `laws.ts`,
-`artifacts.ts`, `heroes.ts`, `eliteClasses.ts`, `creatureDetails.ts`). Most modules look like
+`artifacts.ts`, `heroes.ts`, `eliteClasses.ts`, `creatureDetails.ts`, `objects.ts`). Most modules look like
 `export const SPELLS: Spell[] = <JSON>`, the way they were first exported; TypeScript checks the data
 at build time, and Prettier leaves it alone.
 
@@ -361,14 +366,18 @@ at build time, and Prettier leaves it alone.
   dictionaries by id, and a creature lists the ids.
 - **Optional fields for rare cases:** a skill's `mechanic` is a game rule shown as a separate panel
   (the hero strike formula on Combat), and `actions` are combat buttons (the prayers of Righteousness,
-  the stances of Triumvirate's Strength); in a creature's details, `hire` says where it is hired if not
-  in a town (dragon lairs). Artifact rarity 5 is mythic.
+  the stances of Triumvirate's Strength). Artifact rarity 5 is mythic.
+- **Map objects have mostly optional fields:** `variants` — guards and rewards with the game's weights
+  (the chance is a share of the weight), `dwelling` — a dwelling, the rest — prices and exchange. A guard
+  is a row of stacks in the database order, which is the order in the game's guard window; equal stacks
+  are not merged. Variants that differ only in the amount of resources are merged into one with a range.
+  A creature's card collects where to get the creature on the map from here too (`placesOf`).
 - [reference.test.ts](src/data/reference.test.ts) checks what the types cannot: unique ids, that
   references point to existing entries and that icons on disk match the data both ways.
 - **Texts are as in the game.** Descriptions come from the game localization, numbers from its
   database (see [Reference data](#reference-data-sources-and-updates)); beyond the game there are only
   our additions, where the game is silent or imprecise: the Heroic Strike formula, the clarification
-  on the Holy Sigils, dragon hiring, the short skill captions in the list.
+  on the Holy Sigils, the `note` of map objects, the short skill captions in the list.
 - **Effect highlight — as in the game.** A value the game highlights as good for the player is
   `{good:+12}` in the data text, a bad one is `{bad:–4}`: “{good:+12} Attack, but {bad:–4} Defense”.
   The tone is about meaning, not the sign: “{good:–2} Attack” to an enemy stack is good. The marks
@@ -460,6 +469,7 @@ by search. What only its own screen needs lives in `screens/<section>/`.
 | Spells | `?id=fireball` | hero spell power, one value for all cards |
 | Laws | `?faction=temple`, a law `&law=…` | no card; the planner is [lawPlan.ts](src/screens/laws/lawPlan.ts): tier thresholds 0/5/15/30/50, Laws of the Hive lower them by 2 per level |
 | Artifacts | `?id=…`, straight to the set `&set=1` | "effect → upgrade" tree, price table, set, scroll spells |
+| Objects | `?id=dragonutopia` | the "For victory" group comes first, it is looked up most often; a guard is a row of portraits as in the game window: it tells the reward before the battle; dwellings are split by faction; the "Group" and "Guard" filters; the table layout depends on its own width (`@container`) |
 
 ### Search
 
@@ -724,7 +734,10 @@ power index        = √(D × H)
 - Building icons keep the wiki file names (`H_build_bank.webp`), resource icons are named after
   the resource id (`gold.webp`); the icon functions are in
   [screens/buildings/icons.ts](src/screens/buildings/icons.ts) and
-  [shared/resources.ts](src/shared/resources.ts), since army comparison needs the resource icons too.
+  [shared/resources/](src/shared/resources), since armies and map objects need the resource icons too.
+- Map object pictures are cut from game screenshots by the official wiki (`<Name>_Map_Object.png`); it has
+  none for the four dragon lairs, so those are oldenera.gg renders placed on the same grass. 128×128,
+  shown at 96px in the card.
 
 ---
 
@@ -803,16 +816,31 @@ installed; it does not get into the site build.
   `**…**`, Cyrillic look-alikes of Latin letters in English (“сounterattack”) are replaced. Typos in
   the names themselves stay as in the game (“Otherwordly Artifact”).
 
+### Map objects — `scripts/game-objects.mjs`
+
+```bash
+node scripts/game-objects.mjs
+```
+
+Compares `src/data/objects.ts` with the game database (`DB/objects_logic/`): chances, guards and their
+order, rewards, dwelling growth, prices and rates. It prints the differences — "in the game" and "ours" —
+and the objects the game has and the data does not; the fixes are made by hand. What is left out on purpose
+(portals, map vision, resources lying on the ground) is listed in `SKIPPED`. The curses of the Tomb
+of a Nameless Hero, experience and our summary of Pandora's Box rewards are not checked — for the box only
+the chances are. Object texts are the business of `game-texts.mjs`.
+
+The wiki's numbers for map objects are partly outdated: take them only from the game.
+
 ### Icons — `scripts/icons.mjs`
 
 ```bash
-node scripts/icons.mjs <spells|skills|laws|artifacts|heroes|buildings> <folder with PNGs> [size]
+node scripts/icons.mjs <spells|skills|laws|artifacts|heroes|buildings|objects> <folder with PNGs> [size]
 ```
 
 The script takes the icon paths from `src/data/<section>.ts` and makes WebP (quality 85, lossless
 alpha) only for the icons the project does not have yet: the PNG folder needs only the new images,
 at the same paths as in the data. The third parameter resizes the image to match its neighbors (128px
-for skills, spells and artifacts). The script deletes icons the data no longer refers to. It does not
+for skills, spells, artifacts and objects). The script deletes icons the data no longer refers to. It does not
 handle creature and elite class icons; those are added by hand (`sharp`), see [Images](#images).
 
 After editing the data, run `npm test` (integrity of references and icons) and look at the section
@@ -943,7 +971,7 @@ deploy:     node scripts/deploy.js
 4. Details for the reference: an entry under the same `id` in `CREATURE_DETAILS`
    ([creatureDetails.ts](src/data/creatureDetails.ts)): initiative, speed, morale and luck, cost,
    attack type, properties and abilities. New abilities go into `CREATURE_ABILITIES`; shared properties
-   are referenced from `CREATURE_PROPERTIES`. If the creature is not hired in a town, fill in `hire`.
+   are referenced from `CREATURE_PROPERTIES`. If the creature is hired on the map, add its dwelling to `objects.ts`.
 5. `npm test`. The creature will appear in the pickers, search, armies, the rating and the reference
    by itself.
 
@@ -964,7 +992,7 @@ and the marks.
 ### Add a reference section
 
 The model is [screens/spells/](src/screens/spells), the most recent one is
-[screens/classes/](src/screens/classes). The compiler will guide you: after the first step,
+[screens/objects/](src/screens/objects). The compiler will guide you: after the first step,
 `npm run build` shows every dictionary and table that lacks the new screen.
 
 1. **Screen and address**: `Screen` and `ROUTES` in [routes.ts](src/app/routes.ts), group `reference`.
@@ -1024,6 +1052,7 @@ The model is [screens/spells/](src/screens/spells), the most recent one is
    game). The text of a changed or new object comes from the game: `node scripts/game-texts.mjs
    show <name>` shows its texts in both languages with numbers. Don't replace our additions (see “Texts
    are as in the game” in [Data](#data)) with the game text. Icons — oldenera.gg or the wiki.
+   Map objects: `node scripts/game-objects.mjs` shows which numbers have changed.
 4. **English and highlight**: `node scripts/game-texts.mjs english` rewrites the English game texts
    from the new Russian ones. Whatever it reports as missing — translate by hand
    in `src/data/en/<module>.ts`; new interface captions go into `src/i18n/en/`. Then
@@ -1064,8 +1093,8 @@ Right now whatever the open screen needs is downloaded first, the rest in the ba
 [Screens in the shell](#screens-in-the-shell) and [Language](#language)). If the first render still
 feels slow, here is what can be done, most worthwhile first:
 
-1. **Home tile counts at build time.** For its counts home downloads the data of seven sections
-   (~77 KB gzipped), and on the English page their English too (~32 KB). The counts can be computed
+1. **Home tile counts at build time.** For its counts home downloads the data of eight sections
+   (~91 KB gzipped), and on the English page their English too (~37 KB). The counts can be computed
    at build time: [vite.config.ts](vite.config.ts) runs the counting with the same code over the data
    and passes the numbers through `define`, and [tiles.ts](src/screens/home/tiles.ts) only shows them.
    Load the counting module with a dynamic `import()` and with `.ts` extensions in its imports — it
@@ -1122,6 +1151,13 @@ look at the time until the screen appears and the amount of JS, a few visits per
   (the spell cost increase is red for Wisdom and green for the specialist hero), so does the site.
   Our additions have no color. In spells green already marked values computed from spell power:
   there green means both “good” and “computed”.
+- **Guard numbers of map objects are for 100% Enemy Strength.** The match settings range from 50 to 200%,
+  and nearly all guarded objects are marked in the database as affected by it. How exactly the numbers
+  change has not been checked in the game; the card warns about it.
+- **Some map object descriptions disagree with the game database.** The Underground Labyrinth promises
+  Basilisks (Waurms in the database), the Infernal Cirque “up to 1” skill (four in the database): these two
+  have a note. Two more are shown as described: the Stables restore 20% of movement points (30% in the
+  database), Dragon Step works once a week (in the database visits reset every day).
 - **Search matches substrings:** «щит» (shield) also finds «защиту» (defense). In descriptions it
   matches only the whole phrase, three letters or more.
 - **Switching the language reloads the page:** the section and the selected object survive (they are
@@ -1129,7 +1165,7 @@ look at the time until the screen appears and the amount of JS, a few visits per
 - **An English reference screen waits for one more server response:** a section's English texts
   start downloading once its data has arrived. On a slow connection (Slow 4G) that's ~0.2–0.3 s over
   Russian, on a fast one it's unnoticeable. Home needs the data for its tile counts, and with it the
-  English of seven modules (~32 KB gzipped). The calculator, armies, rating and the planner open as
+  English of eight modules (~37 KB gzipped). The calculator, armies, rating and the planner open as
   fast as in Russian. How to speed it up — [Speed up loading](#speed-up-loading).
 - **The build is split finer:** since the data modules have a top-level `await`, Rolldown turns off
   common chunk merging for the whole build so as not to break execution order. The entry and the shell

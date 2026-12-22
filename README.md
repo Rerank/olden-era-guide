@@ -11,15 +11,18 @@ The site is available in English and Russian — switch the language in the head
 
 ## Reference
 
-Creatures, heroes, skills, elite classes with talents, spells, laws and artifacts, with stats,
-abilities, upgrades and everything else the game has on them. The list and the card sit side
-by side, so you can flip through entries one after another, even with the arrow keys, instead
+Creatures, heroes, skills, elite classes with talents, spells, laws, artifacts and map objects,
+with stats, abilities, upgrades and everything else the game has on them. The list and the card
+sit side by side, so you can flip through entries one after another, even with the arrow keys, instead
 of waiting for a new page each time. If a description mentions another spell or skill, hover over
 it for a tooltip, or click it to open its card. Not sure which section to look in? Type into
 the search box at the top (or press Ctrl K). It understands Russian and English names with words
 in any order, and below the names it shows matches in descriptions: “revive” finds everything
 that mentions reviving. It finds a hero by specialty too, and a property such as Duelist
 or Sharpshooter opens a list of every creature that has it.
+
+Map objects show what the game keeps to itself: every guard variant with its chance and reward, in the
+same order as in the game window before the battle — so you can tell the reward before you attack.
 
 ## [Damage calculator](https://rerank.github.io/olden-era-guide/calculator/)
 
@@ -75,14 +78,17 @@ How the project is built and how to run it locally: [DEVELOPMENT.md](DEVELOPMENT
 
 ## Справочник
 
-Существа, герои, навыки, элитные классы с талантами, заклинания, законы и артефакты — с характеристиками,
-способностями, улучшениями и всем, что про них есть в игре. Список и карточка стоят рядом, так что объекты можно
+Существа, герои, навыки, элитные классы с талантами, заклинания, законы, артефакты и объекты карты —
+с характеристиками, способностями, улучшениями и всем, что про них есть в игре. Список и карточка стоят рядом, так что объекты можно
 листать подряд, хоть стрелками на клавиатуре, а не ждать новую страницу на каждый. Если в описании
 упомянуто другое заклинание или навык, наведи на него мышь — всплывёт подсказка, а щелчок откроет
 его карточку. Не знаешь, в каком разделе искать, — вбей запрос в поиск сверху (или нажми Ctrl K).
 Он понимает русские и английские названия, слова — в любом порядке, а ниже покажет совпадения
 в описаниях: «воскреш» найдёт всё, где упомянуто воскрешение. Героя найдёт и по специализации,
 а свойство вроде «дуэлянт» или «полёт» откроет список всех существ, у кого оно есть.
+
+У объектов карты видно то, о чём игра молчит: все варианты охраны с шансами и наградами — в том же
+порядке, что в окне игры перед боем. Сравнил — и знаешь награду ещё до нападения.
 
 ## [Калькулятор урона](https://rerank.github.io/olden-era-guide/calculator/)
 
