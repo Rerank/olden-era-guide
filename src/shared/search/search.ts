@@ -12,6 +12,9 @@ import { lang } from '../../i18n'
  * («огн шар» найдёт «Огненный шар»). Ниже — по описаниям: там ищется вся
  * строка запроса целиком и не короче трёх букв («воскреш»), иначе
  * описания отвечали бы на каждую букву.
+ *
+ * В обоих слоях первым идёт открытый раздел: в «Объектах» по «сл» ищут
+ * «След дракона», а не «Служителя».
  */
 
 /** Вид записи: по нему результаты собираются в группы. */
@@ -29,7 +32,7 @@ export type SearchType =
   | 'set'
   | 'object'
 
-/** Группы в порядке выдачи. */
+/** Группы в порядке выдачи; группы открытого раздела встают перед остальными. */
 export const SEARCH_TYPES: SearchType[] = [
   'creature',
   'prop',
@@ -102,8 +105,16 @@ function snippetOf(text: string, at: number, length: number): Snippet {
   }
 }
 
-/** Что нашлось по запросу; null — запрос пустой, искать нечего. */
-export function search(entries: readonly SearchEntry[], query: string): SearchResult | null {
+/**
+ * Что нашлось по запросу; null — запрос пустой, искать нечего. screen — открытый
+ * экран: записи его раздела идут первыми. У инструментов и главной записей нет —
+ * там порядок обычный.
+ */
+export function search(
+  entries: readonly SearchEntry[],
+  query: string,
+  screen?: Screen,
+): SearchResult | null {
   const words = normalizeName(query).split(/\s+/).filter(Boolean)
   if (words.length === 0) return null
 
@@ -115,10 +126,17 @@ export function search(entries: readonly SearchEntry[], query: string): SearchRe
     (a, b) => startsFirst(a) - startsFirst(b) || a.title.localeCompare(b.title, lang),
   )
 
+  // сортировка устойчивая: среди своих и среди чужих порядок остаётся прежним
+  const openFirst = (a: SearchEntry, b: SearchEntry) =>
+    Number(b.screen === screen) - Number(a.screen === screen)
+
   const byName = SEARCH_TYPES.map((type) => {
     const found = sorted.filter((entry) => entry.type === type)
     return { type, total: found.length, entries: found.slice(0, SEARCH_LIMIT) }
-  }).filter((group) => group.total > 0)
+  })
+    .filter((group) => group.total > 0)
+    // все записи одного вида ведут в один раздел — хватает первой
+    .sort((a, b) => openFirst(a.entries[0], b.entries[0]))
 
   const phrase = normalizeText(query.trim())
   const textHits =
@@ -128,6 +146,7 @@ export function search(entries: readonly SearchEntry[], query: string): SearchRe
           .filter((entry) => !named.includes(entry))
           .map((entry) => ({ entry, at: normalizeText(entry.text).indexOf(phrase) }))
           .filter((hit) => hit.at >= 0)
+          .sort((a, b) => openFirst(a.entry, b.entry))
 
   return {
     byName,

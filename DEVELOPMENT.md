@@ -482,7 +482,8 @@ by search. What only its own screen needs lives in `screens/<section>/`.
 
 - [search.ts](src/shared/search/search.ts): pure functions. By name (Russian and English, all words
   in any order, names starting with the first word ranked higher) in groups, and below that by
-  description (the whole phrase, three letters or more) with an excerpt around the match.
+  description (the whole phrase, three letters or more) with an excerpt around the match. The open section
+  comes first, both by name and by description; on home and in the tools the groups follow `SEARCH_TYPES`.
 - [entries.ts](src/shared/search/entries.ts): entries from the data of all sections. It pulls in all
   the data, so the header loads it as a separate file when search is first opened.
 - [SiteSearch.tsx](src/shared/search/SiteSearch.tsx): the field (`bar` in the header, `hero` on home)

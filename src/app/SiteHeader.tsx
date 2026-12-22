@@ -41,7 +41,7 @@ export function SiteHeader({ screen }: Props) {
 
         <div className="site-header__tools">
           {/* на главной поиск не в шапке, а крупно под заголовком */}
-          {screen !== HOME_SCREEN && <SiteSearch variant="bar" />}
+          {screen !== HOME_SCREEN && <SiteSearch variant="bar" screen={screen} />}
           <LangSwitch />
         </div>
       </div>

@@ -18,8 +18,9 @@ of waiting for a new page each time. If a description mentions another spell or 
 it for a tooltip, or click it to open its card. Not sure which section to look in? Type into
 the search box at the top (or press Ctrl K). It understands Russian and English names with words
 in any order, and below the names it shows matches in descriptions: “revive” finds everything
-that mentions reviving. It finds a hero by specialty too, and a property such as Duelist
-or Sharpshooter opens a list of every creature that has it.
+that mentions reviving. Results from the section you are in come first. It finds
+a hero by specialty too, and a property such as Duelist or Sharpshooter opens a list of every
+creature that has it.
 
 Map objects show what the game keeps to itself: every guard variant with its chance and reward, in the
 same order as in the game window before the battle — so you can tell the reward before you attack.
@@ -85,8 +86,9 @@ How the project is built and how to run it locally: [DEVELOPMENT.md](DEVELOPMENT
 упомянуто другое заклинание или навык, наведи на него мышь — всплывёт подсказка, а щелчок откроет
 его карточку. Не знаешь, в каком разделе искать, — вбей запрос в поиск сверху (или нажми Ctrl K).
 Он понимает русские и английские названия, слова — в любом порядке, а ниже покажет совпадения
-в описаниях: «воскреш» найдёт всё, где упомянуто воскрешение. Героя найдёт и по специализации,
-а свойство вроде «дуэлянт» или «полёт» откроет список всех существ, у кого оно есть.
+в описаниях: «воскреш» найдёт всё, где упомянуто воскрешение. Первым идёт раздел,
+который сейчас открыт. Героя найдёт и по специализации, а свойство вроде «дуэлянт» или «полёт»
+откроет список всех существ, у кого оно есть.
 
 У объектов карты видно то, о чём игра молчит: все варианты охраны с шансами и наградами — в том же
 порядке, что в окне игры перед боем. Сравнил — и знаешь награду ещё до нападения. Кнопка «Расстановка»

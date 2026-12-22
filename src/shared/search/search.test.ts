@@ -61,6 +61,39 @@ describe('поиск по справочнику', () => {
     expect(search(entries, 'во')!.byText.total).toBe(0)
   })
 
+  test('открытый раздел — первым: и среди названий, и среди описаний, остальные — как были', () => {
+    const inObjects = (title: string, text = ''): SearchEntry => ({
+      ...entry(title, text),
+      type: 'object',
+      screen: 'objects',
+    })
+    const spells = Array.from({ length: SEARCH_LIMIT }, (_, i) => entry(`Чары ${i}`, 'даёт ману'))
+    const entries = [
+      entry('Слабость'),
+      ...spells,
+      inObjects('Слеза'),
+      inObjects('Колодец', 'даёт ману'),
+    ]
+    const types = (result: ReturnType<typeof search>) => result!.byName.map((group) => group.type)
+
+    expect(types(search(entries, 'сл'))).toEqual(['spell', 'object'])
+    expect(types(search(entries, 'сл', 'objects'))).toEqual(['object', 'spell'])
+    // у калькулятора своих записей нет — порядок обычный
+    expect(types(search(entries, 'сл', 'calculator'))).toEqual(['spell', 'object'])
+
+    // раньше шесть чужих описаний вытеснили бы своё за предел показа
+    const titles = search(entries, 'ману', 'objects')!.byText.hits.map((hit) => hit.entry.title)
+    expect(titles).toEqual(['Колодец', ...spells.slice(0, -1).map((spell) => spell.title)])
+  })
+
+  test('в своём разделе объект и артефакт находятся по двум-четырём буквам', () => {
+    const first = (query: string, screen: SearchEntry['screen']) =>
+      search(SEARCH_ENTRIES, query, screen)!.byName[0].entries.map((found) => found.title)
+
+    expect(first('сл', 'objects')).toContain('След дракона')
+    expect(first('благ', 'artifacts')).toContain('Благословение Вельзевула')
+  })
+
   test('длинный текст обрезается многоточием с обеих сторон', () => {
     const text = `${'а'.repeat(100)} находка ${'б'.repeat(100)}`
     const { snippet } = search([entry('X', text)], 'находка')!.byText.hits[0]

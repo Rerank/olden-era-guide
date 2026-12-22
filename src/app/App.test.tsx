@@ -1,7 +1,8 @@
 // @vitest-environment happy-dom
-import { act, cleanup, render, screen } from '@testing-library/react'
+import { act, cleanup, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
+import { OBJECTS } from '../data/objects'
 import { SPELLS } from '../data/spells'
 import { LANG_STORAGE_KEY, t } from '../i18n'
 import { armyName } from '../screens/army/armyFormat'
@@ -176,6 +177,24 @@ describe('оболочка', () => {
 
     // третья армия, добавленная до ухода с экрана, на месте
     expect(screen.queryByRole('heading', { name: armyName(2) })).not.toBeNull()
+  })
+
+  test('поиск в шапке начинает с открытого раздела', async () => {
+    const user = userEvent.setup()
+    history.replaceState(null, '', `${BASE}objects/`)
+    render(<App />)
+    await shown(OBJECTS[0].ru)
+
+    await user.click(screen.getByRole('combobox', { name: t.search.label }))
+    // буквы встречаются в названиях почти всех разделов
+    await user.keyboard('сл')
+    await waitFor(
+      () =>
+        expect(document.querySelector('.site-search__group')?.textContent).toContain(
+          t.search.groups.object,
+        ),
+      { timeout: SHOWN_TIMEOUT },
+    )
   })
 
   test('поиск в шапке находит заклинание и открывает его в разделе', async () => {

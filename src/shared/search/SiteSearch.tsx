@@ -10,6 +10,7 @@ import {
 import { flushSync } from 'react-dom'
 import searchIcon from '../../assets/images/search.svg'
 import { navigate } from '../../app/router'
+import type { Screen } from '../../app/routes'
 import { fill, t } from '../../i18n'
 import { isTyping } from '../keyboard'
 import { matches, NARROW } from '../media'
@@ -57,18 +58,20 @@ type Props = {
    * и клавиатуру.
    */
   variant: 'bar' | 'hero'
+  /** открытый экран: результаты его раздела идут первыми */
+  screen?: Screen
 }
 
 /**
  * Поиск по всему справочнику: поле и выпадающие результаты — сначала
- * совпадения по названиям группами разделов, ниже — по описаниям. Выбор
- * открывает объект в его разделе как переход: «Назад» вернёт.
+ * совпадения по названиям группами разделов, ниже — по описаниям; открытый
+ * раздел — первым. Выбор открывает объект в его разделе как переход: «Назад» вернёт.
  *
  * Клавиатура: Ctrl K или «/» — к полю, ↑ ↓ — выбор, Enter — открыть,
  * Esc — закрыть. Поле — combobox, результаты — listbox: скринридер
  * слышит выбранный результат, пока фокус остаётся в поле.
  */
-export function SiteSearch({ variant }: Props) {
+export function SiteSearch({ variant, screen }: Props) {
   const id = useId()
   const listId = `${id}-results`
   const optionId = (index: number) => `${id}-option-${index}`
@@ -81,7 +84,7 @@ export function SiteSearch({ variant }: Props) {
   const [active, setActive] = useState(0)
 
   const entries = useEntries(open)
-  const result = entries && search(entries, query)
+  const result = entries && search(entries, query, screen)
   const shown = shownEntries(result)
   // результатов стало меньше, чем было, — подсветка не уходит за конец
   const activeIndex = Math.min(active, Math.max(shown.length - 1, 0))
