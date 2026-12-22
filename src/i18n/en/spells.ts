@@ -39,6 +39,8 @@ export const spells = {
   upgradesNote: '— changes from the previous level',
   /** «Lvl 2» перед изменением уровня */
   level: 'Lvl {level}',
+  /** справа от строки улучшения: «total: 520» — значение уровня для силы магии героя */
+  levelTotal: 'total:',
   masterful: '✦ Masterful version',
   /** подпись над героями с искусной версией — форма по их числу, см. shared/plural.ts */
   masterfulHeroes: {

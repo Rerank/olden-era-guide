@@ -109,8 +109,8 @@ function withFormulas(text: string, power: number): TextPart[] {
         kind: 'computed',
         // «Кол-во раундов: 3» — слово уже стоит перед формулой; иначе — «3 раунда», «1 round»
         value: unit ? `${rounds} ${plural(rounds, ROUNDS)}` : String(rounds),
-        // в формуле при наведении английское слово не нужно — оно в самом значении
-        formula: withPower(EN && unit ? whole.slice(0, -unit.length - 1) : whole),
+        // слово «раунд» / «round» в формуле не нужно — оно в самом значении: «3 раунда (1 + 1 …)»
+        formula: withPower(unit ? whole.replace(` ${unit}`, '') : whole),
       })
     } else if (formula.includes(POWER_ABBR)) {
       // парная скобка вокруг формулы не нужна: свои скобки рисует формула
@@ -179,6 +179,128 @@ function withMentions(text: string, power: number): TextPart[] {
 
   parts.push(...withFormulas(text.slice(last), power))
   return parts
+}
+
+/*
+ * Формула уровня. Строки улучшений игры — изменения к предыдущему уровню: «Базовый урон:
+ * 200 > 400», «Урон за силу магии: 30 > 40». Применённые по очереди к формулам первого
+ * уровня, они дают формулу каждого уровня («400 + 40 × СМ») — её строка улучшения и
+ * показывает посчитанной для силы магии. Что меняет строка, говорит её подпись: база
+ * формулы, множитель СМ или начало срока. Остальные строки («Бонус к скорости: 2 > 4»,
+ * стоимость) формулу силы магии не трогают: совпадение числа там случайное.
+ */
+type Role = 'base' | 'perPower' | 'duration'
+
+/** Что меняет строка улучшения — по её подписи («Урон за силу магии»); null — не формулу СМ */
+function roleOf(label: string): Role | null {
+  if (EN ? /cost/i.test(label) : /стоимост/i.test(label)) return null
+  if (EN ? /duration/i.test(label) : /длительност/i.test(label)) return 'duration'
+  if (
+    EN
+      ? /per Spell Power|Spell Power multiplier/i.test(label)
+      : /за силу магии|множитель силы магии/i.test(label)
+  ) {
+    return 'perPower'
+  }
+  if (EN ? /^Base\b/i.test(label) : /^Базов/i.test(label)) return 'base'
+  return null
+}
+
+/** Формула или срок первого уровня по частям — их и меняют строки улучшений */
+type Slot =
+  | { kind: 'formula'; base: string | null; perPower: string }
+  | { kind: 'duration'; base: string; every: string }
+
+/** «200 + 30 × СМ» → база и множитель; формулу из большего числа слагаемых не разбираем */
+const SIMPLE_FORMULA = EN
+  ? /^(?:([+−–]?\d+(?:\.\d+)?%?)\s*\+\s*)?(\d+(?:\.\d+)?%?)\s*×\s*SP$/
+  : /^(?:([+−–]?\d+(?:,\d+)?%?)\s*\+\s*)?(\d+(?:,\d+)?%?)\s*×\s*СМ$/
+
+function slotsOf(text: string): Slot[] {
+  const slots: Slot[] = []
+  for (const match of stripMarks(text).matchAll(RICH)) {
+    const [, base, second, third, , formula] = match
+    if (base) {
+      slots.push({ kind: 'duration', base, every: EN ? second! : third! })
+    } else if (formula?.includes(POWER_ABBR)) {
+      const parts = SIMPLE_FORMULA.exec(formula.trim())
+      if (parts) slots.push({ kind: 'formula', base: parts[1] ?? null, perPower: parts[2]! })
+    }
+  }
+  return slots
+}
+
+/** Часть формулы, которую меняет строка; undefined — у этой формулы такой нет */
+const fieldOf = (slot: Slot, role: Role) =>
+  role === 'duration'
+    ? slot.kind === 'duration'
+      ? slot.base
+      : undefined
+    : slot.kind === 'formula'
+      ? role === 'base'
+        ? (slot.base ?? undefined)
+        : slot.perPower
+      : undefined
+
+/** Число для сравнения: без «+», минус — дефисом, дробь — точкой */
+const numberKey = (text: string) => text.replace(/^\+/, '').replace(/[−–]/, '-').replace(',', '.')
+
+/** Формула текстом, как в описании; срок по-русски — со словом «раунд» для значения */
+function formulaText(slot: Slot) {
+  if (slot.kind === 'formula') {
+    return `${slot.base ? `${slot.base} + ` : ''}${slot.perPower} × ${POWER_ABBR}`
+  }
+  return EN
+    ? `${slot.base} + 1 per every ${slot.every} SP rounds`
+    : `${slot.base} ${plural(Number(slot.base), ROUNDS)} + 1 за каждые ${slot.every} СМ`
+}
+
+/** Строка улучшения: «подпись: A > B» */
+const CHANGE = /^(.+?):\s*([+−–-]?\d+(?:[.,]\d+)?%?)\s*>\s*([+−–-]?\d+(?:[.,]\d+)?%?)/
+
+/**
+ * Формулы уровней заклинания: для строки улучшения — формула силы магии, которую она
+ * меняет, уже с изменениями всех уровней до неё («Урон за силу магии: 40 > 60» на 4-м
+ * уровне меняет множитель, ставший 40 на 3-м). null — строка формулу СМ не меняет.
+ * Индексы — как у spell.levels; у первого уровня всегда null: формулы — в самом тексте.
+ */
+export function levelFormulas(levels: (string | null)[]): (string | null)[] {
+  const slots = slotsOf(levels[0] ?? '')
+  return levels.map((text, i) => {
+    if (i === 0 || !text || !slots.length) return null
+    // изменений в строке бывает несколько: «Молния делает больше скачков: +1. Базовый урон: 100 > 300.»
+    let changed: Slot | null = null
+    for (const sentence of stripMarks(text).split(/(?<=\.)\s+/)) {
+      changed = applyChange(slots, sentence) ?? changed
+    }
+    return changed && formulaText(changed)
+  })
+}
+
+/** Итог формулы уровня для силы магии: «520», «3 раунда» */
+export function levelValue(formula: string, power: number) {
+  const part = parseSpellText(formula, power).find((piece) => piece.kind === 'computed')
+  return part?.kind === 'computed' ? part.value : ''
+}
+
+/** Применяет к формулам изменение «подпись: A > B»; формула, которую оно поменяло, — или null */
+function applyChange(slots: Slot[], sentence: string): Slot | null {
+  const change = CHANGE.exec(sentence)
+  const role = change && roleOf(change[1]!)
+  if (!change || !role) return null
+  const from = numberKey(change[2]!)
+  // одна формула с таким числом в этой роли — иначе не угадать, какую менять
+  const hits = slots.filter((slot) => {
+    const field = fieldOf(slot, role)
+    return field !== undefined && numberKey(field) === from
+  })
+  if (hits.length !== 1) return null
+  const slot = hits[0]!
+  const to = change[3]!.replace(/^\+/, '')
+  if (slot.kind === 'duration') slot.base = to
+  else if (role === 'base') slot.base = to
+  else slot.perPower = to
+  return slot
 }
 
 /** Зависит ли заклинание от силы магии хоть на одном уровне. */

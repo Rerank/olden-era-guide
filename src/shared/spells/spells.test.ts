@@ -3,6 +3,8 @@ import { SPELLS } from '../../data/spells'
 import {
   evaluate,
   firstSentence,
+  levelFormulas,
+  levelValue,
   parseSpellText,
   spellByName,
   usesPower,
@@ -43,10 +45,11 @@ describe('формулы силы магии', () => {
 
   test('срок «N раунд + 1 за каждые K СМ» считается в раундах с нужной формой слова', () => {
     expect(flat(parseSpellText('На 1 раунд + 1 за каждые 4 СМ.', 9))).toBe(
-      'На [3 раунда](1 раунд + 1 за каждые 4 СМ).',
+      // слово — в значении, формула без него, как по-английски
+      'На [3 раунда](1 + 1 за каждые 4 СМ).',
     )
     expect(flat(parseSpellText('На 2 раунда и ещё на 1 за каждые 5 СМ.', 0))).toBe(
-      'На [2 раунда](2 раунда и ещё на 1 за каждые 5 СМ).',
+      'На [2 раунда](2 и ещё на 1 за каждые 5 СМ).',
     )
   })
 
@@ -145,5 +148,62 @@ describe('пометки во всех описаниях заклинаний',
           (part.kind === 'computed' && raw(part.formula)),
       )
     expect(texts.filter((text) => raw(parseSpellText(text, 10)))).toEqual([])
+  })
+})
+
+describe('формулы уровней', () => {
+  const levelsOf = (id: string) => SPELLS.find((spell) => spell.id === id)!.levels
+
+  test('«Кара»: изменения уровней — по очереди, «40 > 60» меняет множитель, ставший 40', () => {
+    expect(levelFormulas(levelsOf('judgement'))).toEqual([
+      null,
+      '400 + 30 × СМ',
+      '400 + 40 × СМ',
+      '400 + 60 × СМ',
+    ])
+  })
+
+  test('итог уровня — значение формулы для силы магии: «520», «3 раунда»', () => {
+    expect(levelValue('400 + 40 × СМ', 3)).toBe('520')
+    expect(levelValue('3 раунда + 1 за каждые 7 СМ', 3)).toBe('3 раунда')
+  })
+
+  test('срок: «Базовая длительность эффекта: 1 > 3» — со словом «раунд» для значения', () => {
+    expect(
+      levelFormulas([
+        'Отряд получает урон. Кол-во раундов: 1 + 1 за каждые 7 СМ.',
+        'Базовая длительность эффекта: 1 > 3.',
+      ]),
+    ).toEqual([null, '3 раунда + 1 за каждые 7 СМ'])
+  })
+
+  test('строка не про формулу СМ — без формулы, даже если число совпало', () => {
+    // «2» в «Бонус к скорости: 2 > 4» совпадает с началом срока, но это не он
+    expect(
+      levelFormulas([
+        'Отряд получает +2 к скорости. Кол-во раундов: 2 + 1 за каждые 4 СМ.',
+        'Бонус к скорости: 2 > 4.',
+        'Базовая стоимость: 12 > 10 маны.',
+      ]),
+    ).toEqual([null, null, null])
+  })
+
+  test('каждая формула уровня в данных считается в число', () => {
+    const formulas = SPELLS.flatMap((spell) => levelFormulas(spell.levels)).filter(
+      (formula): formula is string => formula !== null,
+    )
+    expect(formulas.length).toBeGreaterThan(20)
+    for (const formula of formulas) {
+      const computed = parseSpellText(formula, 7).find((part) => part.kind === 'computed')
+      expect(computed, formula).toBeDefined()
+      expect(computed && 'value' in computed ? computed.value : '', formula).not.toMatch(/NaN/)
+    }
+  })
+})
+
+describe('формулы уровней: несколько изменений в строке', () => {
+  test('«Цепная молния»: «…скачков: +1. Базовый урон: 100 > 300.» — меняется база', () => {
+    const levels = SPELLS.find((spell) => spell.id === 'chainlightning')!.levels
+    expect(levelFormulas(levels)[2]).toMatch(/^300 \+ \d+ × СМ$/)
   })
 })

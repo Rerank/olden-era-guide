@@ -117,7 +117,7 @@
 
 .spell-levels__item {
   display: grid;
-  grid-template-columns: 44px minmax(0, 1fr);
+  grid-template-columns: 44px minmax(0, 1fr) auto;
   align-items: baseline;
   gap: 10px;
   padding: 4px 0;
@@ -135,6 +135,17 @@
   font-size: 16px;
   line-height: 1.45;
   text-wrap: pretty;
+}
+
+/* Итог уровня для силы магии — справа: строка улучшения говорит только «30 > 40»,
+   а сколько это при силе магии героя — здесь, «итого: 520». Подпись тихая, число —
+   как посчитанное в описании (.formula__value) */
+.spell-levels__value {
+  font-size: 15px;
+  line-height: 1.45;
+  text-align: right;
+  white-space: nowrap;
+  color: var(--color-text-muted);
 }
 
 /* ─────────────  Искусная версия — отдельной вставкой  ───────────── */
@@ -175,5 +186,16 @@
   .spell-levels__text,
   .spell-masterful {
     font-size: 15px;
+  }
+
+  /* на телефоне значение уровня — под текстом строки, формула рядом */
+  .spell-levels__item {
+    grid-template-columns: 44px minmax(0, 1fr);
+    row-gap: 0;
+  }
+
+  .spell-levels__value {
+    grid-column: 2;
+    text-align: left;
   }
 }

@@ -6,7 +6,7 @@ import { plural } from '../../shared/plural'
 import { ROMAN } from '../../shared/roman'
 import { SchoolMark } from '../../shared/spells/SchoolMark'
 import { spellIcon } from '../../shared/spells/spellIcons'
-import { schoolOf, usesPower } from '../../shared/spells/spells'
+import { levelFormulas, levelValue, schoolOf, usesPower } from '../../shared/spells/spells'
 import { SpellText } from '../../shared/spells/SpellText'
 import { Stepper } from '../../shared/ui/Stepper'
 import { CARD_STATE } from '../../shared/wiki/useWikiSelection'
@@ -33,11 +33,15 @@ type Props = {
  * к предыдущему, — и искусная версия с героями, которые ею владеют.
  */
 export function SpellCard({ spell, index, total, power, onPowerChange, onStep, onClose }: Props) {
-  // уровни 2–4 без изменений в данных — null, их не показываем
+  // уровни 2–4 без изменений в данных — null, их не показываем. formula — формула силы
+  // магии, которую строка меняет, с изменениями прежних уровней: справа — её итог («итого: 520»)
+  const formulas = levelFormulas(spell.levels)
   const upgrades = spell.levels
     .slice(1)
-    .map((text, i) => ({ text, level: i + 2 }))
-    .filter((step): step is { text: string; level: number } => step.text !== null)
+    .map((text, i) => ({ text, level: i + 2, formula: formulas[i + 1] ?? null }))
+    .filter(
+      (step): step is { text: string; level: number; formula: string | null } => step.text !== null,
+    )
 
   // поле остаётся на месте и у заклинаний без СМ — карточки не прыгают
   // при листании, — но притихает и говорит, что считать нечего
@@ -131,6 +135,12 @@ export function SpellCard({ spell, index, total, power, onPowerChange, onStep, o
                 <span className="spell-levels__text">
                   <SpellText text={step.text} power={power} />
                 </span>
+                {step.formula && (
+                  <span className="spell-levels__value">
+                    {t.spells.levelTotal}{' '}
+                    <span className="formula__value">{levelValue(step.formula, power)}</span>
+                  </span>
+                )}
               </li>
             ))}
           </ol>

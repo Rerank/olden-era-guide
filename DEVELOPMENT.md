@@ -424,9 +424,14 @@ is compared whole (the apostrophes ’ and ' are equal), and punctuation before 
 - [mentions.ts](src/shared/wiki/mentions.ts) + `RichText`: skills, spells, numbers;
 - [spells.ts](src/shared/spells/spells.ts) + `SpellText`: also spell power formulas — “50 + 10 × SP”
   and durations “Duration: 1 + 1 per every 4 SP rounds” (in Russian «50 + 10 × СМ», «Кол-во раундов:
-  1 + 1 за каждые 4 СМ», decimal comma) are shown computed for the hero's spell power. Level bonuses
-  (“Damage per Spell Power: 5 > 10”) change a rule, so they stay text. Outside the spells section there
-  is no spell power field, so the formulas stay text there;
+  1 + 1 за каждые 4 СМ», decimal comma) are shown computed for the hero's spell power. A game upgrade
+  line is a change to the previous level (“Damage per Spell Power: 30 > 40”): `levelFormulas` applies
+  them in turn to the level 1 formulas, and to the right of the line goes the level total for the hero's
+  spell power, without the formula: “total: 520”, “total: 3 rounds”. What a line changes is decided by its label:
+  “Base Damage” — the formula base, “…per Spell Power” and “Spell Power multiplier” — the multiplier,
+  “Base effect duration” — the start of the duration; the others (“Speed bonus”, cost) leave the spell
+  power formula alone. Outside the spells section there is no spell power field, so the formulas stay
+  text there;
 - [creatureMarkup.ts](src/shared/creatures/creatureMarkup.ts) + `CreatureText`: creature text markup
   (paragraphs, `**emphasis**`, `[ damage formula ]`) and property mentions. A property leads not
   to a page but to the "who else has it" filter, which the creatures screen provides through context
@@ -1095,8 +1100,10 @@ look at the time until the screen appears and the amount of JS, a few visits per
   more and kept our own addition. Numbers in texts come from the game database: if the game computes
   differently in battle than what is stored, the reference doesn't know it. Creature numbers for the
   calculations are checked against the game.
-- **Spell level bonuses** are as in the game: “Damage per Spell Power: 5 > 10”, not recomputed for the
-  hero's spell power (the reference used to write out the whole level formula).
+- **Spell level bonuses** are as in the game: “Damage per Spell Power: 30 > 40”. The level total for
+  the hero's spell power (“total: 520”) is shown to the right of the line when the line changes a spell power formula.
+  Wean and Inner Light have an odd formula (“–2 + –1 per every 5 SP”, not checked in the game) — they
+  get no values on the right.
 - **In the spell list** many rows start the same way (“Target friendly creature…”): the first sentence
   of the game description tells spells apart worse than the old retelling.
 - **The upgrade cost of mythic artifacts (200 dust) has not been checked in the game.** It is converted

@@ -57,6 +57,23 @@ describe('английские тексты: заклинания', () => {
     }
   })
 
+  test('формулы уровней — по английским подписям: «Base Damage», «per Spell Power»', () => {
+    const judgement = data.SPELLS.find((spell) => spell.id === 'judgement')!
+    expect(spells.levelFormulas(judgement.levels)).toEqual([
+      null,
+      '400 + 30 × SP',
+      '400 + 40 × SP',
+      '400 + 60 × SP',
+    ])
+    const vengeance = data.SPELLS.find((spell) => spell.id === 'vengeance')!
+    const duration = spells.levelFormulas(vengeance.levels)[1]!
+    expect(
+      spells.parseSpellText(duration, 7).find((part) => part.kind === 'computed'),
+    ).toMatchObject({
+      value: '4 rounds',
+    })
+  })
+
   test('упоминание заклинания в “кавычках” — по английскому названию', () => {
     expect(spells.spellByName('Web')?.id).toBe('web')
   })
