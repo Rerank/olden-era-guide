@@ -1,5 +1,5 @@
 import { Fragment, type ReactNode } from 'react'
-import type { MapObject, ResourceId, Troop } from '../../data/types'
+import type { ArenaId, MapObject, ResourceId, Troop } from '../../data/types'
 import { fill, lang, t } from '../../i18n'
 import { creatureIcon } from '../../shared/creatures/creatureIcons'
 import { CreatureMention } from '../../shared/creatures/CreatureMention'
@@ -14,6 +14,7 @@ import { skillById } from '../../shared/skills/skills'
 import { RichText } from '../../shared/wiki/RichText'
 import { WikiCard } from '../../shared/wiki/WikiCard'
 import { GuardRow } from './GuardRow'
+import { Placement } from './Placement'
 import { Artifacts, CreatureCounts, Rewards } from './Rewards'
 import { VariantTable } from './VariantTable'
 
@@ -71,7 +72,8 @@ export function ObjectCard({ object, index, total, onStep, onClose }: Props) {
       ))}
 
       <Dwelling object={object} />
-      <Variants object={object} />
+      {/* key — чтобы раскрытое поле боя не осталось раскрытым у соседнего объекта */}
+      <Variants key={object.id} object={object} />
       <Trade object={object} />
       <Learning object={object} />
       {object.note && (
@@ -100,11 +102,12 @@ function Section({ title, note, children }: { title: string; note?: string; chil
 /** Разные ли в охране отряды: если одинаковые, об их порядке говорить незачем. */
 const isMixed = (guard: Troop[]) => new Set(guard.map(String)).size > 1
 
-/** Одна охрана на весь объект: жилище или одинаковая у всех вариантов. */
-function Guard({ guard, fixed }: { guard: Troop[]; fixed?: boolean }) {
+/** Одна охрана на весь объект: жилище или одинаковая у всех вариантов. Поле боя тоже одно. */
+function Guard({ guard, fixed, arena }: { guard: Troop[]; fixed?: boolean; arena?: ArenaId }) {
   return (
     <Section title={t.objects.guard} note={isMixed(guard) ? t.objects.guardOrder : undefined}>
       <GuardRow guard={guard} />
+      {arena && <Placement arena={arena} guard={guard} />}
       {!fixed && <p className="object-note">{t.objects.guardScale}</p>}
     </Section>
   )
@@ -173,7 +176,7 @@ function Cells({
 }
 
 /** Охрана и награды с шансами. */
-function Variants({ object: { variants, fixedGuard } }: { object: MapObject }) {
+function Variants({ object: { variants, fixedGuard, arena } }: { object: MapObject }) {
   if (!variants) return null
   const guards = variants.flatMap(({ guard }) => (guard ? [guard] : []))
   const sameGuard = new Set(guards.map(String)).size === 1
@@ -184,7 +187,7 @@ function Variants({ object: { variants, fixedGuard } }: { object: MapObject }) {
         title={t.objects.guardAndReward}
         note={guards.some(isMixed) ? t.objects.guardOrder : undefined}
       >
-        <VariantTable variants={variants} showGuard />
+        <VariantTable variants={variants} showGuard arena={arena} />
         {!fixedGuard && <p className="object-note">{t.objects.guardScale}</p>}
       </Section>
     )
@@ -192,7 +195,7 @@ function Variants({ object: { variants, fixedGuard } }: { object: MapObject }) {
 
   return (
     <>
-      {sameGuard && <Guard guard={guards[0]} fixed={fixedGuard} />}
+      {sameGuard && <Guard guard={guards[0]} fixed={fixedGuard} arena={arena} />}
       {variants.length === 1 ? (
         <Section title={t.objects.reward}>
           <Rewards rewards={variants[0].rewards} />

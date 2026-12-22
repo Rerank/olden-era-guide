@@ -118,7 +118,14 @@
   color: var(--color-text-muted);
 }
 
-/* Таблица у́же 560px — охрана над наградой, шанс слева от обеих */
+/* поле боя — во всю ширину строки, под охраной и наградой */
+.object-variants__placement {
+  grid-column: 1 / -1;
+  padding-top: 12px;
+}
+
+/* Таблица у́же 560px — награда рядом с шансом, охрана под ней: поле боя
+   раскрывается сразу под своей кнопкой */
 @container (max-width: 560px) {
   .object-variants {
     grid-template-columns: max-content minmax(0, 1fr);
@@ -133,19 +140,23 @@
     row-gap: 8px;
   }
 
-  .object-variants__cell {
-    grid-column: 2;
+  .object-variants__chance {
+    grid-area: 1 / 1;
+  }
+
+  .object-variants__reward {
+    grid-area: 1 / 2;
+  }
+
+  .object-variants__guard {
+    grid-area: 2 / 2;
   }
 }
 
-/* Телефон: рядом с шансом семь портретов не помещаются — шанс строкой выше */
+/* Телефон: рядом с шансом семь портретов не помещаются — охрана во всю ширину строки */
 @container (max-width: 390px) {
-  .object-variants:not(.object-variants--no-guard) .object-variants__row {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .object-variants:not(.object-variants--no-guard) .object-variants__cell {
-    grid-column: 1;
+  .object-variants__guard {
+    grid-column: 1 / -1;
   }
 }
 

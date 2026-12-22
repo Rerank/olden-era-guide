@@ -1,4 +1,35 @@
-import type { MapObject } from './types'
+import type { Arena, ArenaId, Cell, MapObject } from './types'
+
+/** Семь клеток в середине поля, вокруг которых стоит охрана */
+const CENTER: Cell[] = [[4, 2], [7, 2], [3, 5], [6, 5], [9, 5], [4, 8], [7, 8]]
+/** Два левых столбца — место игрока в обычном бою */
+const LEFT: Cell[] = Array.from({ length: 22 }, (_, i) => [i % 2, Math.floor(i / 2)])
+
+/**
+ * Где на поле 13 × 11 стоят отряды в бою за объект (DB/arenas игры). Клетки охраны —
+ * только для того числа отрядов, какое у объектов бывает.
+ */
+export const ARENAS: Record<ArenaId, Arena> = {
+  around: {
+    hero: CENTER,
+    guard: {
+      3: [[11, 2], [11, 8], [0, 5]],
+      4: [[11, 2], [11, 8], [0, 2], [0, 8]],
+      5: [[10, 0], [12, 5], [10, 10], [0, 2], [0, 8]],
+      6: [[10, 0], [12, 5], [10, 10], [1, 0], [0, 5], [1, 10]],
+      7: [[10, 0], [11, 2], [11, 8], [10, 10], [1, 0], [0, 5], [1, 10]],
+    },
+  },
+  corners: {
+    hero: CENTER,
+    guard: { 2: [[0, 0], [11, 10]] },
+  },
+  line: {
+    hero: LEFT,
+    tactics: true,
+    guard: { 1: [[12, 5]], 3: [[11, 2], [12, 5], [11, 8]] },
+  },
+}
 
 /**
  * Объекты карты приключений: шахты, жилища, хранилища с охраной, рынки… Описания — тексты
@@ -16,6 +47,7 @@ export const OBJECTS: MapObject[] = [
     "text": "После победы над охраной даёт обычные и редкие ресурсы.",
     "visit": "once",
     "icon": "Trophy_Hunters_Den.webp",
+    "arena": "corners",
     "variants": [
       {
         "weight": 25,
@@ -48,6 +80,7 @@ export const OBJECTS: MapObject[] = [
     "text": "После победы над охраной даёт ценный артефакт, немного золота или ресурсы.",
     "visit": "once",
     "icon": "Black_Tower.webp",
+    "arena": "line",
     "variants": [
       {"weight": 25, "guard": [["reddragon", 1]], "rewards": [{"resources": {"gold": 5000}}]},
       {
@@ -76,6 +109,7 @@ export const OBJECTS: MapObject[] = [
     "text": "После победы над охраной даёт золото.",
     "visit": "once",
     "icon": "Meareas_Altar.webp",
+    "arena": "line",
     "variants": [
       {
         "weight": 30,
@@ -107,6 +141,7 @@ export const OBJECTS: MapObject[] = [
     "text": "После победы над охраной даёт золото и, возможно, ценные артефакты.",
     "visit": "once",
     "icon": "Abandoned_Mansion.webp",
+    "arena": "around",
     "variants": [
       {
         "weight": 30,
@@ -159,6 +194,7 @@ export const OBJECTS: MapObject[] = [
     "text": "После победы над охраной даёт золото и драгоценные камни.",
     "visit": "once",
     "icon": "Iridescent_Abbey.webp",
+    "arena": "around",
     "variants": [
       {
         "weight": 30,
@@ -190,6 +226,7 @@ export const OBJECTS: MapObject[] = [
     "text": "После победы над охраной даёт золото и ртуть.",
     "visit": "once",
     "icon": "Uncanny_Rite.webp",
+    "arena": "around",
     "variants": [
       {
         "weight": 30,
@@ -221,6 +258,7 @@ export const OBJECTS: MapObject[] = [
     "text": "После победы над охраной даёт золото и кристаллы.",
     "visit": "once",
     "icon": "Circle_of_Life.webp",
+    "arena": "around",
     "variants": [
       {
         "weight": 30,
@@ -264,6 +302,7 @@ export const OBJECTS: MapObject[] = [
     "text": "После победы над охраной даёт золото и, возможно, ценные артефакты.",
     "visit": "once",
     "icon": "Raiders_Camp.webp",
+    "arena": "around",
     "variants": [
       {
         "weight": 30,
@@ -302,6 +341,7 @@ export const OBJECTS: MapObject[] = [
     "text": "После победы над охраной даёт золото, дерево и руду.",
     "visit": "once",
     "icon": "Legions_Memorial.webp",
+    "arena": "around",
     "variants": [
       {
         "weight": 30,
@@ -361,6 +401,7 @@ export const OBJECTS: MapObject[] = [
     "text": "После победы над охраной даёт обычные и редкие ресурсы.",
     "visit": "once",
     "icon": "Alvar_Outpost.webp",
+    "arena": "around",
     "variants": [
       {
         "weight": 30,
@@ -420,6 +461,7 @@ export const OBJECTS: MapObject[] = [
     "text": "После победы над охраной даёт драгоценные камни, кристаллы и ртуть.",
     "visit": "once",
     "icon": "Prismatic_Nest.webp",
+    "arena": "around",
     "variants": [
       {
         "weight": 30,
@@ -479,6 +521,7 @@ export const OBJECTS: MapObject[] = [
     "text": "После победы над охраной даёт ценные артефакты.",
     "visit": "once",
     "icon": "Cursed_Old_House.webp",
+    "arena": "around",
     "variants": [
       {
         "weight": 40,
@@ -529,6 +572,7 @@ export const OBJECTS: MapObject[] = [
     "text": "После победы над охраной даёт ценные артефакты.",
     "visit": "once",
     "icon": "Abnormal_Structure.webp",
+    "arena": "around",
     "variants": [
       {
         "weight": 40,
@@ -573,6 +617,7 @@ export const OBJECTS: MapObject[] = [
     "text": "После победы над охраной даёт золото и, возможно, ценные артефакты.",
     "visit": "once",
     "icon": "Ancient_Crypt.webp",
+    "arena": "around",
     "variants": [
       {
         "weight": 30,
@@ -628,6 +673,7 @@ export const OBJECTS: MapObject[] = [
     "text": "После победы над охраной даёт золото и ценный артефакт.",
     "visit": "once",
     "icon": "Twilight_Bloom.webp",
+    "arena": "around",
     "variants": [
       {
         "weight": 30,
@@ -659,6 +705,7 @@ export const OBJECTS: MapObject[] = [
     "text": "После победы над охраной даёт большое количество золота.",
     "visit": "once",
     "icon": "Troglodyte_Throne.webp",
+    "arena": "around",
     "variants": [
       {
         "weight": 30,
@@ -714,6 +761,7 @@ export const OBJECTS: MapObject[] = [
     "text": "После победы над охраной даёт большое количество золота и ресурсов.",
     "visit": "once",
     "icon": "Overgrown_Vori_Ruins.webp",
+    "arena": "around",
     "variants": [
       {
         "weight": 30,
@@ -793,6 +841,7 @@ export const OBJECTS: MapObject[] = [
     "text": "После победы над охраной даёт большое количество золота и ценные артефакты.",
     "visit": "once",
     "icon": "Research_Laboratory.webp",
+    "arena": "line",
     "variants": [
       {
         "weight": 30,
@@ -824,6 +873,7 @@ export const OBJECTS: MapObject[] = [
     "text": "После победы над охраной даёт большое количество золота и ценные артефакты.",
     "visit": "once",
     "icon": "Dragon_Utopia.webp",
+    "arena": "around",
     "variants": [
       {
         "weight": 30,
@@ -883,6 +933,7 @@ export const OBJECTS: MapObject[] = [
     "text": "После победы над охраной даёт отряд медуз.",
     "visit": "once",
     "icon": "Petrified_Memorial.webp",
+    "arena": "around",
     "variants": [
       {
         "weight": 25,
@@ -919,6 +970,7 @@ export const OBJECTS: MapObject[] = [
     "text": "После победы над охраной даёт отряд кавалерии.",
     "visit": "once",
     "icon": "Colosseum.webp",
+    "arena": "around",
     "variants": [
       {
         "weight": 25,
@@ -962,6 +1014,7 @@ export const OBJECTS: MapObject[] = [
     "text": "После победы над охраной даёт отряд зловещих рыцарей.",
     "visit": "once",
     "icon": "Tomb_of_Vigilance.webp",
+    "arena": "around",
     "variants": [
       {
         "weight": 25,
@@ -1021,6 +1074,7 @@ export const OBJECTS: MapObject[] = [
     "text": "После победы над охраной даёт отряд посланников Бездны.",
     "visit": "once",
     "icon": "Boreal_Call.webp",
+    "arena": "around",
     "variants": [
       {
         "weight": 25,
@@ -1076,6 +1130,7 @@ export const OBJECTS: MapObject[] = [
     "text": "После победы над охраной даёт отряд чревней.",
     "visit": "once",
     "icon": "Carrion_Pile.webp",
+    "arena": "around",
     "variants": [
       {
         "weight": 25,
@@ -1119,6 +1174,7 @@ export const OBJECTS: MapObject[] = [
     "text": "После победы над охраной даёт отряд фениксов.",
     "visit": "once",
     "icon": "Ritual_Pyre.webp",
+    "arena": "around",
     "variants": [
       {
         "weight": 25,
@@ -1150,6 +1206,7 @@ export const OBJECTS: MapObject[] = [
     "text": "После победы над охраной даёт отряд стражей баланса.",
     "visit": "once",
     "icon": "Point_of_Balance.webp",
+    "arena": "around",
     "variants": [
       {
         "weight": 25,

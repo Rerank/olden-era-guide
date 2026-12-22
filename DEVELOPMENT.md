@@ -175,7 +175,8 @@ src/
 │   ├── spells/                spells: hero spell power, formulas
 │   ├── laws/                  laws: faction tree, planner (lawPlan.ts, pure functions)
 │   ├── artifacts/             artifacts: "effect → upgrade" tree, sets, scrolls
-│   ├── objects/               map objects: guard and reward table, dwellings, prices and exchange
+│   ├── objects/               map objects: guard and reward table, battle placement, dwellings,
+│   │                          prices and exchange
 │   ├── calculator/            calculator: useCalculator, transitions, format, sides, results
 │   ├── army/                  army comparison: useArmies, armyTransitions, armyFormat
 │   ├── rating/                rating: useRating, ratingTransitions, ratingRows, ratingFormat
@@ -205,7 +206,8 @@ src/
 │   ├── creatureDetails.ts     creature details for the reference
 │   ├── spells.ts, skills.ts, laws.ts, artifacts.ts, heroes.ts
 │   ├── eliteClasses.ts        talents, elite classes and the rules for getting talents
-│   ├── objects.ts             map objects: guard and reward variants, dwellings, exchange
+│   ├── objects.ts             map objects: guard and reward variants, battle placement, dwellings,
+│   │                          exchange
 │   ├── buildings.ts           town buildings for the planner
 │   ├── types.ts               reference data types
 │   ├── en/                    English reference texts: <module>.ts — “key → text”,
@@ -227,7 +229,8 @@ scripts/
 ├── check-clean.js             git check before publishing
 ├── deploy.js                  publishes dist to the gh-pages branch
 ├── game-texts.mjs             checks against the game files: show — object texts, english — English
-├── game-objects.mjs           checks map objects against the game database: chances, guards, rewards
+├── game-objects.mjs           checks map objects against the game database: chances, guards,
+│                              battle placement, rewards
 └── icons.mjs                  new reference icons: PNG → WebP, unused ones removed
 public/favicon.ico             copied into the build as is
 vite.config.ts                 site subfolder and a copy of index.html for every screen
@@ -372,6 +375,10 @@ at build time, and Prettier leaves it alone.
   is a row of stacks in the database order, which is the order in the game's guard window; equal stacks
   are not merged. Variants that differ only in the amount of resources are merged into one with a range.
   A creature's card collects where to get the creature on the map from here too (`placesOf`).
+- **Battle placement** is in `ARENAS` next to the objects; an object names its arena in `arena`. There are
+  three: `around` — the player is in the center, `corners`, `line` — as in an ordinary battle. A cell is a column
+  and a row of the 13 × 11 field; the guard's cells depend on how many stacks it has, and their order is the
+  order of stacks in the guard. Dwellings and dragon banks have no arena of their own in the game.
 - [reference.test.ts](src/data/reference.test.ts) checks what the types cannot: unique ids, that
   references point to existing entries and that icons on disk match the data both ways.
 - **Texts are as in the game.** Descriptions come from the game localization, numbers from its
@@ -469,7 +476,7 @@ by search. What only its own screen needs lives in `screens/<section>/`.
 | Spells | `?id=fireball` | hero spell power, one value for all cards |
 | Laws | `?faction=temple`, a law `&law=…` | no card; the planner is [lawPlan.ts](src/screens/laws/lawPlan.ts): tier thresholds 0/5/15/30/50, Laws of the Hive lower them by 2 per level |
 | Artifacts | `?id=…`, straight to the set `&set=1` | "effect → upgrade" tree, price table, set, scroll spells |
-| Objects | `?id=dragonutopia` | the "For victory" group comes first, it is looked up most often; a guard is a row of portraits as in the game window: it tells the reward before the battle; dwellings are split by faction; the "Group" and "Guard" filters; the table layout depends on its own width (`@container`) |
+| Objects | `?id=dragonutopia` | the "For victory" group comes first, it is looked up most often; a guard is a row of portraits as in the game window: it tells the reward before the battle; the "Placement" button opens the battlefield of its variant ([Placement.tsx](src/screens/objects/Placement.tsx): an SVG grid with portrait links on top), and with a single guard for all variants the field is always shown; dwellings are split by faction; the "Group" and "Guard" filters; the table layout depends on its own width (`@container`) |
 
 ### Search
 
@@ -822,8 +829,8 @@ installed; it does not get into the site build.
 node scripts/game-objects.mjs
 ```
 
-Compares `src/data/objects.ts` with the game database (`DB/objects_logic/`): chances, guards and their
-order, rewards, dwelling growth, prices and rates. It prints the differences — "in the game" and "ours" —
+Compares `src/data/objects.ts` with the game database (`DB/objects_logic/`, `DB/arenas/`): chances, guards
+and their order, battle placement, rewards, dwelling growth, prices and rates. It prints the differences — "in the game" and "ours" —
 and the objects the game has and the data does not; the fixes are made by hand. What is left out on purpose
 (portals, map vision, resources lying on the ground) is listed in `SKIPPED`. The curses of the Tomb
 of a Nameless Hero, experience and our summary of Pandora's Box rewards are not checked — for the box only
@@ -1154,6 +1161,9 @@ look at the time until the screen appears and the amount of JS, a few visits per
 - **Guard numbers of map objects are for 100% Enemy Strength.** The match settings range from 50 to 200%,
   and nearly all guarded objects are marked in the database as affected by it. How exactly the numbers
   change has not been checked in the game; the card warns about it.
+- **The order of guard stacks on the battlefield is checked against one battle.** The database numbers the cells;
+  that number N is the N-th stack of the guard is our reading. A screenshot of the Abandoned Mansion matches, but its
+  guard reads the same from both ends, so a reversed order (the field turned by 180°) is not ruled out.
 - **Some map object descriptions disagree with the game database.** The Underground Labyrinth promises
   Basilisks (Waurms in the database), the Infernal Cirque “up to 1” skill (four in the database): these two
   have a note. Two more are shown as described: the Stables restore 20% of movement points (30% in the

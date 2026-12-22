@@ -418,6 +418,24 @@ export interface ObjectDwelling {
   guard: Troop[]
 }
 
+/** Клетка поля боя: столбец и строка, считая с нуля от левого верхнего угла. */
+export type Cell = [column: number, row: number]
+
+/**
+ * Расстановка в бою за объект: around — игрок в центре, охрана вокруг; corners —
+ * в противоположных углах; line — игрок слева, охрана справа, как в обычном бою.
+ */
+export type ArenaId = 'around' | 'corners' | 'line'
+
+export interface Arena {
+  /** куда игрок ставит свои отряды, если у героя нет «Тактики» */
+  hero: Cell[]
+  /** «Тактика» расширяет эту область; нет — клетки одни и те же */
+  tactics?: true
+  /** клетки охраны по числу отрядов; порядок клеток — как у отрядов в guard */
+  guard: Record<number, Cell[]>
+}
+
 /** Объект на карте приключений: шахта, жилище, хранилище с охраной, рынок… */
 export interface MapObject {
   id: string
@@ -432,6 +450,8 @@ export interface MapObject {
   /** что даёт, если это сказано в самом описании: шахты, хранилища, «Мираж» */
   gives?: Partial<Record<ResourceId, Amount>>
   cost?: Partial<Record<ResourceId, number>>
+  /** расстановка в бою; нет — отдельной у объекта нет: жилища, банки драконов */
+  arena?: ArenaId
   /** за что цена: за каждый навык или превращение; нет — за посещение */
   costPer?: 'skill' | 'conversion'
   variants?: ObjectVariant[]

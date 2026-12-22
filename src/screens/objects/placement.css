@@ -1,0 +1,165 @@
+/* ============================================================
+   placement — расстановка в бою за объект: поле 13 × 11 из
+   шестиугольников, портреты охраны на её клетках и клетки,
+   куда игрок ставит свои отряды. placement-toggle — кнопка,
+   которая раскрывает поле в строке варианта.
+   ============================================================ */
+
+/* Размер портретов считается от ширины поля, поэтому поле — контейнер */
+.placement {
+  /* синий — сторона игрока, как «защищающийся» в инструментах; охрана — красная */
+  --placement-hero: color-mix(in srgb, var(--color-defender) 34%, var(--color-panel));
+  --placement-hexagon: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+
+  container-type: inline-size;
+  max-width: 540px;
+}
+
+/* охрана одна на весь объект — поле прямо под её рядом */
+.object-guard + .placement {
+  margin-top: 16px;
+}
+
+/* Портреты крупнее клеток и у края выступают за сетку — для этого поля по бокам.
+   На телефоне клетка меньше 24px, поэтому у портрета есть нижняя граница */
+.placement__field {
+  --placement-unit: max(33px, (100cqw - 20px) / 13 * 1.16);
+
+  position: relative;
+  margin: 6px 10px 18px;
+}
+
+.placement__grid {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.placement__cells {
+  fill: var(--color-control);
+}
+
+.placement__cells--hero {
+  fill: var(--placement-hero);
+}
+
+.placement__units {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Центр портрета — в центре клетки. Высота шестиугольника — 1,155 его ширины,
+   сдвигаем на её половину; в процентах нельзя: в высоту вошла бы и численность */
+.placement__unit {
+  position: absolute;
+  width: var(--placement-unit);
+  transform: translate(-50%, calc(var(--placement-unit) * -0.577));
+}
+
+.placement__link {
+  display: block;
+  color: var(--color-text);
+}
+
+/* Рамка — фон под картинкой: обычную рамку обрезало бы вместе с углами */
+.placement__portrait {
+  display: block;
+  padding: 2px;
+  aspect-ratio: 0.866;
+  background-color: var(--color-attacker);
+  clip-path: var(--placement-hexagon);
+}
+
+.placement__portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background-color: var(--color-panel); /* у портретов прозрачный фон */
+  clip-path: var(--placement-hexagon);
+}
+
+.placement__link:hover .placement__portrait {
+  background-color: var(--color-link-hover);
+}
+
+/* численность — плашкой на нижнем углу, как в бою */
+.placement__count {
+  position: absolute;
+  bottom: -9px;
+  left: 50%;
+  padding: 0 4px;
+  transform: translateX(-50%);
+  border-radius: 3px;
+  background-color: var(--color-panel);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 16px;
+}
+
+/* телефон: число не задевает портрет соседнего отряда */
+@container (max-width: 400px) {
+  .placement__count {
+    bottom: -7px;
+    padding: 0 3px;
+    font-size: 12px;
+    line-height: 14px;
+  }
+}
+
+.placement__legend {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--color-text-muted);
+}
+
+.placement__key {
+  flex: none;
+  width: 11px;
+  aspect-ratio: 0.866;
+  transform: translateY(2px);
+  background-color: var(--placement-hero);
+  clip-path: var(--placement-hexagon);
+}
+
+/* ─────────────  Кнопка под охраной варианта  ─────────────
+   Обычная тихая кнопка, но ниже: их в карточке до четырёх,
+   и с портретами охраны они спорить не должны */
+
+.button--small.placement-toggle {
+  gap: 7px;
+  height: 28px;
+  margin-top: 8px;
+  padding: 0 10px 0 8px;
+  color: var(--color-text-label);
+}
+
+/* раскрытая — темнее: видно, чьё поле показано ниже */
+.button--small.placement-toggle[aria-expanded='true'] {
+  border-color: var(--color-border-strong);
+  background-color: var(--color-row-selected);
+}
+
+.placement-toggle__icon {
+  width: 17px;
+  height: 17px;
+  fill: var(--color-border-strong);
+}
+
+.placement-toggle__guard {
+  fill: var(--color-attacker);
+}
+
+.placement-toggle__chevron {
+  font-size: 9px;
+  line-height: 1;
+  transition: transform 0.15s ease;
+}
+
+.placement-toggle[aria-expanded='true'] .placement-toggle__chevron {
+  transform: rotate(180deg);
+}

@@ -435,8 +435,8 @@ export function toMarks(text) {
 /** Текст без наших пометок. */
 export const stripMarks = (text) => text.replace(OUR_MARK, '$2')
 
-/** Папки базы без объектов справочника: диалоги, отряды карт, арены, ИИ, обучение. */
-const SKIPPED_DB = ['ai_battle', 'ai_pick', 'ai_world', 'arenas', 'dialogs', 'guides', 'squads']
+/** Папки базы без объектов справочника: диалоги, отряды карт, ИИ, обучение. */
+const SKIPPED_DB = ['ai_battle', 'ai_pick', 'ai_world', 'dialogs', 'guides', 'squads']
 
 /**
  * Текст игры без разметки: стили и курсив, значки [icon:…], неразрывные дефисы и пробелы.

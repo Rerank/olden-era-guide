@@ -23,6 +23,7 @@ or Sharpshooter opens a list of every creature that has it.
 
 Map objects show what the game keeps to itself: every guard variant with its chance and reward, in the
 same order as in the game window before the battle — so you can tell the reward before you attack.
+The “Placement” button shows the battlefield: where the guard stands and where your troops can go.
 
 ## [Damage calculator](https://rerank.github.io/olden-era-guide/calculator/)
 
@@ -88,7 +89,8 @@ How the project is built and how to run it locally: [DEVELOPMENT.md](DEVELOPMENT
 а свойство вроде «дуэлянт» или «полёт» откроет список всех существ, у кого оно есть.
 
 У объектов карты видно то, о чём игра молчит: все варианты охраны с шансами и наградами — в том же
-порядке, что в окне игры перед боем. Сравнил — и знаешь награду ещё до нападения.
+порядке, что в окне игры перед боем. Сравнил — и знаешь награду ещё до нападения. Кнопка «Расстановка»
+покажет поле боя: где встанет охрана и куда можно поставить свои отряды.
 
 ## [Калькулятор урона](https://rerank.github.io/olden-era-guide/calculator/)
 

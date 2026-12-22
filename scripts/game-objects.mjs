@@ -1,6 +1,6 @@
 /**
  * Сверка объектов карты (src/data/objects.ts) с базой установленной игры: шансы, охрана
- * и её порядок, награды, прирост жилищ, цены и курсы.
+ * и её порядок, расстановка в бою, награды, прирост жилищ, цены и курсы.
  *
  *   node scripts/game-objects.mjs
  *
@@ -10,7 +10,7 @@
  */
 import { loadGameTexts } from './game-texts.mjs'
 import { CREATURE_TEMPLATES } from '../src/data/creatures.ts'
-import { OBJECTS } from '../src/data/objects.ts'
+import { ARENAS, OBJECTS } from '../src/data/objects.ts'
 import { SKILLS } from '../src/data/skills.ts'
 
 const game = loadGameTexts()
@@ -127,6 +127,42 @@ function variantsOf(record) {
   return [...rows.values()]
 }
 
+/** Занятые клетки сетки игры: [столбец, строка], по порядку номеров в них. */
+const cellsOf = (map, columns) =>
+  map
+    .flatMap((n, i) => (n ? [{ n, cell: [i % columns, Math.floor(i / columns)] }] : []))
+    .sort((a, b) => a.n - b.n)
+    .map(({ cell }) => cell)
+
+/**
+ * Расстановка в бою: клетки охраны для каждого числа отрядов, какое у объекта бывает,
+ * и область игрока. Вариантов области девять — по числу tacticsPlacementSize: у героя
+ * без «Тактики» оно 3, навык прибавляет до трёх. Нет арены — отдельной у объекта нет.
+ */
+function placementOf(record) {
+  const arena = game.db.get(`battleArena_interactObject_${record.id}`)
+  if (!arena) return undefined
+  const { sizeX, variants } = game.db.get(arena.spawnRight[0])
+  const areas = game.db
+    .get(arena.tacticsPlacementSid)
+    .variants.slice(3, 7)
+    .map(({ left }) => cellsOf(left, arena.sizeX))
+  const counts = new Set(record.variants.map(({ guardUnits }) => guardUnits.length))
+  return {
+    hero: areas[0],
+    ...(text(areas[0]) !== text(areas[3]) && { tactics: true }),
+    guard: Object.fromEntries(
+      variants
+        .filter(({ units }) => counts.has(units))
+        // узкая сетка охраны прижата к правому краю поля
+        .map(({ units, map }) => [
+          units,
+          cellsOf(map, sizeX).map(([column, row]) => [column + arena.sizeX - sizeX, row]),
+        ]),
+    ),
+  }
+}
+
 /** Поля объекта по базе — только те, что у нас в данных и есть чем проверить. */
 function fromGame(object, record) {
   const out = {}
@@ -155,8 +191,9 @@ function fromGame(object, record) {
   } else if (object.variants) out.variants = variantsOf(record)
   else if (object.gives && record.variants) out.gives = variantsOf(record)[0].rewards[0].resources
 
-  if (object.variants?.some(({ guard }) => guard) && !record.applyDifficultyModifier) {
-    out.fixedGuard = true
+  if (object.variants?.some(({ guard }) => guard)) {
+    if (!record.applyDifficultyModifier) out.fixedGuard = true
+    out.arena = placementOf(record)
   }
   if (object.skills) {
     out.skills = record.variants.map((v) => idBy(SKILL_IDS, v.rewardSet.rewards[0].parameters[0]))
@@ -203,6 +240,12 @@ function tierChances({ units }) {
 function ours(object, field) {
   if (field === 'weights') return object.variants.map(({ weight }) => weight).sort((a, b) => b - a)
   if (field === 'exchange') return { to: object.exchange.to }
+  if (field === 'arena') {
+    if (!object.arena) return undefined
+    const { guard, ...arena } = ARENAS[object.arena]
+    const counts = object.variants.map((variant) => variant.guard.length)
+    return { ...arena, guard: Object.fromEntries(counts.map((n) => [n, guard[n]])) }
+  }
   if (field !== 'variants') return object[field]
   return object.variants.map(({ rewards, ...variant }) => ({
     ...variant,

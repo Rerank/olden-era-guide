@@ -5,10 +5,11 @@
  * тоже прокручивается.
  *
  * center — часть посередине карточки (подсвеченный поднавык), start — у её
- * верха, под полосой с «К списку» и стрелками (набор артефакта).
+ * верха, под полосой с «К списку» и стрелками (набор артефакта), nearest — сдвинуть,
+ * только если низ части не виден, и не дальше её начала (раскрытое поле боя).
  * Карточка без своей прокрутки не сдвинется: scrollTop упрётся в ноль.
  */
-export function revealInCard(target: HTMLElement, align: 'center' | 'start') {
+export function revealInCard(target: HTMLElement, align: 'center' | 'start' | 'nearest') {
   const card = target.closest<HTMLElement>('.wiki-card')
   if (!card) return
 
@@ -20,6 +21,8 @@ export function revealInCard(target: HTMLElement, align: 'center' | 'start') {
   } else {
     // на узком экране полоса прилипает к верху карточки и закрыла бы начало
     const bar = card.querySelector<HTMLElement>('.wiki-card__bar')?.offsetHeight ?? 0
-    card.scrollTop += box.top - cardBox.top - bar
+    const toStart = box.top - cardBox.top - bar
+    const toEnd = Math.max(0, box.bottom - cardBox.bottom)
+    card.scrollTop += align === 'start' ? toStart : Math.min(toStart, toEnd)
   }
 }

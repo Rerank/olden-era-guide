@@ -62,6 +62,11 @@ export const objects = {
   curses: 'and one of the curses for 2 days:',
   noCurse: 'no curse',
 
+  // Карточка: поле боя
+  placement: 'Placement',
+  heroCells: 'Cells for your troops. The “Tactics” skill does not add new ones.',
+  heroCellsWider: 'Cells for your troops. The “Tactics” skill adds more.',
+
   // Карточка: жилище
   hire: 'Hire',
   weekly: 'Per week',

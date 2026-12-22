@@ -2,7 +2,7 @@
 import { cleanup, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, test } from 'vitest'
-import { OBJECTS } from '../../data/objects'
+import { ARENAS, OBJECTS } from '../../data/objects'
 import { t } from '../../i18n'
 import { creatureById } from '../../shared/creatures/creatures'
 import { chanceText, isGuarded } from '../../shared/objects/objects'
@@ -55,6 +55,44 @@ describe('раздел «Объекты»', () => {
       expect(rows[i].textContent).toContain(chanceText(variant, object.variants!))
     })
     expect(screen.getByText(t.objects.guardOrder)).toBeTruthy()
+  })
+
+  test('«Расстановка» раскрывает поле боя своего варианта, у соседнего объекта поля закрыты', async () => {
+    const user = userEvent.setup()
+    // охрана у вариантов разная и у соседа тоже — кнопки есть у обоих
+    const hasButtons = ({ arena, variants = [] }: (typeof OBJECTS)[number]) =>
+      Boolean(arena) && new Set(variants.map(({ guard }) => String(guard))).size > 1
+    const object = OBJECTS.find((one, i) => hasButtons(one) && hasButtons(OBJECTS[i + 1]))!
+    const { guard } = object.variants![1]
+    open(object.id)
+    const buttons = () => screen.getAllByRole('button', { name: t.objects.placement })
+    const fields = () => screen.queryAllByRole('list', { name: t.objects.placement })
+
+    expect(buttons()).toHaveLength(object.variants!.length)
+    expect(fields()).toHaveLength(0)
+
+    await user.click(buttons()[1])
+    expect(buttons().map((button) => button.getAttribute('aria-expanded'))[1]).toBe('true')
+    expect(fields()).toHaveLength(1)
+    expect(
+      within(fields()[0])
+        .getAllByRole('link')
+        .map((link) => link.getAttribute('aria-label')),
+    ).toEqual(guard!.map(([id, amount]) => `${creatureById(id).name.ru}, ${amount}`))
+    // «Тактика» в подписи — ссылка на навык
+    expect(screen.getByRole('link', { name: /Тактика/ })).toBeTruthy()
+
+    await user.click(screen.getByRole('button', { name: t.objects.next }))
+    expect(cardName()).toBe(OBJECTS[OBJECTS.indexOf(object) + 1].ru)
+    expect(fields()).toHaveLength(0)
+  })
+
+  test('охрана у всех вариантов одна — поле боя показано сразу, без кнопки', () => {
+    const object = OBJECTS.find(({ arena }) => arena && ARENAS[arena].tactics)!
+    open(object.id)
+
+    expect(screen.queryByRole('button', { name: t.objects.placement })).toBeNull()
+    expect(screen.getByRole('list', { name: t.objects.placement })).toBeTruthy()
   })
 
   test('фильтры «Группа» и «Охрана» складываются, сброс возвращает весь список', async () => {

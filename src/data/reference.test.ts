@@ -13,7 +13,7 @@ import { CREATURE_TEMPLATES, FACTIONS } from './creatures'
 import { ELITE_CLASSES, TALENTS } from './eliteClasses'
 import { HEROES, SPEC_CATEGORIES } from './heroes'
 import { LAWS } from './laws'
-import { OBJECTS } from './objects'
+import { ARENAS, OBJECTS } from './objects'
 import { SKILLS } from './skills'
 import { SPELLS } from './spells'
 
@@ -245,6 +245,22 @@ describe('ссылки ведут на существующие записи', (
       ({ variants = [] }) => new Set(variants.map(({ guard }) => Boolean(guard))).size > 1,
     )
     expect(partly.map((object) => object.id)).toEqual([])
+  })
+
+  test('расстановка в бою: у каждого отряда охраны своя клетка на поле, не занятая игроком', () => {
+    for (const { id, arena, variants = [] } of OBJECTS) {
+      if (!arena) continue
+      const { hero, guard: cells } = ARENAS[arena]
+      for (const { guard = [] } of variants) {
+        expect(cells[guard.length], `${id}: ${guard.length}`).toHaveLength(guard.length)
+        expect(duplicates([...hero, ...cells[guard.length]].map(String)), id).toEqual([])
+      }
+    }
+    // поле 13 × 11, чётные строки (с нуля) на клетку короче
+    const outside = Object.values(ARENAS)
+      .flatMap(({ hero, guard }) => [...hero, ...Object.values(guard).flat()])
+      .filter(([column, row]) => row > 10 || column > (row % 2 ? 12 : 11))
+    expect(outside).toEqual([])
   })
 
   test('жилище на карте: прибавка к приросту есть у фракционных и только у них', () => {
