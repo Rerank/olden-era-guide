@@ -1,11 +1,10 @@
-import { useLayoutEffect, useRef, useState } from 'react'
 import type { ArenaId, ObjectVariant } from '../../data/types'
 import { t } from '../../i18n'
 import { chanceText } from '../../shared/objects/objects'
-import { revealInCard } from '../../shared/wiki/revealInCard'
 import { GuardRow } from './GuardRow'
 import { Placement, PlacementToggle } from './Placement'
 import { Rewards } from './Rewards'
+import { usePlacementToggle } from './usePlacementToggle'
 
 /**
  * Варианты объекта: шанс, охрана, награда. Столбца охраны нет, когда её нет или
@@ -54,21 +53,15 @@ function VariantRow({
   showGuard: boolean
   arena?: ArenaId
 }) {
-  const [open, setOpen] = useState(false)
-  const rowRef = useRef<HTMLDivElement>(null)
-
-  // у нижних вариантов поле раскрылось бы за краем карточки
-  useLayoutEffect(() => {
-    if (open) revealInCard(rowRef.current!, 'nearest')
-  }, [open])
+  const { open, toggle, blockRef } = usePlacementToggle()
 
   return (
-    <div ref={rowRef} className="object-variants__row">
+    <div ref={blockRef} className="object-variants__row">
       <span className="object-variants__chance">{chance}</span>
       {showGuard && (
         <div className="object-variants__guard">
           <GuardRow guard={guard} />
-          {arena && <PlacementToggle open={open} onClick={() => setOpen(!open)} />}
+          {arena && <PlacementToggle open={open} onClick={toggle} />}
         </div>
       )}
       <div className="object-variants__reward">

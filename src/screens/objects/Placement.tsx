@@ -92,7 +92,7 @@ export function Placement({ arena, guard }: { arena: ArenaId; guard: Troop[] }) 
   )
 }
 
-/** Кнопка под охраной варианта. На значке три клетки поля, красная — отряд охраны. */
+/** Кнопка под охраной. На значке три клетки поля, красная — отряд охраны. */
 export function PlacementToggle({ open, onClick }: { open: boolean; onClick: () => void }) {
   return (
     <Button

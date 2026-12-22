@@ -2,7 +2,7 @@
 import { cleanup, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, test } from 'vitest'
-import { ARENAS, OBJECTS } from '../../data/objects'
+import { OBJECTS } from '../../data/objects'
 import { t } from '../../i18n'
 import { creatureById } from '../../shared/creatures/creatures'
 import { chanceText, isGuarded } from '../../shared/objects/objects'
@@ -24,6 +24,9 @@ const open = (id: string) => {
 }
 const cardName = () => screen.getByRole('heading', { level: 1 }).textContent
 const listMeta = () => document.querySelector('.wiki-list__meta')!.textContent
+/** Поиск внутри карточки: по ролям он обходит всю страницу, а в списке 163 строки — это секунды. */
+const card = () => document.querySelector<HTMLElement>('.wiki-card')!
+const inCard = () => within(card())
 const filter = (name: string) => screen.getByRole('group', { name })
 
 describe('раздел «Объекты»', () => {
@@ -65,8 +68,8 @@ describe('раздел «Объекты»', () => {
     const object = OBJECTS.find((one, i) => hasButtons(one) && hasButtons(OBJECTS[i + 1]))!
     const { guard } = object.variants![1]
     open(object.id)
-    const buttons = () => screen.getAllByRole('button', { name: t.objects.placement })
-    const fields = () => screen.queryAllByRole('list', { name: t.objects.placement })
+    const buttons = () => inCard().getAllByRole('button', { name: t.objects.placement })
+    const fields = () => inCard().queryAllByRole('list', { name: t.objects.placement })
 
     expect(buttons()).toHaveLength(object.variants!.length)
     expect(fields()).toHaveLength(0)
@@ -80,19 +83,27 @@ describe('раздел «Объекты»', () => {
         .map((link) => link.getAttribute('aria-label')),
     ).toEqual(guard!.map(([id, amount]) => `${creatureById(id).name.ru}, ${amount}`))
     // «Тактика» в подписи — ссылка на навык
-    expect(screen.getByRole('link', { name: /Тактика/ })).toBeTruthy()
+    expect(inCard().getByRole('link', { name: /Тактика/ })).toBeTruthy()
 
-    await user.click(screen.getByRole('button', { name: t.objects.next }))
-    expect(cardName()).toBe(OBJECTS[OBJECTS.indexOf(object) + 1].ru)
+    await user.click(inCard().getByRole('button', { name: t.objects.next }))
+    expect(inCard().getByRole('heading', { level: 1 }).textContent).toBe(
+      OBJECTS[OBJECTS.indexOf(object) + 1].ru,
+    )
     expect(fields()).toHaveLength(0)
   })
 
-  test('охрана у всех вариантов одна — поле боя показано сразу, без кнопки', () => {
-    const object = OBJECTS.find(({ arena }) => arena && ARENAS[arena].tactics)!
+  test('охрана у всех вариантов одна — кнопка «Расстановка» тоже одна, поле закрыто', async () => {
+    const user = userEvent.setup()
+    const object = OBJECTS.find(
+      ({ arena, variants = [] }) =>
+        arena && new Set(variants.map(({ guard }) => String(guard))).size === 1,
+    )!
     open(object.id)
+    const field = () => inCard().queryByRole('list', { name: t.objects.placement })
 
-    expect(screen.queryByRole('button', { name: t.objects.placement })).toBeNull()
-    expect(screen.getByRole('list', { name: t.objects.placement })).toBeTruthy()
+    expect(field()).toBeNull()
+    await user.click(inCard().getByRole('button', { name: t.objects.placement }))
+    expect(within(field()!).getAllByRole('link')).toHaveLength(object.variants![0].guard!.length)
   })
 
   test('фильтры «Группа» и «Охрана» складываются, сброс возвращает весь список', async () => {
@@ -127,19 +138,17 @@ describe('раздел «Объекты»', () => {
     const { creature, weekly, growth } = object.dwelling!
     open(object.id)
 
-    const card = screen.getByRole('article')
     expect(cardName()).toBe(object.ru)
-    expect(within(card).getByRole('link', { name: creatureById(creature).name.ru })).toBeTruthy()
-    expect(within(card).getByText(String(weekly))).toBeTruthy()
-    expect(within(card).getByText(`+${growth}`)).toBeTruthy()
+    expect(inCard().getByRole('link', { name: creatureById(creature).name.ru })).toBeTruthy()
+    expect(inCard().getByText(String(weekly))).toBeTruthy()
+    expect(inCard().getByText(`+${growth}`)).toBeTruthy()
     expect(screen.getByText(t.objects.guardScale)).toBeTruthy()
   })
 
   test('карточка каждого объекта рисуется без пустых значений и пометок подсветки', () => {
     for (const object of OBJECTS) {
       open(object.id)
-      const card = screen.getByRole('article')
-      expect(card.textContent, object.id).not.toMatch(/undefined|NaN|\[object|\{(good|bad):/)
+      expect(card().textContent, object.id).not.toMatch(/undefined|NaN|\[object|\{(good|bad):/)
       cleanup()
     }
   }, 30_000)

@@ -14,8 +14,9 @@ import { skillById } from '../../shared/skills/skills'
 import { RichText } from '../../shared/wiki/RichText'
 import { WikiCard } from '../../shared/wiki/WikiCard'
 import { GuardRow } from './GuardRow'
-import { Placement } from './Placement'
+import { Placement, PlacementToggle } from './Placement'
 import { Artifacts, CreatureCounts, Rewards } from './Rewards'
+import { usePlacementToggle } from './usePlacementToggle'
 import { VariantTable } from './VariantTable'
 
 type Props = {
@@ -102,12 +103,17 @@ function Section({ title, note, children }: { title: string; note?: string; chil
 /** Разные ли в охране отряды: если одинаковые, об их порядке говорить незачем. */
 const isMixed = (guard: Troop[]) => new Set(guard.map(String)).size > 1
 
-/** Одна охрана на весь объект: жилище или одинаковая у всех вариантов. Поле боя тоже одно. */
+/** Одна охрана на весь объект: жилище или одинаковая у всех вариантов. */
 function Guard({ guard, fixed, arena }: { guard: Troop[]; fixed?: boolean; arena?: ArenaId }) {
+  const { open, toggle, blockRef } = usePlacementToggle()
+
   return (
     <Section title={t.objects.guard} note={isMixed(guard) ? t.objects.guardOrder : undefined}>
-      <GuardRow guard={guard} />
-      {arena && <Placement arena={arena} guard={guard} />}
+      <div ref={blockRef}>
+        <GuardRow guard={guard} />
+        {arena && <PlacementToggle open={open} onClick={toggle} />}
+        {arena && open && <Placement arena={arena} guard={guard} />}
+      </div>
       {!fixed && <p className="object-note">{t.objects.guardScale}</p>}
     </Section>
   )

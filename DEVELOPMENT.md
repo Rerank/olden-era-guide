@@ -476,7 +476,7 @@ by search. What only its own screen needs lives in `screens/<section>/`.
 | Spells | `?id=fireball` | hero spell power, one value for all cards |
 | Laws | `?faction=temple`, a law `&law=…` | no card; the planner is [lawPlan.ts](src/screens/laws/lawPlan.ts): tier thresholds 0/5/15/30/50, Laws of the Hive lower them by 2 per level |
 | Artifacts | `?id=…`, straight to the set `&set=1` | "effect → upgrade" tree, price table, set, scroll spells |
-| Objects | `?id=dragonutopia` | the "For victory" group comes first, it is looked up most often; a guard is a row of portraits as in the game window: it tells the reward before the battle; the "Placement" button opens the battlefield of its variant ([Placement.tsx](src/screens/objects/Placement.tsx): an SVG grid with portrait links on top), and with a single guard for all variants the field is always shown; dwellings are split by faction; the "Group" and "Guard" filters; the table layout depends on its own width (`@container`) |
+| Objects | `?id=dragonutopia` | the "For victory" group comes first, it is looked up most often; a guard is a row of portraits as in the game window: it tells the reward before the battle; the "Placement" button under a guard opens its battlefield ([Placement.tsx](src/screens/objects/Placement.tsx): an SVG grid with portrait links on top); dwellings are split by faction; the "Group" and "Guard" filters; the table layout depends on its own width (`@container`) |
 
 ### Search
 
