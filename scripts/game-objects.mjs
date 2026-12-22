@@ -1,6 +1,6 @@
 /**
  * Сверка объектов карты (src/data/objects.ts) с базой установленной игры: шансы, охрана
- * и её порядок, расстановка в бою, награды, прирост жилищ, цены и курсы.
+ * и её порядок, расстановка в бою, частота посещений, награды, прирост жилищ, цены и курсы.
  *
  *   node scripts/game-objects.mjs
  *
@@ -24,11 +24,14 @@ const LOGIC_NAMES = {
   platinum_prayer: 'magic_amplifier_3',
   bronze_prayer: 'magic_amplifier_4',
 }
-/** Не в справочнике намеренно: ресурсы с земли, свитки, порталы, обзор карты и прочее без наград */
+/**
+ * Не в справочнике намеренно: ресурсы с земли, свитки, порталы, обзор карты и прочее без наград.
+ * underground_lair («Подземный лабиринт») — заготовка: её нет ни в шаблонах, ни на картах игры
+ */
 const SKIPPED = new RegExp(
   '^(chest|camp_fire|resource_|portal|town_gate|watchtower|wind_rose|flattering_mirror|' +
     'remote_foothold|pocket_dimension|abandoned_outpost|gladiator_|fickle_shrine|campaign|' +
-    'block_campaign|barracks_neutral_(2|5)$)',
+    'block_campaign|underground_lair|barracks_neutral_(2|5)$)',
 )
 
 const plain = (s) =>
@@ -53,6 +56,16 @@ const idBy = (ids, sid) => ids.get(plain(game.ru.get(`${sid}_name`) ?? sid)) ?? 
 const creature = (sid) => idBy(CREATURES, sid)
 
 // ─── База → вид наших данных ───
+
+/** Кто может посетить и когда посещения сбрасываются → visit */
+const VISITS = {
+  'Unlimited/None': 'always',
+  'OneTime/None': 'once',
+  'OneTime/OnStartWeek': 'weekly',
+  'EachHeroOneTime/None': 'hero',
+  'EachHeroOneTime/OnStartDay': 'heroDaily',
+  'EachHeroOneTime/OnStartWeek': 'heroWeekly',
+}
 
 const RARITIES = { common: 1, rare: 2, epic: 3, legendary: 4 }
 
@@ -166,6 +179,8 @@ function placementOf(record) {
 /** Поля объекта по базе — только те, что у нас в данных и есть чем проверить. */
 function fromGame(object, record) {
   const out = {}
+  if (record.visitType) out.visit = VISITS[`${record.visitType}/${record.visitorsResetType}`]
+
   const cost = record.variants?.[0]?.rewardSet?.rewardCost ?? record.costResArray
   if (cost?.length > 0) out.cost = Object.fromEntries(cost.map((c) => [c.name, c.cost]))
 

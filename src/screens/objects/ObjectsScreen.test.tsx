@@ -24,7 +24,7 @@ const open = (id: string) => {
 }
 const cardName = () => screen.getByRole('heading', { level: 1 }).textContent
 const listMeta = () => document.querySelector('.wiki-list__meta')!.textContent
-/** Поиск внутри карточки: по ролям он обходит всю страницу, а в списке 163 строки — это секунды. */
+/** Поиск внутри карточки: по ролям он обходит всю страницу, а в списке больше ста строк — это секунды. */
 const card = () => document.querySelector<HTMLElement>('.wiki-card')!
 const inCard = () => within(card())
 const filter = (name: string) => screen.getByRole('group', { name })

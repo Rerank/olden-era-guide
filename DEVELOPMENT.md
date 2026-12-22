@@ -830,7 +830,7 @@ node scripts/game-objects.mjs
 ```
 
 Compares `src/data/objects.ts` with the game database (`DB/objects_logic/`, `DB/arenas/`): chances, guards
-and their order, battle placement, rewards, dwelling growth, prices and rates. It prints the differences — "in the game" and "ours" —
+and their order, battle placement, how often an object can be visited, rewards, dwelling growth, prices and rates. It prints the differences — "in the game" and "ours" —
 and the objects the game has and the data does not; the fixes are made by hand. What is left out on purpose
 (portals, map vision, resources lying on the ground) is listed in `SKIPPED`. The curses of the Tomb
 of a Nameless Hero, experience and our summary of Pandora's Box rewards are not checked — for the box only
@@ -1164,12 +1164,13 @@ look at the time until the screen appears and the amount of JS, a few visits per
 - **The order of guard stacks on the battlefield is checked against one battle.** The database numbers the cells;
   that number N is the N-th stack of the guard is our reading. A screenshot of the Abandoned Mansion matches, but its
   guard reads the same from both ends, so a reversed order (the field turned by 180°) is not ruled out.
-- **Some map object descriptions disagree with the game database.** The number in the Infernal Cirque
-  description is corrected: the game says “up to 1” skill, which is the number of another object, the Altar of Insight,
-  while the Cirque's window offers four (checked against a screenshot). The Underground Labyrinth promises
-  Basilisks (Waurms in the database) and has a note; it is in none of the game's templates or maps, and its database
-  record looks like a stub. Two more are shown as described: the Stables restore 20% of movement points (30% in the
-  database), Dragon Step works once a week (in the database visits reset every day).
+- **Three map object descriptions are corrected: the game is wrong there** (checked in 0.82.25). The Infernal
+  Cirque offers up to four skills, not “up to 1” — that is the number of the Altar of Insight. The Stables restore
+  30% of movement points, not 20%. Dragon Step can be visited every day, not once a week: this looks like a
+  game bug, so it has a note. On a patch, check whether the game has fixed any of these: `game-objects.mjs`
+  compares how often an object can be visited, the rest is in the object's description in the game.
+- **The Underground Labyrinth is not in the reference.** It has a name and a database record, but it is in none
+  of the game's templates or maps, and the record looks like a stub.
 - **Search matches substrings:** «щит» (shield) also finds «защиту» (defense). In descriptions it
   matches only the whole phrase, three letters or more.
 - **Switching the language reloads the page:** the section and the selected object survive (they are
