@@ -1,0 +1,1 @@
+import{n as e}from"./i18n-_8dWnJUB.js";var t=new Intl.PluralRules(e);function n(e,n){let r=t.select(e);return r===`one`||r===`many`?n[r]:n.few}var r=(e,t)=>`${e} ${n(e,t)}`;export{n,r as t};
