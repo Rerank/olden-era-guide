@@ -2,14 +2,10 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 
 /**
- * Фоновая загрузка кода экранов: после неё экран рисуется сразу — его
- * компонент сам экран, а не ленивая обёртка. У модуля своё состояние
+ * Фоновая загрузка кода экранов: после неё компонент экрана уже на месте,
+ * и он рисуется сразу. У модуля своё состояние
  * (что скачано, запущена ли загрузка), поэтому каждый тест берёт его заново.
  */
-
-/** Ленивая обёртка React — у неё свой $$typeof. */
-const isLazy = (component: unknown) =>
-  (component as { $$typeof?: symbol }).$$typeof === Symbol.for('react.lazy')
 
 const fresh = () => import('./screenComponents')
 
@@ -20,13 +16,13 @@ afterEach(() => {
 })
 
 describe('фоновая загрузка экранов', () => {
-  test('скачанный в фоне экран рисуется сразу, нескачанный — через ленивую обёртку', async () => {
-    const { preloadInBackground, screenComponent } = await fresh()
+  test('скачанный в фоне экран готов к отрисовке, нескачанный — нет', async () => {
+    const { preloadInBackground, loadedScreen } = await fresh()
 
     await preloadInBackground('laws', ['spells'])
 
-    expect(isLazy(screenComponent('spells'))).toBe(false)
-    expect(isLazy(screenComponent('skills'))).toBe(true)
+    expect(loadedScreen('spells')).toBeTruthy()
+    expect(loadedScreen('skills')).toBeUndefined()
   }, 30_000)
 
   test('в режиме экономии трафика фоном ничего не качается', async () => {
@@ -34,20 +30,20 @@ describe('фоновая загрузка экранов', () => {
       value: { saveData: true },
       configurable: true,
     })
-    const { preloadInBackground, screenComponent } = await fresh()
+    const { preloadInBackground, loadedScreen } = await fresh()
 
     await preloadInBackground('laws', ['spells'])
 
-    expect(isLazy(screenComponent('spells'))).toBe(true)
+    expect(loadedScreen('spells')).toBeUndefined()
   })
 
   test('за сессию загрузка запускается один раз', async () => {
-    const { preloadInBackground, screenComponent } = await fresh()
+    const { preloadInBackground, loadedScreen } = await fresh()
 
     await preloadInBackground('laws', ['spells'])
     // второй вызов — с другим списком: он уже ничего не делает
     await preloadInBackground('laws', ['artifacts'])
 
-    expect(isLazy(screenComponent('artifacts'))).toBe(true)
+    expect(loadedScreen('artifacts')).toBeUndefined()
   }, 30_000)
 })

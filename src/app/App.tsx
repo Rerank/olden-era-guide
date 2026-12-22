@@ -1,9 +1,10 @@
-import { Activity, Suspense, useEffect, useState } from 'react'
+import { Activity, useEffect, useState } from 'react'
 import { t } from '../i18n'
 import { Toast } from '../shared/ui/Toast'
+import { LoadedScreen } from './LoadedScreen'
 import { useScreen } from './router'
 import { ROUTES, SCREENS, type Screen } from './routes'
-import { preloadInBackground, screenComponent } from './screenComponents'
+import { preloadInBackground } from './screenComponents'
 import { SiteHeader } from './SiteHeader'
 
 /**
@@ -53,17 +54,11 @@ export function App() {
     <div className={'page__inner' + width}>
       <SiteHeader screen={screen} />
 
-      {SCREENS.filter((target) => opened.includes(target)).map((target) => {
-        const ScreenComponent = screenComponent(target)
-        return (
-          <Activity key={target} mode={target === screen ? 'visible' : 'hidden'}>
-            {/* пока код экрана грузится, на его месте пусто — это доли секунды */}
-            <Suspense fallback={null}>
-              <ScreenComponent />
-            </Suspense>
-          </Activity>
-        )
-      })}
+      {SCREENS.filter((target) => opened.includes(target)).map((target) => (
+        <Activity key={target} mode={target === screen ? 'visible' : 'hidden'}>
+          <LoadedScreen screen={target} />
+        </Activity>
+      ))}
 
       <Toast />
     </div>

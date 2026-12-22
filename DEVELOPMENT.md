@@ -160,6 +160,7 @@ src/
 │   ├── router.ts              useScreen, useQueryParam, navigate, hrefOf
 │   ├── Link.tsx               link to a screen: a plain click without reload, Ctrl-click in a new tab
 │   ├── screenComponents.ts    lazy loading of screens and background preloading of their code
+│   ├── LoadedScreen.tsx       a screen whose code loads separately: takes its place once it arrives
 │   ├── App.tsx                shell: header, screens in <Activity>, toast
 │   ├── SiteHeader.tsx         site header: game title, search, language, screen links in groups
 │   ├── NavMenu.tsx            screen links as a dropdown menu, when they do not fit in a row
@@ -288,11 +289,10 @@ or on the site.
   the reference is ~80 KB gzipped, all screens ~115 KB, and home has already downloaded the data for
   its tile counts. On the English page a section's English texts come along with its data. The
   calculator, armies and rating do not preload the reference; in data saver mode nothing is preloaded.
-- **An already downloaded screen renders without the lazy wrapper.** `React.lazy` suspends on the first
-  render even if the code is already there, and React shows content that follows a fallback no sooner
-  than 300 ms later. So `screenComponent` returns the screen itself if its code is already loaded.
-  The choice is made once per screen: swapping the wrapper for the screen later would recreate it
-  along with its state.
+- **`React.lazy` and `Suspense` are avoided on purpose.** Once React has shown a fallback, it keeps it for
+  at least 300 ms, even if the code arrives at once: home from the cache took 0.38 s instead of 0.10 s.
+  [LoadedScreen.tsx](src/app/LoadedScreen.tsx) renders a downloaded screen in the same frame, and any other
+  one as soon as its code arrives; until then its place is empty, while the header is already visible.
 
 ### Header
 

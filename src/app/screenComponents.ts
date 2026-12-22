@@ -1,4 +1,4 @@
-import { lazy, type ComponentType, type LazyExoticComponent } from 'react'
+import type { ComponentType } from 'react'
 import type { Screen } from './routes'
 
 /**
@@ -37,37 +37,13 @@ const LOADERS: Record<Screen, () => Promise<{ default: ComponentType }>> = {
 /** Экраны, чей код уже скачан, — их можно рисовать сразу. */
 const loaded = new Map<Screen, ComponentType>()
 
-function load(screen: Screen) {
-  return LOADERS[screen]().then((module) => {
-    loaded.set(screen, module.default)
-    return module
-  })
-}
+/** Компонент экрана, если его код уже скачан. */
+export const loadedScreen = (screen: Screen) => loaded.get(screen)
 
-const LAZY = Object.fromEntries(
-  Object.keys(LOADERS).map((screen) => [screen, lazy(() => load(screen as Screen))]),
-) as Record<Screen, LazyExoticComponent<ComponentType>>
-
-/** Какой компонент рисует экран — выбран при первом открытии и дальше не меняется. */
-const chosen = new Map<Screen, ComponentType>()
-
-/**
- * Компонент экрана для App. Код уже скачан (в фоне) — сам экран:
- * рисуется в том же кадре. Нет — ленивая обёртка: она приостанавливает
- * отрисовку, пока код грузится, и React потом показывает экран не раньше
- * чем через 300 мс после заглушки (чтобы не мигать) — даже если код пришёл
- * за 15 мс. Поэтому скачанный заранее экран обходит её стороной.
- *
- * Выбор запоминается: если подменить ленивую обёртку на сам экран позже,
- * React сочтёт его другим компонентом и пересоздаст — состояние экрана
- * пропадёт.
- */
-export function screenComponent(screen: Screen) {
-  let component = chosen.get(screen)
-  if (!component) {
-    component = loaded.get(screen) ?? LAZY[screen]
-    chosen.set(screen, component)
-  }
+/** Скачать код экрана. Повторный вызов ничего не качает и отдаёт тот же компонент. */
+export async function loadScreen(screen: Screen) {
+  const component = (await LOADERS[screen]()).default
+  loaded.set(screen, component)
   return component
 }
 
@@ -89,7 +65,7 @@ let preloading = false
  * справочника главная уже скачала сама (числа на плитках), поэтому остаётся
  * немного: код всех экранов — около 115 КБ в gzip, меньше основного файла.
  * Зато первый щелчок по разделу мгновенный: код на месте, и экран рисуется
- * сразу, без ленивой обёртки (см. screenComponent). На английской странице
+ * в том же кадре (см. LoadedScreen.tsx). На английской странице
  * с данными раздела приходят и его английские тексты — их дожидается сам
  * модуль данных (data/en/overlay.ts), так что в фоне докачиваются и они.
  *
@@ -108,13 +84,13 @@ export function preloadInBackground(current: Screen, screens: Screen[]): Promise
       const screen = queue.shift()
       if (!screen) return resolve()
       // ошибка сети — не повод бросать остальное: экран догрузится при открытии
-      load(screen)
+      loadScreen(screen)
         .catch(() => {})
         .finally(() => whenIdle(next))
     }
-    // открытый экран уже грузит ленивая обёртка: второй вызов ничего не качает,
-    // только дожидается его
-    load(current)
+    // открытый экран уже грузит оболочка: второй вызов ничего не качает, только
+    // дожидается его
+    loadScreen(current)
       .catch(() => {})
       .finally(() => whenIdle(next))
   })
