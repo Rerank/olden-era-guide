@@ -1164,9 +1164,11 @@ look at the time until the screen appears and the amount of JS, a few visits per
 - **The order of guard stacks on the battlefield is checked against one battle.** The database numbers the cells;
   that number N is the N-th stack of the guard is our reading. A screenshot of the Abandoned Mansion matches, but its
   guard reads the same from both ends, so a reversed order (the field turned by 180°) is not ruled out.
-- **Some map object descriptions disagree with the game database.** The Underground Labyrinth promises
-  Basilisks (Waurms in the database), the Infernal Cirque “up to 1” skill (four in the database): these two
-  have a note. Two more are shown as described: the Stables restore 20% of movement points (30% in the
+- **Some map object descriptions disagree with the game database.** The number in the Infernal Cirque
+  description is corrected: the game says “up to 1” skill, which is the number of another object, the Altar of Insight,
+  while the Cirque's window offers four (checked against a screenshot). The Underground Labyrinth promises
+  Basilisks (Waurms in the database) and has a note; it is in none of the game's templates or maps, and its database
+  record looks like a stub. Two more are shown as described: the Stables restore 20% of movement points (30% in the
   database), Dragon Step works once a week (in the database visits reset every day).
 - **Search matches substrings:** «щит» (shield) also finds «защиту» (defense). In descriptions it
   matches only the whole phrase, three letters or more.
