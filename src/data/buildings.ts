@@ -2795,9 +2795,7 @@ export const BUILDINGS: Record<string, Building[]> = {
       "icon": "U_build_portal_summoning.webp",
       "x": 2,
       "y": 1,
-      "requires": [
-        "Build_Endless_Library_L1"
-      ],
+      "requires": [],
       "cost": {
         "gold": 5000,
         "gemstones": 3,
@@ -3555,7 +3553,7 @@ export const BUILDINGS: Record<string, Building[]> = {
       "en": "Warren",
       "text": "Позволяет нанимать троглодитов.",
       "icon": "G_build_tier_1_level_1.webp",
-      "x": 4,
+      "x": 5,
       "y": 0,
       "requires": [],
       "cost": {},
@@ -3643,8 +3641,7 @@ export const BUILDINGS: Record<string, Building[]> = {
       "x": 5,
       "y": 2,
       "requires": [
-        "Build_Tier_3_L1",
-        "Build_Tier_4_L1"
+        "Build_Tier_3_L1"
       ],
       "cost": {
         "gold": 2250,
@@ -3708,7 +3705,7 @@ export const BUILDINGS: Record<string, Building[]> = {
       "en": "Safe House II",
       "text": "Позволяет нанимать коварных лазутчиков и мрачных лазутчиков.",
       "icon": "G_build_tier_2_level_2.webp",
-      "x": 6,
+      "x": 7,
       "y": 1,
       "requires": [
         "Build_Tier_2_L1"
@@ -3800,7 +3797,7 @@ export const BUILDINGS: Record<string, Building[]> = {
       "en": "Labyrinth",
       "text": "Позволяет нанимать минотавров.",
       "icon": "G_build_tier_4_level_1.webp",
-      "x": 7,
+      "x": 6,
       "y": 1,
       "requires": [
         "Build_Tier_2_L1"

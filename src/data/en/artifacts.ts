@@ -38,7 +38,7 @@ export const EN: Record<string, string> = {
   "caduceus.upgrade": "Upgrade: {good:+4} more mana.",
   "crescentdagger.effect": "Spells and creature abilities ignore {good:-40%} of enemy magic resistance.",
   "crescentdagger.upgrade": "Upgrade: Ignore {good:+-20%} more magic resistance.",
-  "finewand.effect": "{good:+1} level to all spells while worn.",
+  "finewand.effect": "{good:+1} level to all spells.",
   "pelagichourglass.effect": "The cooldowns of all spells are reduced by {good:1} round.",
   "ritualshield.effect": "{good:+2} Defense and Spell Power.",
   "shieldoftherampagingogre.effect": "{good:+4} Defense.",

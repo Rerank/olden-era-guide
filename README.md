@@ -56,7 +56,7 @@ it costs. The plan is saved in the browser.
 
 ---
 
-Data is from patch 0.82.24 of December 17, 2026.
+Data is from patch 0.82.25 of December 21, 2026.
 
 How the project is built and how to run it locally: [DEVELOPMENT.md](DEVELOPMENT.md).
 
@@ -118,6 +118,6 @@ How the project is built and how to run it locally: [DEVELOPMENT.md](DEVELOPMENT
 
 ---
 
-Данные — по патчу 0.82.24 от 17 декабря 2026 года.
+Данные — по патчу 0.82.25 от 21 декабря 2026 года.
 
 Как устроен проект и как запустить его у себя — в [DEVELOPMENT_RU.md](DEVELOPMENT_RU.md).

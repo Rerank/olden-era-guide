@@ -323,9 +323,9 @@ export function fillSlots(template, values, lang, { bold = false, marks = false 
   // формула вместо числа клеток: «в пределах 2 × радиус обзора героя клеток» — без «клеток»
   const tidy = plain(text, { bold, marks })
     .replace(/(радиус обзора героя)(\uE001?) клет(?:ок|ки|ку)/g, '$1$2')
-    .replace(/(hero[’']s sight radius)(\uE001?) squares/gi, '$1$2')
+    .replace(/(hero[’']s sight radius)(\uE001?) square(?:s|\(s\))/gi, '$1$2')
     .replace(/(hero[’']s sight) radius(\uE001?)-square radius/gi, '$1-square radius$2')
-    .replace(/(hero[’']s sight)(\uE001?) squares/gi, '$1 radius$2')
+    .replace(/(hero[’']s sight)(\uE001?) square(?:s|\(s\))/gi, '$1 radius$2')
     // у игры «Usable 1 times per day» — число в шаблоне не согласовано
     .replace(/\b1 times\b/g, '1 time')
   const done = inflect(powerAbbr(tidy, lang), lang)

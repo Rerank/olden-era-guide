@@ -15,7 +15,7 @@ label, the Russian original is given in «guillemets».
 The document exists in two languages: this one and the Russian [DEVELOPMENT_RU.md](DEVELOPMENT_RU.md).
 When you change one, update the other.
 
-**Data is from patch 0.82.24 of December 17, 2026; the damage formula did not change in it.** How to
+**Data is from patch 0.82.25 of December 21, 2026; the damage formula did not change in it.** How to
 update the project for the next patch: see the [recipe](#update-for-a-new-patch).
 
 ## Contents
@@ -1020,7 +1020,8 @@ The model is [screens/spells/](src/screens/spells), the most recent one is
    in `creatureDetails.ts`. The patch notes give numbers as "was → now": if "was" does not match
    the project, the data went stale earlier; check against the game.
 3. **Reference**: edits go straight into `src/data/`: skills, spells, artifacts, heroes, laws, elite
-   classes. The text of a changed or new object comes from the game: `node scripts/game-texts.mjs
+   classes, buildings (the place on the grid changes along with the requirements; check against the
+   game). The text of a changed or new object comes from the game: `node scripts/game-texts.mjs
    show <name>` shows its texts in both languages with numbers. Don't replace our additions (see “Texts
    are as in the game” in [Data](#data)) with the game text. Icons — oldenera.gg or the wiki.
 4. **English and highlight**: `node scripts/game-texts.mjs english` rewrites the English game texts
@@ -1110,8 +1111,6 @@ look at the time until the screen appears and the amount of JS, a few visits per
   from oldenera.gg (120) with the same ratio as the other rarities, whose costs (25/50/75/100) are
   checked in the game. The exceptions to the scale, Drum of War (epic, 50) and Lifeblood Fae
   (legendary, 75), come from the game files but have not been checked in the game either.
-- **The abilities of the four 0.82.24 dragons have no type** (Attack, Summon…): the game files
-  the texts were taken from do not have it.
 - **The hero strike formula** on the Combat card is based on the game's tooltip (base 30, +20% per
   level) and on oldenera.gg. Whether the additions to the base (Combat, Orb of Destruction) also scale
   with level, and whether the hero's attack is ignored, has not been checked in the game.

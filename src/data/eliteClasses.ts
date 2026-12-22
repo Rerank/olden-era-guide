@@ -315,7 +315,7 @@ export const ELITE_CLASSES: EliteClass[] = [
     type: 'both',
     talents: ['warrior', 'wizard'],
     effect:
-      'Новая боевая способность: герой пожирает выбранный труп, получая бонус к атаке, защите и силе магии до конца боя.',
+      'Новая боевая способность: герой пожирает выбранный труп, получая {good:+1} к атаке, защите и силе магии до конца боя.',
     icon: 'Classes/Soul_Eater.webp',
   },
   {
@@ -325,7 +325,7 @@ export const ELITE_CLASSES: EliteClass[] = [
     faction: 'hive',
     type: 'both',
     talents: ['treasurehunter', 'folkhero'],
-    effect: '{good:+200%} к приросту всех существ во всех ваших городах.',
+    effect: '{good:+100%} к приросту всех существ во всех ваших городах.',
     icon: 'Classes/Progenitor.webp',
   },
   {
@@ -367,7 +367,7 @@ export const ELITE_CLASSES: EliteClass[] = [
     faction: 'schism',
     type: 'both',
     talents: ['blademaster', 'jackofalltrades'],
-    effect: 'Герой получает {good:+6} к атаке, защите, силе магии и знаниям.',
+    effect: 'Герой получает {good:+5} к атаке, защите, силе магии и знаниям.',
     icon: 'Classes/Unstoppable.webp',
   },
   {

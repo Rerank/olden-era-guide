@@ -860,7 +860,7 @@ export const ARTIFACTS: Artifact[] = [
     "en": "Fine Wand",
     "slot": "offhand",
     "rarity": 2,
-    "effect": "{good:+1} к уровню всех заклинаний героя.",
+    "effect": "{good:+1} к уровню всех заклинаний героя, принадлежащих к школам магии.",
     "upgrade": null,
     "dust": null,
     "set": null,
