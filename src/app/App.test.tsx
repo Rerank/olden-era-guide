@@ -190,12 +190,12 @@ describe('оболочка', () => {
     const option = await screen.findByRole(
       'option',
       { name: new RegExp(spell.ru) },
-      { timeout: 5000 },
+      { timeout: SHOWN_TIMEOUT },
     )
     await user.click(option)
 
     expect(
-      await screen.findByRole('heading', { level: 1, name: spell.ru }, { timeout: 5000 }),
+      await screen.findByRole('heading', { level: 1, name: spell.ru }, { timeout: SHOWN_TIMEOUT }),
     ).toBeTruthy()
     expect(location.pathname + location.search).toBe(`${BASE}spells/?id=${spell.id}`)
     // записи поиска тянут данные и иконки всех разделов: в тестах их первая
