@@ -3,9 +3,9 @@ import { count } from '../../shared/plural'
 import { Button } from '../../shared/ui/Button'
 import { buildingIcon } from './icons'
 import { addCost, buildingOf, dayOf, summarize, WEEK, type Cost } from './planner'
-import { ResourceList } from './ResourceList'
 import type { Planner } from './usePlanner'
 import { nameOf } from '../../shared/names'
+import { ResourceList } from '../../shared/resources/ResourceList'
 
 /**
  * Панель справа: сегодняшний день недели (общий для всех планов) и открытый
@@ -71,7 +71,7 @@ export function PlanPanel({ planner }: { planner: Planner }) {
 
           <div className="build-plan__section">
             <span className="build-plan__label">{text.total}</span>
-            <ResourceList cost={s.total} />
+            <ResourceList resources={s.total} />
           </div>
 
           <div className="build-plan__section">
@@ -127,7 +127,7 @@ export function PlanPanel({ planner }: { planner: Planner }) {
                         </li>
                       ))}
                     </ul>
-                    <ResourceList cost={cost} small />
+                    <ResourceList resources={cost} small />
                   </li>
                 )
               })}

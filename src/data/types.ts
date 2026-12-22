@@ -323,7 +323,10 @@ export interface CreatureDetails {
   hire?: string
 }
 
-/** Ресурсы цены постройки: шесть ресурсов игры, золото и грааль. */
+/** Число или диапазон [от, до]: «8–12 дерева». */
+export type Amount = number | [min: number, max: number]
+
+/** Ресурсы игры: золото, шесть ресурсов и грааль — цены построек, награды объектов карты. */
 export type ResourceId =
   'gold' | 'wood' | 'ore' | 'gemstones' | 'crystals' | 'mercury' | 'dust' | 'graal'
 

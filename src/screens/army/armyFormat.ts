@@ -1,7 +1,7 @@
 import { findTemplate } from '../../data/creatures'
 import type { ArmyColumn } from '../../domain/types'
 import { lang, t } from '../../i18n'
-import { resourceIcon } from '../../shared/resources'
+import { resourceIcon } from '../../shared/resources/resources'
 import type { Troop } from './armyTransitions'
 import { ROMAN } from '../../shared/roman'
 

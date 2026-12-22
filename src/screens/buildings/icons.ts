@@ -1,6 +1,6 @@
 /**
  * Иконки построек — по имени файла из данных: «H_build_bank.webp» лежит
- * в src/assets/images/buildings/. Значки ресурсов — в shared/resources.ts.
+ * в src/assets/images/buildings/. Значки ресурсов — в shared/resources/.
  * ?no-inline — как у существ: иначе Vite вшил бы мелкие картинки в JS
  * строками base64.
  */

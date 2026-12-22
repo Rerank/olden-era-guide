@@ -559,46 +559,6 @@
   background-color: var(--color-power);
 }
 
-/* ─────────────  Ресурсы: значок и число  ───────────── */
-
-.build-res-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 14px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.build-res {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-family: var(--font-mono);
-  font-size: 15px;
-  font-weight: 500;
-}
-
-.build-res__icon {
-  width: 24px;
-  height: 24px;
-}
-
-.build-res-list--small {
-  gap: 2px 10px;
-}
-
-.build-res-list--small .build-res {
-  font-size: 12px;
-  font-weight: 400;
-  color: var(--color-text-muted);
-}
-
-.build-res-list--small .build-res__icon {
-  width: 18px;
-  height: 18px;
-}
-
 /* ─────────────  Панель плана справа  ───────────── */
 
 .build-plan {

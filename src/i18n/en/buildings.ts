@@ -97,16 +97,4 @@ export const buildings = {
   /** «day 3» — номер дня плана */
   dayNote: 'day {n}',
   weekEnd: 'End of week',
-
-  /** названия ресурсов: подпись иконки */
-  resources: {
-    gold: 'Gold',
-    wood: 'Wood',
-    ore: 'Ore',
-    gemstones: 'Gems',
-    crystals: 'Crystals',
-    mercury: 'Mercury',
-    dust: 'Alchemical Dust',
-    graal: 'Grail',
-  },
 }

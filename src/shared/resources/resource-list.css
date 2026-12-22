@@ -1,0 +1,42 @@
+/* ============================================================
+   res-list — ресурсы: значок и число. Цены построек, награды
+   и цены объектов карты.
+   ============================================================ */
+
+.res-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.res-list__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.res-list__icon {
+  width: 24px;
+  height: 24px;
+}
+
+.res-list--small {
+  gap: 2px 10px;
+}
+
+.res-list--small .res-list__item {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+.res-list--small .res-list__icon {
+  width: 18px;
+  height: 18px;
+}

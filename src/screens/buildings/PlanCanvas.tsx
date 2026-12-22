@@ -1,11 +1,11 @@
 import { FACTIONS } from '../../data/creatures'
 import { fill, lang, t } from '../../i18n'
 import { count } from '../../shared/plural'
+import { ResourceList } from '../../shared/resources/ResourceList'
 import { Button } from '../../shared/ui/Button'
 import { Chip, FilterRow } from '../../shared/ui/FilterRow'
 import { BuildingTree } from './BuildingTree'
 import { schedule, summarize, TOWN_FACTIONS, type Plan } from './planner'
-import { ResourceList } from './ResourceList'
 import type { Planner } from './usePlanner'
 
 const factionName = (id: string) => FACTIONS.find((faction) => faction.id === id)!.name[lang]
@@ -66,7 +66,7 @@ export function PlanCanvas({ plan, index, open, removable, today, planner }: Pro
           ) : (
             <span className="build-canvas__meta">{text.noTargets}</span>
           )}
-          {s.builds > 0 && <ResourceList cost={s.total} small inline />}
+          {s.builds > 0 && <ResourceList resources={s.total} small inline />}
         </button>
         {removable && (
           <button

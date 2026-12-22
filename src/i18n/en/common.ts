@@ -91,4 +91,16 @@ export const common = {
   hardinessIndex: 'Hardiness index',
   powerIndex: 'Power index',
   and: 'and',
+
+  /** названия ресурсов: подпись иконки */
+  resources: {
+    gold: 'Gold',
+    wood: 'Wood',
+    ore: 'Ore',
+    gemstones: 'Gems',
+    crystals: 'Crystals',
+    mercury: 'Mercury',
+    dust: 'Alchemical Dust',
+    graal: 'Grail',
+  },
 }

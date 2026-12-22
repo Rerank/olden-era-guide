@@ -5,9 +5,9 @@ import { fill, lang, t } from '../../i18n'
 import { creatureIcon } from '../../shared/creatures/creatureIcons'
 import { Button } from '../../shared/ui/Button'
 import { buildingOf, type BuildingStatus, type Town } from './planner'
-import { ResourceList } from './ResourceList'
 import { nameOf } from '../../shared/names'
 import { MarkedText } from '../../shared/wiki/MarkedText'
+import { ResourceList } from '../../shared/resources/ResourceList'
 
 type InfoProps = {
   town: Town
@@ -70,7 +70,7 @@ export function BuildingInfo({ town, id, nameId }: InfoProps) {
       {building.startBuilt ? (
         <p className="build-info__note">{text.startBuilt}</p>
       ) : (
-        <ResourceList cost={building.cost} />
+        <ResourceList resources={building.cost} />
       )}
       {building.requires.length > 0 && (
         <>
