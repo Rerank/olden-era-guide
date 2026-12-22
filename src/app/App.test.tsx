@@ -20,8 +20,13 @@ import { App } from './App'
 /** Корень сайта — подпапка GitHub Pages из vite.config.ts. */
 const BASE = import.meta.env.BASE_URL
 
-// код экрана в тестах при первой загрузке собирается дольше секунды по умолчанию
-const shown = (name: string) => screen.findByRole('heading', { level: 1, name }, { timeout: 5000 })
+// Код экрана в тестах при первой загрузке собирается дольше секунды по умолчанию, а когда
+// процессор занят другими тестами — и нескольких. Тесту времени больше, чем ожиданию экрана:
+// иначе он обрывался бы раньше, чем ожидание успеет сказать, чего не дождалось
+const SHOWN_TIMEOUT = 10_000
+vi.setConfig({ testTimeout: 2 * SHOWN_TIMEOUT })
+const shown = (name: string) =>
+  screen.findByRole('heading', { level: 1, name }, { timeout: SHOWN_TIMEOUT })
 const heading = (name: string) => screen.queryByRole('heading', { level: 1, name })
 /** заголовок главной: «Справочник по игре» и второй строкой — название игры */
 const homeTitle = `${t.home.title} ${t.gameTitle}`
