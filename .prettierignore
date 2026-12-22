@@ -9,6 +9,7 @@ src/data/buildings.ts
 src/data/creatureDetails.ts
 src/data/heroes.ts
 src/data/laws.ts
+src/data/objects.ts
 src/data/skills.ts
 src/data/spells.ts
 
@@ -20,5 +21,6 @@ src/data/en/creatureDetails.ts
 src/data/en/eliteClasses.ts
 src/data/en/heroes.ts
 src/data/en/laws.ts
+src/data/en/objects.ts
 src/data/en/skills.ts
 src/data/en/spells.ts

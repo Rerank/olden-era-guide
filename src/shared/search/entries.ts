@@ -4,6 +4,7 @@ import { CREATURE_TEMPLATES } from '../../data/creatures'
 import { ELITE_CLASSES, TALENTS } from '../../data/eliteClasses'
 import { HEROES } from '../../data/heroes'
 import { LAWS } from '../../data/laws'
+import { OBJECTS } from '../../data/objects'
 import { SKILLS } from '../../data/skills'
 import { SPELLS } from '../../data/spells'
 import { fill, lang, t } from '../../i18n'
@@ -20,6 +21,7 @@ import {
 } from '../creatures/creatures'
 import { heroFactionName, heroIcon } from '../heroes/heroes'
 import { lawIcon } from '../laws/lawIcons'
+import { objectIcon, sectionTitle } from '../objects/objects'
 import { count } from '../plural'
 import { ROMAN } from '../roman'
 import { parentOf, skillIcon, subskillPlace } from '../skills/skills'
@@ -190,6 +192,17 @@ const ENTRIES: SearchEntry[] = [
     meta: count(set.members.length, t.artifacts.items),
     name: normalizeName(`${set.ru} ${set.en}`),
     text: set.bonuses.map((bonus) => bonus.text).join(' · '),
+  })),
+  ...OBJECTS.map((object): SearchEntry => ({
+    type: 'object',
+    screen: 'objects',
+    query: { id: object.id },
+    title: nameOf(object),
+    icon: objectIcon(object.icon),
+    square: true,
+    meta: fill(t.search.meta.object, { group: sectionTitle(object) }),
+    name: normalizeName(`${object.ru} ${object.en}`),
+    text: [object.text, object.note].filter(Boolean).join(' · '),
   })),
 ]
 

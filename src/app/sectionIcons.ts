@@ -7,6 +7,7 @@ import classesIcon from '../assets/images/sections/Elite_Classes.svg'
 import calculatorIcon from '../assets/images/sections/Damage_Calculator.svg'
 import heroesIcon from '../assets/images/sections/Heroes.svg'
 import lawsIcon from '../assets/images/sections/Laws.svg'
+import objectsIcon from '../assets/images/sections/Objects.svg'
 import skillsIcon from '../assets/images/sections/Skills.svg'
 import spellsIcon from '../assets/images/sections/Spells.svg'
 import type { Screen } from './routes'
@@ -26,6 +27,7 @@ export const SECTION_ICONS: Record<IconScreen, string> = {
   spells: spellsIcon,
   laws: lawsIcon,
   artifacts: artifactsIcon,
+  objects: objectsIcon,
   calculator: calculatorIcon,
   army: armyIcon,
   rating: ratingIcon,

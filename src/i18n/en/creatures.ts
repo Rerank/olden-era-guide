@@ -96,6 +96,16 @@ export const creatures = {
   /** «growth +4 per week» — число между словами моноширинным */
   hireGrowth: { before: 'growth', after: 'per week' },
   notHired: 'not hired in a town',
+  /** где взять на карте — объекты раздела «Объекты» */
+  places: {
+    title: 'Where to get on the map',
+    dwelling: 'dwelling: {weekly} per week',
+    growth: ', growth in towns +{growth}',
+    /** «guard 6 + 6» — отряды через плюс */
+    guard: 'guard {guard}',
+    reward: 'a stack for defeating the guard: {count}, once per game',
+    lair: 'lair: {weekly} per week after defeating its guards — two dragons of the same kind; the guards return every week and grow stronger after each victory over them',
+  },
 
   heroes: 'Heroes with this specialty',
   hint: '↑ ↓ — neighboring creatures.',

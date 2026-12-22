@@ -1,0 +1,108 @@
+// @vitest-environment happy-dom
+import { cleanup, render, screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { afterEach, beforeEach, describe, expect, test } from 'vitest'
+import { OBJECTS } from '../../data/objects'
+import { t } from '../../i18n'
+import { creatureById } from '../../shared/creatures/creatures'
+import { chanceText, isGuarded } from '../../shared/objects/objects'
+import { ObjectsScreen } from './ObjectsScreen'
+
+/**
+ * Дымовой тест раздела «Объекты»: таблица охраны и наград, фильтры, карточка
+ * жилища по адресу и карточка каждого объекта. Записи берутся из данных.
+ */
+
+const BASE = import.meta.env.BASE_URL
+
+beforeEach(() => history.replaceState(null, '', `${BASE}objects/`))
+afterEach(cleanup)
+
+const open = (id: string) => {
+  history.replaceState(null, '', `${BASE}objects/?id=${id}`)
+  render(<ObjectsScreen />)
+}
+const cardName = () => screen.getByRole('heading', { level: 1 }).textContent
+const listMeta = () => document.querySelector('.wiki-list__meta')!.textContent
+const filter = (name: string) => screen.getByRole('group', { name })
+
+describe('раздел «Объекты»', () => {
+  test('первой стоит группа «За победу», открыт её первый объект', () => {
+    render(<ObjectsScreen />)
+
+    expect(cardName()).toBe(OBJECTS[0].ru)
+    expect(screen.getAllByRole('heading', { level: 3 })[0].textContent).toContain(
+      t.objects.groups.battle.title,
+    )
+  })
+
+  test('охрана — отряды в порядке данных, у каждого варианта свой шанс', () => {
+    // вариант, где порядок важен: разные отряды
+    const object = OBJECTS.find(({ variants }) =>
+      variants?.some(({ guard }) => new Set(guard?.map(String)).size > 2),
+    )!
+    open(object.id)
+
+    const rows = [...document.querySelectorAll<HTMLElement>('.object-variants__row')]
+    expect(rows).toHaveLength(object.variants!.length)
+    object.variants!.forEach((variant, i) => {
+      const guard = rows[i].querySelector<HTMLElement>('.object-guard')!
+      expect(
+        within(guard)
+          .getAllByRole('link')
+          .map((link) => link.getAttribute('aria-label')),
+      ).toEqual(variant.guard!.map(([id, amount]) => `${creatureById(id).name.ru}, ${amount}`))
+      expect(rows[i].textContent).toContain(chanceText(variant, object.variants!))
+    })
+    expect(screen.getByText(t.objects.guardOrder)).toBeTruthy()
+  })
+
+  test('фильтры «Группа» и «Охрана» складываются, сброс возвращает весь список', async () => {
+    const user = userEvent.setup()
+    render(<ObjectsScreen />)
+    const dwellings = OBJECTS.filter((object) => object.group === 'dwelling')
+
+    await user.click(
+      within(filter(t.objects.group)).getByRole('button', {
+        name: t.objects.groups.dwelling.name,
+      }),
+    )
+    expect(listMeta()).toBe(`${dwellings.length} из ${OBJECTS.length}`)
+
+    await user.click(
+      within(filter(t.objects.guard)).getByRole('button', { name: t.objects.guards.yes }),
+    )
+    expect(listMeta()).toBe(`${dwellings.filter(isGuarded).length} из ${OBJECTS.length}`)
+
+    // у шахт и хранилищ охраны нет — список пуст
+    await user.click(
+      within(filter(t.objects.group)).getByRole('button', { name: t.objects.groups.income.name }),
+    )
+    await user.click(screen.getByRole('button', { name: t.wiki.resetFilters }))
+    expect(listMeta()).toContain(String(OBJECTS.length))
+  })
+
+  test('жилище по адресу: кого нанимает — ссылкой, прирост и охрана', () => {
+    const object = OBJECTS.find(
+      ({ dwelling }) => dwelling && dwelling.growth > 0 && dwelling.guard.length > 0,
+    )!
+    const { creature, weekly, growth } = object.dwelling!
+    open(object.id)
+
+    const card = screen.getByRole('article')
+    expect(cardName()).toBe(object.ru)
+    expect(within(card).getByRole('link', { name: creatureById(creature).name.ru })).toBeTruthy()
+    expect(within(card).getByText(String(weekly))).toBeTruthy()
+    expect(within(card).getByText(`+${growth}`)).toBeTruthy()
+    expect(screen.getByText(t.objects.guardScale)).toBeTruthy()
+  })
+
+  test('карточка каждого объекта рисуется без пустых значений и пометок подсветки', () => {
+    for (const object of OBJECTS) {
+      open(object.id)
+      const card = screen.getByRole('article')
+      expect(card.textContent, object.id).not.toMatch(/undefined|NaN|\[object|\{(good|bad):/)
+      cleanup()
+    }
+  }, 30_000)
+})

@@ -43,6 +43,10 @@ export const common = {
       nav: 'Artifacts',
       documentTitle: 'Artifacts — HoMM: Olden Era reference',
     },
+    objects: {
+      nav: 'Objects',
+      documentTitle: 'Map Objects — HoMM: Olden Era reference',
+    },
     calculator: {
       nav: 'Calculator',
       documentTitle: 'Incoming damage calculator — HoMM: Olden Era',

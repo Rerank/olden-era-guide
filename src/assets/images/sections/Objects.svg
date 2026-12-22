@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+<g stroke="#050505" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+<path fill="#ffb02e" d="M46 10h6v46h-6Z"/>
+<circle fill="#ffc34c" cx="49" cy="9" r="5"/>
+<path fill="#b52d34" stroke="none" d="M52 13C73 0 84 23 111 12L99 29l12 12C84 52 73 29 52 42Z"/>
+<path fill="#f64545" stroke="none" d="M52 13C73 0 84 23 111 12L99 29l5 5C84 43 73 20 52 33Z"/>
+<path fill="none" d="M52 13C73 0 84 23 111 12L99 29l12 12C84 52 73 29 52 42Z"/>
+<path fill="#945732" d="M16 105V72l33-20 26 14L74 72 46 86V105Z"/>
+<path fill="#e69b4c" d="M16 70h12v35H16Z"/>
+<path fill="#508ec2" d="M5 70l44-26 34 20-6 10-28-16-38 22Z"/>
+<path fill="#be763d" d="M24 91h83a16 16 0 0 1 0 32h-83Z"/>
+<path fill="#945732" stroke="none" d="M24 113.4h95.64Q116 121.4 107 121.4H24Z"/>
+<circle fill="#ffce80" cx="24" cy="107" r="16"/>
+<circle fill="none" cx="24" cy="107" r="7" stroke-width="2.6"/>
+<path fill="none" d="M60 103h20m10 10h19"/>
+<path fill="#e7e9e9" d="M37 86L94 55l12 18-10 6-8-4-5 10-8-4-5 10-8-4-5 10-8-4-5 10Z"/>
+<path fill="#ffb02e" fill-rule="evenodd" d="M87 55l19-6q5-2 8 4l8 16q2 5-3 7l-12 5q-5 2-8-4ZM100 60l8-3 6 13-7 3Z"/>
+</g>
+</svg>

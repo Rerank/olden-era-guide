@@ -27,6 +27,7 @@ export type SearchType =
   | 'law'
   | 'artifact'
   | 'set'
+  | 'object'
 
 /** Группы в порядке выдачи. */
 export const SEARCH_TYPES: SearchType[] = [
@@ -41,6 +42,7 @@ export const SEARCH_TYPES: SearchType[] = [
   'law',
   'artifact',
   'set',
+  'object',
 ]
 
 export type SearchEntry = {

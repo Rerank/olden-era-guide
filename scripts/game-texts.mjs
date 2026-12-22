@@ -312,7 +312,9 @@ export function renderLevels(game, sid, ctxs, lang = 'ru') {
  * согласованы с числами, сила магии — сокращением.
  */
 export function fillSlots(template, values, lang, { bold = false, marks = false } = {}) {
-  const decimal = (v) => (lang === 'ru' ? String(v).replace(/(\d)\.(\d)/g, '$1,$2') : String(v))
+  // диапазон в значении — через тире: «8–12», в базе он через дефис
+  const dashed = (v) => String(v).replace(/(\d)-(\d)/g, '$1–$2')
+  const decimal = (v) => (lang === 'ru' ? dashed(v).replace(/(\d)\.(\d)/g, '$1,$2') : dashed(v))
   const text = template.replace(SLOT, (match, i, offset) => {
     let value = decimal(values[Number(i)] ?? match)
     // знак уже стоит в шаблоне («–{0} к атаке»), а значение в базе отрицательное
@@ -628,6 +630,7 @@ const DATA_MODULES = [
   'eliteClasses',
   'heroes',
   'laws',
+  'objects',
   'skills',
   'spells',
 ]

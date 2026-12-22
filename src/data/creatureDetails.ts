@@ -8538,8 +8538,7 @@ export const CREATURE_DETAILS: Record<string, CreatureDetails> = {
       "rage_dragon_passive_1",
       "rage_dragon_passive_2",
       "rage_dragon_passive_3"
-    ],
-    "hire": "нанимается в логове «Долина гнева» после победы над охраной — двумя такими же драконами; охрана возвращается каждую неделю и становится сильнее после каждой победы над ней"
+    ]
   },
   "fatamorgana": {
     "initiative": 14,
@@ -8577,8 +8576,7 @@ export const CREATURE_DETAILS: Record<string, CreatureDetails> = {
       "mirage_dragon_3",
       "mirage_dragon_passive_1",
       "mirage_dragon_passive_2"
-    ],
-    "hire": "нанимается в логове «Каверна иллюзий» после победы над охраной — двумя такими же драконами; охрана возвращается каждую неделю и становится сильнее после каждой победы над ней"
+    ]
   },
   "temporaldragon": {
     "initiative": 18,
@@ -8615,8 +8613,7 @@ export const CREATURE_DETAILS: Record<string, CreatureDetails> = {
       "time_dragon_1",
       "time_dragon_2",
       "time_dragon_passive_1"
-    ],
-    "hire": "нанимается в логове «Временной разлом» после победы над охраной — двумя такими же драконами; охрана возвращается каждую неделю и становится сильнее после каждой победы над ней"
+    ]
   },
   "mysticdragon": {
     "initiative": 16,
@@ -8654,8 +8651,7 @@ export const CREATURE_DETAILS: Record<string, CreatureDetails> = {
       "magic_dragon_4",
       "magic_dragon_passive_1",
       "magic_dragon_passive_2"
-    ],
-    "hire": "нанимается в логове «Элементальная пещера» после победы над охраной — двумя такими же драконами; охрана возвращается каждую неделю и становится сильнее после каждой победы над ней"
+    ]
   }
 }
 

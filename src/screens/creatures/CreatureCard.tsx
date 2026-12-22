@@ -1,7 +1,7 @@
 import { Fragment, useContext, type ReactNode } from 'react'
 import { Link } from '../../app/Link'
 import type { CreatureTemplate } from '../../data/creatures'
-import type { CreatureAbility } from '../../data/types'
+import type { CreatureAbility, MapObject } from '../../data/types'
 import { fill, lang, t } from '../../i18n'
 import { creatureIcon } from '../../shared/creatures/creatureIcons'
 import {
@@ -9,6 +9,7 @@ import {
   attackGroup,
   attackOf,
   baseOf,
+  damageText,
   detailsOf,
   FAMILY_COUNT,
   factionName,
@@ -21,8 +22,12 @@ import {
 import { CreatureText } from '../../shared/creatures/CreatureText'
 import { ShowFamilyContext } from '../../shared/creatures/showFamily'
 import { heroIcon } from '../../shared/heroes/heroes'
+import { ObjectMention } from '../../shared/objects/ObjectMention'
+import { objectIcon, placesOf, rewardCounts } from '../../shared/objects/objects'
 import { count, plural } from '../../shared/plural'
+import { amountText } from '../../shared/resources/resources'
 import { ROMAN } from '../../shared/roman'
+import { RichText } from '../../shared/wiki/RichText'
 import { CARD_STATE } from '../../shared/wiki/useWikiSelection'
 import { WikiCard } from '../../shared/wiki/WikiCard'
 import { nameOf, otherNameOf } from '../../shared/names'
@@ -43,7 +48,7 @@ const lower = (text: string) => text.charAt(0).toLocaleLowerCase(lang) + text.sl
 /**
  * Карточка существа: характеристики, свойства одной справочной панелью,
  * собственные способности — главный список, — линия улучшения таблицей,
- * найм и герои, чья специализация — эта линия.
+ * найм, где взять на карте и герои, чья специализация — эта линия.
  */
 export function CreatureCard({ creature, index, total, onStep, onClose }: Props) {
   const rank =
@@ -98,6 +103,7 @@ export function CreatureCard({ creature, index, total, onStep, onClose }: Props)
       <Abilities abilities={abilitiesOf(creature)} />
       <Line creature={creature} />
       <Hire creature={creature} />
+      <Places creature={creature} />
       <Heroes creature={creature} />
 
       <p className="wiki-card__notes wiki-card__hint">{t.creatures.hint}</p>
@@ -128,10 +134,6 @@ function Section({
     </section>
   )
 }
-
-/** Урон: «10–40»; постоянный — одним числом, как в игре: «150», а не «150–150». */
-const damageText = (c: CreatureTemplate) =>
-  c.damageMin === c.damageMax ? String(c.damageMin) : `${c.damageMin}–${c.damageMax}`
 
 /** Шесть характеристик, под ними боевой дух и удача с диапазоном. */
 function Stats({ creature }: { creature: CreatureTemplate }) {
@@ -420,10 +422,10 @@ function Line({ creature }: { creature: CreatureTemplate }) {
   )
 }
 
-/** Найм: цена и недельный прирост; нейтралов в городе не нанимают. */
+/** Найм в городе: цена и недельный прирост; нейтралов в городе не нанимают. */
 function Hire({ creature }: { creature: CreatureTemplate }) {
   const resources = t.creatures.resources
-  const { cost, hire } = detailsOf(creature)
+  const { cost } = detailsOf(creature)
 
   return (
     <Section title={t.creatures.hire}>
@@ -442,11 +444,63 @@ function Hire({ creature }: { creature: CreatureTemplate }) {
             {t.creatures.hireGrowth.after}
           </>
         ) : (
-          (hire ?? t.creatures.notHired)
+          t.creatures.notHired
         )}
       </p>
     </Section>
   )
+}
+
+/** Где взять существо на карте: жилища, логова драконов и отряды за победу над охраной. */
+function Places({ creature }: { creature: CreatureTemplate }) {
+  const places = placesOf(creature.id)
+  if (places.length === 0) return null
+
+  return (
+    <Section title={t.creatures.places.title}>
+      <ul className="creature-places">
+        {places.map((object) => (
+          <li key={object.id} className="creature-places__item">
+            <img
+              className="creature-places__icon"
+              src={objectIcon(object.icon)}
+              alt=""
+              width={40}
+              height={40}
+            />
+            <div>
+              <p className="creature-places__name">
+                <ObjectMention object={object} />
+              </p>
+              <p className="creature-places__meta">
+                <RichText text={placeText(object, creature.id)} />
+              </p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </Section>
+  )
+}
+
+/** «жилище: 3 в неделю, прирост в городах +1 · охрана 6 + 6» */
+function placeText(object: MapObject, creatureId: string) {
+  const text = t.creatures.places
+  const { dwelling } = object
+  if (!dwelling) {
+    const counts = rewardCounts(object, creatureId)
+    return fill(text.reward, { count: amountText([Math.min(...counts), Math.max(...counts)]) })
+  }
+
+  const weekly = String(dwelling.weekly)
+  if (object.visit === 'lair') return fill(text.lair, { weekly })
+  return [
+    fill(text.dwelling, { weekly }) +
+      (dwelling.growth ? fill(text.growth, { growth: String(dwelling.growth) }) : ''),
+    ...(dwelling.guard.length > 0
+      ? [fill(text.guard, { guard: dwelling.guard.map(([, amount]) => amount).join(' + ') })]
+      : []),
+  ].join(' · ')
 }
 
 /** Герои, чья специализация — эта линия существ: ссылки в раздел героев. */

@@ -39,6 +39,10 @@ export const home = {
       name: 'Artifacts',
       text: 'Effects, upgrades and set bonuses',
     },
+    objects: {
+      name: 'Map Objects',
+      text: 'Guards and rewards, dwellings, mines, shrines and markets',
+    },
     calculator: {
       name: 'Damage calculator',
       text: 'How an exchange of blows between two stacks ends: damage, losses and retaliation',

@@ -5,6 +5,7 @@ import * as creatureDetails from '../creatureDetails'
 import * as eliteClasses from '../eliteClasses'
 import * as heroes from '../heroes'
 import * as laws from '../laws'
+import * as objects from '../objects'
 import * as skills from '../skills'
 import * as spells from '../spells'
 import { EN as artifactsEn } from './artifacts'
@@ -13,6 +14,7 @@ import { EN as creatureDetailsEn } from './creatureDetails'
 import { EN as eliteClassesEn } from './eliteClasses'
 import { EN as heroesEn } from './heroes'
 import { EN as lawsEn } from './laws'
+import { EN as objectsEn } from './objects'
 import { applyOverlay, textFields } from './overlay'
 import { EN as skillsEn } from './skills'
 import { EN as spellsEn } from './spells'
@@ -29,6 +31,7 @@ const ENGLISH_MODULES = [
   { name: 'eliteClasses', data: eliteClasses, en: eliteClassesEn },
   { name: 'heroes', data: heroes, en: heroesEn },
   { name: 'laws', data: laws, en: lawsEn },
+  { name: 'objects', data: objects, en: objectsEn },
   { name: 'skills', data: skills, en: skillsEn },
   { name: 'spells', data: spells, en: spellsEn },
 ]

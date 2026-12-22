@@ -31,6 +31,7 @@ export const search = {
     law: 'Laws',
     artifact: 'Artifacts',
     set: 'Sets',
+    object: 'Map Objects',
   },
   /** строка под названием */
   meta: {
@@ -50,6 +51,8 @@ export const search = {
     talent: 'Talent · needed for {classes}',
     /** «Rare · head» */
     artifact: '{rarity} · {slot}',
+    /** «Object · Dwellings · Temple» */
+    object: 'Object · {group}',
   },
   /** название набора в результатах: «Set “Titan’s Armor”» */
   set: 'Set “{name}”',

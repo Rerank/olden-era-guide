@@ -1,0 +1,412 @@
+/* ============================================================
+   Раздел «Объекты»: в строке — картинка с карты и значки того,
+   что объект даёт; в карточке — таблица охраны и наград, жилище,
+   цены и обмен.
+   ============================================================ */
+
+/* ─────────────  Строка списка: справа — что даёт объект  ───────────── */
+
+.wiki-row.object-row {
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+}
+
+/* Картинки — вырезки с карты, квадратные: рамка и скругление, как у портретов */
+.object-row__icon,
+.object-header__picture {
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.object-gives {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.object-gives__resource {
+  width: 20px;
+  height: 20px;
+}
+
+.object-gives__creature {
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--color-border);
+  border-radius: 3px;
+}
+
+.object-gives .rarity-mark {
+  margin: 0 3px;
+}
+
+.object-gives__more {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-text-meta);
+}
+
+/* ─────────────  Шапка карточки: картинка крупнее, чем в других разделах  ─────────────
+   По ней объект узнают на карте */
+
+.wiki-card__header.object-header {
+  grid-template-columns: 96px minmax(0, 1fr);
+}
+
+.object-header__picture {
+  width: 96px;
+  height: 96px;
+  border-radius: 6px;
+}
+
+.object-text {
+  margin-top: 18px;
+}
+
+/* абзацы одного описания — ближе друг к другу, чем к шапке */
+.object-text + .object-text {
+  margin-top: 8px;
+}
+
+/* ─────────────  Таблица вариантов: шанс, охрана, награда  ───────────── */
+
+/* Раскладку таблицы решает её собственная ширина, а не ширина окна: карточка
+   рядом со списком бывает уже, чем на весь экран телефона */
+.object-table {
+  container-type: inline-size;
+}
+
+.object-variants {
+  display: grid;
+  grid-template-columns: max-content max-content minmax(0, 1fr);
+}
+
+.object-variants--no-guard {
+  grid-template-columns: max-content minmax(0, 1fr);
+}
+
+/* ячейки — в общей сетке: столбцы ровные у всех вариантов */
+.object-variants__row,
+.object-variants__head {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  column-gap: 20px;
+  padding: 10px 0;
+}
+
+.object-variants__head {
+  padding: 0 0 6px;
+  border-bottom: 1px solid var(--color-divider);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-meta);
+}
+
+.object-variants__row + .object-variants__row {
+  border-top: 1px dotted var(--color-divider-dot);
+}
+
+.object-variants__chance {
+  min-width: 44px;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+  color: var(--color-text-muted);
+}
+
+/* Таблица у́же 560px — охрана над наградой, шанс слева от обеих */
+@container (max-width: 560px) {
+  .object-variants {
+    grid-template-columns: max-content minmax(0, 1fr);
+  }
+
+  .object-variants__head {
+    display: none;
+  }
+
+  .object-variants__row {
+    column-gap: 14px;
+    row-gap: 8px;
+  }
+
+  .object-variants__cell {
+    grid-column: 2;
+  }
+}
+
+/* Телефон: рядом с шансом семь портретов не помещаются — шанс строкой выше */
+@container (max-width: 390px) {
+  .object-variants:not(.object-variants--no-guard) .object-variants__row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .object-variants:not(.object-variants--no-guard) .object-variants__cell {
+    grid-column: 1;
+  }
+}
+
+/* ─────────────  Охрана: ряд портретов, как в окне игры перед боем  ─────────────
+   Отрядов не больше семи: 7 × 42 + 6 × 4 = 318px — ряд помещается и на телефоне */
+
+.object-guard {
+  display: flex;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.object-guard__link {
+  display: block;
+  width: 42px;
+  text-align: center;
+  color: var(--color-text);
+}
+
+.object-guard__icon {
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 4px;
+}
+
+.object-guard__link:hover .object-guard__icon {
+  border-color: var(--color-attacker);
+}
+
+.object-guard__count {
+  display: block;
+  margin-top: 1px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* ─────────────  Награда  ───────────── */
+
+/* «или» перед второй и следующими наградами на выбор — слева от всей награды */
+.object-reward {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 15px;
+  line-height: 24px;
+}
+
+.object-reward + .object-reward {
+  margin-top: 5px;
+}
+
+.object-reward__or {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 24px;
+  color: var(--color-text-meta);
+}
+
+.object-reward__body {
+  min-width: 0;
+}
+
+.object-artifact {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-left: 8px;
+  font-size: 15px;
+  line-height: 24px;
+}
+
+.object-curses {
+  margin-top: 2px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--color-text-muted);
+}
+
+/* в два столбца: восемь проклятий столбиком растянули бы таблицу */
+.object-curses__list {
+  columns: 2 220px;
+  column-gap: 28px;
+  margin: 2px 0 0;
+  padding-left: 18px;
+}
+
+/* ─────────────  Существа списком: награда и превращение  ───────────── */
+
+/* не на всю ширину карточки: число не отрывается от имени */
+.object-troops {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-width: 340px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.object-troops__item {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  line-height: 1.25;
+}
+
+.object-troops__icon {
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--color-border);
+  border-radius: 3px;
+}
+
+.object-troops__count {
+  min-width: 24px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 500;
+  text-align: right;
+}
+
+/* ─────────────  Жилище: кого нанимает и числа под ним  ───────────── */
+
+.object-hire {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+}
+
+.object-hire__icon {
+  width: 56px;
+  height: 56px;
+  border: 1px solid var(--color-border);
+  border-radius: 5px;
+}
+
+.object-hire__name {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.object-hire__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 8px;
+  margin-top: 2px;
+  font-size: 15px;
+  color: var(--color-text-muted);
+}
+
+/* число сверху, подпись под ним — как характеристики героя */
+.object-cells {
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: 12px;
+  margin: 18px 0 0;
+}
+
+.object-cells__cell {
+  display: flex;
+  flex-direction: column-reverse; /* в разметке подпись первой: dt, потом dd */
+  gap: 4px;
+  min-width: 110px;
+  padding: 2px 14px 2px 0;
+}
+
+.object-cells__cell + .object-cells__cell {
+  padding-left: 14px;
+  border-left: 1px dotted var(--color-divider-dot);
+}
+
+.object-cells__label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-text-meta);
+}
+
+.object-cells__value {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-text-muted);
+}
+
+/* проценты по семи рангам — на телефоне в два ряда, поэтому без черты между ячейками */
+.object-cells--small {
+  margin-top: 0;
+}
+
+.object-cells--small .object-cells__cell {
+  min-width: 84px;
+  padding-left: 0;
+  border-left: 0;
+}
+
+.object-cells--small .object-cells__value {
+  font-size: 17px;
+}
+
+/* ─────────────  Обмен, заклинания, навыки  ───────────── */
+
+.object-exchange,
+.object-exchange__from {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+
+.object-exchange__arrow {
+  font-family: var(--font-mono);
+  color: var(--color-text-meta);
+}
+
+.object-spells {
+  margin: 0;
+  padding-left: 22px;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.object-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  font-size: 16px;
+}
+
+/* Наше пояснение: чего нет в описании игры или что в нём неточно */
+.object-note {
+  max-width: 62ch;
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--color-text-muted);
+}
+
+@media (max-width: 600px) {
+  .wiki-row.object-row {
+    grid-template-columns: 36px minmax(0, 1fr) auto;
+  }
+
+  .wiki-card__header.object-header {
+    grid-template-columns: 72px minmax(0, 1fr);
+  }
+
+  .object-header__picture {
+    width: 72px;
+    height: 72px;
+  }
+}

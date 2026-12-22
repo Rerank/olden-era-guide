@@ -3,7 +3,7 @@
  *
  * Запуск из корня проекта — после того как запись с иконкой добавлена в данные:
  *   node scripts/icons.mjs <раздел> <папка с PNG> [размер]
- * Разделы: spells, skills, laws, artifacts, heroes, buildings.
+ * Разделы: spells, skills, laws, artifacts, heroes, buildings, objects.
  *
  * Какие иконки нужны, знают данные: берутся все пути к .webp из src/data/<раздел>.ts
  * (поля icon и portrait). Делаются только те, которых ещё нет в проекте, — в папке
@@ -13,14 +13,14 @@
  *
  * WebP с потерями, качество 85, прозрачность без потерь: иконка 128×128 весит
  * 3–8 КБ вместо 20–40 КБ в PNG, на глаз разницы нет. Размер — как у соседних иконок
- * раздела (у навыков, заклинаний и артефактов 128 px): картинку крупнее или мельче
+ * раздела (у навыков, заклинаний, артефактов и объектов 128 px): картинку крупнее или мельче
  * приводит к нему необязательный третий параметр.
  */
 import { access, mkdir, readdir, readFile, rm } from 'node:fs/promises'
 import path from 'node:path'
 import sharp from 'sharp'
 
-const SECTIONS = ['spells', 'skills', 'laws', 'artifacts', 'heroes', 'buildings']
+const SECTIONS = ['spells', 'skills', 'laws', 'artifacts', 'heroes', 'buildings', 'objects']
 const [section, sourceDir, sizeArg] = process.argv.slice(2)
 const size = sizeArg ? Number(sizeArg) : null
 if (!SECTIONS.includes(section) || !sourceDir || (sizeArg && !(size > 0))) {

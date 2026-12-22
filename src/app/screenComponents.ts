@@ -22,6 +22,8 @@ const LOADERS: Record<Screen, () => Promise<{ default: ComponentType }>> = {
   laws: () => import('../screens/laws/LawsScreen').then((m) => ({ default: m.LawsScreen })),
   artifacts: () =>
     import('../screens/artifacts/ArtifactsScreen').then((m) => ({ default: m.ArtifactsScreen })),
+  objects: () =>
+    import('../screens/objects/ObjectsScreen').then((m) => ({ default: m.ObjectsScreen })),
   calculator: () =>
     import('../screens/calculator/CalculatorScreen').then((m) => ({
       default: m.CalculatorScreen,

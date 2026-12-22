@@ -1,8 +1,8 @@
 /**
  * Типы данных справочника: заклинания, навыки, законы, артефакты, герои
- * и подробности о существах, а также постройки городов для планировщика.
+ * и подробности о существах, объекты карты, а также постройки городов для планировщика.
  * Сами данные — файлы spells.ts, skills.ts, laws.ts, artifacts.ts, heroes.ts,
- * creatureDetails.ts и buildings.ts рядом; они ведутся вручную. Тексты — как в игре,
+ * creatureDetails.ts, buildings.ts и objects.ts рядом; они ведутся вручную. Тексты — как в игре,
  * на русском; английские названия есть у всего, что поиск должен находить по-английски.
  *
  * Записи ссылаются друг на друга по id: герой — на навыки, заклинания
@@ -319,8 +319,6 @@ export interface CreatureDetails {
   props: string[]
   /** собственные способности — id из CREATURE_ABILITIES */
   abilities: string[]
-  /** где нанять, если не в городе: у драконов — логово на карте; нет — «в городе не нанимается» */
-  hire?: string
 }
 
 /** Число или диапазон [от, до]: «8–12 дерева». */
@@ -358,4 +356,100 @@ export interface Building {
   weekly?: number
   /** улучшения на выбор — одно из трёх: у главного здания II–III и укреплений */
   upgrades?: string[]
+}
+
+// ─── Объекты карты ───
+
+/** Группы раздела «Объекты»; порядок групп — порядок записей в objects.ts. */
+export type ObjectGroupId =
+  'battle' | 'income' | 'hero' | 'magic' | 'bonus' | 'find' | 'dwelling' | 'trade'
+
+/**
+ * Как часто объект можно посетить: once — один раз за игру, weekly — раз в неделю
+ * первому герою, hero… — каждому герою (один раз, раз в неделю, раз в день), always —
+ * без ограничений, owned — действует, пока объект ваш, lair — сражение раз в неделю,
+ * restocked — набор обновляется каждую неделю.
+ */
+export type ObjectVisit =
+  | 'once'
+  | 'weekly'
+  | 'hero'
+  | 'heroWeekly'
+  | 'heroDaily'
+  | 'always'
+  | 'owned'
+  | 'lair'
+  | 'restocked'
+
+/** Отряд: существо (id из creatures.ts) и численность. */
+export type Troop = [creature: string, count: number]
+
+/** Награда: всё, что в ней есть, дают вместе. */
+export interface ObjectReward {
+  resources?: Partial<Record<ResourceId, Amount>>
+  /** редкости артефактов, по числу на артефакт */
+  artifacts?: Artifact['rarity'][]
+  creatures?: Troop[]
+  /** остальное — словами: опыт, уровень героя, заклинания */
+  text?: string
+  /** проклятия: вместе с наградой достаётся одно из них или ни одного */
+  curses?: string[]
+}
+
+export interface ObjectVariant {
+  /** вес варианта в игре; шанс — его доля в сумме весов объекта */
+  weight: number
+  /**
+   * Охрана — в порядке базы игры: слева направо, как в её окне «Объект охраняется!».
+   * Одинаковые отряды не складываются: по ряду отрядов игрок узнаёт вариант, а с ним
+   * и награду, ещё до боя
+   */
+  guard?: Troop[]
+  /** награда; несколько — одна из них на выбор */
+  rewards: ObjectReward[]
+}
+
+export interface ObjectDwelling {
+  /** кого нанимают — id из creatures.ts */
+  creature: string
+  weekly: number
+  /** прибавка к недельному приросту в городах; 0 — у нейтральных жилищ её нет */
+  growth: number
+  guard: Troop[]
+}
+
+/** Объект на карте приключений: шахта, жилище, хранилище с охраной, рынок… */
+export interface MapObject {
+  id: string
+  ru: string
+  en: string
+  group: ObjectGroupId
+  /** что делает — как в игре */
+  text: string
+  /** null — у рынка, таверны и других мест покупки и обмена */
+  visit: ObjectVisit | null
+  icon: string
+  /** что даёт, если это сказано в самом описании: шахты, хранилища, «Мираж» */
+  gives?: Partial<Record<ResourceId, Amount>>
+  cost?: Partial<Record<ResourceId, number>>
+  /** за что цена: за каждый навык или превращение; нет — за посещение */
+  costPer?: 'skill' | 'conversion'
+  variants?: ObjectVariant[]
+  dwelling?: ObjectDwelling
+  /** численность охраны не зависит от сложности нейтральных отрядов */
+  fixedGuard?: true
+  /** алтарь школы: у каждого из предложенных заклинаний — ранги и их шансы в процентах */
+  spellRanks?: Array<Array<[rank: number, chance: number]>>
+  /** навыки, один из которых достаётся герою, — id из SKILLS */
+  skills?: string[]
+  /** проценты по рангам существ I–VII: цена улучшения от обычной или шанс ранга */
+  tiers?: { kind: 'upgrade' | 'chance'; values: number[] }
+  /** обмен: единица любого из ресурсов from — на to */
+  exchange?: { from: ResourceId[]; to: Partial<Record<ResourceId, number>> }
+  /** редкости артефактов в продаже */
+  sells?: Artifact['rarity'][]
+  /** превращение: сколько каких существ нужно за одно существо to */
+  converts?: { to: string; from: Troop[] }
+  /** наше пояснение: чего нет в описании игры или что в нём неточно */
+  note?: string
 }

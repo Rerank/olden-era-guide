@@ -13,6 +13,7 @@ import { CREATURE_TEMPLATES, FACTIONS } from './creatures'
 import { ELITE_CLASSES, TALENTS } from './eliteClasses'
 import { HEROES, SPEC_CATEGORIES } from './heroes'
 import { LAWS } from './laws'
+import { OBJECTS } from './objects'
 import { SKILLS } from './skills'
 import { SPELLS } from './spells'
 
@@ -48,6 +49,7 @@ describe('id не повторяются', () => {
     expect(duplicates(HEROES.map((h) => h.id))).toEqual([])
     // классы и таланты — один список раздела, id общие
     expect(duplicates([...ELITE_CLASSES, ...TALENTS].map((item) => item.id))).toEqual([])
+    expect(duplicates(OBJECTS.map((object) => object.id))).toEqual([])
     expect(duplicates(CREATURE_ABILITIES.map((a) => a.id))).toEqual([])
     expect(duplicates(CREATURE_PROPERTIES.map((p) => p.id))).toEqual([])
     for (const list of Object.values(BUILDINGS))
@@ -206,6 +208,54 @@ describe('ссылки ведут на существующие записи', (
     ).toEqual([])
   })
 
+  test('объекты карты: существа и навыки — из справочника, у навыка героя нет повторов', () => {
+    const creatures = OBJECTS.flatMap(({ variants = [], dwelling, converts }) => [
+      ...variants.flatMap(({ guard = [], rewards }) => [
+        ...guard,
+        ...rewards.flatMap((reward) => reward.creatures ?? []),
+      ]),
+      ...(dwelling ? [[dwelling.creature] as const, ...dwelling.guard] : []),
+      ...(converts ? [[converts.to] as const, ...converts.from] : []),
+    ]).map(([id]) => id)
+    expect(missing(creatures, CREATURE_IDS)).toEqual([])
+
+    const skills = OBJECTS.flatMap((object) => object.skills ?? [])
+    expect(missing(skills, SKILL_IDS)).toEqual([])
+    expect(duplicates(skills)).toEqual([])
+  })
+
+  test('объекты карты: группы идут подряд, у вариантов есть вес и награда, отрядов охраны не больше семи', () => {
+    // список и фильтр берут порядок групп из данных: разорванная группа вышла бы дважды
+    const runs = OBJECTS.map((object) => object.group).filter(
+      (group, i, all) => group !== all[i - 1],
+    )
+    expect(duplicates(runs)).toEqual([])
+
+    const wrong = OBJECTS.filter(({ variants }) =>
+      variants?.some(
+        ({ weight, guard, rewards }) =>
+          !(weight > 0) ||
+          rewards.length === 0 ||
+          (guard && (guard.length < 1 || guard.length > 7)),
+      ),
+    )
+    expect(wrong.map((object) => object.id)).toEqual([])
+    // охрана — либо у всех вариантов объекта, либо ни у одного: столбец таблицы один на всех
+    const partly = OBJECTS.filter(
+      ({ variants = [] }) => new Set(variants.map(({ guard }) => Boolean(guard))).size > 1,
+    )
+    expect(partly.map((object) => object.id)).toEqual([])
+  })
+
+  test('жилище на карте: прибавка к приросту есть у фракционных и только у них', () => {
+    const faction = new Map(CREATURE_TEMPLATES.map((c) => [c.id, c.faction]))
+    const wrong = OBJECTS.filter(
+      ({ dwelling }) =>
+        dwelling && dwelling.growth > 0 !== (faction.get(dwelling.creature) !== 'neutral'),
+    )
+    expect(wrong.map((object) => object.id)).toEqual([])
+  })
+
   test('постройки: у каждой фракции городов, требования — в той же фракции, найм — существа калькулятора', () => {
     expect(Object.keys(BUILDINGS).sort()).toEqual([...TOWN_FACTIONS].sort())
     for (const [faction, list] of Object.entries(BUILDINGS)) {
@@ -252,6 +302,7 @@ const ICON_FILES: Record<string, string[]> = {
   artifacts: Object.keys(import.meta.glob('../assets/images/artifacts/**/*.webp')),
   heroes: Object.keys(import.meta.glob('../assets/images/heroes/**/*.webp')),
   buildings: Object.keys(import.meta.glob('../assets/images/buildings/**/*.webp')),
+  objects: Object.keys(import.meta.glob('../assets/images/objects/**/*.webp')),
   'elite-classes': Object.keys(import.meta.glob('../assets/images/elite-classes/**/*.webp')),
 }
 
@@ -265,6 +316,7 @@ const ICONS_IN_DATA: Record<string, string[]> = {
   artifacts: ARTIFACTS.map((a) => a.icon),
   heroes: HEROES.flatMap((h) => [h.portrait, h.spec.icon]),
   buildings: Object.values(BUILDINGS).flatMap((list) => list.map((b) => b.icon)),
+  objects: OBJECTS.map((object) => object.icon),
   'elite-classes': [...ELITE_CLASSES, ...TALENTS].map((item) => item.icon),
 }
 

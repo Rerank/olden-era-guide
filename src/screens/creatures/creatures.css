@@ -499,6 +499,44 @@
   font-size: 16px;
 }
 
+/* ─────────────  Где взять на карте: объекты списком  ───────────── */
+
+.creature-places {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.creature-places__item {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+}
+
+.creature-places__icon {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.creature-places__name {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.creature-places__meta {
+  max-width: 62ch;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--color-text-muted);
+}
+
 /* герои со специализацией на линии — ссылками с портретом, как «Та же
    специализация» у героев, только без своей подписи: она в заголовке */
 .creature-heroes {

@@ -18,6 +18,7 @@ import { creatures } from './creatures.ts'
 import { heroes } from './heroes.ts'
 import { home } from './home.ts'
 import { laws } from './laws.ts'
+import { objects } from './objects.ts'
 import { rating } from './rating.ts'
 import { search } from './search.ts'
 import { skills } from './skills.ts'
@@ -36,6 +37,7 @@ export const ru = {
   classes,
   laws,
   artifacts,
+  objects,
   calculator,
   army,
   rating,

@@ -38,6 +38,10 @@ export const creatureById = (id: string) => CREATURE_BY_ID.get(id)!
 export const factionName = (creature: CreatureTemplate) =>
   FACTIONS.find((faction) => faction.id === creature.faction)!.name[lang]
 
+/** Урон: «10–40»; постоянный — одним числом, как в игре: «150», а не «150–150». */
+export const damageText = (c: CreatureTemplate) =>
+  c.damageMin === c.damageMax ? String(c.damageMin) : `${c.damageMin}–${c.damageMax}`
+
 /** Ранги, которые есть у существ: I–VII у фракций, до VIII у нейтралов. */
 export const TIERS = [...new Set(CREATURE_TEMPLATES.map((creature) => creature.tier))].sort(
   (a, b) => a - b,
