@@ -1,0 +1,4 @@
+import{i as e}from"./creatureDetails-BC6I_0jo.js";import{a as t,t as n}from"./names-Crdooh-m.js";import{r,t as i}from"./mentions-tU3X4xFa.js";var a=/\*\*(.+?)\*\*|\[ ([^\]]+) \]/g;function o(e){let t=[],n=0;for(let r of e.matchAll(a))r.index>n&&t.push({kind:`plain`,text:e.slice(n,r.index)}),t.push(r[1]===void 0?{kind:`formula`,text:r[2]}:{kind:`bold`,text:r[1]}),n=r.index+r[0].length;return n<e.length&&t.push({kind:`plain`,text:e.slice(n)}),t}var s=e=>e.split(`
+
+`).map(e=>e.split(`
+`).map(o)),c=e=>t(e).replace(/\*\*/g,``).replace(/\[ ([^\]]+) \]/g,`$1`).replace(/\n+/g,` `),l=[...e.map(e=>r({kind:`prop`,prop:e},n(e))),...i];export{s as n,c as r,l as t};

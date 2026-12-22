@@ -1,0 +1,1 @@
+.rarity-mark{background-color:var(--rarity-color,var(--rarity-1));flex:none;width:8px;height:8px;display:inline-block;transform:rotate(45deg)}.rarity-mark--1{--rarity-color:var(--rarity-1)}.rarity-mark--2{--rarity-color:var(--rarity-2)}.rarity-mark--3{--rarity-color:var(--rarity-3)}.rarity-mark--4{--rarity-color:var(--rarity-4)}.rarity-mark--5{--rarity-color:var(--rarity-5)}

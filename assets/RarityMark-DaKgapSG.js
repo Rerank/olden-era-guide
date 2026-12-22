@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-CgFBNnBn.js";var t=e();function n({rarity:e}){return(0,t.jsx)(`span`,{className:`rarity-mark rarity-mark--${e}`,"aria-hidden":`true`})}export{n as t};
