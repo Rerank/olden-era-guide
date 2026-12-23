@@ -1,48 +1,66 @@
 /* ============================================================
    nav-menu — пункты экранов выпадающим меню, когда строкой они
-   в шапку не помещаются. Кнопка — как пункт открытого раздела
-   в строке: тёмный текст и красная черта на двойной линии.
+   в шапку не помещаются: на телефоне, планшете и в узком окне.
+   Кнопка — со значком и названием открытого раздела.
    ============================================================ */
 
 .nav-menu {
   position: relative;
-  margin-top: 14px;
+  /* снизу — до двойной линии шапки */
+  margin: 14px 0 12px;
 }
 
+/* Надпись — как у пунктов шапки, но жирная: рядом с цветным значком
+   обычная бледнеет */
 .nav-menu__toggle {
   display: inline-flex;
-  align-items: baseline;
-  gap: 8px;
-  margin-bottom: -1px;
-  padding: 0 0 8px;
-  background: none;
-  border: 0;
-  border-bottom: 2px solid transparent;
+  align-items: center;
+  gap: 9px;
+  height: 34px;
+  padding: 0 11px 0 9px;
+  background-color: var(--color-control);
+  border: 1px solid var(--color-border-strong);
+  box-shadow: 2px 2px 0 var(--color-shadow);
 
   font-family: var(--font-mono);
   font-size: 12px;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: var(--color-text-meta);
-  cursor: pointer;
-}
-
-.nav-menu__toggle--current {
   color: var(--color-text);
-  border-bottom-color: var(--color-attacker);
+  cursor: pointer;
+  transition: background-color 0.12s ease;
 }
 
 .nav-menu__toggle:hover {
-  color: var(--color-attacker);
+  background-color: var(--color-control-hover);
 }
 
-.nav-menu__caret {
-  font-size: 11px;
-  color: var(--color-text-meta);
+.nav-menu__toggle-icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+/* рисованные линиями — три черты и стрелка; значки разделов — картинки */
+svg.nav-menu__toggle-icon,
+.nav-menu__chevron {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nav-menu__chevron {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  color: var(--color-attacker);
   transition: transform 0.12s ease;
 }
 
-.nav-menu__toggle[aria-expanded='true'] .nav-menu__caret {
+.nav-menu__toggle[aria-expanded='true'] .nav-menu__chevron {
   transform: rotate(180deg);
 }
 
@@ -50,7 +68,7 @@
 
 .nav-menu__panel {
   position: absolute;
-  top: calc(100% + 6px);
+  top: calc(100% + 8px);
   left: 0;
   z-index: 60;
   display: grid;

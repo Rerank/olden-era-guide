@@ -7,8 +7,8 @@ import './nav-menu.css'
 
 /**
  * Пункты экранов выпадающим меню — когда строкой они в шапку не помещаются
- * (решает SiteHeader). Кнопка показывает открытый раздел, меню — оба набора
- * пунктов колонками, со значками, как на плитках главной.
+ * (решает SiteHeader). Кнопка показывает открытый раздел и его значок, меню —
+ * оба набора пунктов колонками, со значками, как на плитках главной.
  *
  * Закрывается щелчком мимо, клавишей Esc (фокус возвращается на кнопку)
  * и переходом: SiteHeader меняет ключ меню вместе с экраном, а щелчок
@@ -38,23 +38,39 @@ export function NavMenu({ screen }: { screen: Screen }) {
     }
   }, [open])
 
-  // на главной открытого раздела нет — кнопка называется просто «Разделы»
-  const home = screen === HOME_SCREEN
-
   return (
     <div className="nav-menu" ref={rootRef}>
       <button
         ref={toggleRef}
         type="button"
-        className={'nav-menu__toggle' + (home ? '' : ' nav-menu__toggle--current')}
+        className="nav-menu__toggle"
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen(!open)}
       >
-        {home ? t.nav : t.screens[screen].nav}
-        <span className="nav-menu__caret" aria-hidden="true">
-          ▾
-        </span>
+        {screen === HOME_SCREEN ? (
+          // на главной открытого раздела нет — три черты и просто «Разделы»
+          <>
+            <svg className="nav-menu__toggle-icon" viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M3 5h14M3 10h14M3 15h14" />
+            </svg>
+            {t.nav}
+          </>
+        ) : (
+          <>
+            <img
+              className="nav-menu__toggle-icon"
+              src={SECTION_ICONS[screen as IconScreen]}
+              alt=""
+              width={20}
+              height={20}
+            />
+            {t.screens[screen].nav}
+          </>
+        )}
+        <svg className="nav-menu__chevron" viewBox="0 0 12 12" aria-hidden="true">
+          <path d="M2 4l4 4 4-4" />
+        </svg>
       </button>
 
       <nav id={panelId} className="nav-menu__panel" aria-label={t.nav} hidden={!open}>

@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, test } from 'vitest'
 import { t } from '../i18n'
 import { NavMenu } from './NavMenu'
+import { SECTION_ICONS } from './sectionIcons'
 
 /**
  * Выпадающее меню компактной шапки. Когда оно появляется, решает замер
@@ -53,8 +54,14 @@ describe('меню шапки', () => {
     expect(toggle().getAttribute('aria-expanded')).toBe('false')
   })
 
-  test('на главной открытого раздела нет — кнопка называется «Разделы»', () => {
+  test('на кнопке — значок открытого раздела', () => {
+    render(<NavMenu screen="skills" />)
+    expect(toggle().querySelector('img')!.getAttribute('src')).toBe(SECTION_ICONS.skills)
+  })
+
+  test('на главной открытого раздела нет — кнопка называется «Разделы», без значка раздела', () => {
     render(<NavMenu screen="home" />)
-    expect(screen.getByRole('button', { name: new RegExp(t.nav) })).toBeTruthy()
+    const button = screen.getByRole('button', { name: t.nav })
+    expect(button.querySelector('img')).toBeNull()
   })
 })

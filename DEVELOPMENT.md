@@ -303,8 +303,8 @@ or on the site.
 in two groups.
 
 - **When the links do not fit in a row, they turn into a dropdown menu**
-  ([NavMenu.tsx](src/app/NavMenu.tsx)): a button with the open section («Разделы», Sections, on home)
-  and a menu with both groups as columns with section icons, one under the other on a phone. It closes
+  ([NavMenu.tsx](src/app/NavMenu.tsx)): a button with the icon and name of the open section (three lines
+  and «Разделы», Sections, on home) and a menu with both groups as columns with section icons, one under the other on a phone. It closes
   on a click outside, on Esc (focus returns to the button) and on navigation.
 - **There is no width breakpoint**: `useCompactNav` measures the row itself, the sum of the group
   widths plus the gap against the header width, again on every width change and once the fonts have
