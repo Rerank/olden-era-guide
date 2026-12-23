@@ -573,7 +573,8 @@ is in `domain/`.
 - **The model** is [planner.ts](src/screens/buildings/planner.ts), pure functions. There are several
   plans, each an independent canvas with its own towns; a town has a faction, what is built and
   the goals in the order they were added. Either one plan is open or none (`collapsed`); the only thing
-  all plans share is today's day of the week.
+  all plans share is today's day of the week. “Plan 2” and “Town 2” are places in the row, while `n` is
+  a permanent number, the key in the React list.
 - **A town's schedule** (`schedule`) walks the goals in the order they were added, each preceded by its
   unbuilt requirements. The index is the plan day: one building a day in each town, towns build
   in parallel, and the plan has as many days as the longest town.

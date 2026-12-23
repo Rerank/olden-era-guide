@@ -21,7 +21,10 @@ export const WEEK = 7
 export const TOWN_FACTIONS = Object.keys(BUILDINGS)
 
 export type Town = {
-  /** номер для имени: «Город 2» — номера не переиспользуются после удаления */
+  /**
+   * Постоянный номер — ключ в списке: после удаления не переиспользуется. В имени его
+   * нет: «Город 2» — второй по счёту, поэтому после удаления номера идут подряд
+   */
   n: number
   faction: string
   built: string[]
@@ -30,6 +33,7 @@ export type Town = {
 }
 
 export type Plan = {
+  /** постоянный номер, как у города; имя — тоже по месту */
   n: number
   towns: Town[]
   /** открытый город */

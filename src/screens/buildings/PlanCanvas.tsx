@@ -33,7 +33,7 @@ type Props = {
 export function PlanCanvas({ plan, index, open, removable, today, planner }: Props) {
   const text = t.buildings
   const s = summarize(plan, today)
-  const name = fill(text.planName, { n: String(plan.n) })
+  const name = fill(text.planName, { n: String(index + 1) })
   const factions = [...new Set(plan.towns.map((town) => factionName(town.faction)))].join(', ')
   const towns = plan.towns.length > 1 ? ` · ${count(plan.towns.length, text.townCount)}` : ''
   const bodyId = `build-plan-${plan.n}`
@@ -101,7 +101,7 @@ function Workspace({ plan, today, planner }: { plan: Plan; today: number; planne
         {plan.towns.map((item, i) => {
           const days = schedule(item).length
           const active = i === plan.active
-          const name = fill(text.townName, { n: String(item.n) })
+          const name = fill(text.townName, { n: String(i + 1) })
           return (
             <div key={item.n} className={'build-town' + (active ? ' build-town--active' : '')}>
               <button

@@ -24,7 +24,7 @@ export function PlanPanel({ planner }: { planner: Planner }) {
     <aside className="panel build-plan" aria-labelledby="build-plan-title">
       <div className="panel__header">
         <h2 className="panel__title" id="build-plan-title">
-          {fill(text.planName, { n: String(plan.n) })}
+          {fill(text.planName, { n: String(state.activePlan + 1) })}
         </h2>
         {s.builds > 0 && (
           <Button variant="small" quiet onClick={planner.clearPlan}>
@@ -85,7 +85,7 @@ export function PlanPanel({ planner }: { planner: Planner }) {
                   if (!id) return []
                   const building = buildingOf(town.faction, id)
                   addCost(cost, building.cost)
-                  return [{ ti, town, building }]
+                  return [{ ti, building }]
                 })
                 return (
                   <li key={i} className={'build-day' + (week > 0 ? ' build-day--late' : '')}>
@@ -102,7 +102,7 @@ export function PlanPanel({ planner }: { planner: Planner }) {
                       </span>
                     </p>
                     <ul className="build-day__builds">
-                      {builds.map(({ ti, town, building }) => (
+                      {builds.map(({ ti, building }) => (
                         <li key={ti}>
                           {/* постройка открывает свой город — и полотно, если все свёрнуты */}
                           <button
@@ -120,7 +120,7 @@ export function PlanPanel({ planner }: { planner: Planner }) {
                             <span>{nameOf(building)}</span>
                             {many && (
                               <span className="build-day__town">
-                                {fill(text.townName, { n: String(town.n) })}
+                                {fill(text.townName, { n: String(ti + 1) })}
                               </span>
                             )}
                           </button>

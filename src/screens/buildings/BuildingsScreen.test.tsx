@@ -9,7 +9,7 @@ import { ancestors, TOWN_FACTIONS } from './planner'
 
 /**
  * Дымовой тест планировщика: цель и расписание, отметка «построено», второй
- * план, сворачивание и сохранение в браузере. Правила по отдельности
+ * план, сворачивание, номера после удаления и сохранение в браузере. Правила по отдельности
  * проверяет planner.test.ts; постройки берутся из данных.
  */
 
@@ -20,6 +20,7 @@ const deepest = [...BUILDINGS[faction]].sort(
   (a, b) => ancestors(faction, b.id).size - ancestors(faction, a.id).size,
 )[0]
 const planName = (n: number) => fill(text.planName, { n: String(n) })
+const townName = (n: number) => fill(text.townName, { n: String(n) })
 
 beforeEach(() => localStorage.clear())
 afterEach(cleanup)
@@ -83,6 +84,36 @@ describe('планировщик построек', () => {
     await user.click(toggle(1))
     expect(toggle(1).getAttribute('aria-expanded')).toBe('false')
     expect(toggle(2).getAttribute('aria-expanded')).toBe('false')
+  })
+
+  test('номера городов и планов — по месту: после удаления идут подряд', async () => {
+    const user = userEvent.setup()
+    render(<BuildingsScreen />)
+    const click = (name: string) => user.click(screen.getByRole('button', { name }))
+    const names = (selector: string) =>
+      [...document.querySelectorAll(selector)].map((element) => element.textContent)
+    const towns = () => names('.build-canvas--open .build-town__name')
+    const plans = () => names('.build-canvas__name')
+
+    await click(text.addTown)
+    await click(fill(text.removeTown, { name: townName(2) }))
+    await click(text.addTown)
+    expect(towns()).toEqual([townName(1), townName(2)])
+
+    // удалён не последний — следующие сдвигаются
+    await click(text.addTown)
+    await click(fill(text.removeTown, { name: townName(2) }))
+    expect(towns()).toEqual([townName(1), townName(2)])
+
+    await click(text.addPlan)
+    await click(fill(text.removePlan, { name: planName(2) }))
+    await click(text.addPlan)
+    expect(plans()).toEqual([planName(1), planName(2)])
+
+    // удалён первый — открытый второй стал первым, и панель справа называет его так же
+    await click(fill(text.removePlan, { name: planName(1) }))
+    expect(plans()).toEqual([planName(1)])
+    expect(screen.getByRole('heading', { level: 2, name: planName(1) })).toBeTruthy()
   })
 
   test('план переживает перезагрузку страницы', async () => {
