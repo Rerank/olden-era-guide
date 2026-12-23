@@ -97,6 +97,11 @@
   text-wrap: pretty;
 }
 
+/* «План» и номер — на одной строке */
+.plan-chart__caption b {
+  white-space: nowrap;
+}
+
 .plan-chart__rate {
   margin-top: 4px;
   font-family: var(--font-mono);
