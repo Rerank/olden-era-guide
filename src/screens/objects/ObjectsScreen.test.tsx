@@ -6,6 +6,7 @@ import { OBJECTS } from '../../data/objects'
 import { t } from '../../i18n'
 import { creatureById, detailsOf } from '../../shared/creatures/creatures'
 import { chanceText, isGuarded } from '../../shared/objects/objects'
+import { ObjectCard } from './ObjectCard'
 import { ObjectsScreen } from './ObjectsScreen'
 
 /**
@@ -22,6 +23,7 @@ const open = (id: string) => {
   history.replaceState(null, '', `${BASE}objects/?id=${id}`)
   render(<ObjectsScreen />)
 }
+const noop = () => {}
 const cardName = () => screen.getByRole('heading', { level: 1 }).textContent
 const listMeta = () => document.querySelector('.wiki-list__meta')!.textContent
 /** Поиск внутри карточки: по ролям он обходит всю страницу, а в списке больше ста строк — это секунды. */
@@ -155,14 +157,15 @@ describe('раздел «Объекты»', () => {
     expect(inCard().getByRole('link', { name: creatureById(creature).name.ru })).toBeTruthy()
     expect(inCard().getByText(String(weekly))).toBeTruthy()
     expect(inCard().getByText(`+${growth}`)).toBeTruthy()
-    expect(screen.getByText(t.objects.guardScale)).toBeTruthy()
+    expect(inCard().getByRole('heading', { name: t.objects.guard })).toBeTruthy()
   })
 
   test('карточка каждого объекта рисуется без пустых значений и пометок подсветки', () => {
+    // без списка рядом: он один и тот же, а рисовать его пришлось бы для каждого объекта
     for (const object of OBJECTS) {
-      open(object.id)
+      render(<ObjectCard object={object} index={0} total={1} onStep={noop} onClose={noop} />)
       expect(card().textContent, object.id).not.toMatch(/undefined|NaN|\[object|\{(good|bad):/)
       cleanup()
     }
-  }, 30_000)
+  })
 })

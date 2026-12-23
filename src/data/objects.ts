@@ -69,8 +69,7 @@ export const OBJECTS: MapObject[] = [
         "guard": [["dragonslayer", 2], ["dragonslayer", 2]],
         "rewards": [{"resources": {"wood": 6, "ore": 6, "gold": 1500}}]
       }
-    ],
-    "fixedGuard": true
+    ]
   },
   {
     "id": "blacktower",

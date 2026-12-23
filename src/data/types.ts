@@ -456,8 +456,6 @@ export interface MapObject {
   costPer?: 'skill' | 'conversion'
   variants?: ObjectVariant[]
   dwelling?: ObjectDwelling
-  /** численность охраны не зависит от сложности нейтральных отрядов */
-  fixedGuard?: true
   /** алтарь школы: у каждого из предложенных заклинаний — ранги и их шансы в процентах */
   spellRanks?: Array<Array<[rank: number, chance: number]>>
   /** навыки, один из которых достаётся герою, — id из SKILLS */

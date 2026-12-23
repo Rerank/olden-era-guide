@@ -42,8 +42,6 @@ export const objects = {
   guardAndReward: 'Guard and reward',
   /** только когда отряды охраны разные */
   guardOrder: 'in the same order as in the game window before the battle',
-  guardScale:
-    'Guard numbers are for the Hard (100%) setting of Enemy Strength. They differ on other settings.',
   chance: 'Chance',
   reward: 'Reward',
   mayDrop: 'Possible rewards',

@@ -104,7 +104,7 @@ function Section({ title, note, children }: { title: string; note?: string; chil
 const isMixed = (guard: Troop[]) => new Set(guard.map(String)).size > 1
 
 /** Одна охрана на весь объект: жилище или одинаковая у всех вариантов. */
-function Guard({ guard, fixed, arena }: { guard: Troop[]; fixed?: boolean; arena?: ArenaId }) {
+function Guard({ guard, arena }: { guard: Troop[]; arena?: ArenaId }) {
   const { open, toggle, blockRef } = usePlacementToggle()
 
   return (
@@ -114,7 +114,6 @@ function Guard({ guard, fixed, arena }: { guard: Troop[]; fixed?: boolean; arena
         {arena && <PlacementToggle open={open} onClick={toggle} />}
         {arena && open && <Placement arena={arena} guard={guard} />}
       </div>
-      {!fixed && <p className="object-note">{t.objects.guardScale}</p>}
     </Section>
   )
 }
@@ -182,7 +181,7 @@ function Cells({
 }
 
 /** Охрана и награды с шансами. */
-function Variants({ object: { variants, fixedGuard, arena } }: { object: MapObject }) {
+function Variants({ object: { variants, arena } }: { object: MapObject }) {
   if (!variants) return null
   const guards = variants.flatMap(({ guard }) => (guard ? [guard] : []))
   const sameGuard = new Set(guards.map(String)).size === 1
@@ -194,14 +193,13 @@ function Variants({ object: { variants, fixedGuard, arena } }: { object: MapObje
         note={guards.some(isMixed) ? t.objects.guardOrder : undefined}
       >
         <VariantTable variants={variants} showGuard arena={arena} />
-        {!fixedGuard && <p className="object-note">{t.objects.guardScale}</p>}
       </Section>
     )
   }
 
   return (
     <>
-      {sameGuard && <Guard guard={guards[0]} fixed={fixedGuard} arena={arena} />}
+      {sameGuard && <Guard guard={guards[0]} arena={arena} />}
       {variants.length === 1 ? (
         <Section title={t.objects.reward}>
           <Rewards rewards={variants[0].rewards} />

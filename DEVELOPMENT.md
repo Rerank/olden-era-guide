@@ -1161,7 +1161,7 @@ look at the time until the screen appears and the amount of JS, a few visits per
   there green means both “good” and “computed”.
 - **Guard numbers of map objects are for 100% Enemy Strength.** The match settings range from 50 to 200%,
   and nearly all guarded objects are marked in the database as affected by it. How exactly the numbers
-  change has not been checked in the game; the card warns about it.
+  change has not been checked in the game; the cards do not mention it.
 - **The order of guard stacks on the battlefield is checked against one battle.** The database numbers the cells;
   that number N is the N-th stack of the guard is our reading. A screenshot of the Abandoned Mansion matches, but its
   guard reads the same from both ends, so a reversed order (the field turned by 180°) is not ruled out.

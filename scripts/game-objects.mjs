@@ -207,7 +207,6 @@ function fromGame(object, record) {
   else if (object.gives && record.variants) out.gives = variantsOf(record)[0].rewards[0].resources
 
   if (object.variants?.some(({ guard }) => guard)) {
-    if (!record.applyDifficultyModifier) out.fixedGuard = true
     out.arena = placementOf(record)
   }
   if (object.skills) {
