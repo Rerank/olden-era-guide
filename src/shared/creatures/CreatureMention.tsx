@@ -4,7 +4,7 @@ import { fill, lang, t } from '../../i18n'
 import { ROMAN } from '../roman'
 import { WikiMention } from '../wiki/WikiMention'
 import { creatureIcon } from './creatureIcons'
-import { damageText, factionName } from './creatures'
+import { damageText, detailsOf, factionName } from './creatures'
 
 /**
  * Упоминание существа — ссылка на него в разделе «Существа» и мини-карточка:
@@ -24,6 +24,7 @@ export function CreatureMention({
   children?: ReactNode
 }) {
   const names = t.creatures.lineColumns
+  const { initiative, speed } = detailsOf(creature)
 
   return (
     <WikiMention
@@ -53,8 +54,11 @@ export function CreatureMention({
               [names.defense[1], creature.defense],
               [names.damage[1], damageText(creature)],
               [names.hp[1], creature.hp],
+              [names.initiative[1], initiative],
+              [names.speed[1], speed],
             ]
-              .map(([name, value]) => `${name} ${value}`)
+              // неразрывный пробел: число не уходит от подписи на другую строку
+              .map(([name, value]) => `${name}\u00a0${value}`)
               .join(' · ')}
           </p>
         </>

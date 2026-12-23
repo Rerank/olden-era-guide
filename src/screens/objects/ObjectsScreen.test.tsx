@@ -4,7 +4,7 @@ import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, test } from 'vitest'
 import { OBJECTS } from '../../data/objects'
 import { t } from '../../i18n'
-import { creatureById } from '../../shared/creatures/creatures'
+import { creatureById, detailsOf } from '../../shared/creatures/creatures'
 import { chanceText, isGuarded } from '../../shared/objects/objects'
 import { ObjectsScreen } from './ObjectsScreen'
 
@@ -58,6 +58,19 @@ describe('раздел «Объекты»', () => {
       expect(rows[i].textContent).toContain(chanceText(variant, object.variants!))
     })
     expect(screen.getByText(t.objects.guardOrder)).toBeTruthy()
+  })
+
+  test('подсказка отряда — шесть характеристик, с инициативой и скоростью', async () => {
+    const user = userEvent.setup()
+    const object = OBJECTS.find(({ variants }) => variants?.[0].guard)!
+    const creature = creatureById(object.variants![0].guard![0][0])
+    const { initiative, speed } = detailsOf(creature)
+    open(object.id)
+
+    await user.hover(inCard().getAllByRole('link', { name: new RegExp(creature.name.ru) })[0])
+    const stats = document.querySelector('.wiki-preview__text')!.textContent!.replace(/\s/g, ' ')
+    expect(stats.split(' · ')).toHaveLength(6)
+    expect(stats).toContain(`Инициатива ${initiative} · Скорость ${speed}`)
   })
 
   test('«Расстановка» раскрывает поле боя своего варианта, у соседнего объекта поля закрыты', async () => {
