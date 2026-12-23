@@ -49,7 +49,8 @@ to get, and the planner adds everything it requires, spreads the work over days 
 a day in each town) and counts the resources for each day and for the whole plan. Pick today's day
 of the week to see right away whether you will make it by the end of the week. You can have several
 towns and up to five plans: for example, to compare "tier 6 in two towns" with "mage guild and bank",
-or two factions with each other. Hover over a building to see what it gives, whom it hires and what
+or two factions with each other. A chart below the plans shows which one needs more of each resource
+and which is the most expensive. Hover over a building to see what it gives, whom it hires and what
 it costs. The plan is saved in the browser.
 
 ---
@@ -110,7 +111,7 @@ How the project is built and how to run it locally: [DEVELOPMENT.md](DEVELOPMENT
 в день в каждом городе) и посчитает ресурсы на каждый день и на весь план. Выбери сегодняшний день
 недели — и сразу видно, успеваешь ли к концу недели. Городов может быть несколько, а планов — хоть
 пять: например, сравнить «шестой ранг в двух городах» с «гильдией магов и банком» или две фракции
-между собой. Наведи мышь на постройку — увидишь, что она даёт, кого нанимает и сколько стоит.
+между собой. Под планами видно, какому нужно больше каких ресурсов и какой дороже. Наведи мышь на постройку — увидишь, что она даёт, кого нанимает и сколько стоит.
 План запоминается в браузере.
 
 ---

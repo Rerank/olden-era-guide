@@ -180,6 +180,46 @@ export function summarize(plan: Plan, today: number) {
 
 export type PlanSummary = ReturnType<typeof summarize>
 
+// ─────────────  Сравнение планов  ─────────────
+
+/**
+ * Сколько золота стоит единица ресурса на рынке без наценки (DB/resources_exchange.json
+ * игры). Наценка зависит от числа рынков, планировщик его не знает. Алхимической пыли
+ * и Грааля здесь нет: на рынке их не меняют.
+ */
+export const MARKET_PRICE = {
+  gold: 1,
+  wood: 250,
+  ore: 250,
+  gemstones: 500,
+  crystals: 500,
+  mercury: 500,
+} satisfies Cost
+
+/** Стоимость в золоте — чтобы сравнить планы, которым нужны разные ресурсы. */
+export const goldValue = (cost: Cost) =>
+  Object.entries(MARKET_PRICE).reduce(
+    (sum, [resource, price]) => sum + (cost[resource as ResourceId] ?? 0) * price,
+    0,
+  )
+
+/**
+ * Места самого дорогого и самого дешёвого плана. Планы без целей не участвуют:
+ * иначе дешевле всех был бы пустой. null — сравнивать не с чем (план с целями
+ * один) или таких планов несколько поровну.
+ */
+export function priceExtremes(totals: Cost[]) {
+  const priced = totals.flatMap((total, index) =>
+    Object.keys(total).length > 0 ? [{ index, value: goldValue(total) }] : [],
+  )
+  const only = (value: number) => {
+    const found = priced.filter((plan) => plan.value === value)
+    return priced.length > 1 && found.length === 1 ? found[0] : null
+  }
+  const values = priced.map((plan) => plan.value)
+  return { dearest: only(Math.max(...values)), cheapest: only(Math.min(...values)) }
+}
+
 // ─────────────  Правки  ─────────────
 
 /** Какое полотно развёрнуто: номер плана или -1, если свёрнуты все. */

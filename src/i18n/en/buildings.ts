@@ -37,6 +37,25 @@ export const buildings = {
   fits: 'on time',
   late: 'not on time',
 
+  // Диаграмма под планами — когда их несколько
+  chart: {
+    title: 'Resource comparison',
+    /** «The most expensive in resources is Plan 1 (≈ 75,500 Gold).» — название плана жирным */
+    dearest: 'The most expensive in resources is',
+    cheapest: 'The cheapest is',
+    /** пробел после «≈» — неразрывный */
+    price: '(≈\u00a0{gold} Gold).',
+    /** чего нет в подсчёте — только если оно нужно хоть одному плану */
+    without: {
+      dust: 'Alchemical Dust is not counted.',
+      graal: 'The Grail is not counted.',
+      both: 'Alchemical Dust and the Grail are not counted.',
+    },
+    rate:
+      'At the Marketplace rate without the markup: Wood and Ore are {common} Gold each, ' +
+      'Gems, Crystals and Mercury are {rare}.',
+  },
+
   // Клетка постройки
   built: 'built',
   /** подпись галочки: «Mark as built: Bank» */

@@ -4,12 +4,14 @@ import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, test } from 'vitest'
 import { BUILDINGS } from '../../data/buildings'
 import { fill, t } from '../../i18n'
+import { RESOURCES } from '../../shared/resources/resources'
 import { BuildingsScreen } from './BuildingsScreen'
 import { ancestors, TOWN_FACTIONS } from './planner'
 
 /**
  * Дымовой тест планировщика: цель и расписание, отметка «построено», второй
- * план, сворачивание, номера после удаления и сохранение в браузере. Правила по отдельности
+ * план, сворачивание, номера после удаления, диаграмма ресурсов и сохранение
+ * в браузере. Правила по отдельности
  * проверяет planner.test.ts; постройки берутся из данных.
  */
 
@@ -114,6 +116,49 @@ describe('планировщик построек', () => {
     await click(fill(text.removePlan, { name: planName(1) }))
     expect(plans()).toEqual([planName(1)])
     expect(screen.getByRole('heading', { level: 2, name: planName(1) })).toBeTruthy()
+  })
+
+  test('диаграмма ресурсов — когда планов несколько: полоски всех планов и подпись', async () => {
+    const user = userEvent.setup()
+    render(<BuildingsScreen />)
+    const chart = () => screen.queryByRole('region', { name: text.chart.title })
+    const caption = () => document.querySelector('.plan-chart__caption')?.textContent
+    const cost = deepest.cost
+    // постройка дешевле: у неё нет требований кроме построенного с начала игры
+    const cheap = BUILDINGS[faction].find(
+      (one) => !one.startBuilt && ancestors(faction, one.id).size <= 1 && one.id !== deepest.id,
+    )!
+
+    await user.click(body(deepest.ru))
+    expect(chart()).toBeNull()
+
+    // второй план пуст: сравнить ресурсы уже можно, назвать дешёвый — нет
+    await user.click(screen.getByRole('button', { name: text.addPlan }))
+    const blocks = within(chart()!).getAllByRole('heading', { level: 3 })
+    expect(blocks.map((block) => block.textContent)).toEqual(
+      RESOURCES.map((id) => t.resources[id]).filter((name) =>
+        blocks.some((block) => block.textContent === name),
+      ),
+    )
+    expect(blocks.length).toBeGreaterThanOrEqual(Object.keys(cost).length)
+    expect(within(chart()!).getAllByRole('listitem')).toHaveLength(2 * blocks.length)
+    expect(caption()).toBeUndefined()
+
+    await user.click(body(cheap.ru))
+    expect(caption()).toContain(`${text.chart.dearest} ${planName(1)}`)
+    expect(caption()).toContain(`${text.chart.cheapest} ${planName(2)}`)
+    // самый большой план — жирным, его полоска во всю длину
+    const gold = within(chart()!).getAllByRole('list')[0]
+    expect(gold.querySelectorAll('.plan-chart__row--max')).toHaveLength(1)
+    expect(gold.querySelector('.plan-chart__row--max')!.textContent).toContain(planName(1))
+    expect(
+      gold.querySelector<HTMLElement>('.plan-chart__row--max .plan-chart__fill')!.style.width,
+    ).toBe('100%')
+
+    await user.click(
+      screen.getByRole('button', { name: fill(text.removePlan, { name: planName(2) }) }),
+    )
+    expect(chart()).toBeNull()
   })
 
   test('план переживает перезагрузку страницы', async () => {

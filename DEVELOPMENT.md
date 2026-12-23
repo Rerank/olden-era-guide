@@ -583,6 +583,13 @@ is in `domain/`.
   from the start (`startBuilt`).
 - **Saving**: `usePlanner` writes the state to `localStorage`; `restore` discards a foreign format and
   unknown buildings, which is also how a plan survives data updates.
+- **The resource comparison** ([PlanChart.tsx](src/screens/buildings/PlanChart.tsx)) sits below “+ Plan” when
+  there is more than one plan: a block per resource with a bar for each plan, every resource on its own scale.
+  The bars are plain CSS boxes, no library: the lightest one weighs twice as much as the whole planner. “The
+  most expensive” and “the cheapest” go by the value in gold: the Marketplace rate without the markup
+  (`MARKET_PRICE`, from the game's `DB/resources_exchange.json`). Alchemical Dust and the Grail are not
+  counted, as the Marketplace does not trade them; plans without goals do not take part, and a tie
+  leaves the caption out.
 - **The tree** is a 9 × 5 CSS grid on the cells from the game (`x`, `y`). Requirement lines are drawn
   as segments positioned in CSS by column and row numbers (`TreeLines` in
   [BuildingTree.tsx](src/screens/buildings/BuildingTree.tsx), sizes in `.build-tree`), with no

@@ -6,8 +6,10 @@ import {
   ancestors,
   buildingOf,
   dayOf,
+  goldValue,
   INITIAL_STATE,
   openIndex,
+  priceExtremes,
   removePlan,
   removeTown,
   restore,
@@ -18,6 +20,7 @@ import {
   togglePlan,
   toggleTarget,
   TOWN_FACTIONS,
+  type Cost,
   type PlannerState,
 } from './planner'
 
@@ -138,6 +141,42 @@ describe('города и планы', () => {
     expect(state.plans).toHaveLength(1)
     expect(state.activePlan).toBe(0)
     expect(removePlan(state, 0)).toBe(state)
+  })
+})
+
+describe('сравнение планов по стоимости', () => {
+  /** пять планов разных фракций: ни один не первый сразу по каждому ресурсу */
+  const totals: Cost[] = [
+    { gold: 25250, wood: 55, ore: 40, gemstones: 31, crystals: 11, mercury: 11 },
+    { gold: 33750, wood: 40, ore: 50, gemstones: 2, crystals: 26, mercury: 2 },
+    { gold: 37000, wood: 50, ore: 50, mercury: 5 },
+    { gold: 33000, wood: 70, ore: 30, dust: 20 },
+    { gold: 28000, wood: 40, ore: 30, gemstones: 6, crystals: 6, mercury: 6, dust: 20 },
+  ]
+
+  test('ресурсы переводятся в золото, пыль и Грааль не считаются', () => {
+    expect(totals.map(goldValue)).toEqual([75500, 71250, 64500, 58000, 54500])
+    expect(goldValue({ gold: 100, dust: 50, graal: 1 })).toBe(100)
+  })
+
+  test('самый дорогой и самый дешёвый — по стоимости, пустые планы не участвуют', () => {
+    expect(priceExtremes(totals)).toEqual({
+      dearest: { index: 0, value: 75500 },
+      cheapest: { index: 4, value: 54500 },
+    })
+    expect(priceExtremes([{}, ...totals]).cheapest).toEqual({ index: 5, value: 54500 })
+  })
+
+  test('поровну или план с целями один — ответа нет', () => {
+    const none = { dearest: null, cheapest: null }
+    expect(priceExtremes([totals[0], totals[0]])).toEqual(none)
+    expect(priceExtremes([totals[0], {}])).toEqual(none)
+    expect(priceExtremes([{}, {}])).toEqual(none)
+    // дешевле всех один, а дороже всех — двое
+    expect(priceExtremes([totals[0], totals[0], totals[1]])).toEqual({
+      dearest: null,
+      cheapest: { index: 2, value: 71250 },
+    })
   })
 })
 

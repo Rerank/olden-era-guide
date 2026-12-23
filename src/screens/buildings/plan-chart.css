@@ -1,0 +1,144 @@
+/* ============================================================
+   plan-chart — сравнение планов по ресурсам, под «+ План».
+   Полоски — как в рейтинге и армиях: ровные, на светлой дорожке.
+   Ширину заливки задаёт разметка.
+   ============================================================ */
+
+.plan-chart {
+  margin-top: 20px;
+}
+
+.plan-chart__body {
+  padding: 18px 20px 22px;
+}
+
+/* — Блок на каждый ресурс: в ряд — сколько поместится — */
+
+.plan-chart__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 22px 30px;
+}
+
+.plan-chart__resource {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 6px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.plan-chart__resource img {
+  width: 22px;
+  height: 22px;
+}
+
+/* План, полоска, число. Столбцы — общие на весь блок: дорожки одной длины,
+   иначе полоски нельзя было бы сравнить. Под число — не меньше пяти цифр
+   с разделителем: так и у разных ресурсов полоски обычно одинаковые */
+.plan-chart__plans {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) minmax(6.2ch, max-content);
+  column-gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.plan-chart__row {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+  padding: 3px 0;
+  color: var(--color-text-muted);
+  transition: opacity 0.12s ease;
+}
+
+/* больше всех — жирным и план, и число */
+.plan-chart__row--max {
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+/* под курсором другой план */
+.plan-chart__row--dimmed {
+  opacity: 0.35;
+}
+
+.plan-chart__track {
+  height: 8px;
+  background-color: var(--color-control);
+}
+
+.plan-chart__fill {
+  display: block;
+  height: 100%;
+  background-color: var(--color-defender);
+  transition: width 0.18s ease;
+}
+
+.plan-chart__value {
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* — Подпись: самый дорогой и самый дешёвый — */
+
+.plan-chart__caption {
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 1px dotted var(--color-divider-dot);
+  font-size: 16px;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.plan-chart__rate {
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-text-meta);
+}
+
+/* Телефон: два ресурса в ряд — блоки столбиком были бы вдвое длиннее.
+   Место под число — по самому числу, остальное отдано полоске */
+@media (max-width: 600px) {
+  .plan-chart__body {
+    padding: 14px 14px 18px;
+  }
+
+  .plan-chart__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 20px;
+  }
+
+  /* высота — под две строки («Драгоценные камни» на узком экране), чтобы
+     полоски соседних блоков стояли на одном уровне */
+  .plan-chart__resource {
+    min-height: 33px;
+    margin-bottom: 2px;
+    font-size: 14px;
+    line-height: 1.15;
+  }
+
+  .plan-chart__plans {
+    grid-template-columns: max-content minmax(0, 1fr) max-content;
+    column-gap: 6px;
+    font-size: 12px;
+  }
+
+  .plan-chart__caption {
+    font-size: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plan-chart__row,
+  .plan-chart__fill {
+    transition: none;
+  }
+}
