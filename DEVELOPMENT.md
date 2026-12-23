@@ -583,8 +583,8 @@ is in `domain/`.
   from the start (`startBuilt`).
 - **Saving**: `usePlanner` writes the state to `localStorage`; `restore` discards a foreign format and
   unknown buildings, which is also how a plan survives data updates.
-- **The resource comparison** ([PlanChart.tsx](src/screens/buildings/PlanChart.tsx)) sits below “+ Plan” when
-  there is more than one plan: a block per resource with a bar for each plan, every resource on its own scale.
+- **The resource comparison** ([PlanChart.tsx](src/screens/buildings/PlanChart.tsx)) sits below “+ Plan”
+  (in one column it comes last, after the plan panel) when there is more than one plan: a block per resource with a bar for each plan, every resource on its own scale.
   The bars are plain CSS boxes, no library: the lightest one weighs twice as much as the whole planner. “The
   most expensive” and “the cheapest” go by the value in gold: the Marketplace rate without the markup
   (`MARKET_PRICE`, from the game's `DB/resources_exchange.json`). Alchemical Dust and the Grail are not

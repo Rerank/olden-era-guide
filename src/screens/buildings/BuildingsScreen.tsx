@@ -12,8 +12,8 @@ import './buildings.css'
 
 /**
  * Планировщик построек: планы — полотна друг под другом (развёрнут один или
- * ни одного), под ними «+ План» и, когда планов несколько, диаграмма ресурсов,
- * справа — открытый план по дням.
+ * ни одного), под ними «+ План», справа — открытый план по дням. Когда планов
+ * несколько, под полотнами ещё диаграмма ресурсов; в один столбец она последняя.
  * Модель и правила — planner.ts, состояние — usePlanner.
  */
 export function BuildingsScreen() {
@@ -50,10 +50,10 @@ export function BuildingsScreen() {
               {text.addPlan}
             </Button>
           </div>
-          {state.plans.length > 1 && <PlanChart plans={state.plans} />}
         </div>
 
         <PlanPanel planner={planner} />
+        {state.plans.length > 1 && <PlanChart plans={state.plans} />}
       </div>
     </>
   )

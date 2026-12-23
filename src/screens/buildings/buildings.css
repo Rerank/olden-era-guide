@@ -7,7 +7,10 @@
 .build-planner {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 330px;
-  gap: 20px;
+  /* панель плана — справа на обе строки: слева полотна, под ними диаграмма. Лишняя
+     высота панели достаётся второй строке, и диаграмма от полотен не отрывается */
+  grid-template-rows: auto 1fr;
+  column-gap: 20px;
   align-items: start;
 }
 
@@ -562,6 +565,7 @@
 /* ─────────────  Панель плана справа  ───────────── */
 
 .build-plan {
+  grid-area: 1 / 2 / span 2;
   position: sticky;
   top: 12px;
   max-height: calc(100vh - 24px);
@@ -856,13 +860,16 @@
 
 /* ─────────────  Узкие экраны  ───────────── */
 
-/* план уходит под полотна */
+/* в один столбец: полотна, под ними панель плана, последней — диаграмма */
 @media (max-width: 1180px) {
   .build-planner {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    row-gap: 20px;
   }
 
   .build-plan {
+    grid-area: auto;
     position: static;
     max-height: none;
   }
