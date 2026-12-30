@@ -206,6 +206,14 @@ export const CREATURE_PROPERTIES: CreatureProperty[] = [
     "family": "Удар по площади",
     "text": "Наносит урон цели и всем противникам на гексах вокруг неё. Дополнительные цели получают {bad:–50%} урона."
   },
+  // задевает и своих — в игре у этого варианта отдельный текст
+  {
+    "id": "strike_rumble_2_all",
+    "ru": "Удар по площади",
+    "en": "Area Strike",
+    "family": "Удар по площади",
+    "text": "Наносит урон цели и **любым существам** на гексах вокруг неё. Дополнительные цели получают {bad:–50%} урона."
+  },
   {
     "id": "evasive_0",
     "ru": "Защита от выстрелов I",
@@ -254,6 +262,14 @@ export const CREATURE_PROPERTIES: CreatureProperty[] = [
     "en": "Sweeping Strike",
     "family": "Размах",
     "text": "Наносит урон цели и всем противникам на гексах по сторонам от неё."
+  },
+  // задевает и своих — в игре у этого варианта отдельный текст
+  {
+    "id": "strike_swipe_1_all",
+    "ru": "Размах",
+    "en": "Sweeping Strike",
+    "family": "Размах",
+    "text": "Наносит урон цели и **любым существам** на гексах по сторонам от неё."
   },
   {
     "id": "staunch_1",
@@ -5467,7 +5483,7 @@ export const CREATURE_DETAILS: Record<string, CreatureDetails> = {
     "type": "embodiment",
     "move": "fly",
     "props": [
-      "strike_swipe_1"
+      "strike_swipe_1_all"
     ],
     "abilities": [
       "phoenix_1",
@@ -5505,7 +5521,7 @@ export const CREATURE_DETAILS: Record<string, CreatureDetails> = {
     "type": "embodiment",
     "move": "fly",
     "props": [
-      "strike_swipe_1"
+      "strike_swipe_1_all"
     ],
     "abilities": [
       "phoenix_upg_1",
@@ -5546,7 +5562,7 @@ export const CREATURE_DETAILS: Record<string, CreatureDetails> = {
     "type": "embodiment",
     "move": "fly",
     "props": [
-      "strike_swipe_1"
+      "strike_swipe_1_all"
     ],
     "abilities": [
       "phoenix_upg_1",
@@ -8031,7 +8047,7 @@ export const CREATURE_DETAILS: Record<string, CreatureDetails> = {
     "type": "embodiment",
     "move": "teleport",
     "props": [
-      "strike_rumble_2"
+      "strike_rumble_2_all"
     ],
     "abilities": [
       "star_child_1"
